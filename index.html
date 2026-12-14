@@ -183,6 +183,67 @@
   }
   .mgo .ma{font-size:11.5px;line-height:1;font-weight:700}
 
+  .vipcard{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
+    padding:14px 12px 14px 13px;
+    background:linear-gradient(135deg,#2a2117 0%,#3c2f1f 58%,#4b3b26 100%);
+    border:1.5px solid #c5a15a;border-radius:15px;
+    box-shadow:0 10px 22px -14px rgba(30,20,6,.72), inset 0 1px 0 rgba(255,235,190,.16);
+    text-decoration:none;color:#fbf4e4;
+    transition:transform .12s ease,filter .16s ease,box-shadow .16s ease;
+  }
+  .vipcard:active{transform:translateY(1px);box-shadow:none}
+  @media (hover:hover){
+    .vipcard:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 14px 26px -14px rgba(30,20,6,.82)}
+  }
+  .vipno{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,#e6c77e,#b88e3d);color:#241a0e;
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:13.2px;font-weight:800;line-height:1;letter-spacing:.04em;
+    box-shadow:0 1px 0 rgba(0,0,0,.22);
+  }
+  .viptt{
+    min-width:0;color:#fbf4e4;
+    font-size:clamp(14.8px,4.05vw,15.6px);font-weight:700;
+    letter-spacing:-.026em;line-height:1.42;
+  }
+  .vipgo{
+    justify-self:end;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    padding:7px 11px;border-radius:999px;
+    background:rgba(230,199,126,.16);border:1px solid rgba(230,199,126,.48);color:#f3db9e;
+    font-size:12.3px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .vipgo .ma{font-size:11.5px;line-height:1;font-weight:700}
+
+  .viplock{
+    background:var(--card);border:1px solid var(--card-line);border-radius:16px;
+    padding:22px 18px;box-shadow:var(--card-sh);margin-top:14px;
+  }
+  .viplock h3{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--ink)}
+  .viplock p{margin:0 0 14px;font-size:13.8px;line-height:1.6;color:var(--ink-2)}
+  .vipform{display:flex;gap:8px;align-items:stretch}
+  .vipinput{
+    flex:1 1 auto;min-width:0;height:48px;padding:0 14px;
+    border:1.5px solid var(--line);border-radius:12px;
+    background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;
+    outline:none;
+  }
+  .vipinput:focus{border-color:var(--brass)}
+  .vipsubmit{
+    flex:0 0 auto;height:48px;padding:0 18px;border:0;border-radius:12px;
+    background:linear-gradient(160deg,var(--cta-a),var(--cta-b));color:var(--cta-ink);
+    font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .vipsubmit:active{transform:translateY(1px)}
+  .viperr{margin:10px 0 0;font-size:13px;color:#b83227;font-weight:600}
+  .vipempty{
+    background:var(--card);border:1px dashed var(--line);border-radius:16px;
+    padding:36px 20px;text-align:center;margin-top:16px;
+    font-size:14px;line-height:1.7;color:var(--ink-2);
+  }
+
   .foot{
     margin-top:clamp(16px,4.6vw,22px);
     padding-bottom:calc(26px + env(safe-area-inset-bottom));
@@ -730,6 +791,13 @@
 
   <div class="wrap board-wrap">
     <ul class="homecards">
+      <li>
+        <a class="vipcard" href="#p-vip">
+          <span class="vipno" aria-hidden="true">VIP</span>
+          <span class="viptt">예약금 고객 전용 혜택</span>
+          <span class="vipgo">입장<span class="ma" aria-hidden="true">→</span></span>
+        </a>
+      </li>
       <li>
         <a class="mcard" href="#p1">
           <span class="mno" aria-hidden="true">01</span>
@@ -1478,9 +1546,43 @@
   </article>
 </section>
 
+<!-- ============================================================
+     VIP — 예약금 고객 전용 (비밀번호: 김수용)
+     ============================================================ -->
+<section class="screen" id="p-vip" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <div id="vipLock">
+      <p class="eyebrow">VIP Only</p>
+      <h2>예약금 고객 전용 페이지</h2>
+      <div class="viplock">
+        <h3>비밀번호를 입력해 주세요</h3>
+        <p>예약금 고객님께만 별도로 안내해 드리는 전용 페이지입니다.</p>
+        <form class="vipform" id="vipForm" autocomplete="off">
+          <input class="vipinput" id="vipPw" type="text" placeholder="비밀번호 입력" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="비밀번호">
+          <button class="vipsubmit" type="submit">입장</button>
+        </form>
+        <p class="viperr" id="vipErr" hidden>비밀번호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div id="vipBody" hidden>
+      <p class="eyebrow">VIP Only</p>
+      <h2>예약금 고객 전용 혜택</h2>
+      <p class="lead">김수용 매니저를 믿고 예약금을 맡겨 주신 고객님만을 위한 전용 공간입니다.</p>
+      <div class="vipempty">
+        전용 혜택 내용을 준비 중입니다.<br>곧 특별한 정보로 채워드릴게요.
+      </div>
+      <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    </div>
+
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
 <script>
 (function(){
-  var PAGES = ["p1","p2","p3","p4","p5","p6","p-install","home"];
+  var PAGES = ["p1","p2","p3","p4","p5","p6","p-vip","p-install","home"];
   var screens = document.querySelectorAll(".screen");
 
   function currentId(){
@@ -1503,9 +1605,43 @@
     for (var i = 0; i < screens.length; i++){
       screens[i].hidden = (screens[i].id !== id);
     }
+    if (id === "p-vip"){
+      checkVipAuth();
+    }
     try { window.scrollTo(0, 0); } catch(e){}
     document.documentElement.setAttribute("data-view", id);
     guardFit();
+  }
+
+  /* ============ VIP 페이지 비밀번호 ============ */
+  var vipForm = document.getElementById("vipForm");
+  var vipPw   = document.getElementById("vipPw");
+  var vipLock = document.getElementById("vipLock");
+  var vipBody = document.getElementById("vipBody");
+  var vipErr  = document.getElementById("vipErr");
+
+  function checkVipAuth(){
+    var auth = false;
+    try { auth = sessionStorage.getItem("vip_auth") === "1"; } catch(e){}
+    if (vipLock && vipBody){
+      vipLock.hidden = auth;
+      vipBody.hidden = !auth;
+    }
+  }
+
+  if (vipForm){
+    vipForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var val = (vipPw.value || "").trim();
+      if (val === "김수용"){
+        try { sessionStorage.setItem("vip_auth", "1"); } catch(e){}
+        if (vipErr) vipErr.hidden = true;
+        checkVipAuth();
+      } else {
+        if (vipErr) vipErr.hidden = false;
+        vipPw.focus();
+      }
+    });
   }
 
   /* 메뉴·뒤로가기 링크: 화면 전환을 직접 처리하고 주소만 맞춰 둡니다. */
