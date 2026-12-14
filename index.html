@@ -6,16 +6,19 @@
 <meta name="theme-color" content="#141210">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* 홈 화면에 추가(안드로이드·크롬) 팝업 이벤트를 놓치지 않게 먼저 잡아 둡니다. */
-  window.__installPrompt = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault();
-    window.__installPrompt = e;
-    try { window.dispatchEvent(new Event("installpromptready")); } catch(err){}
-  });
+  /* 예전에 앱 설치(WebAPK) 방식으로 추가된 기기에 남아 있는 서비스워커를 정리합니다.
+     서비스워커가 남아 있으면 브라우저가 홈 화면 추가를 '앱 설치'로 안내해
+     Play 프로텍트 보안 경고가 뜰 수 있어요. 지금은 설치 없이 '바로가기'만 만듭니다. */
+  if ("serviceWorker" in navigator) {
+    try {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { rs.forEach(function (r) { r.unregister(); }); })
+        .catch(function () {});
+    } catch (e) {}
+  }
 </script>
-<title>김수용 매니저 · 현대울산점 삼성스토어 고객 안내센터</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>삼성 김수용</title>
+<meta name="application-name" content="삼성 김수용">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -234,6 +237,13 @@
   .widepill{width:100%;margin:14px 0 0}
   .instsecs{display:flex;flex-direction:column;gap:14px;margin:18px 0 0}
   .instsecs > .gsec{margin:0}
+
+  /* ---- INSTALL : 브라우저별 두 단계 ---- */
+  .instpane + .instpane{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+  .inswname{
+    margin:0 0 9px;font-size:13.6px;font-weight:800;letter-spacing:-.02em;line-height:1;
+    color:var(--brass-t);
+  }
   .inst .gsec-h{align-items:center;gap:8px}
   .inst .plat{
     flex:0 0 auto;display:inline-block;
@@ -1268,29 +1278,24 @@
 <section class="screen" id="p-install" hidden>
   <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
   <article class="doc">
-    <p class="eyebrow">Install</p>
-    <h2>홈 화면에 추가</h2>
-    <p class="lead">홈 화면에 아이콘을 한 번 만들어 두면, 다음부터는 주소를 찾지 않고 눌러서 바로 열 수 있어요. 쓰시는 휴대폰에 맞는 방법으로 두세 번만 눌러 주세요.</p>
+    <p class="eyebrow">Home shortcut</p>
+    <h2>홈 화면에 바로가기 만들기</h2>
+    <p class="lead">앱을 설치하는 게 아니라, 홈 화면에 <b>바로가기 아이콘</b>을 만드는 방법이에요. 쓰시는 브라우저에서 두 단계면 끝납니다.</p>
 
     <div class="key" id="instDone" hidden>
       <b>이미 홈 화면에서 열고 있어요</b>
       지금 이 화면이 홈 화면 아이콘으로 열렸다면 추가는 끝난 상태예요. 홈 화면으로 나가서 <b>삼성 김수용</b> 아이콘을 눌러 주세요.
     </div>
 
-    <button class="pill solid widepill" id="instNowBtn" type="button" hidden><span class="ic" aria-hidden="true">⭐</span>지금 홈 화면에 추가하기</button>
-
     <div class="warnbox" id="instKakaoWarn" hidden>카카오톡 안에서는 홈 화면에 추가가 안 돼요. 먼저 브라우저로 열어 주세요.</div>
 
     <div class="instsecs">
       <section class="gsec inst" id="instKakao">
         <div class="gsec-h"><span class="plat">카카오톡</span><h3 class="gsec-t">먼저 브라우저로 열기</h3></div>
+        <p class="plain" style="margin-bottom:0">카카오톡 안에서는 홈 화면에 추가가 안 돼요. 브라우저로 한 번만 열어 주세요.</p>
         <ol class="steps">
-          <li>
-            <p class="stx"><span class="stn">STEP 1</span>카카오톡 화면 <b>오른쪽 위 ⋮</b>(아이폰은 <b>⋯</b>)를 눌러 주세요.</p>
-            <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="1.9" fill="currentColor"/><circle cx="16" cy="16" r="1.9" fill="currentColor"/><circle cx="16" cy="23" r="1.9" fill="currentColor"/></svg><span class="scap">오른쪽 위 메뉴(⋮)</span></span></div>
-          </li>
-          <li><p class="stx"><span class="stn">STEP 2</span><b>‘다른 브라우저로 열기’</b>(아이폰은 <b>‘Safari로 열기’</b>)를 눌러 주세요.</p></li>
-          <li><p class="stx"><span class="stn">STEP 3</span>열린 브라우저에서 <b>아래 방법대로</b> 추가해 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 1</span>오른쪽 위 <b>⋮</b>(아이폰은 <b>⋯</b>) → <b>‘다른 브라우저로 열기’</b>(아이폰은 <b>‘Safari로 열기’</b>)를 눌러 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 2</span>열린 브라우저에서 <b>아래 방법대로</b> 추가해 주세요.</p></li>
         </ol>
       </section>
 
@@ -1303,31 +1308,41 @@
             <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="13" width="18" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 21.5V5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M11.4 9.8 16 5.2l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="scap">공유 버튼 (□↑)</span></span></div>
           </li>
           <li>
-            <p class="stx"><span class="stn">STEP 2</span>목록을 조금 내려 <b>‘홈 화면에 추가’</b>를 눌러 주세요.</p>
+            <p class="stx"><span class="stn">STEP 2</span>목록을 조금 내려 <b>‘홈 화면에 추가’</b>를 누르고, 오른쪽 위 <b>‘추가’</b>를 누르면 끝이에요.</p>
             <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 11.5v9M11.5 16h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="scap">홈 화면에 추가 (□+)</span></span></div>
           </li>
-          <li><p class="stx"><span class="stn">STEP 3</span>오른쪽 위 <b>‘추가’</b>를 누르면 홈 화면에 아이콘이 생겨요.</p></li>
         </ol>
       </section>
 
       <section class="gsec inst" id="instAndroid">
         <div class="gsec-h"><span class="plat">갤럭시</span><h3 class="gsec-t">삼성 인터넷 · 크롬에서 추가하기</h3></div>
-        <ol class="steps">
-          <li>
-            <p class="stx"><span class="stn">STEP 1</span>삼성 인터넷은 <b>오른쪽 아래 ≡</b>, 크롬은 <b>오른쪽 위 ⋮</b>를 눌러 주세요.</p>
-            <div class="srow">
-              <span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16M8 16h16M8 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="scap">삼성 인터넷 ≡</span></span>
-              <span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="1.9" fill="currentColor"/><circle cx="16" cy="16" r="1.9" fill="currentColor"/><circle cx="16" cy="23" r="1.9" fill="currentColor"/></svg><span class="scap">크롬 ⋮</span></span>
-            </div>
-          </li>
-          <li><p class="stx"><span class="stn">STEP 2</span><b>‘현재 페이지 추가’</b>(크롬은 <b>‘홈 화면에 추가’</b>)를 눌러 주세요.</p></li>
-          <li><p class="stx"><span class="stn">STEP 3</span><b>‘홈 화면’</b>을 고르고 한 번 더 누르면 끝이에요.</p></li>
-        </ol>
-        <p class="plain" style="margin-top:12px;margin-bottom:0">주소창 옆 <b>☆</b>를 눌러 <b>‘홈 화면’</b>으로 저장해도 똑같이 추가돼요.</p>
+
+        <div class="instpane" id="instSamsung">
+          <p class="inswname">삼성 인터넷</p>
+          <ol class="steps">
+            <li>
+              <p class="stx"><span class="stn">STEP 1</span><b>오른쪽 아래 ≡</b>를 눌러 주세요.</p>
+              <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16M8 16h16M8 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="scap">오른쪽 아래 메뉴(≡)</span></span></div>
+            </li>
+            <li><p class="stx"><span class="stn">STEP 2</span><b>‘현재 페이지 추가’</b> → <b>‘홈 화면’</b>을 누르면 끝이에요.</p></li>
+          </ol>
+        </div>
+
+        <div class="instpane" id="instChrome">
+          <p class="inswname">크롬(Chrome)</p>
+          <ol class="steps">
+            <li>
+              <p class="stx"><span class="stn">STEP 1</span><b>오른쪽 위 ⋮</b>를 눌러 주세요.</p>
+              <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="1.9" fill="currentColor"/><circle cx="16" cy="16" r="1.9" fill="currentColor"/><circle cx="16" cy="23" r="1.9" fill="currentColor"/></svg><span class="scap">오른쪽 위 메뉴(⋮)</span></span></div>
+            </li>
+            <li><p class="stx"><span class="stn">STEP 2</span><b>‘홈 화면에 추가’</b> → <b>‘바로가기 만들기’</b>를 누르면 끝이에요.</p></li>
+          </ol>
+          <p class="softnote"><b>‘설치’가 보이면 고르지 마세요.</b> ‘바로가기 만들기’를 눌러야 앱 설치 없이 아이콘만 생기고, 검사 경고도 뜨지 않아요.</p>
+        </div>
       </section>
     </div>
 
-    <p class="note">홈 화면에 생기는 아이콘 이름은 <b>삼성 김수용</b>예요. 지우고 싶을 때는 아이콘을 길게 눌러 <b>‘삭제’</b>를 누르면 돼요.</p>
+    <p class="note">홈 화면에는 <b>삼성매니저</b> 얼굴 아이콘과 <b>삼성 김수용</b> 이름으로 생겨요. 앱이 설치되는 게 아니라서 휴대폰 검사 경고도 뜨지 않아요. 지우고 싶을 때는 아이콘을 길게 눌러 <b>‘삭제’</b>를 누르면 돼요.</p>
 
     <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
   </article>
@@ -1412,18 +1427,10 @@
   window.addEventListener("resize", guardFit, false);
   window.addEventListener("orientationchange", guardFit, false);
 
-  /* ============ 홈 화면에 추가 (PWA 설치) ============ */
-  var installBtn   = document.getElementById("installBtn");
-  var instNowBtn   = document.getElementById("instNowBtn");
+  /* ============ 홈 화면 바로가기 안내 ============ */
+  var iBtn         = document.getElementById("installBtn");
   var instDone     = document.getElementById("instDone");
   var instKakaoWarn = document.getElementById("instKakaoWarn");
-
-  /* 서비스워커 등록 — 캐시하지 않고 네트워크로만 통과시켜 페이지 수정이 바로 반영됩니다. */
-  if ("serviceWorker" in navigator && window.isSecureContext){
-    try {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
-    } catch(e){}
-  }
 
   function isStandalone(){
     try{
@@ -1444,46 +1451,12 @@
     show(id);
   }
 
-  /* 안드로이드 등에서 쓸 수 있는 OS 홈 화면 추가 팝업을 바로 띄웁니다. */
-  function promptInstall(){
-    var ev = window.__installPrompt;
-    if (!ev) return false;
-    window.__installPrompt = null;
-    try { ev.prompt(); } catch(e){}
-    try{
-      if (ev.userChoice && typeof ev.userChoice.then === "function"){
-        ev.userChoice.then(function(){ syncInstall(); }, function(){ syncInstall(); });
-      }
-    }catch(e){}
-    syncInstall();
-    return true;
+  /* 버튼은 언제나 브라우저별 '바로가기 만들기' 안내를 엽니다.
+     앱 설치 팝업을 띄우지 않으므로 고객이 WebAPK 설치로 가지 않아요. */
+  if (iBtn){
+    iBtn.addEventListener("click", function(){ goPage("p-install"); }, false);
   }
-
-  function syncInstall(){
-    var st = isStandalone();
-    if (installBtn) installBtn.hidden = st;
-    if (instDone)   instDone.hidden = !st;
-    if (instNowBtn) instNowBtn.hidden = st || !window.__installPrompt;
-  }
-
-  window.addEventListener("beforeinstallprompt", syncInstall, false);
-  window.addEventListener("installpromptready", syncInstall, false);
-  window.addEventListener("appinstalled", function(){
-    window.__installPrompt = null;
-    syncInstall();
-  }, false);
-
-  if (installBtn){
-    installBtn.addEventListener("click", function(){
-      if (promptInstall()) return;   /* 팝업을 띄울 수 있으면 바로 띄움 */
-      goPage("p-install");           /* 아이폰·카톡·팝업이 없는 환경은 안내 화면으로 */
-    }, false);
-  }
-  if (instNowBtn){
-    instNowBtn.addEventListener("click", function(){
-      if (!promptInstall()) goPage("p-install");
-    }, false);
-  }
+  if (instDone) instDone.hidden = !isStandalone();
 
   /* 열린 환경(카톡·아이폰·갤럭시)에 맞춰 안내 순서 바꾸기 */
   (function(){
@@ -1491,7 +1464,8 @@
     var isKakao   = /KAKAOTALK/i.test(ua);
     var isIOS     = /iPhone|iPad|iPod/i.test(ua) ||
                     (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
-    var isAndroid = /Android/i.test(ua);
+    var isSamsung = /SamsungBrowser/i.test(ua);
+    var isChrome  = /Chrome\//i.test(ua) && !isSamsung && !/EdgA|OPR\//i.test(ua);
 
     var sKakao = document.getElementById("instKakao");
     var sIos   = document.getElementById("instIos");
@@ -1505,9 +1479,15 @@
     for (var i = 0; i < all.length; i++){
       if (all[i]) all[i].style.order = (all[i] === first) ? "-1" : "";
     }
-  })();
 
-  syncInstall();
+    /* 갤럭시에서는 지금 쓰고 있는 브라우저 안내를 먼저 보여 줍니다. */
+    var pSamsung = document.getElementById("instSamsung");
+    var pChrome  = document.getElementById("instChrome");
+    if (pSamsung && pChrome && isChrome && !isSamsung){
+      pSamsung.style.order = "2";
+      pChrome.style.order  = "1";
+    }
+  })();
 
   if ("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
   show(currentId());
