@@ -22,6 +22,17 @@
     --brass-2:#c8b188;
     --solid:#8a6b36;
     --solid-ink:#fffdf7;
+    --card:#ffffff;
+    --card-line:#e6dac6;
+    --card-sh:0 2px 6px -4px rgba(66,52,26,.24), 0 1px 0 rgba(0,0,0,.02);
+    --btn-bg:rgba(155,123,63,.09);
+    --btn-line:#d3bf99;
+    --pill-ink:#6f5527;
+    --cta-a:#4a3720;
+    --cta-b:#2b2011;
+    --cta-ink:#fdf6e7;
+    --cta-chip:rgba(255,255,255,.16);
+    --cta-chip-line:rgba(255,255,255,.26);
     --bar:rgba(245,240,230,.94);
     --shadow:0 1px 0 rgba(0,0,0,.03), 0 18px 40px -28px rgba(66,52,26,.5);
   }
@@ -41,6 +52,17 @@
       --brass-2:#6d5b3c;
       --solid:#cbab6d;
       --solid-ink:#1a1712;
+      --card:#241f1a;
+      --card-line:#41382d;
+      --card-sh:0 2px 8px -4px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.03);
+      --btn-bg:rgba(203,171,109,.13);
+      --btn-line:#6b5738;
+      --pill-ink:#dcc68f;
+      --cta-a:#c2a366;
+      --cta-b:#9c7c40;
+      --cta-ink:#14110c;
+      --cta-chip:rgba(0,0,0,.12);
+      --cta-chip-line:rgba(0,0,0,.2);
       --bar:rgba(18,17,15,.94);
       --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 44px -28px rgba(0,0,0,.95);
     }
@@ -49,7 +71,7 @@
   /* ---- 기본 틀 : 어떤 폭에서도 화면 밖으로 넘치지 않게 ---- */
   *,*::before,*::after{box-sizing:border-box}
   .diag-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
-  .diag-box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+  .diag-box{background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--card-sh)}
   .diag-cap{font-size:13px;font-weight:700;color:var(--brass);margin:0 0 10px}
   .diag-svg{display:block;width:100%;height:auto}
   html{
@@ -214,6 +236,83 @@
   }
   .doc h4{font-size:14.4px;font-weight:700;margin:24px 0 8px;letter-spacing:-.02em}
 
+  /* ---- Guide 03 : 섹션 카드 · 번호 배지 ---- */
+  .gsec{
+    margin:16px 0 0;padding:15px 14px 15px;
+    background:var(--sheet);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);
+  }
+  .gsec:first-of-type{margin-top:24px}
+  .gsec-h{display:flex;align-items:center;gap:10px;margin:0 0 11px;min-width:0}
+  .gbadge{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:25px;height:25px;border-radius:50%;
+    background:var(--solid);color:var(--solid-ink);
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:14.6px;font-weight:600;line-height:1;letter-spacing:0;
+    box-shadow:0 1px 0 rgba(0,0,0,.10);
+  }
+  .doc h3.gsec-t{
+    display:block;margin:0;min-width:0;
+    font-size:16.1px;font-weight:800;line-height:1.45;letter-spacing:-.03em;
+    color:var(--ink);
+  }
+  .gsec > .plain{margin-top:0;margin-bottom:0}
+  .gsec > .plain + .plain{margin-top:11px}
+  .gsec .key{margin:0 0 10px;background:var(--card);border-color:var(--card-line)}
+
+  /* ---- Guide 03 : 제휴카드 발급 카드형 버튼 ---- */
+  .issuelist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+  .issuelist li{min-width:0}
+  .issuerow{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;column-gap:10px;min-width:0;min-height:58px;
+    padding:12px 11px 12px 13px;
+    background:var(--card);border:1px solid var(--card-line);border-radius:13px;
+    box-shadow:var(--card-sh);
+    text-decoration:none;color:var(--ink);
+    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .issuerow .ll{min-width:0}
+  .issuerow .ln{display:block;font-size:14.2px;font-weight:700;line-height:1.42;letter-spacing:-.024em}
+  .issuerow small{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.4;color:var(--ink-3);letter-spacing:-.004em}
+  .ipill{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:9px 12px;border-radius:999px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);
+    font-size:12.6px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+    -webkit-user-select:none;user-select:none;
+    transition:background .16s ease,border-color .16s ease,color .16s ease;
+  }
+  .ipill .pa{font-size:11.5px;line-height:1;font-weight:700}
+  .issuerow:active{transform:translateY(1px);background:var(--paper);border-color:var(--brass);box-shadow:none}
+  @media (hover:hover){
+    .issuerow:hover{transform:translateY(-1px);border-color:var(--brass);box-shadow:0 8px 18px -12px rgba(66,52,26,.6)}
+    .issuerow:hover .ipill{background:var(--solid);border-color:var(--solid);color:var(--solid-ink)}
+  }
+
+  /* ---- Guide 03 : 구독센터 연결 강조 버튼 ---- */
+  .callbox{
+    display:flex;align-items:center;gap:12px;min-width:0;
+    margin:0;padding:14px 15px;border-radius:14px;
+    background:linear-gradient(158deg,var(--cta-a),var(--cta-b));
+    border:1px solid rgba(0,0,0,.18);color:var(--cta-ink);
+    text-decoration:none;
+    font-size:14.9px;font-weight:800;letter-spacing:-.026em;line-height:1.4;
+    box-shadow:0 12px 24px -16px rgba(30,20,6,.8), inset 0 1px 0 rgba(255,255,255,.10);
+    transition:transform .12s ease,filter .16s ease;
+  }
+  .callbox .cb-ic{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--cta-chip);border:1px solid var(--cta-chip-line);
+    font-size:14px;line-height:1;
+  }
+  .callbox .cb-t{min-width:0}
+  .callbox .cb-ar{margin-left:auto;flex:0 0 auto;font-size:14px;opacity:.72;line-height:1}
+  .callbox:active{transform:translateY(1px)}
+  @media (hover:hover){ .callbox:hover{filter:brightness(1.07)} }
+
   .key{
     margin:0 0 6px;padding:16px 17px;
     border:1px solid var(--line);border-left:3px solid var(--brass);
@@ -254,14 +353,23 @@
   .plain{font-size:14.6px;line-height:1.85;color:var(--ink-2);margin:0 0 12px}
   .plain b{color:var(--ink);font-weight:600}
 
-  .links{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--line)}
-  .links li{border-bottom:1px solid var(--line)}
+  .links{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+  .links li{min-width:0}
   .links a{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:14px 2px;text-decoration:none;font-size:14.5px;line-height:1.55;color:var(--ink);
-    min-width:0;
+    padding:13px 12px 13px 14px;text-decoration:none;font-size:14.2px;line-height:1.55;color:var(--ink);
+    min-width:0;min-height:52px;
+    background:var(--card);border:1px solid var(--card-line);border-radius:12px;
+    box-shadow:var(--card-sh);
+    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
   }
-  .links .ar{color:var(--brass);font-size:12px;flex:0 0 auto}
+  .links a:active{transform:translateY(1px);border-color:var(--brass)}
+  @media (hover:hover){ .links a:hover{transform:translateY(-1px);border-color:var(--brass);box-shadow:0 8px 18px -12px rgba(66,52,26,.6)} }
+  .links .ar{
+    flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);
+    font-size:12px;line-height:1;
+  }
   .links .ll{min-width:0}
   .links small{display:block;font-size:12.1px;color:var(--ink-3);margin-top:3px;font-weight:400}
 
@@ -297,15 +405,25 @@
   .hub .hd:last-child{margin-bottom:0}
   .gobtn{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    min-width:0;min-height:46px;padding:10px 14px;
-    border:1px solid var(--brass-2);border-radius:10px;
-    background:rgba(155,123,63,.08);
+    min-width:0;min-height:48px;padding:10px 11px 10px 14px;
+    border:1px solid var(--btn-line);border-radius:11px;
+    background:var(--btn-bg);
     color:var(--ink);text-decoration:none;
     font-size:14.1px;font-weight:700;letter-spacing:-.024em;line-height:1.42;
+    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
   }
   .gobtn .lb{min-width:0}
-  .gobtn .ar{flex:0 0 auto;color:var(--brass);font-size:13px;font-weight:700}
+  .gobtn .ar{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--solid);border:1px solid var(--solid);color:var(--solid-ink);
+    font-size:12px;font-weight:700;line-height:1;
+  }
   .gobtn:active{transform:translateY(1px)}
+  .gobtn.strong{border-color:var(--brass);border-width:1.5px;font-weight:800;box-shadow:0 8px 18px -14px rgba(66,52,26,.7)}
+  @media (hover:hover){
+    .gobtn:hover{border-color:var(--brass);transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(66,52,26,.7)}
+  }
   .doc > .gobtn{margin:0 0 4px}
 
   .subnote{
@@ -600,26 +718,29 @@
     <h2>구독 가이드</h2>
     <p class="lead">카드 발급부터 제품 연결까지, 두 단계를 순서대로 진행해 주셔야 청구할인이 정상 적용돼요.</p>
 
-    <h3><span class="sn">1.</span>제휴카드 발급</h3>
-    <p class="plain">카드 이름을 누르면 그 카드의 공식 발급 신청 페이지로 이동해요.</p>
-    <ul class="links">
-      <li><a href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1841"><span class="ll">삼성카드 삼성전자 AI 구독<small>발급 문의 1588-8700</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="https://m.lottecard.co.kr/spa/card/cards/credit/catalog/card-detail?vtCdKndC=P15851-A15851"><span class="ll">롯데카드 삼성구독엔로카<small>발급 문의 1588-8100</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?recomNo=104123"><span class="ll">우리카드 삼성AI구독 우리카드<small>발급 문의 1588-9955</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?mainCC=b&amp;allianceCode=09112&amp;solicitorcode=7029887001"><span class="ll">KB국민카드 삼성AI구독<small>발급 문의 1588-1688</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=18071"><span class="ll">하나카드 삼성 AI 구독<small>발급 문의 1800-1111</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="https://m.kjbank.com/mweb/spa/goodsDetail?pick=C092"><span class="ll">광주은행BC카드 삼성AI구독 장기할부<small>발급 문의 1577-3650</small></span><span class="ar" aria-hidden="true">→</span></a></li>
-    </ul>
+    <section class="gsec">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">제휴카드 발급</h3></div>
+      <p class="plain">카드 이름을 누르면 그 카드의 공식 발급 신청 페이지로 이동해요.</p>
+      <ul class="issuelist">
+        <li><a class="issuerow" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardinfoDetails001?code=AAP1841"><span class="ll"><span class="ln">삼성카드 삼성전자 AI 구독</span><small>발급 문의 1588-8700</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" href="https://m.lottecard.co.kr/spa/card/cards/credit/catalog/card-detail?vtCdKndC=P15851-A15851"><span class="ll"><span class="ln">롯데카드 삼성구독엔로카</span><small>발급 문의 1588-8100</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" href="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?recomNo=104123"><span class="ll"><span class="ln">우리카드 삼성AI구독 우리카드</span><small>발급 문의 1588-9955</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" href="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?mainCC=b&amp;allianceCode=09112&amp;solicitorcode=7029887001"><span class="ll"><span class="ln">KB국민카드 삼성AI구독</span><small>발급 문의 1588-1688</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" href="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=18071"><span class="ll"><span class="ln">하나카드 삼성 AI 구독</span><small>발급 문의 1800-1111</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" href="https://m.kjbank.com/mweb/spa/goodsDetail?pick=C092"><span class="ll"><span class="ln">광주은행BC카드 삼성AI구독 장기할부</span><small>발급 문의 1577-3650</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+      </ul>
+    </section>
 
-    <h3><span class="sn">2.</span>카드 수령 후 제품 연결 (필수)</h3>
-    <div class="key">
-      <b>카드를 받으시면 1588-6084로 전화 한 통</b>
-      "발급받은 구독카드 연결해 주세요"라고 말하시면 돼요. 매장에서 안내한 제품과 카드를 연결해 드려요. 이 한 단계를 건너뛰면 할인이 시작되지 않아요.
-    </div>
-    <a class="gobtn" href="tel:15886084"><span class="lb">1588-6084로 구독센터 연결</span><span class="ar" aria-hidden="true">☎</span></a>
+    <section class="gsec">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">카드 수령 후 제품 연결 (필수)</h3></div>
+      <div class="key">
+        <b>카드를 받으시면 1588-6084로 전화 한 통</b>
+        "발급받은 구독카드 연결해 주세요"라고 말하시면 돼요. 매장에서 안내한 제품과 카드를 연결해 드려요. 이 한 단계를 건너뛰면 할인이 시작되지 않아요.
+      </div>
+      <a class="callbox" href="tel:15886084"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1588-6084로 구독센터 연결</span><span class="cb-ar" aria-hidden="true">→</span></a>
 
-    <p class="plain" style="margin-top:16px;font-weight:600">제품이 여러 개면 이렇게 나눠 연결해요</p>
-    <div class="diag-list">
+      <p class="plain" style="margin-top:16px;font-weight:600">제품이 여러 개면 이렇게 나눠 연결해요</p>
+      <div class="diag-list">
       <div class="diag-box">
         <p class="diag-cap">제품 2개 · 카드 1개 (한 장에 같이 연결)</p>
         <svg class="diag-svg" viewBox="0 0 320 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TV와 청소기를 삼성카드 한 장에 함께 연결하는 그림">
@@ -654,9 +775,12 @@
         </svg>
       </div>
     </div>
+    </section>
 
-    <h3><span class="sn">3.</span>첫 달 청구서에 할인 전 금액이 찍혀도</h3>
-    <p class="plain">카드 이용실적 같은 할인 조건을 채우면 카드 결제일에 청구할인으로 들어가요. 청구서에 전액이 찍혀 와도 연결만 되어 있으면 정상이에요.</p>
+    <section class="gsec">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">첫 달 청구서에 할인 전 금액이 찍혀도</h3></div>
+      <p class="plain">카드 이용실적 같은 할인 조건을 채우면 카드 결제일에 청구할인으로 들어가요. 청구서에 전액이 찍혀 와도 연결만 되어 있으면 정상이에요.</p>
+    </section>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
     <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
@@ -795,7 +919,7 @@
       <b>현금 캐시백은 설치 2달 뒤 5일부터, 직접 전화</b>
       신청 가능일은 제품을 설치한 달에서 2개월 뒤 5일부터예요.
     </div>
-    <a class="gobtn" href="tel:16883091"><span class="lb">1688-3091로 환불 신청 전화</span><span class="ar" aria-hidden="true">☎</span></a>
+    <a class="gobtn strong" href="tel:16883091"><span class="lb">1688-3091로 환불 신청 전화</span><span class="ar" aria-hidden="true">☎</span></a>
 
     <h3><span class="sn">1.</span>현금 캐시백</h3>
     <ul class="facts">
