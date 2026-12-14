@@ -237,42 +237,42 @@
   }
 
   /* ---- VIP LOUNGE : 프라이빗 라운지 전용 테마 ---- */
-  #p-vip{
+  #p-vip, .vip-lounge{
     min-height:100dvh;
     background:
       radial-gradient(110% 380px at 50% 0%, rgba(44,78,138,.42) 0%, rgba(11,21,38,0) 70%),
       #0b1526;
     color:#eef2f8;
   }
-  #p-vip .bar{
+  #p-vip .bar, .vip-lounge .bar{
     background:rgba(11,21,38,.88);
     border-bottom-color:rgba(218,186,120,.2);
   }
-  #p-vip .back{color:#e6c882}
-  #p-vip .eyebrow{
+  #p-vip .back, .vip-lounge .back{color:#e6c882}
+  #p-vip .eyebrow, .vip-lounge .eyebrow{
     color:#d8b76c;letter-spacing:.2em;font-weight:700;
   }
-  #p-vip .doc h2{
+  #p-vip .doc h2, .vip-lounge .doc h2{
     color:#fbf4e6;font-weight:700;letter-spacing:-.025em;
     text-shadow:0 2px 14px rgba(0,0,0,.45);
     padding-bottom:14px;
     border-bottom:1px solid rgba(218,186,120,.22);
   }
-  #p-vip .lead{color:#c5cfdf}
-  #p-vip .gsec, #p-vip .viplock{
+  #p-vip .lead, .vip-lounge .lead{color:#c5cfdf}
+  #p-vip .gsec, #p-vip .viplock, .vip-lounge .gsec{
     background:linear-gradient(165deg,#13233e 0%,#0f1c32 100%);
     border:1px solid rgba(218,186,120,.26);
     box-shadow:0 18px 36px -20px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,236,194,.1);
   }
-  #p-vip .gbadge{
+  #p-vip .gbadge, .vip-lounge .gbadge{
     background:linear-gradient(135deg,#e7c982,#b58b3a);
     color:#16120b;box-shadow:0 2px 6px rgba(0,0,0,.35);
   }
-  #p-vip .gsec-t, #p-vip .viplock h3{color:#fbf4e6}
-  #p-vip .plain, #p-vip .viplock p{color:#ced7e6}
-  #p-vip .q{color:#f3dfb0}
-  #p-vip .a{color:#ced7e6}
-  #p-vip .qa + .qa{border-top-color:rgba(218,186,120,.16)}
+  #p-vip .gsec-t, #p-vip .viplock h3, .vip-lounge .gsec-t{color:#fbf4e6}
+  #p-vip .plain, #p-vip .viplock p, .vip-lounge .plain{color:#ced7e6}
+  #p-vip .q, .vip-lounge .q{color:#f3dfb0}
+  #p-vip .a, .vip-lounge .a{color:#ced7e6}
+  #p-vip .qa + .qa, .vip-lounge .qa + .qa{border-top-color:rgba(218,186,120,.16)}
   #p-vip .vipinput{
     background:#091220;border-color:rgba(218,186,120,.32);color:#fbf4e6;
   }
@@ -291,9 +291,9 @@
   }
   #p-vip .vipbtn-soft:active{background:rgba(218,186,120,.16)}
   #p-vip .vipbtn-soft small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#b8c4d8}
-  #p-vip .sign{color:#9aa8bf;border-top-color:rgba(218,186,120,.18)}
-  #p-vip .sign b{color:#e6c882}
-  #p-vip .endnav a{
+  #p-vip .sign, .vip-lounge .sign{color:#9aa8bf;border-top-color:rgba(218,186,120,.18)}
+  #p-vip .sign b, .vip-lounge .sign b{color:#e6c882}
+  #p-vip .endnav a, .vip-lounge .endnav a{
     background:rgba(255,255,255,.05);border-color:rgba(218,186,120,.26);color:#e6c882;
   }
 
@@ -1649,38 +1649,14 @@
 
       <section class="gsec">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">현명한 가전 선택 기준</h3></div>
-        <div class="qa">
-          <p class="q">① 좋은 제품을 싸게 사려면 '할인율'을 보세요</p>
-          <p class="a">저렴한 제품을 싸게 사는 건 인터넷이 최고입니다. 고객님들이 오프라인 매장, 특히 백화점까지 오시는 이유는 딱 하나예요. 원래 비싸고 좋은 프리미엄 제품을 압도적인 할인율로 가져가기 위해서입니다.<br><br>예를 들어 침대를 350만 원에 산 분과 400만 원에 산 분 중 누가 잘 산 걸까요? 350만 원이 원래 400만 원짜리였다면 50만 원 혜택이지만, 400만 원이 원래 1,000만 원짜리였다면 600만 원 혜택을 보신 겁니다. 프리미엄일수록 할인 폭이 크기 때문에, 결제 금액보다 원래 가치 대비 할인율을 보셔야 진짜 잘 사시는 거예요.</p>
-        </div>
-        <div class="qa">
-          <p class="q">② 구형·전용 모델의 '킬러 기능' 누락을 주의하세요</p>
-          <p class="a">비슷해 보여도 4~5년 된 구형이나 핵심 기능이 빠진 모델인 경우가 많습니다. 가전은 온 가족이 10년 이상 매일 함께 쓰는 제품이라, 킬러 기능을 놓치면 설치 후 내내 불편해도 되돌릴 수 없어요.<br><br>· 세탁기·건조기 : 자동 문열림 (10년 이상 사용 시 필수)<br>· 냉장고 : AI 하이브리드 쿨링<br>· TV : 무반사 (글레어 프리)<br>· 시스템에어컨 : 내부 자동세척 (워시클린)<br>· 무빙스타일 : 터치 · 무선</p>
-        </div>
-        <div class="qa">
-          <p class="q">③ 중립 상담처럼 보여도 '담당자 소속'을 확인하세요</p>
-          <p class="a">마트나 할인점, 양판점에서는 특정 브랜드(삼성·LG 등) 소속 파견 직원이 소속을 따로 밝히지 않고 중립 매니저처럼 전체 상담을 진행하는 경우가 있습니다. 공정한 비교처럼 들려도 특정 브랜드로 편향된 추천이 들어갈 수 있으니, 상담받으실 때는 객관적인 스펙과 조건을 한 번 더 꼼꼼히 확인해 보시는 것이 안전합니다.</p>
-        </div>
+        <p class="plain" style="margin-bottom:12px">할인율 보는 법부터 10년 뒤 후회 없는 킬러 기능, 상담 시 주의할 점까지 쉽게 정리했습니다.</p>
+        <a class="vipbtn-soft" href="#p-vip-3"><span>① 좋은 제품을 싸게 사려면 '할인율'을 보세요<br>② 구형·전용 모델의 '킬러 기능' 누락 주의<br>③ 중립 상담처럼 보여도 '담당자 소속' 확인<small>사진·비교로 한눈에 보기</small></span><span aria-hidden="true">→</span></a>
       </section>
 
       <section class="gsec">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">4</span><h3 class="gsec-t">구독이 압도적으로 유리한 가전 4대 기준</h3></div>
-        <div class="qa">
-          <p class="q">① 일반 구매보다 할인율·혜택이 큰 경우 (프리미엄 TV)</p>
-          <p class="a">프리미엄 TV를 구독으로 진행하면 일반 구매보다 조건이 유리할 뿐 아니라, 사운드바나 추가 TV 같은 프리미엄 증정 혜택이 함께 붙는 경우가 많습니다.<br><br>예를 들어 보급형 400만 원대 TV를 300만 원에 구매(증정 없음)하는 것과, 프리미엄 800만 원대 TV를 400만 원대 조건으로 구매하면서 350만 원 상당의 증정 혜택까지 받는 경우를 비교해 보세요. 겉보기 차이는 100만 원이지만, 압도적인 화질 차이에 350만 원 상당의 혜택까지 빠지면 보급형을 고르는 쪽이 오히려 손해가 됩니다.</p>
-        </div>
-        <div class="qa">
-          <p class="q">② 고장 시 수리비 폭탄 위험이 큰 제품 (시스템에어컨 · TV)</p>
-          <p class="a">수리비 부담 1위가 시스템에어컨, 2위가 TV입니다. 한 번 고장 나면 200~300만 원 이상 수리비가 나오는 제품들이라, 6년 무상 AS로 고장 리스크를 완벽하게 방어할 수 있는 구독이 훨씬 안전하고 경제적입니다.</p>
-        </div>
-        <div class="qa">
-          <p class="q">③ 매년 소모품 비용이 꾸준히 나가는 제품</p>
-          <p class="a">정수기·공기청정기 필터, 로봇청소기 먼지봉투처럼 소모품이 정기적으로 필요한 제품은 매년 소모품을 무상 지원받는 구독이 유지비 면에서 유리합니다.</p>
-        </div>
-        <div class="qa">
-          <p class="q">④ 분해 청소와 관리가 번거롭고 까다로운 제품</p>
-          <p class="a">세탁기나 로봇청소기처럼 내부 세척과 관리가 어려운 가전은 정기 케어 서비스로 위생과 성능을 새것처럼 유지할 수 있습니다.</p>
-        </div>
+        <p class="plain" style="margin-bottom:12px">할부가 아니라 '6년 수리비 보험 + 케어'가 되는 핵심 기준 4가지를 확인해 보세요.</p>
+        <a class="vipbtn-soft" href="#p-vip-4"><span>① 일반 구매보다 혜택이 큰 프리미엄 TV<br>② 수리비 1·2위 (시스템에어컨 · TV 6년 무상 AS)<br>③ 소모품 무상 지원 &amp; ④ 분해 세척 케어<small>실제 예시로 쉽게 보기</small></span><span aria-hidden="true">→</span></a>
       </section>
 
       <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
@@ -1690,9 +1666,37 @@
   </article>
 </section>
 
+<section class="screen vip-lounge" id="p-vip-3" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Private Lounge · 03</p>
+    <h2>현명한 가전 선택 기준</h2>
+    <p class="lead">사진과 쉬운 비유로 술술 읽히는 상세 가이드를 준비 중입니다.</p>
+    <section class="gsec">
+      <p class="plain">곧 실제 제품 사진과 킬러 기능 비교 이미지를 담아 업데이트될 예정입니다.</p>
+    </section>
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<section class="screen vip-lounge" id="p-vip-4" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Private Lounge · 04</p>
+    <h2>구독이 압도적으로 유리한 가전 4대 기준</h2>
+    <p class="lead">실제 금액 예시와 케어 이미지를 담아 상세 가이드를 준비 중입니다.</p>
+    <section class="gsec">
+      <p class="plain">곧 실제 비교표와 케어 서비스 이미지를 담아 업데이트될 예정입니다.</p>
+    </section>
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
 <script>
 (function(){
-  var PAGES = ["p1","p2","p3","p4","p5","p6","p-vip","p-install","home"];
+  var PAGES = ["p1","p2","p3","p4","p5","p6","p-vip","p-vip-3","p-vip-4","p-install","home"];
   var screens = document.querySelectorAll(".screen");
 
   function currentId(){
@@ -1712,6 +1716,11 @@
   }
 
   function show(id){
+    if (id === "p-vip-3" || id === "p-vip-4"){
+      var ok = false;
+      try { ok = sessionStorage.getItem("vip_auth") === "1"; } catch(e){}
+      if (!ok){ location.hash = "#p-vip"; return; }
+    }
     for (var i = 0; i < screens.length; i++){
       screens[i].hidden = (screens[i].id !== id);
     }
