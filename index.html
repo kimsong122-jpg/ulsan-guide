@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141210">
 <meta name="color-scheme" content="light dark">
+<script>
+  /* 홈 화면에 추가(안드로이드·크롬) 팝업 이벤트를 놓치지 않게 먼저 잡아 둡니다. */
+  window.__installPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    window.__installPrompt = e;
+    try { window.dispatchEvent(new Event("installpromptready")); } catch(err){}
+  });
+</script>
 <title>김수용 매니저 · 현대울산점 삼성스토어 고객 안내센터</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -84,6 +93,7 @@
 
   /* ---- 기본 틀 : 어떤 폭에서도 화면 밖으로 넘치지 않게 ---- */
   *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{
     width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;
     -webkit-text-size-adjust:100%;text-size-adjust:100%;
@@ -204,6 +214,42 @@
     font-size:12px;line-height:1.72;color:var(--ink-2);
     -webkit-user-select:text;user-select:text;
   }
+
+  /* ---- HOME : 홈 화면에 추가 (보조 버튼) ---- */
+  .install-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:50px;margin:10px 0 0;padding:0 14px;
+    border:1px solid var(--line);border-radius:15px;
+    background:var(--sheet);color:var(--ink);
+    font-size:14.1px;font-weight:700;letter-spacing:-.022em;
+    cursor:pointer;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+    transition:background .16s ease,border-color .16s ease,transform .12s ease;
+  }
+  .install-btn .ist{font-size:14.2px;line-height:1}
+  .install-btn:active{transform:translateY(1px);background:var(--tint);border-color:var(--brass)}
+  @media (hover:hover){ .install-btn:hover{background:var(--tint);border-color:var(--brass)} }
+
+  /* ---- INSTALL : 홈 화면에 추가 안내 ---- */
+  .widepill{width:100%;margin:14px 0 0}
+  .instsecs{display:flex;flex-direction:column;gap:14px;margin:18px 0 0}
+  .instsecs > .gsec{margin:0}
+  .inst .gsec-h{align-items:center;gap:8px}
+  .inst .plat{
+    flex:0 0 auto;display:inline-block;
+    padding:3px 8px;border-radius:999px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);
+    font-size:11.6px;font-weight:800;letter-spacing:-.01em;line-height:1.4;
+    white-space:nowrap;
+  }
+  .srow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+    margin:9px 0 2px;padding:10px 12px;
+    background:var(--card);border:1px solid var(--line-soft);border-radius:12px;
+  }
+  .sicw{display:inline-flex;align-items:center;gap:7px;min-width:0}
+  .sico{flex:0 0 auto;width:24px;height:24px;color:var(--ink)}
+  .scap{font-size:13px;font-weight:600;line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
 
   /* ================= DETAIL ================= */
   .bar{
@@ -658,6 +704,7 @@
       <a class="pill solid" href="tel:01027059715"><span class="ic" aria-hidden="true">☎</span>전화 걸기</a>
       <a class="pill" href="sms:01027059715"><span class="ic" aria-hidden="true">💬</span>문자 보내기</a>
     </div>
+    <button class="install-btn" id="installBtn" type="button"><span class="ist" aria-hidden="true">⭐</span>홈 화면에 추가</button>
     <p class="num" id="numText">010-2705-9715</p>
     <p class="fine">현대백화점 울산점 삼성스토어<br>매장 052-228-0745</p>
   </div>
@@ -1139,9 +1186,80 @@
   </article>
 </section>
 
+<!-- ============================================================
+     INSTALL — 홈 화면에 추가 안내
+     ============================================================ -->
+<section class="screen" id="p-install" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Install</p>
+    <h2>홈 화면에 추가</h2>
+    <p class="lead">홈 화면에 아이콘을 한 번 만들어 두면, 다음부터는 주소를 찾지 않고 눌러서 바로 열 수 있어요. 쓰시는 휴대폰에 맞는 방법으로 두세 번만 눌러 주세요.</p>
+
+    <div class="key" id="instDone" hidden>
+      <b>이미 홈 화면에서 열고 있어요</b>
+      지금 이 화면이 홈 화면 아이콘으로 열렸다면 추가는 끝난 상태예요. 홈 화면으로 나가서 <b>김수용 안내센터</b> 아이콘을 눌러 주세요.
+    </div>
+
+    <button class="pill solid widepill" id="instNowBtn" type="button" hidden><span class="ic" aria-hidden="true">⭐</span>지금 홈 화면에 추가하기</button>
+
+    <div class="warnbox" id="instKakaoWarn" hidden>카카오톡 안에서는 홈 화면에 추가가 안 돼요. 먼저 브라우저로 열어 주세요.</div>
+
+    <div class="instsecs">
+      <section class="gsec inst" id="instKakao">
+        <div class="gsec-h"><span class="plat">카카오톡</span><h3 class="gsec-t">먼저 브라우저로 열기</h3></div>
+        <ol class="steps">
+          <li>
+            <p class="stx"><span class="stn">STEP 1</span>카카오톡 화면 <b>오른쪽 위 ⋮</b>(아이폰은 <b>⋯</b>)를 눌러 주세요.</p>
+            <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="1.9" fill="currentColor"/><circle cx="16" cy="16" r="1.9" fill="currentColor"/><circle cx="16" cy="23" r="1.9" fill="currentColor"/></svg><span class="scap">오른쪽 위 메뉴(⋮)</span></span></div>
+          </li>
+          <li><p class="stx"><span class="stn">STEP 2</span><b>‘다른 브라우저로 열기’</b>(아이폰은 <b>‘Safari로 열기’</b>)를 눌러 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 3</span>열린 브라우저에서 <b>아래 방법대로</b> 추가해 주세요.</p></li>
+        </ol>
+      </section>
+
+      <section class="gsec inst" id="instIos">
+        <div class="gsec-h"><span class="plat">아이폰</span><h3 class="gsec-t">사파리에서 추가하기</h3></div>
+        <p class="plain" style="margin-bottom:0">아이폰은 <b>사파리</b>에서만 홈 화면에 추가할 수 있어요. 크롬이나 카카오톡으로 보고 계시면 사파리로 다시 열어 주세요.</p>
+        <ol class="steps">
+          <li>
+            <p class="stx"><span class="stn">STEP 1</span>사파리 화면 <b>아래 가운데의 공유 버튼</b>을 눌러 주세요.</p>
+            <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="13" width="18" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 21.5V5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M11.4 9.8 16 5.2l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="scap">공유 버튼 (□↑)</span></span></div>
+          </li>
+          <li>
+            <p class="stx"><span class="stn">STEP 2</span>목록을 조금 내려 <b>‘홈 화면에 추가’</b>를 눌러 주세요.</p>
+            <div class="srow"><span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 11.5v9M11.5 16h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="scap">홈 화면에 추가 (□+)</span></span></div>
+          </li>
+          <li><p class="stx"><span class="stn">STEP 3</span>오른쪽 위 <b>‘추가’</b>를 누르면 홈 화면에 아이콘이 생겨요.</p></li>
+        </ol>
+      </section>
+
+      <section class="gsec inst" id="instAndroid">
+        <div class="gsec-h"><span class="plat">갤럭시</span><h3 class="gsec-t">삼성 인터넷 · 크롬에서 추가하기</h3></div>
+        <ol class="steps">
+          <li>
+            <p class="stx"><span class="stn">STEP 1</span>삼성 인터넷은 <b>오른쪽 아래 ≡</b>, 크롬은 <b>오른쪽 위 ⋮</b>를 눌러 주세요.</p>
+            <div class="srow">
+              <span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16M8 16h16M8 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="scap">삼성 인터넷 ≡</span></span>
+              <span class="sicw"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="1.9" fill="currentColor"/><circle cx="16" cy="16" r="1.9" fill="currentColor"/><circle cx="16" cy="23" r="1.9" fill="currentColor"/></svg><span class="scap">크롬 ⋮</span></span>
+            </div>
+          </li>
+          <li><p class="stx"><span class="stn">STEP 2</span><b>‘현재 페이지 추가’</b>(크롬은 <b>‘홈 화면에 추가’</b>)를 눌러 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 3</span><b>‘홈 화면’</b>을 고르고 한 번 더 누르면 끝이에요.</p></li>
+        </ol>
+        <p class="plain" style="margin-top:12px;margin-bottom:0">주소창 옆 <b>☆</b>를 눌러 <b>‘홈 화면’</b>으로 저장해도 똑같이 추가돼요.</p>
+      </section>
+    </div>
+
+    <p class="note">홈 화면에 생기는 아이콘 이름은 <b>김수용 안내센터</b>예요. 지우고 싶을 때는 아이콘을 길게 눌러 <b>‘삭제’</b>를 누르면 돼요.</p>
+
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
 <script>
 (function(){
-  var PAGES = ["p1","p2","p3","p4","p5","home"];
+  var PAGES = ["p1","p2","p3","p4","p5","p-install","home"];
   var screens = document.querySelectorAll(".screen");
 
   function currentId(){
@@ -1217,6 +1335,96 @@
   }, false);
   window.addEventListener("resize", guardFit, false);
   window.addEventListener("orientationchange", guardFit, false);
+
+  /* ============ 홈 화면에 추가 (PWA 설치) ============ */
+  var installBtn   = document.getElementById("installBtn");
+  var instNowBtn   = document.getElementById("instNowBtn");
+  var instDone     = document.getElementById("instDone");
+  var instKakaoWarn = document.getElementById("instKakaoWarn");
+
+  function isStandalone(){
+    try{
+      if (window.matchMedia){
+        if (window.matchMedia("(display-mode: standalone)").matches) return true;
+        if (window.matchMedia("(display-mode: fullscreen)").matches) return true;
+      }
+    }catch(e){}
+    if (window.navigator && window.navigator.standalone === true) return true;
+    return /^android-app:\/\//.test(document.referrer || "");
+  }
+
+  function goPage(id){
+    if (location.hash !== "#" + id){
+      try { history.pushState({ page: id }, "", "#" + id); }
+      catch(err){ try { location.hash = id; } catch(e2){} }
+    }
+    show(id);
+  }
+
+  /* 안드로이드 등에서 쓸 수 있는 OS 홈 화면 추가 팝업을 바로 띄웁니다. */
+  function promptInstall(){
+    var ev = window.__installPrompt;
+    if (!ev) return false;
+    window.__installPrompt = null;
+    try { ev.prompt(); } catch(e){}
+    try{
+      if (ev.userChoice && typeof ev.userChoice.then === "function"){
+        ev.userChoice.then(function(){ syncInstall(); }, function(){ syncInstall(); });
+      }
+    }catch(e){}
+    syncInstall();
+    return true;
+  }
+
+  function syncInstall(){
+    var st = isStandalone();
+    if (installBtn) installBtn.hidden = st;
+    if (instDone)   instDone.hidden = !st;
+    if (instNowBtn) instNowBtn.hidden = st || !window.__installPrompt;
+  }
+
+  window.addEventListener("beforeinstallprompt", syncInstall, false);
+  window.addEventListener("installpromptready", syncInstall, false);
+  window.addEventListener("appinstalled", function(){
+    window.__installPrompt = null;
+    syncInstall();
+  }, false);
+
+  if (installBtn){
+    installBtn.addEventListener("click", function(){
+      if (promptInstall()) return;   /* 팝업을 띄울 수 있으면 바로 띄움 */
+      goPage("p-install");           /* 아이폰·카톡·팝업이 없는 환경은 안내 화면으로 */
+    }, false);
+  }
+  if (instNowBtn){
+    instNowBtn.addEventListener("click", function(){
+      if (!promptInstall()) goPage("p-install");
+    }, false);
+  }
+
+  /* 열린 환경(카톡·아이폰·갤럭시)에 맞춰 안내 순서 바꾸기 */
+  (function(){
+    var ua = navigator.userAgent || "";
+    var isKakao   = /KAKAOTALK/i.test(ua);
+    var isIOS     = /iPhone|iPad|iPod/i.test(ua) ||
+                    (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    var isAndroid = /Android/i.test(ua);
+
+    var sKakao = document.getElementById("instKakao");
+    var sIos   = document.getElementById("instIos");
+    var sAnd   = document.getElementById("instAndroid");
+    var all    = [sKakao, sIos, sAnd];
+
+    if (sKakao) sKakao.hidden = !isKakao;
+    if (instKakaoWarn) instKakaoWarn.hidden = !isKakao;
+
+    var first = isKakao ? sKakao : (isIOS ? sIos : sAnd);
+    for (var i = 0; i < all.length; i++){
+      if (all[i]) all[i].style.order = (all[i] === first) ? "-1" : "";
+    }
+  })();
+
+  syncInstall();
 
   if ("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
   show(currentId());
