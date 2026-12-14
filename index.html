@@ -197,18 +197,6 @@
     -webkit-user-select:text;user-select:text;
   }
 
-  .toast{
-    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
-    transform:translate(-50%,14px);
-    z-index:60;margin:0;padding:11px 18px;border-radius:999px;
-    background:var(--deep);color:var(--deep-ink);
-    font-size:13.4px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
-    box-shadow:0 14px 32px -16px rgba(0,0,0,.7);
-    opacity:0;pointer-events:none;
-    transition:opacity .2s ease, transform .2s ease;
-  }
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-
   /* ================= DETAIL ================= */
   .bar{
     position:sticky;top:0;z-index:20;
@@ -281,6 +269,7 @@
 
   /* ---- 공통 : 소제목(하위 블록) ---- */
   .gsub{margin:14px 0 0;padding:13px 0 0;border-top:1px dashed var(--line)}
+  .gsec > .gsub:first-of-type{margin-top:4px;padding-top:0;border-top:0}
   .doc h4.gsub-t{
     display:block;margin:0 0 9px;padding-left:10px;position:relative;
     font-size:14.3px;font-weight:800;line-height:1.5;letter-spacing:-.022em;color:var(--ink);
@@ -337,6 +326,27 @@
     margin:0;font-size:15.6px;font-weight:800;line-height:1.55;letter-spacing:-.026em;color:var(--ink);
   }
   .say .sub{margin:8px 0 0;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+
+  /* ---- Guide 05 : ①②③ 순서 단계 ---- */
+  .steps{list-style:none;margin:2px 0 0;padding:0}
+  .steps > li{
+    display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:11px;
+    align-items:start;min-width:0;padding:11px 0;
+  }
+  .steps > li:first-child{padding-top:2px}
+  .steps > li + li{border-top:1px dashed var(--line-soft)}
+  .steps .stn{
+    display:grid;place-items:center;width:22px;height:22px;margin-top:1px;
+    border-radius:50%;background:var(--solid);color:var(--solid-ink);
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:13.6px;font-weight:600;line-height:1;letter-spacing:.02em;
+    box-shadow:0 1px 0 rgba(0,0,0,.12);
+  }
+  .steps .sbd{min-width:0}
+  .steps .stx{margin:0;font-size:14.6px;line-height:1.78;color:var(--ink-2)}
+  .steps .stx b{color:var(--ink);font-weight:800}
+  .steps .say{margin:9px 0 0}
+  .steps .say .q{font-size:15.2px}
 
   /* ---- 공통 : 제품 카드 · 링크 카드 버튼 ---- */
   .prodcards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -641,14 +651,12 @@
   <div class="wrap foot">
     <div class="cta">
       <a class="pill solid" href="tel:01027059715"><span class="ic" aria-hidden="true">☎</span>전화 걸기</a>
-      <button class="pill" type="button" id="copyBtn"><span class="ic" aria-hidden="true">📋</span>번호 복사</button>
+      <a class="pill" href="sms:01027059715"><span class="ic" aria-hidden="true">💬</span>문자 보내기</a>
     </div>
     <p class="num" id="numText">010-2705-9715</p>
     <p class="fine">현대백화점 울산점 삼성스토어<br>매장 052-228-0745</p>
   </div>
 </main>
-
-<p class="toast" id="toast" role="status" aria-live="polite">번호가 복사되었어요</p>
 
 <!-- ============================================================
      1 — 설치비 · 사다리차
@@ -1071,34 +1079,73 @@
     <p class="lead">둘 다 자동으로 들어오지 않아요. 날짜와 유효기간을 넘기면 그냥 사라집니다.</p>
 
     <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">현금 캐시백</h3></div>
-      <div class="key">
-        <b>현금 캐시백은 설치 2달 뒤 5일부터, 직접 전화</b>
-        신청 가능일은 제품을 설치한 달에서 2개월 뒤 5일부터예요.
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">현금 캐시백 신청</h3></div>
+
+      <div class="gsub">
+        <h4 class="gsub-t">언제부터 신청할 수 있나요?</h4>
+        <p class="plain">제품을 설치한 달에서 <b>2개월 뒤 5일부터</b> 신청할 수 있어요.</p>
+        <ul class="facts">
+          <li><b>3월 28일 설치</b>5월 5일부터</li>
+          <li><b>7월 2일 설치</b>9월 5일부터</li>
+        </ul>
       </div>
-      <ul class="facts">
-        <li><b>3월 28일 설치</b>5월 5일부터 신청할 수 있어요.</li>
-        <li><b>7월 2일 설치</b>9월 5일부터 신청할 수 있어요.</li>
-      </ul>
-      <p class="plain">1688-3091로 전화해서 이렇게 말씀하시면 돼요.</p>
-      <div class="say">
-        <p class="q">"삼성포인트 현금으로 환불해 주세요"</p>
-        <p class="sub">계좌를 확인한 뒤 입금돼요. 자동 입금이 아니니 날짜가 지나면 직접 걸어 주셔야 해요.</p>
+
+      <div class="gsub">
+        <h4 class="gsub-t">어떻게 신청하나요?</h4>
+        <ol class="steps">
+          <li>
+            <span class="stn" aria-hidden="true">1</span>
+            <div class="sbd"><p class="stx"><b>1688-3091</b>로 전화해 주세요.</p></div>
+          </li>
+          <li>
+            <span class="stn" aria-hidden="true">2</span>
+            <div class="sbd">
+              <p class="stx">이렇게 말씀해 주세요.</p>
+              <div class="say"><p class="q">"삼성포인트 현금으로 환불해 주세요"</p></div>
+            </div>
+          </li>
+          <li>
+            <span class="stn" aria-hidden="true">3</span>
+            <div class="sbd"><p class="stx">계좌를 확인한 뒤 입금돼요. <b>자동 입금이 아니니 직접 전화해 주셔야</b> 해요.</p></div>
+          </li>
+        </ol>
       </div>
+
       <a class="callbox" href="tel:16883091"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1688-3091로 환불 신청 전화</span><span class="cb-ar" aria-hidden="true">→</span></a>
     </section>
 
     <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">모바일 상품권</h3></div>
-      <p class="plain">설치 후 약 1개월 이내에 휴대폰 문자로 발송돼요.</p>
-      <p class="warnbox">유효기간은 2개월이고, 기간이 지나면 연장이 안 돼요.</p>
-      <p class="plain">문자를 받으시면 그 자리에서 등록해 주세요.</p>
-      <p class="plain" style="margin-bottom:0">문자가 보이지 않으면 문자 앱 검색창에 <b>'상품권'</b>을 입력해 보세요. 설치 1개월이 지나도 없으면 매장에 알려 주세요. 지급처에 따라 발송 시점이 달라요.</p>
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">모바일 상품권 수령</h3></div>
+
+      <div class="gsub">
+        <h4 class="gsub-t">언제 받을 수 있나요?</h4>
+        <p class="plain">제품 설치 후 <b>약 1개월 이내</b>에 휴대폰 문자로 발송돼요.</p>
+      </div>
+
+      <p class="warnbox">⚠️ 유효기간은 2개월이고, 기간이 지나면 연장이 안 돼요. 문자를 받으시면 그 자리에서 등록해 주세요.</p>
+
+      <div class="gsub">
+        <h4 class="gsub-t">문자가 보이지 않을 땐?</h4>
+        <ol class="steps">
+          <li>
+            <span class="stn" aria-hidden="true">1</span>
+            <div class="sbd"><p class="stx">갤럭시는 <b>문자 앱</b>, 아이폰은 <b>메시지 앱</b>을 열어 주세요.</p></div>
+          </li>
+          <li>
+            <span class="stn" aria-hidden="true">2</span>
+            <div class="sbd"><p class="stx">검색창에 <b>'상품권'</b>을 입력해 확인해 주세요.</p></div>
+          </li>
+          <li>
+            <span class="stn" aria-hidden="true">3</span>
+            <div class="sbd"><p class="stx">설치 1개월이 지나도 없다면 <b>매장에 알려 주세요.</b> 지급처에 따라 발송 시점이 달라요.</p></div>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">IPTV 상품권</h3></div>
-      <p class="plain" style="margin-bottom:0">인터넷·IPTV 가입 상품권은 통신사에서 따로 안내해요. 설치 후 보통 1개월 이내에 지급돼요.</p>
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">인터넷 · IPTV 상품권</h3></div>
+      <p class="plain" style="margin-bottom:0">설치 후 보통 <b>1개월 이내</b> 지급돼요. 통신사마다 일정이 달라 가입하신 통신사에서 별도로 안내해 드려요.</p>
     </section>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
@@ -1134,84 +1181,6 @@
     try { window.scrollTo(0, 0); } catch(e){}
     document.documentElement.setAttribute("data-view", id);
     guardFit();
-  }
-
-  /* ---- 번호 복사 + 토스트 ---- */
-  var toastEl = document.getElementById("toast");
-  var toastTimer = null;
-  function toast(msg){
-    if (!toastEl) return;
-    if (msg) toastEl.textContent = msg;
-    toastEl.classList.add("on");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
-  }
-
-  function legacyCopy(text, ok, fail){
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "0";
-      ta.style.width = "1px";
-      ta.style.height = "1px";
-      ta.style.padding = "0";
-      ta.style.border = "0";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try { ta.setSelectionRange(0, text.length); } catch(e){}
-      var done = false;
-      try { done = document.execCommand("copy"); } catch(e){ done = false; }
-      document.body.removeChild(ta);
-      if (done) ok(); else fail();
-    } catch(e){ fail(); }
-  }
-
-  /* 앱 화면에는 클립보드가 없을 수 있어서, 실패하면 번호를 선택해 두고
-     길게 눌러 복사하도록 안내합니다. */
-  function selectNumber(){
-    var el = document.getElementById("numText");
-    try {
-      if (el && window.getSelection){
-        var sel = window.getSelection();
-        var range = document.createRange();
-        range.selectNodeContents(el);
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-    } catch(e){}
-    toast("번호를 길게 눌러 복사해 주세요");
-  }
-
-  function copyNumber(){
-    var text = "010-2705-9715";
-    var ok = function(){
-      try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch(e){}
-      toast("번호가 복사되었어요");
-    };
-    var fail = selectNumber;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        var p = navigator.clipboard.writeText(text);
-        if (p && typeof p.then === "function"){
-          p.then(ok, function(){ legacyCopy(text, ok, fail); });
-          return;
-        }
-      }
-    } catch(e){}
-    legacyCopy(text, ok, fail);
-  }
-
-  var copyBtn = document.getElementById("copyBtn");
-  if (copyBtn){
-    copyBtn.addEventListener("click", function(e){
-      if (e && e.preventDefault) e.preventDefault();
-      copyNumber();
-    }, false);
   }
 
   /* 메뉴·뒤로가기 링크: 화면 전환을 직접 처리하고 주소만 맞춰 둡니다. */
