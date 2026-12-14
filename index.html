@@ -330,22 +330,19 @@
   /* ---- Guide 05 : ①②③ 순서 단계 ---- */
   .steps{list-style:none;margin:2px 0 0;padding:0}
   .steps > li{
-    display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:11px;
-    align-items:start;min-width:0;padding:11px 0;
+    display:block;min-width:0;padding:5px 0;
   }
-  .steps > li:first-child{padding-top:2px}
-  .steps > li + li{border-top:1px dashed var(--line-soft)}
+  .steps > li:first-child{padding-top:0}
   .steps .stn{
-    display:grid;place-items:center;width:22px;height:22px;margin-top:1px;
-    border-radius:50%;background:var(--solid);color:var(--solid-ink);
-    font-family:"Barlow Condensed","Pretendard",sans-serif;
-    font-size:13.6px;font-weight:600;line-height:1;letter-spacing:.02em;
-    box-shadow:0 1px 0 rgba(0,0,0,.12);
+    display:inline-block;margin-right:7px;
+    font-family:"JetBrains Mono","Pretendard",sans-serif;
+    font-size:11.5px;font-weight:800;line-height:1;letter-spacing:.04em;
+    color:var(--brass);vertical-align:1px;
   }
   .steps .sbd{min-width:0}
   .steps .stx{margin:0;font-size:14.6px;line-height:1.78;color:var(--ink-2)}
   .steps .stx b{color:var(--ink);font-weight:800}
-  .steps .say{margin:9px 0 0}
+  .steps .say{margin:8px 0 4px}
   .steps .say .q{font-size:15.2px}
 
   /* ---- 공통 : 제품 카드 · 링크 카드 버튼 ---- */
@@ -1093,21 +1090,12 @@
       <div class="gsub">
         <h4 class="gsub-t">어떻게 신청하나요?</h4>
         <ol class="steps">
+          <li><p class="stx"><span class="stn">STEP 1</span><b>1688-3091</b>로 전화해 주세요.</p></li>
           <li>
-            <span class="stn" aria-hidden="true">1</span>
-            <div class="sbd"><p class="stx"><b>1688-3091</b>로 전화해 주세요.</p></div>
+            <p class="stx"><span class="stn">STEP 2</span>이렇게 말씀해 주세요.</p>
+            <div class="say"><p class="q">"삼성포인트 현금으로 환불해 주세요"</p></div>
           </li>
-          <li>
-            <span class="stn" aria-hidden="true">2</span>
-            <div class="sbd">
-              <p class="stx">이렇게 말씀해 주세요.</p>
-              <div class="say"><p class="q">"삼성포인트 현금으로 환불해 주세요"</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="stn" aria-hidden="true">3</span>
-            <div class="sbd"><p class="stx">계좌를 확인한 뒤 입금돼요. <b>자동 입금이 아니니 직접 전화해 주셔야</b> 해요.</p></div>
-          </li>
+          <li><p class="stx"><span class="stn">STEP 3</span>계좌를 확인한 뒤 입금돼요. <b>자동 입금이 아니니 직접 전화해 주셔야</b> 해요.</p></li>
         </ol>
       </div>
 
@@ -1127,18 +1115,9 @@
       <div class="gsub">
         <h4 class="gsub-t">문자가 보이지 않을 땐?</h4>
         <ol class="steps">
-          <li>
-            <span class="stn" aria-hidden="true">1</span>
-            <div class="sbd"><p class="stx">갤럭시는 <b>문자 앱</b>, 아이폰은 <b>메시지 앱</b>을 열어 주세요.</p></div>
-          </li>
-          <li>
-            <span class="stn" aria-hidden="true">2</span>
-            <div class="sbd"><p class="stx">검색창에 <b>'상품권'</b>을 입력해 확인해 주세요.</p></div>
-          </li>
-          <li>
-            <span class="stn" aria-hidden="true">3</span>
-            <div class="sbd"><p class="stx">설치 1개월이 지나도 없다면 <b>매장에 알려 주세요.</b> 지급처에 따라 발송 시점이 달라요.</p></div>
-          </li>
+          <li><p class="stx"><span class="stn">STEP 1</span>갤럭시는 <b>문자 앱</b>, 아이폰은 <b>메시지 앱</b>을 열어 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 2</span>검색창에 <b>'상품권'</b>을 입력해 확인해 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 3</span>설치 1개월이 지나도 없다면 <b>매장에 알려 주세요.</b> 지급처에 따라 발송 시점이 달라요.</p></li>
         </ol>
       </div>
     </section>
