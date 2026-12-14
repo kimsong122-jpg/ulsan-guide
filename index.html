@@ -28,6 +28,7 @@
     --btn-bg:rgba(155,123,63,.09);
     --btn-line:#d3bf99;
     --pill-ink:#6f5527;
+    --small-ink:#6f675e;
     --cta-a:#4a3720;
     --cta-b:#2b2011;
     --cta-ink:#fdf6e7;
@@ -58,6 +59,7 @@
       --btn-bg:rgba(203,171,109,.13);
       --btn-line:#6b5738;
       --pill-ink:#dcc68f;
+      --small-ink:#9a9284;
       --cta-a:#c2a366;
       --cta-b:#9c7c40;
       --cta-ink:#14110c;
@@ -275,7 +277,7 @@
   }
   .issuerow .ll{min-width:0}
   .issuerow .ln{display:block;font-size:14.2px;font-weight:700;line-height:1.42;letter-spacing:-.024em}
-  .issuerow small{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.4;color:var(--ink-3);letter-spacing:-.004em}
+  .issuerow small{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.4;color:var(--small-ink);letter-spacing:-.004em}
   .ipill{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
     padding:9px 12px;border-radius:999px;
@@ -367,11 +369,11 @@
   @media (hover:hover){ .links a:hover{transform:translateY(-1px);border-color:var(--brass);box-shadow:0 8px 18px -12px rgba(66,52,26,.6)} }
   .links .ar{
     flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
-    background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);
+    background:var(--solid);border:1px solid var(--solid);color:var(--solid-ink);
     font-size:12px;line-height:1;
   }
   .links .ll{min-width:0}
-  .links small{display:block;font-size:12.1px;color:var(--ink-3);margin-top:3px;font-weight:400}
+  .links small{display:block;font-size:12.1px;color:var(--small-ink);margin-top:3px;font-weight:400}
 
   .note{
     margin:18px 0 0;padding:14px 16px;border:1px dashed var(--line);
