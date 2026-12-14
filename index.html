@@ -869,7 +869,8 @@
   .chap{display:flex;align-items:flex-end;gap:11px;margin:36px 0 0;padding-bottom:11px;
     border-bottom:1px solid rgba(218,186,120,.22);scroll-margin-top:64px}
   .chap .no{
-    flex:0 0 auto;font-family:"Barlow Condensed","Pretendard",sans-serif;
+    flex:0 0 auto;min-width:44px;
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
     font-size:40px;line-height:.8;font-weight:600;color:rgba(230,200,130,.34);letter-spacing:-.02em;
   }
   .doc h3.chap-t{
@@ -878,9 +879,9 @@
     font-size:19px;line-height:1.42;letter-spacing:-.035em;color:#fbf4e6;
   }
 
-  .mgz p.body{margin:12px 0 0;font-size:14.9px;line-height:1.88;color:var(--m-txt);letter-spacing:-.012em}
+  .mgz p.body{margin:12px 0 0;font-size:14.9px;line-height:1.88;color:var(--m-txt);letter-spacing:-.012em;text-wrap:pretty}
   .mgz p.body b{color:#f6e5bf;font-weight:700}
-  .mgz p.fine{margin:9px 0 0;font-size:12.3px;line-height:1.72;color:#8e9cb2}
+  .mgz p.fine{margin:9px 0 0;font-size:12.3px;line-height:1.72;color:#8e9cb2;text-align:left;text-wrap:pretty}
 
   .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0;min-width:0}
   .cmp-c{min-width:0;padding:12px 11px 13px;border-radius:14px;
@@ -904,8 +905,8 @@
   .cmp-note{margin:4px 0 0;font-size:11.2px;color:#93a1b7;letter-spacing:-.01em}
 
   .pull{margin:20px 0 0;padding:5px 0 5px 14px;border-left:3px solid #d8b76c;
-    font-family:"Hahmlet",serif;font-weight:600;font-size:18px;line-height:1.66;
-    letter-spacing:-.035em;color:#f4e0b3}
+    font-family:"Hahmlet",serif;font-weight:600;font-size:17.2px;line-height:1.68;
+    letter-spacing:-.035em;color:#f4e0b3;text-wrap:pretty}
   .pull b{color:#fff6e2}
 
   .feat{margin:16px 0 0;border-radius:16px;overflow:hidden;
@@ -946,13 +947,12 @@
   .shield-txt b{display:block;font-size:14.2px;font-weight:800;color:#fbf4e6;letter-spacing:-.025em;line-height:1.45}
   .shield-txt span{display:block;margin-top:4px;font-size:12.4px;line-height:1.7;color:#bfcbdc}
 
-  .stat{margin:14px 0 0;padding:0;list-style:none}
-  .stat li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-    padding:10px 0;border-top:1px solid rgba(218,186,120,.16)}
+  .stat{margin:16px 0 0;padding:0;list-style:none}
+  .stat li{display:grid;gap:1px;padding:11px 0;border-top:1px solid rgba(218,186,120,.16)}
   .stat li:first-child{border-top:0;padding-top:2px}
-  .stat .k{min-width:0;font-size:13.3px;line-height:1.6;color:#bfcbdc;letter-spacing:-.012em}
-  .stat .v{flex:0 0 auto;font-family:"Barlow Condensed","Pretendard",sans-serif;
-    font-size:17.4px;font-weight:600;letter-spacing:-.01em;color:#f3c98a;white-space:nowrap}
+  .stat .k{min-width:0;order:2;font-size:12.8px;line-height:1.6;color:#b7c4d7;letter-spacing:-.012em}
+  .stat .v{order:1;font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:21px;font-weight:600;letter-spacing:-.005em;color:#f3c98a;line-height:1.2}
   .stat .v.hot{color:#ffab97}
 
   .check{margin:16px 0 0;padding:0;list-style:none}
@@ -1886,7 +1886,7 @@
     <p class="body">내는 돈만 보면 A가 <b>50만 원 더 적습니다</b>.<br>그런데 10년을 쓰는 물건이라면 계산이 달라집니다.</p>
     <p class="body">600만 원짜리를 400만 원에 사는 쪽은 프레임도, 모터도, 사후관리도 다른 급입니다.<br><b>비슷한 값이면 더 좋은 물건이 이깁니다.</b></p>
 
-    <p class="pull">"저렴한 건 인터넷,<br>오프라인은 <b>좋은 걸 높은 할인율</b>로 사는 곳"</p>
+    <p class="pull">저렴한 건 인터넷,<br>오프라인은 <b>좋은 걸<br>높은 할인율</b>로 사는 곳</p>
 
     <p class="body">인터넷 최저가는 대개 보급형·구형·전용 모델입니다.<br>매장에서 프리미엄을 높은 할인율로 가져가시는 게 오프라인의 강점입니다.</p>
 
@@ -1911,9 +1911,8 @@
     </div>
 
     <div class="feat">
-      <figure class="duo">
+      <figure>
         <img src="assets/hybrid-cooling.jpg" alt="비스포크 AI 하이브리드 냉장고의 펠티어 소자와 AI 인버터 컴프레서 위치를 표시한 삼성전자 이미지" loading="lazy" width="900" height="900">
-        <img src="assets/hybrid-principle.jpg" alt="AI 하이브리드 쿨링 작동 원리 — 평소에는 컴프레서, 사용량이 많을 때는 펠티어 소자를 함께 사용" loading="lazy" width="800" height="800">
       </figure>
       <div class="feat-b">
         <span class="feat-tag">냉장고</span>
@@ -1928,45 +1927,42 @@
         <div class="cmp" style="margin:0">
           <div class="cmp-c" style="background:#0b1526;border-color:rgba(218,186,120,.22)">
             <p class="cmp-lab">일반 TV</p>
-            <svg viewBox="0 0 200 120" role="img" aria-label="창가 조명이 화면에 그대로 비치는 일반 TV 화면 예시" style="display:block;width:100%;height:auto;margin:6px 0 0;border-radius:8px">
+            <svg viewBox="0 0 200 124" role="img" aria-label="창가 조명이 화면에 그대로 비치는 일반 TV 화면 예시" style="display:block;width:100%;height:auto;margin:6px 0 0;border-radius:8px">
               <defs>
                 <linearGradient id="scrA" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#2f6aa8"/><stop offset=".55" stop-color="#1b3f63"/><stop offset="1" stop-color="#0d1b2a"/>
                 </linearGradient>
-                <linearGradient id="glA" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
-                  <stop offset=".55" stop-color="#ffffff" stop-opacity=".5"/>
-                  <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
-                </linearGradient>
               </defs>
-              <rect width="200" height="120" fill="#0b1526"/>
-              <rect x="8" y="12" width="184" height="96" rx="5" fill="url(#scrA)"/>
-              <circle cx="148" cy="40" r="13" fill="#cfe4ff" opacity=".55"/>
-              <path d="M8 84 L52 62 L96 84 L140 66 L192 88 L192 108 L8 108 Z" fill="#0a1626" opacity=".65"/>
-              <path d="M8 12 L96 12 L34 108 L8 108 Z" fill="url(#glA)"/>
-              <path d="M60 12 L74 12 L26 108 L12 108 Z" fill="#ffffff" opacity=".5"/>
-              <rect x="8" y="12" width="184" height="96" rx="5" fill="none" stroke="#4b6c96" stroke-width="2"/>
+              <rect width="200" height="124" fill="#0b1526"/>
+              <rect x="8" y="12" width="184" height="100" rx="4" fill="url(#scrA)"/>
+              <circle cx="150" cy="38" r="11" fill="#d8ebff" opacity=".55"/>
+              <path d="M8 86 L50 64 L92 86 L138 68 L192 90 L192 112 L8 112 Z" fill="#08121f" opacity=".7"/>
+              <rect x="8" y="12" width="184" height="100" fill="#ffffff" opacity=".2"/>
+              <path d="M26 12 L56 12 L24 112 L8 112 L8 24 Z" fill="#ffffff" opacity=".55"/>
+              <path d="M72 12 L86 12 L54 112 L40 112 Z" fill="#ffffff" opacity=".38"/>
+              <rect x="8" y="56" width="184" height="7" fill="#ffffff" opacity=".33"/>
+              <rect x="8" y="12" width="184" height="100" rx="4" fill="none" stroke="#54769f" stroke-width="2"/>
             </svg>
             <p class="cmp-note" style="margin-top:8px">창가 빛이 화면에 그대로 비칩니다</p>
           </div>
           <div class="cmp-c win" style="background:#0b1526">
             <p class="cmp-lab" style="color:#e6c882">글레어 프리</p>
-            <svg viewBox="0 0 200 120" role="img" aria-label="빛 반사가 흩어져 화면이 또렷하게 보이는 글레어 프리 TV 예시" style="display:block;width:100%;height:auto;margin:6px 0 0;border-radius:8px">
+            <svg viewBox="0 0 200 124" role="img" aria-label="빛 반사가 흩어져 화면이 또렷하게 보이는 글레어 프리 TV 예시" style="display:block;width:100%;height:auto;margin:6px 0 0;border-radius:8px">
               <defs>
                 <linearGradient id="scrB" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#3b82c9"/><stop offset=".55" stop-color="#20507b"/><stop offset="1" stop-color="#0e2033"/>
                 </linearGradient>
-                <radialGradient id="glB" cx="0.28" cy="0.22" r="0.9">
-                  <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+                <radialGradient id="glB" cx="0.3" cy="0.2" r="0.85">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
                   <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
                 </radialGradient>
               </defs>
-              <rect width="200" height="120" fill="#0b1526"/>
-              <rect x="8" y="12" width="184" height="96" rx="5" fill="url(#scrB)"/>
-              <circle cx="148" cy="40" r="13" fill="#e6f2ff" opacity=".9"/>
-              <path d="M8 84 L52 62 L96 84 L140 66 L192 88 L192 108 L8 108 Z" fill="#0a1626" opacity=".8"/>
-              <rect x="8" y="12" width="184" height="96" rx="5" fill="url(#glB)"/>
-              <rect x="8" y="12" width="184" height="96" rx="5" fill="none" stroke="#e6c882" stroke-width="2"/>
+              <rect width="200" height="124" fill="#0b1526"/>
+              <rect x="8" y="12" width="184" height="100" rx="4" fill="url(#scrB)"/>
+              <circle cx="150" cy="38" r="11" fill="#eaf5ff" opacity=".92"/>
+              <path d="M8 86 L50 64 L92 86 L138 68 L192 90 L192 112 L8 112 Z" fill="#08121f" opacity=".82"/>
+              <rect x="8" y="12" width="184" height="100" rx="4" fill="url(#glB)"/>
+              <rect x="8" y="12" width="184" height="100" rx="4" fill="none" stroke="#e6c882" stroke-width="2"/>
             </svg>
             <p class="cmp-note" style="margin-top:8px;color:#e7d7b6">반사가 흩어져 화면이 살아납니다</p>
           </div>
@@ -2099,7 +2095,7 @@
     </div>
     <p class="fine">이해를 돕기 위한 예시 금액이며, 실제 조건은 모델과 그 달 행사에 따라 달라집니다.</p>
 
-    <p class="body">내는 돈 차이는 <b>100만 원</b>.<br>대신 받는 것은 <b>350만 원 상당 증정과 6년 무상 수리</b>입니다.</p>
+    <p class="body">내는 돈 차이는 <b>100만 원</b>.<br>대신 <b>350만 원 상당 증정</b>과<br><b>6년 무상 수리</b>가 따라옵니다.</p>
 
     <p class="pull">100만 원 더 내고,<br><b>350만 원을 받는 계산</b></p>
 
@@ -2136,7 +2132,7 @@
       </div>
     </div>
 
-    <p class="body">설치 후 4~5년차에 한 번 고장 나는 경우가 흔합니다.<br>그때 200만 원을 현금으로 내는 것과, 이미 포함되어 있는 것은 체감이 다릅니다.</p>
+    <p class="body">설치 후 4~5년차 고장이 흔합니다.<br>그때 드는 200만 원이 이미 포함되어 있다면, 체감이 다릅니다.</p>
 
     <div class="chap" id="v4-ch3">
       <span class="no" aria-hidden="true">03</span>
@@ -2151,7 +2147,7 @@
       <div class="wrow"><b>로봇청소기</b><span>브러시·필터·물통 쪽 부품이 계속 소모됩니다.</span></div>
     </div>
 
-    <p class="body">구독은 이 소모품을 <b>정해진 주기에 회사가 챙깁니다</b>.<br>제가 잊어버리면 그달 성능이 떨어지는 구조가 아닙니다.</p>
+    <p class="body">구독은 소모품 교체 주기를 <b>회사가 챙깁니다</b>.<br>잊어버린 사이 성능이 떨어지는 구조가 아닙니다.</p>
 
     <p class="pull">3년치 소모품값을<br><b>미리 더해 보면 답이 나옵니다</b></p>
 
@@ -2167,7 +2163,7 @@
       <figcaption class="feat-b"><p>패널을 열어 안쪽까지 직접 관리하는 구조입니다.<br>사진은 무풍에어컨 이지오픈패널 예시입니다.</p></figcaption>
     </figure>
 
-    <p class="body">구독은 이 주기를 회사가 챙깁니다.<br>방문 케어와 분해 세척이 정기적으로 들어오는 이유입니다.</p>
+    <p class="body">구독은 이 주기를 회사가 챙깁니다.<br>방문 케어와 분해 세척이 정기적으로 들어옵니다.</p>
 
     <p class="pull">고장보다 무서운 건,<br><b>관리 안 된 채로 10년 쓰는 것</b></p>
 
