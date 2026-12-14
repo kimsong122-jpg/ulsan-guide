@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<meta name="color-scheme" content="light dark">
+<title>현대울산점 삼성스토어 고객 안내센터</title>
+<style>
+  :root{
+    --paper:#f5f0e6;
+    --sheet:#fffcf5;
+    --ink:#1b1815;
+    --ink-2:#57504a;
+    --ink-3:#8d857a;
+    --line:#e3d8c4;
+    --line-soft:#efe8da;
+    --deep:#141210;
+    --deep-2:#241f19;
+    --deep-ink:#f0e8da;
+    --brass:#9b7b3f;
+    --brass-2:#c8b188;
+    --solid:#8a6b36;
+    --solid-ink:#fffdf7;
+    --bar:rgba(245,240,230,.94);
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 18px 40px -28px rgba(66,52,26,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110;
+      --sheet:#1c1a17;
+      --ink:#efe8db;
+      --ink-2:#aea69a;
+      --ink-3:#8b8378;
+      --line:#38312a;
+      --line-soft:#2a251f;
+      --deep:#0b0a09;
+      --deep-2:#1a1714;
+      --deep-ink:#efe8db;
+      --brass:#cbab6d;
+      --brass-2:#6d5b3c;
+      --solid:#cbab6d;
+      --solid-ink:#1a1712;
+      --bar:rgba(18,17,15,.94);
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 44px -28px rgba(0,0,0,.95);
+    }
+  }
+
+  /* ---- 기본 틀 : 어떤 폭에서도 화면 밖으로 넘치지 않게 ---- */
+  *,*::before,*::after{box-sizing:border-box}
+  .diag-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
+  .diag-box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+  .diag-cap{font-size:13px;font-weight:700;color:var(--brass);margin:0 0 10px}
+  .diag-svg{display:block;width:100%;height:auto}
+  html{
+    width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  body{
+    width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;
+    background:var(--paper);color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.66;letter-spacing:-0.012em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg,video{max-width:100%;height:auto}
+  a{color:inherit;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:8px}
+  .screen[hidden]{display:none !important}
+  .wrap{
+    width:100%;max-width:600px;
+    margin-left:auto;margin-right:auto;
+    padding-left:clamp(16px,4.6vw,22px);padding-right:clamp(16px,4.6vw,22px);
+    min-width:0;
+  }
+
+  /* ================= HOME : 메뉴판 ================= */
+  .head{
+    background:radial-gradient(140% 120% at 50% -40%, #332c24 0%, var(--deep) 62%);
+    color:var(--deep-ink);
+    padding:clamp(22px,6.2vw,32px) 0 clamp(20px,5.4vw,28px);
+    border-bottom:1px solid rgba(200,177,136,.32);
+  }
+  .kicker{
+    margin:0;
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:clamp(11.4px,3.1vw,12.8px);letter-spacing:.13em;
+    color:rgba(240,232,218,.66);
+  }
+  .head h1{
+    margin:12px 0 0;
+    font-family:"Hahmlet",serif;font-weight:600;
+    font-size:clamp(23px,6.4vw,29px);line-height:1.28;letter-spacing:-.035em;
+  }
+  .mgr{
+    margin:9px 0 0;
+    font-size:clamp(11.4px,3.05vw,12.4px);font-weight:600;
+    letter-spacing:.17em;color:var(--brass-2);
+  }
+
+  .board-wrap{margin-top:clamp(16px,4.6vw,22px)}
+  .menu{
+    list-style:none;margin:0;padding:0;
+    background:var(--sheet);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .menu li+li{border-top:1px solid var(--line-soft)}
+  .mi{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;column-gap:clamp(12px,3.4vw,16px);
+    padding:clamp(16px,4.7vw,20px) clamp(14px,4vw,18px);
+    text-decoration:none;min-width:0;
+    transition:background .16s ease;
+  }
+  .mi:active{background:rgba(155,123,63,.09)}
+  .mi .no{
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:clamp(19px,5.2vw,23px);line-height:1;font-weight:500;
+    color:var(--brass-2);min-width:1.15em;text-align:center;
+  }
+  .mi .tt{
+    min-width:0;
+    font-size:clamp(15px,4.15vw,16.2px);font-weight:700;
+    letter-spacing:-.024em;line-height:1.4;
+  }
+  .mi .ar{
+    justify-self:end;color:var(--ink-3);
+    font-size:18px;line-height:1;font-weight:300;
+  }
+
+  .foot{
+    margin-top:clamp(16px,4.6vw,22px);
+    padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  }
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pill{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-width:0;min-height:52px;padding:0 12px;
+    border:1px solid var(--line);border-radius:14px;
+    background:var(--sheet);color:var(--ink);
+    font-size:clamp(13.8px,3.8vw,15px);font-weight:700;letter-spacing:-.02em;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+  }
+  .pill .ic{font-size:15px;line-height:1}
+  .pill.solid{background:var(--solid);border-color:var(--solid);color:var(--solid-ink)}
+  .pill:active{transform:translateY(1px)}
+  .num{
+    margin:14px 0 0;text-align:center;
+    font-family:"JetBrains Mono",monospace;
+    font-size:15.4px;font-weight:500;letter-spacing:.01em;color:var(--ink);
+    -webkit-user-select:text;user-select:text;cursor:text;
+  }
+  .fine{
+    margin:8px 0 0;text-align:center;
+    font-size:11.6px;line-height:1.72;color:var(--ink-3);
+    -webkit-user-select:text;user-select:text;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    z-index:60;margin:0;padding:11px 18px;border-radius:999px;
+    background:var(--deep);color:var(--deep-ink);
+    font-size:13.4px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+    box-shadow:0 14px 32px -16px rgba(0,0,0,.7);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ================= DETAIL ================= */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    background:var(--bar);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar .in{
+    width:100%;max-width:600px;margin:0 auto;
+    padding:8px clamp(14px,4.6vw,22px);min-width:0;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13.4px;font-weight:600;color:var(--ink);
+    text-decoration:none;padding:7px 10px 7px 4px;border-radius:8px;
+  }
+  .back .ap{color:var(--brass);font-size:14px;line-height:1}
+
+  .doc{
+    width:100%;max-width:600px;margin:0 auto;
+    padding:clamp(22px,6vw,28px) clamp(16px,4.6vw,22px) calc(34px + env(safe-area-inset-bottom));
+  }
+  .eyebrow{
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:11.4px;letter-spacing:.24em;font-weight:600;color:var(--brass);
+    margin:0 0 9px;text-transform:uppercase;
+  }
+  .doc h2{
+    font-family:"Hahmlet",serif;font-weight:600;
+    font-size:clamp(22px,6vw,29px);line-height:1.34;letter-spacing:-.035em;
+    margin:0 0 16px;
+  }
+  .lead{font-size:15.3px;line-height:1.9;color:var(--ink-2);margin:0 0 24px}
+  .doc h3{
+    display:flex;align-items:baseline;gap:9px;
+    font-size:16.2px;font-weight:700;letter-spacing:-.024em;line-height:1.55;
+    margin:36px 0 12px;
+  }
+  .doc h3 .sn{
+    font-family:"Barlow Condensed","Pretendard",sans-serif;
+    font-size:14.5px;font-weight:600;color:var(--brass);flex:0 0 auto;
+  }
+  .doc h4{font-size:14.4px;font-weight:700;margin:24px 0 8px;letter-spacing:-.02em}
+
+  .key{
+    margin:0 0 6px;padding:16px 17px;
+    border:1px solid var(--line);border-left:3px solid var(--brass);
+    border-radius:0 12px 12px 0;background:var(--sheet);
+    font-size:14.4px;line-height:1.82;color:var(--ink-2);
+  }
+  .key b{display:block;font-size:15.3px;color:var(--ink);font-weight:700;margin-bottom:6px;letter-spacing:-.02em}
+
+  .price{list-style:none;margin:0;padding:0}
+  .price li{
+    display:grid;grid-template-columns:minmax(0,auto) minmax(12px,1fr) auto;
+    column-gap:10px;align-items:baseline;padding:10px 0;font-size:14.6px;
+  }
+  .price .k{min-width:0;color:var(--ink-2)}
+  .price .ld{align-self:end;border-bottom:1px dotted var(--line);transform:translateY(-4px);height:0}
+  .price .v{
+    font-family:"JetBrains Mono",monospace;font-size:13.8px;
+    font-weight:500;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;
+  }
+
+  .facts{list-style:none;margin:0;padding:0}
+  .facts li{padding:12px 0;border-top:1px solid var(--line-soft);font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+  .facts li:first-child{border-top:0;padding-top:2px}
+  .facts li b{display:block;color:var(--brass);font-weight:700;font-size:13.6px;letter-spacing:-.01em;margin-bottom:2px}
+
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{
+    position:relative;padding:11px 0 11px 24px;
+    font-size:14.7px;line-height:1.7;border-top:1px solid var(--line-soft);
+  }
+  .checks li:first-child{border-top:0;padding-top:4px}
+  .checks li::before{
+    content:"";position:absolute;left:2px;top:1.15em;
+    width:9px;height:9px;border:1.4px solid var(--brass-2);border-radius:2px;
+  }
+  .checks li:first-child::before{top:.85em}
+
+  .plain{font-size:14.6px;line-height:1.85;color:var(--ink-2);margin:0 0 12px}
+  .plain b{color:var(--ink);font-weight:600}
+
+  .links{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--line)}
+  .links li{border-bottom:1px solid var(--line)}
+  .links a{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 2px;text-decoration:none;font-size:14.5px;line-height:1.55;color:var(--ink);
+    min-width:0;
+  }
+  .links .ar{color:var(--brass);font-size:12px;flex:0 0 auto}
+  .links .ll{min-width:0}
+  .links small{display:block;font-size:12.1px;color:var(--ink-3);margin-top:3px;font-weight:400}
+
+  .note{
+    margin:18px 0 0;padding:14px 16px;border:1px dashed var(--line);
+    border-radius:10px;font-size:13.7px;line-height:1.78;color:var(--ink-2);
+  }
+  .note b{color:var(--ink);font-weight:600}
+
+  .sign{margin:30px 0 0;font-size:13px;line-height:1.7;color:var(--ink-3)}
+  .sign b{display:block;color:var(--ink-2);font-weight:600}
+
+  .endnav{margin:30px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+  .endnav a{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px;border:1px solid var(--line);border-radius:12px;
+    background:var(--sheet);text-decoration:none;font-size:14.4px;font-weight:600;
+  }
+  .endnav .ap{color:var(--brass);font-size:14px}
+
+  /* ================= 원문 안내 부품 (상세 공통) ================= */
+  .hub{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .hub > li{
+    min-width:0;padding:16px 16px 14px;
+    border:1px solid var(--line);border-radius:12px;background:var(--sheet);
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .hub .ht{
+    margin:0 0 6px;font-size:15.6px;font-weight:700;
+    letter-spacing:-.022em;line-height:1.45;color:var(--ink);
+  }
+  .hub .hd{margin:0 0 12px;font-size:14.1px;line-height:1.76;color:var(--ink-2)}
+  .hub .hd:last-child{margin-bottom:0}
+  .gobtn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-width:0;min-height:46px;padding:10px 14px;
+    border:1px solid var(--brass-2);border-radius:10px;
+    background:rgba(155,123,63,.08);
+    color:var(--ink);text-decoration:none;
+    font-size:14.1px;font-weight:700;letter-spacing:-.024em;line-height:1.42;
+  }
+  .gobtn .lb{min-width:0}
+  .gobtn .ar{flex:0 0 auto;color:var(--brass);font-size:13px;font-weight:700}
+  .gobtn:active{transform:translateY(1px)}
+  .doc > .gobtn{margin:0 0 4px}
+
+  .subnote{
+    margin:14px 0 0;padding:14px 14px 15px;
+    border:1px dashed var(--line);border-radius:10px;background:var(--paper);
+  }
+  .subnote .sl{
+    display:block;margin:0 0 7px;font-size:13.9px;font-weight:700;
+    letter-spacing:-.018em;line-height:1.6;color:var(--ink);
+  }
+  .subnote p{margin:0;font-size:13.7px;line-height:1.78;color:var(--ink-2)}
+  .subnote p + p{margin-top:2px}
+  .subnote .cap{margin-top:7px;text-align:center;font-size:12.2px;line-height:1.6;color:var(--ink-3)}
+  .subnote .warn{display:block;margin-top:9px;font-size:13.4px;line-height:1.7;color:var(--ink-2)}
+  .figure{margin:12px 0 0}
+  .figure img{
+    display:block;width:100%;max-width:320px;height:auto;margin:0 auto;
+    border:1px solid var(--line);border-radius:8px;background:#fff;
+  }
+
+  .rate{margin:0;padding:0}
+  .rate > div{
+    display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);
+    column-gap:14px;row-gap:2px;padding:10px 0;
+    border-top:1px solid var(--line-soft);font-size:14px;line-height:1.65;
+  }
+  .rate > div:first-child{border-top:0;padding-top:2px}
+  .rate dt{font-size:14.2px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .rate dd{grid-column:2;margin:0;text-align:right;color:var(--ink-2)}
+  .rate dd b{color:var(--ink);font-weight:700}
+
+  .grades{list-style:none;margin:0;padding:0}
+  .grades > li{padding:18px 0;border-top:1px solid var(--line-soft)}
+  .grades > li:first-child{border-top:0;padding-top:2px}
+  .grades > li:last-child{padding-bottom:2px}
+  .gname{
+    margin:0 0 10px;font-size:16px;font-weight:800;
+    letter-spacing:-.025em;line-height:1.4;color:var(--ink);
+  }
+  .gname .kr{margin-left:3px;font-size:13.4px;font-weight:600;color:var(--ink-3);letter-spacing:-.01em}
+  .gcond{list-style:none;margin:0 0 12px;padding:0}
+  .gcond li{
+    display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);
+    column-gap:12px;align-items:baseline;padding:4px 0;
+    font-size:14px;line-height:1.62;
+  }
+  .gcond .k{min-width:0;color:var(--ink-2);white-space:nowrap}
+  .gcond .v{min-width:0;font-weight:700;color:var(--ink);text-align:right}
+  .galabel{display:block;margin:0 0 5px;font-size:12.4px;font-weight:700;letter-spacing:.04em;color:var(--brass)}
+  .gben{list-style:none;margin:0;padding:0}
+  .gben li{position:relative;padding-left:10px;font-size:13.9px;line-height:1.72;color:var(--ink-2)}
+  .gben li + li{margin-top:4px}
+  .gben li::before{content:"·";position:absolute;left:0;color:var(--brass-2)}
+  .gcond li.full{grid-template-columns:minmax(0,1fr);row-gap:3px}
+  .gcond li.full .v{text-align:left}
+
+  .tt{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0 0;font-size:13.3px}
+  .tt th,.tt td{padding:10px 5px;border-bottom:1px solid var(--line-soft);text-align:center;line-height:1.5;min-width:0}
+  .tt th{font-size:12.6px;font-weight:700;color:var(--ink);background:rgba(155,123,63,.07);border-bottom:1px solid var(--line)}
+  .tt td{color:var(--ink-2)}
+  .tt th:first-child,.tt td:first-child{padding-left:10px;text-align:left;font-weight:700;color:var(--ink)}
+  .tt th:last-child,.tt td:last-child{white-space:nowrap}
+  .tt tbody tr:last-child td{border-bottom:0}
+
+  .terms{
+    list-style:none;margin:16px 0 0;padding:0;
+    border:1px solid var(--line);border-radius:10px;background:var(--sheet);overflow:hidden;
+  }
+  .terms li{
+    display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);
+    column-gap:12px;align-items:baseline;padding:11px 14px;
+    font-size:13.7px;line-height:1.6;
+  }
+  .terms li + li{border-top:1px solid var(--line-soft)}
+  .terms .k{font-size:13.1px;color:var(--ink-3);white-space:nowrap}
+  .terms .v{font-weight:700;color:var(--ink);text-align:right}
+  .source{margin:22px 0 0;font-size:12.6px;line-height:1.7;color:var(--ink-3)}
+
+  @media (prefers-reduced-motion: no-preference){
+    .screen:not([hidden]){animation:fade .2s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HOME — 메뉴판
+     ============================================================ -->
+<main class="screen" id="home">
+  <header class="head">
+    <div class="wrap">
+      <p class="kicker">현대백화점 x 삼성스토어</p>
+      <h1>김수용 매니저</h1>
+      <p class="mgr">고객 안내센터</p>
+    </div>
+  </header>
+
+  <div class="wrap board-wrap">
+    <ul class="menu">
+      <li>
+        <a class="mi" href="#p1">
+          <span class="no">1</span>
+          <span class="tt">설치비 · 사다리차 안내</span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="mi" href="#p2">
+          <span class="no">2</span>
+          <span class="tt">제품별 설치 · 가구장 사이즈</span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="mi" href="#p3">
+          <span class="no">3</span>
+          <span class="tt">삼성 AI 구독 · 제휴카드 연결</span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="mi" href="#p4">
+          <span class="no">4</span>
+          <span class="tt">현대백화점 VIP 혜택 안내</span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a class="mi" href="#p5">
+          <span class="no">5</span>
+          <span class="tt">캐시백 · 상품권 환급 안내</span>
+          <span class="ar" aria-hidden="true">›</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="wrap foot">
+    <div class="cta">
+      <a class="pill solid" href="tel:01027059715"><span class="ic" aria-hidden="true">☎</span>전화 걸기</a>
+      <button class="pill" type="button" id="copyBtn"><span class="ic" aria-hidden="true">📋</span>번호 복사</button>
+    </div>
+    <p class="num" id="numText">010-2705-9715</p>
+    <p class="fine">현대백화점 울산점 삼성스토어<br>매장 052-228-0745</p>
+  </div>
+</main>
+
+<p class="toast" id="toast" role="status" aria-live="polite">번호가 복사되었어요</p>
+
+<!-- ============================================================
+     1 — 설치비 · 사다리차
+     ============================================================ -->
+<section class="screen" id="p1" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 01</p>
+    <h2>설치비용 안내</h2>
+    <p class="lead">설치 당일 금액이 달라지는 건 대부분 층수와 운반 방식 때문이에요. 계약 전에 이 두 가지를 확인하면 현장에서 놀라는 일이 없어요.</p>
+
+    <h3><span class="sn">1.</span>사다리차 공식 단가</h3>
+    <ul class="price">
+      <li><span class="k">1~6층</span><span class="ld" aria-hidden="true"></span><span class="v">55,000원</span></li>
+      <li><span class="k">7~12층</span><span class="ld" aria-hidden="true"></span><span class="v">66,000원</span></li>
+      <li><span class="k">13~18층</span><span class="ld" aria-hidden="true"></span><span class="v">77,000원</span></li>
+      <li><span class="k">19층 이상</span><span class="ld" aria-hidden="true"></span><span class="v">150,000원</span></li>
+    </ul>
+    <p class="plain">같은 주문번호면 하루에 여러 제품을 설치해도 한 번만 나가고, 엘리베이터 반입은 무료예요.</p>
+
+    <h3><span class="sn">2.</span>층이 높으면 스카이차가 더 싼 경우도 있어요</h3>
+    <ul class="price">
+      <li><span class="k">1시간 이내</span><span class="ld" aria-hidden="true"></span><span class="v">150,000원</span></li>
+      <li><span class="k">2시간 이내</span><span class="ld" aria-hidden="true"></span><span class="v">190,000원</span></li>
+      <li><span class="k">3시간 이내</span><span class="ld" aria-hidden="true"></span><span class="v">240,000원</span></li>
+      <li><span class="k">4시간 이내</span><span class="ld" aria-hidden="true"></span><span class="v">290,000원</span></li>
+    </ul>
+    <p class="plain">4시간을 넘으면 현장에서 협의해요.</p>
+
+    <h4>계단으로 직접 옮기면 무게로 갈려요</h4>
+    <ul class="price">
+      <li><span class="k">50kg 이하</span><span class="ld" aria-hidden="true"></span><span class="v">무료</span></li>
+      <li><span class="k">50~100kg</span><span class="ld" aria-hidden="true"></span><span class="v">69,000원</span></li>
+      <li><span class="k">100kg 초과</span><span class="ld" aria-hidden="true"></span><span class="v">120,000원</span></li>
+    </ul>
+    <p class="plain">사다리차·스카이차·계단 운반비는 모두 부가세 포함 금액이에요.</p>
+
+    <h3><span class="sn">3.</span>기본 설치비는 무료, 별도인 것만 보세요</h3>
+    <p class="plain">일반가전 기본 설치비는 무료예요. 매장에서 구매하지 않은 부자재만 따로 나가요.</p>
+    <ul class="price">
+      <li><span class="k">1도어 냉장고 설치키트</span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
+      <li><span class="k">TV 벽걸이 75인치 이하</span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
+      <li><span class="k">TV 벽걸이 85인치 이상</span><span class="ld" aria-hidden="true"></span><span class="v">200,000원</span></li>
+    </ul>
+    <p class="plain">TV 금액에는 브라켓과 벽걸이 설치비가 함께 들어 있어요.</p>
+
+    <h3><span class="sn">4.</span>에어컨은 배관 길이부터 보세요</h3>
+    <p class="plain">스탠드 8m, 벽걸이 4.5m까지 기본이에요. 넘으면 배관 연장비가 붙어요. 추가 비용이 없는 집도 있고 15만 원 안팎에서 더 붙는 집도 있어요.</p>
+    <h4>시스템에어컨은 인테리어 순서로 갈려요</h4>
+    <ul class="price">
+      <li><span class="k">배관 먼저</span><span class="ld" aria-hidden="true"></span><span class="v">약 100,000원</span></li>
+      <li><span class="k">도배 전 설치</span><span class="ld" aria-hidden="true"></span><span class="v">약 50,000원</span></li>
+      <li><span class="k">신규입주 당일 함께</span><span class="ld" aria-hidden="true"></span><span class="v">추가비 없음</span></li>
+    </ul>
+    <p class="plain">금액은 실내기 1대 기준이고, 별도 전기공사가 필요하면 평균 약 300,000원이에요.</p>
+
+    <p class="note">정확한 금액은 설치 환경을 확인한 뒤 안내해 드려요.</p>
+
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<!-- ============================================================
+     2 — 가구장 사이즈 · 설치 규격
+     ============================================================ -->
+<section class="screen" id="p2" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 02</p>
+    <h2>삼성가전 설치·사이즈 안내</h2>
+    <p class="lead">가구장을 제작하거나 설치 공간을 준비하고 계신가요? 필요한 제품을 선택해 삼성전자 공식 설치 정보를 확인해 주세요.</p>
+
+    <ul class="hub">
+      <li>
+        <p class="ht">냉장고·김치냉장고</p>
+        <p class="hd">한 대 또는 조합 설치에 맞는 제품·가구장 공간을 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="lb">냉장고·김치냉장고 안내 보기</span><span class="ar" aria-hidden="true">→</span></a>
+        <div class="subnote">
+          <span class="sl">※ 키친핏 냉장고장 제작 안내</span>
+          <p>냉장고 뒤 콘센트 설치 시: 깊이 720mm</p>
+          <p>상부장 콘센트 설치 시: 깊이 700mm</p>
+          <div class="figure"><img src="kitchfit-outlet.jpg" alt="상부장 콘센트에서 전원선이 내려오는 냉장고장 단면 예시" width="765" height="685" loading="lazy"></div>
+          <p class="cap">상부장 콘센트 예시</p>
+          <span class="warn">※ 콘센트 위치에 따라 냉장고장 깊이가 20mm 차이 납니다.</span>
+        </div>
+      </li>
+      <li>
+        <p class="ht">식기세척기</p>
+        <p class="hd">일반 설치와 트루빌트인 패널 제작 안내를 한곳에서 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="lb">식기세척기 안내 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">인덕션·후드</p>
+        <p class="hd">제품 유형에 맞는 설치 조건과 타공 전 확인사항을 살펴보세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="lb">인덕션·후드 안내 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">정수기</p>
+        <p class="hd">구매 모델에 맞는 본체 공간과 급배수·타공 조건을 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="lb">정수기 설치 공간 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">세탁기·건조기·AI 콤보</p>
+        <p class="hd">설치 공간, 직렬 호환표, 모델별 호환 키트를 구분해 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="lb">세탁기·건조기·AI 콤보 안내 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">에어드레서</p>
+        <p class="hd">제품 유형과 용량을 선택해 설치 공간과 진입 경로를 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="lb">에어드레서 설치 공간 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">TV</p>
+        <p class="hd">벽걸이 또는 스탠드를 선택해 설치할 곳의 조건을 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="lb">TV 벽걸이·스탠드 설치 확인</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">시스템에어컨</p>
+        <p class="hd">천장과 실외기실 등 시스템에어컨의 설치 조건을 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="lb">시스템에어컨 설치 조건 보기</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <p class="ht">로봇청소기</p>
+        <p class="hd">모델과 설치 타입에 맞는 가구장·급배수 조건을 확인해 주세요.</p>
+        <a class="gobtn" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="lb">로봇청소기 가구장·급배수 확인</span><span class="ar" aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+
+    <p class="source">출처: 삼성전자 공식 웹 설치가이드</p>
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<!-- ============================================================
+     3 — 구독 제휴카드
+     ============================================================ -->
+<section class="screen" id="p3" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 03</p>
+    <h2>구독 가이드</h2>
+    <p class="lead">카드 발급부터 제품 연결까지, 두 단계를 순서대로 진행해 주셔야 청구할인이 정상 적용돼요.</p>
+
+    <h3><span class="sn">1.</span>제휴카드 발급</h3>
+    <p class="plain">카드 이름을 누르면 그 카드의 공식 발급 신청 페이지로 이동해요.</p>
+    <ul class="links">
+      <li><a href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1841"><span class="ll">삼성카드 삼성전자 AI 구독<small>발급 문의 1588-8700</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://m.lottecard.co.kr/spa/card/cards/credit/catalog/card-detail?vtCdKndC=P15851-A15851"><span class="ll">롯데카드 삼성구독엔로카<small>발급 문의 1588-8100</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?recomNo=104123"><span class="ll">우리카드 삼성AI구독 우리카드<small>발급 문의 1588-9955</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?mainCC=b&amp;allianceCode=09112&amp;solicitorcode=7029887001"><span class="ll">KB국민카드 삼성AI구독<small>발급 문의 1588-1688</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=18071"><span class="ll">하나카드 삼성 AI 구독<small>발급 문의 1800-1111</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://m.kjbank.com/mweb/spa/goodsDetail?pick=C092"><span class="ll">광주은행BC카드 삼성AI구독 장기할부<small>발급 문의 1577-3650</small></span><span class="ar" aria-hidden="true">→</span></a></li>
+    </ul>
+
+    <h3><span class="sn">2.</span>카드 수령 후 제품 연결 (필수)</h3>
+    <div class="key">
+      <b>카드를 받으시면 1588-6084로 전화 한 통</b>
+      "발급받은 구독카드 연결해 주세요"라고 말하시면 돼요. 매장에서 안내한 제품과 카드를 연결해 드려요. 이 한 단계를 건너뛰면 할인이 시작되지 않아요.
+    </div>
+    <a class="gobtn" href="tel:15886084"><span class="lb">1588-6084로 구독센터 연결</span><span class="ar" aria-hidden="true">☎</span></a>
+
+    <p class="plain" style="margin-top:16px;font-weight:600">제품이 여러 개면 이렇게 나눠 연결해요</p>
+    <div class="diag-list">
+      <div class="diag-box">
+        <p class="diag-cap">제품 2개 · 카드 1개 (한 장에 같이 연결)</p>
+        <svg class="diag-svg" viewBox="0 0 320 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TV와 청소기를 삼성카드 한 장에 함께 연결하는 그림">
+          <rect x="4" y="8" width="112" height="38" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="60" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">📺 TV</text>
+          <rect x="4" y="62" width="112" height="38" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="60" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">🧹 청소기</text>
+          <path d="M116 27 H150 V54 H186" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M116 81 H150 V54" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="186,49 196,54 186,59" fill="var(--brass)"/>
+          <rect x="198" y="30" width="118" height="48" rx="10" fill="var(--solid)" stroke="var(--brass)" stroke-width="1.5"/>
+          <text x="257" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--solid-ink)">💳 삼성카드</text>
+          <text x="257" y="68" text-anchor="middle" font-size="11" fill="var(--solid-ink)" opacity="0.9">1장에 함께 연결</text>
+        </svg>
+      </div>
+      <div class="diag-box">
+        <p class="diag-cap">제품 2개 · 카드 2개 (카드별로 나눠 연결)</p>
+        <svg class="diag-svg" viewBox="0 0 320 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TV는 삼성카드, 세탁기는 롯데카드에 각각 나눠 연결하는 그림">
+          <rect x="4" y="8" width="112" height="38" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="60" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">📺 TV</text>
+          <path d="M116 27 H186" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="186,22 196,27 186,32" fill="var(--brass)"/>
+          <rect x="198" y="8" width="118" height="38" rx="9" fill="var(--solid)" stroke="var(--brass)" stroke-width="1.5"/>
+          <text x="257" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--solid-ink)">💳 삼성카드</text>
+
+          <rect x="4" y="62" width="112" height="38" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="60" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">🧺 세탁기</text>
+          <path d="M116 81 H186" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="186,76 196,81 186,86" fill="var(--brass)"/>
+          <rect x="198" y="62" width="118" height="38" rx="9" fill="var(--solid)" stroke="var(--brass)" stroke-width="1.5"/>
+          <text x="257" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--solid-ink)">💳 롯데카드</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3><span class="sn">3.</span>첫 달 청구서에 할인 전 금액이 찍혀도</h3>
+    <p class="plain">카드 이용실적 같은 할인 조건을 채우면 카드 결제일에 청구할인으로 들어가요. 청구서에 전액이 찍혀 와도 연결만 되어 있으면 정상이에요.</p>
+
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<!-- ============================================================
+     4 — 현대백화점 VIP
+     ============================================================ -->
+<section class="screen" id="p4" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 04</p>
+    <h2>2027 현대백화점 VIP 혜택 안내</h2>
+    <p class="lead">삼성 가전 구매하고, 백화점 VIP 혜택까지 누리세요!</p>
+
+    <a class="gobtn" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="lb">백화점카드 · 포인트 적립 준비하기</span><span class="ar" aria-hidden="true">→</span></a>
+
+    <h3><span class="sn">1.</span>결제수단별 VIP 실적 인정</h3>
+    <dl class="rate">
+      <div>
+        <dt>일반 구매</dt>
+        <dd>현대백화점카드 <b>100%</b></dd>
+        <dd>그 외 결제(다른 카드·상품권) <b>50%</b></dd>
+      </div>
+      <div>
+        <dt>구독 구매</dt>
+        <dd><b>50%</b></dd>
+      </div>
+    </dl>
+
+    <h3><span class="sn">2.</span>등급별 달성 조건과 혜택안내</h3>
+    <ul class="grades">
+      <li>
+        <p class="gname">GREEN 2<span class="kr">| 그린 2</span></p>
+        <ul class="gcond">
+          <li><span class="k">현대백화점카드 결제액</span><span class="v">500만 원 이상</span></li>
+          <li><span class="k">그 외 결제액</span><span class="v">1,000만 원 이상</span></li>
+          <li><span class="k">연간 구매 일수</span><span class="v">10일 이상</span></li>
+        </ul>
+        <span class="galabel">2027년 주요 혜택</span>
+        <ul class="gben">
+          <li>카페 H 음료 월 최대 6잔 · 연 최대 72잔</li>
+          <li>지정 백화점 1곳에서 하루 3시간 무료주차</li>
+        </ul>
+      </li>
+      <li>
+        <p class="gname">GREEN 1<span class="kr">| 그린 1</span></p>
+        <ul class="gcond">
+          <li><span class="k">현대백화점카드 결제액</span><span class="v">1,000만 원 이상</span></li>
+          <li><span class="k">그 외 결제액</span><span class="v">2,000만 원 이상</span></li>
+          <li><span class="k">연간 구매 일수</span><span class="v">10일 이상</span></li>
+        </ul>
+        <span class="galabel">2027년 주요 혜택</span>
+        <ul class="gben">
+          <li>카페 H 음료 월 최대 20잔 · 연 최대 240잔</li>
+          <li>현대백화점 전점에서 하루 3시간 무료주차</li>
+        </ul>
+      </li>
+      <li>
+        <p class="gname">SAGE<span class="kr">| 세이지</span></p>
+        <ul class="gcond">
+          <li><span class="k">현대백화점카드 결제액</span><span class="v">3,000만 원 이상</span></li>
+          <li><span class="k">그 외 결제액</span><span class="v">6,000만 원 이상</span></li>
+        </ul>
+        <span class="galabel">2027년 주요 혜택</span>
+        <ul class="gben">
+          <li>세이지 라운지 이용 · 전점 하루 3시간 무료주차</li>
+          <li>VIP 인정 실적 4,000만 원 이상이면 울산점 발레파킹 이용</li>
+        </ul>
+      </li>
+      <li>
+        <p class="gname">CLUB YP<span class="kr">| 클럽 와이피</span></p>
+        <ul class="gcond">
+          <li><span class="k">현대백화점카드 결제액</span><span class="v">3,000만 원 이상</span></li>
+          <li><span class="k">그 외 결제액</span><span class="v">6,000만 원 이상</span></li>
+          <li class="full"><span class="k">연령 조건</span><span class="v">1982년생 포함 이후 출생 (2027년 연 나이 45세 이하)</span></li>
+        </ul>
+        <span class="galabel">2027년 주요 혜택</span>
+        <ul class="gben">
+          <li>운영점에서 전용 라운지 YPHAUS 이용</li>
+          <li>지정점에서 평일 발레파킹 이용</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3><span class="sn">3.</span>추가 쇼핑 혜택</h3>
+    <table class="tt">
+      <thead>
+        <tr><th>등급</th><th>특별할인</th><th>무이자할부</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GREEN 2</td><td>최대 7%</td><td>연 1회</td></tr>
+        <tr><td>GREEN 1</td><td>최대 7%</td><td>연 2회</td></tr>
+        <tr><td>SAGE</td><td>최대 10%</td><td>연 4회</td></tr>
+        <tr><td>CLUB YP</td><td>최대 10%</td><td>연 6회</td></tr>
+      </tbody>
+    </table>
+    <p class="plain" style="margin-top:14px">현대백화점카드 결제 시 할인 한도가 적용되며, 가전·일부 명품·임대 매장 등은 할인 대상에서 제외되거나 사용이 제한돼요.</p>
+    <p class="plain">무이자할부는 <b>100만 원 이상</b> 결제 등 등급별 조건이 있어요. 삼성 가전의 할부 적용 여부는 결제 전 매장에서 확인해 주세요.</p>
+
+    <h3><span class="sn">4.</span>꼭 확인해 주세요</h3>
+    <ul class="gben">
+      <li>현대백화점카드 회원 대상이에요. 다른 카드·상품권 등으로 결제할 때는 구매 당일 본인 명의 백화점카드나 휴대폰 번호를 제시해 주세요.</li>
+      <li>그린 구매 일수는 백화점·아울렛에서 마일리지를 적립한 날로 세요. 같은 날 여러 번 결제해도 1일이에요.</li>
+      <li>그린 무료 음료는 하루 최대 2잔이에요. 위 연간 수량은 매달 한도를 모두 이용했을 때의 합계예요</li>
+    </ul>
+
+    <ul class="terms">
+      <li><span class="k">실적 적립 기간</span><span class="v">당해 1월 ~ 12월</span></li>
+      <li><span class="k">VIP 혜택 이용 기간</span><span class="v">내년 2월 ~ 그다음 년1월</span></li>
+    </ul>
+
+    <ul class="links" style="margin-top:26px">
+      <li><a href="https://m.ehyundai.com/mobile/card/vip/view_select.do"><span class="ll">2027년 VIP 선정·적립 기준 보기</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://jasmin.ehyundai.com/mobile/VIP/2026/yp/serm.do#:~:text=2027%EB%85%84%20VIP%20%EC%84%A0%EC%A0%95%20%EA%B8%B0%EC%A4%80%EA%B3%BC%20%EA%B8%B0%EB%B3%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4"><span class="ll">2027년 등급별 기본 서비스 보기</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="https://www.ehyundai.com/newPortal/CS/TB000013_V.do"><span class="ll">2026년 쇼핑 혜택·이용 조건 보기</span><span class="ar" aria-hidden="true">→</span></a></li>
+    </ul>
+
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<!-- ============================================================
+     5 — 캐시백 · 상품권
+     ============================================================ -->
+<section class="screen" id="p5" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 05</p>
+    <h2>캐시백 / 상품권 등 혜택 받는법 안내</h2>
+    <p class="lead">둘 다 자동으로 들어오지 않아요. 날짜와 유효기간을 넘기면 그냥 사라집니다.</p>
+
+    <div class="key">
+      <b>현금 캐시백은 설치 2달 뒤 5일부터, 직접 전화</b>
+      신청 가능일은 제품을 설치한 달에서 2개월 뒤 5일부터예요.
+    </div>
+    <a class="gobtn" href="tel:16883091"><span class="lb">1688-3091로 환불 신청 전화</span><span class="ar" aria-hidden="true">☎</span></a>
+
+    <h3><span class="sn">1.</span>현금 캐시백</h3>
+    <ul class="facts">
+      <li><b>3월 28일 설치</b>5월 5일부터 신청할 수 있어요.</li>
+      <li><b>7월 2일 설치</b>9월 5일부터 신청할 수 있어요.</li>
+    </ul>
+    <p class="plain">1688-3091로 전화해서 이렇게 말씀하시면 돼요.</p>
+    <p class="note"><b>"삼성포인트 현금으로 환불해 주세요"</b><br>계좌를 확인한 뒤 입금돼요. 자동 입금이 아니니 날짜가 지나면 직접 걸어 주셔야 해요.</p>
+
+    <h3><span class="sn">2.</span>모바일 상품권</h3>
+    <p class="plain">설치 후 약 1개월 이내에 휴대폰 문자로 발송돼요. <b>유효기간은 2개월이고, 기간이 지나면 연장이 안 돼요.</b> 문자를 받으시면 그 자리에서 등록해 주세요.</p>
+    <p class="plain">문자가 보이지 않으면 문자 앱 검색창에 <b>'상품권'</b>을 입력해 보세요. 설치 1개월이 지나도 없으면 매장에 알려 주세요. 지급처에 따라 발송 시점이 달라요.</p>
+    <p class="plain">인터넷·IPTV 가입 상품권은 통신사에서 따로 안내해요. 설치 후 보통 1개월 이내에 지급돼요.</p>
+
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<script>
+(function(){
+  var PAGES = ["p1","p2","p3","p4","p5","home"];
+  var screens = document.querySelectorAll(".screen");
+
+  function currentId(){
+    var h = (location.hash || "").replace(/^#/, "");
+    return PAGES.indexOf(h) >= 0 ? h : "home";
+  }
+
+  function guardFit(){
+    try {
+      var de = document.documentElement;
+      if (de.scrollWidth > window.innerWidth + 1){
+        de.style.overflowX = "hidden";
+        if (document.body) document.body.style.overflowX = "hidden";
+      }
+      if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
+    } catch(e){}
+  }
+
+  function show(id){
+    for (var i = 0; i < screens.length; i++){
+      screens[i].hidden = (screens[i].id !== id);
+    }
+    try { window.scrollTo(0, 0); } catch(e){}
+    document.documentElement.setAttribute("data-view", id);
+    guardFit();
+  }
+
+  /* ---- 번호 복사 + 토스트 ---- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    if (msg) toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
+  }
+
+  function legacyCopy(text, ok, fail){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.width = "1px";
+      ta.style.height = "1px";
+      ta.style.padding = "0";
+      ta.style.border = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch(e){}
+      var done = false;
+      try { done = document.execCommand("copy"); } catch(e){ done = false; }
+      document.body.removeChild(ta);
+      if (done) ok(); else fail();
+    } catch(e){ fail(); }
+  }
+
+  /* 앱 화면에는 클립보드가 없을 수 있어서, 실패하면 번호를 선택해 두고
+     길게 눌러 복사하도록 안내합니다. */
+  function selectNumber(){
+    var el = document.getElementById("numText");
+    try {
+      if (el && window.getSelection){
+        var sel = window.getSelection();
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    } catch(e){}
+    toast("번호를 길게 눌러 복사해 주세요");
+  }
+
+  function copyNumber(){
+    var text = "010-2705-9715";
+    var ok = function(){
+      var el = document.getElementById("numText");
+      try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch(e){}
+      toast("번호가 복사되었어요");
+    };
+    var fail = selectNumber;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === "function"){
+          p.then(ok, function(){ legacyCopy(text, ok, fail); });
+          return;
+        }
+      }
+    } catch(e){}
+    legacyCopy(text, ok, fail);
+  }
+
+  var copyBtn = document.getElementById("copyBtn");
+  if (copyBtn){
+    copyBtn.addEventListener("click", function(e){
+      if (e && e.preventDefault) e.preventDefault();
+      copyNumber();
+    }, false);
+  }
+
+  /* 메뉴·뒤로가기 링크: 화면 전환을 직접 처리하고 주소만 맞춰 둡니다. */
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href^='#']") : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (id === "back"){
+      e.preventDefault();
+      if (history.length > 1){
+        history.back();
+      } else {
+        show("home");
+      }
+      return;
+    }
+    if (PAGES.indexOf(id) < 0) return;
+    e.preventDefault();
+    if (id === "home"){
+      if (location.hash && location.hash !== "#home"){
+        history.back();
+        return;
+      }
+    }
+    if (location.hash !== "#" + id){
+      try {
+        history.pushState({ page: id }, "", "#" + id);
+      } catch(err){
+        try { location.hash = id; } catch(e2){}
+      }
+    }
+    show(id);
+  }, false);
+
+  window.addEventListener("hashchange", function(){
+    show(currentId());
+  }, false);
+
+  window.addEventListener("popstate", function(e){
+    show(currentId());
+  }, false);
+
+  window.addEventListener("load", function(){
+    guardFit();
+    if (!location.hash || location.hash === "#"){
+      try { history.replaceState({ page: "home" }, "", "#home"); } catch(e){}
+    }
+  }, false);
+  window.addEventListener("resize", guardFit, false);
+  window.addEventListener("orientationchange", guardFit, false);
+
+  if ("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
+  show(currentId());
+  guardFit();
+})();
+</script>
+</body>
+</html>
