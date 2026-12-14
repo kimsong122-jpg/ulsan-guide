@@ -379,7 +379,18 @@
   }
   .softnote b{font-weight:700;color:var(--ink)}
   .softnote + .plain{margin-top:12px}
-  .softnote + .ctadark{margin-top:12px}
+
+  /* ---- 안내 문구 + CTA를 한 박스로 묶기 ---- */
+  .ctabox{
+    margin:0;padding:11px 11px 12px;
+    background:var(--tint);border:1px solid var(--line);border-radius:12px;
+  }
+  .ctabox .ctanote{
+    margin:0 0 11px;padding:0;
+    font-size:13.5px;font-weight:500;line-height:1.7;letter-spacing:-.005em;color:var(--ink-2);
+  }
+  .ctabox .ctanote b{font-weight:700;color:var(--ink)}
+  .ctabox .ctadark{margin:0}
 
   .say{
     margin:12px 0 0;padding:14px 14px 13px;
@@ -1011,9 +1022,10 @@
     <h2>2027 현대백화점 VIP 혜택 안내</h2>
     <p class="lead">삼성 가전 구매하고, 백화점 VIP 혜택까지 누리세요!</p>
 
-    <p class="softnote">현장 발급 시 대기 1~2시간<br><b>방문 전 모바일로 3분 만에 준비하기</b></p>
-
-    <a class="ctadark" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="cd-t">백화점카드 · 포인트 적립 준비하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
+    <div class="ctabox">
+      <p class="ctanote">현장 발급 시 대기 1~2시간<br><b>방문 전 모바일로 3분 만에 준비하기</b></p>
+      <a class="ctadark" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="cd-t">백화점카드 · 포인트 적립 준비하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
+    </div>
 
     <section class="gsec">
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">결제수단별 VIP 실적 인정</h3></div>
