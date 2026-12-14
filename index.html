@@ -373,9 +373,34 @@
     .issuerow:hover{transform:translateY(-1px);border-color:var(--brass);box-shadow:0 8px 18px -12px rgba(66,52,26,.6)}
     .issuerow:hover .ipill{background:var(--solid);border-color:var(--solid);color:var(--solid-ink)}
   }
+  /* ---- 공통 : 링크 카드 (이름 + 원형 화살표) ---- */
+  .actrow{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;column-gap:10px;min-width:0;min-height:54px;
+    padding:11px 11px 11px 13px;margin-top:11px;
+    background:var(--card);border:1px solid var(--card-line);border-radius:12px;
+    box-shadow:var(--card-sh);
+    text-decoration:none;color:var(--ink);
+    font-size:14px;font-weight:700;letter-spacing:-.026em;line-height:1.45;
+    transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .linkcards .actrow{margin-top:0;min-height:56px;font-size:14.2px}
+  .actrow .ar{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--solid);border:1px solid var(--solid);color:var(--solid-ink);
+    font-size:13px;font-weight:700;line-height:1;
+    box-shadow:0 1px 0 rgba(0,0,0,.12);
+    transition:transform .12s ease;
+  }
+  .actrow:active{transform:translateY(1px);border-color:var(--brass);box-shadow:none}
+  @media (hover:hover){
+    .actrow:hover{transform:translateY(-1px);border-color:var(--brass);box-shadow:0 8px 18px -12px rgba(66,52,26,.6)}
+    .actrow:hover .ar{transform:translateX(2px)}
+  }
   /* 카드 안에 들어간 링크 버튼은 한 단 눌린 면으로 */
-  .pcard .issuerow{background:var(--paper);border-color:var(--line)}
-  .pcard .issuerow:active{background:var(--tint)}
+  .pcard .actrow{background:var(--paper);border-color:var(--line);box-shadow:none}
+  .pcard .actrow:active{background:var(--tint)}
 
   /* ---- 공통 : 진한 CTA (전화 · 주요 링크) ---- */
   .callbox,.ctadark{
@@ -454,7 +479,7 @@
 
   /* ---- Guide 02 : 제품 카드 ---- */
   .pcard .figure{margin:12px 0 0;padding:9px;background:var(--card);border:1px solid var(--card-line);border-radius:12px;box-shadow:var(--card-sh)}
-  .pcard .figure img{max-width:100%;border:0;border-radius:6px;background:#fff}
+  .pcard .figure img{display:block;max-width:340px;margin:0 auto;border:0;border-radius:6px;background:#fff}
   .subnote{
     margin:12px 0 0;padding:13px 12px 14px;
     border:1px solid var(--line);border-radius:13px;background:var(--paper);
@@ -729,47 +754,47 @@
           <p class="cap">상부장 콘센트 예시</p>
           <span class="warn">※ 콘센트 위치에 따라 냉장고장 깊이가 20mm 차이 납니다.</span>
         </div>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="ll"><span class="ln">냉장고·김치냉장고 안내 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="ll"><span class="ln">냉장고·김치냉장고 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">식기세척기</h3></div>
         <p class="pdesc">일반 설치와 트루빌트인 패널 제작 안내를 한곳에서 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="ll"><span class="ln">식기세척기 안내 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="ll"><span class="ln">식기세척기 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">인덕션·후드</h3></div>
         <p class="pdesc">제품 유형에 맞는 설치 조건과 타공 전 확인사항을 살펴보세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="ll"><span class="ln">인덕션·후드 안내 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="ll"><span class="ln">인덕션·후드 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">4</span><h3 class="gsec-t">정수기</h3></div>
         <p class="pdesc">구매 모델에 맞는 본체 공간과 급배수·타공 조건을 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="ll"><span class="ln">정수기 설치 공간 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="ll"><span class="ln">정수기 설치 공간 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">5</span><h3 class="gsec-t">세탁기·건조기·AI 콤보</h3></div>
         <p class="pdesc">설치 공간, 직렬 호환표, 모델별 호환 키트를 구분해 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="ll"><span class="ln">세탁기·건조기·AI 콤보 안내 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="ll"><span class="ln">세탁기·건조기·AI 콤보 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">6</span><h3 class="gsec-t">에어드레서</h3></div>
         <p class="pdesc">제품 유형과 용량을 선택해 설치 공간과 진입 경로를 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="ll"><span class="ln">에어드레서 설치 공간 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="ll"><span class="ln">에어드레서 설치 공간 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">7</span><h3 class="gsec-t">TV</h3></div>
         <p class="pdesc">벽걸이 또는 스탠드를 선택해 설치할 곳의 조건을 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="ll"><span class="ln">TV 벽걸이·스탠드 설치 확인</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="ll"><span class="ln">TV 벽걸이·스탠드 설치 확인</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">8</span><h3 class="gsec-t">시스템에어컨</h3></div>
         <p class="pdesc">천장과 실외기실 등 시스템에어컨의 설치 조건을 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="ll"><span class="ln">시스템에어컨 설치 조건 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="ll"><span class="ln">시스템에어컨 설치 조건 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">9</span><h3 class="gsec-t">로봇청소기</h3></div>
         <p class="pdesc">모델과 설치 타입에 맞는 가구장·급배수 조건을 확인해 주세요.</p>
-        <a class="issuerow" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="ll"><span class="ln">로봇청소기 가구장·급배수 확인</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a>
+        <a class="actrow" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="ll"><span class="ln">로봇청소기 가구장·급배수 확인</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
     </ul>
 
@@ -976,9 +1001,9 @@
     </section>
 
     <ul class="linkcards">
-      <li><a class="issuerow" href="https://m.ehyundai.com/mobile/card/vip/view_select.do"><span class="ll"><span class="ln">2027년 VIP 선정·적립 기준 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a></li>
-      <li><a class="issuerow" href="https://jasmin.ehyundai.com/mobile/VIP/2026/yp/serm.do#:~:text=2027%EB%85%84%20VIP%20%EC%84%A0%EC%A0%95%20%EA%B8%B0%EC%A4%80%EA%B3%BC%20%EA%B8%B0%EB%B3%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4"><span class="ll"><span class="ln">2027년 등급별 기본 서비스 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a></li>
-      <li><a class="issuerow" href="https://www.ehyundai.com/newPortal/CS/TB000013_V.do"><span class="ll"><span class="ln">2026년 쇼핑 혜택·이용 조건 보기</span></span><span class="ipill">안내 보기<span class="pa" aria-hidden="true">→</span></span></a></li>
+      <li><a class="actrow" href="https://m.ehyundai.com/mobile/card/vip/view_select.do"><span class="ll"><span class="ln">2027년 VIP 선정·적립 기준 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a class="actrow" href="https://jasmin.ehyundai.com/mobile/VIP/2026/yp/serm.do#:~:text=2027%EB%85%84%20VIP%20%EC%84%A0%EC%A0%95%20%EA%B8%B0%EC%A4%80%EA%B3%BC%20%EA%B8%B0%EB%B3%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4"><span class="ll"><span class="ln">2027년 등급별 기본 서비스 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a class="actrow" href="https://www.ehyundai.com/newPortal/CS/TB000013_V.do"><span class="ll"><span class="ln">2026년 쇼핑 혜택·이용 조건 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
     </ul>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
