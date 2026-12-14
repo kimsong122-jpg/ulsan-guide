@@ -236,6 +236,67 @@
     font-size:14px;line-height:1.7;color:var(--ink-2);
   }
 
+  /* ---- VIP LOUNGE : 프라이빗 라운지 전용 테마 ---- */
+  #p-vip{
+    min-height:100dvh;
+    background:
+      radial-gradient(110% 380px at 50% 0%, rgba(44,78,138,.42) 0%, rgba(11,21,38,0) 70%),
+      #0b1526;
+    color:#eef2f8;
+  }
+  #p-vip .bar{
+    background:rgba(11,21,38,.88);
+    border-bottom-color:rgba(218,186,120,.2);
+  }
+  #p-vip .back{color:#e6c882}
+  #p-vip .eyebrow{
+    color:#d8b76c;letter-spacing:.2em;font-weight:700;
+  }
+  #p-vip .doc h2{
+    color:#fbf4e6;font-weight:700;letter-spacing:-.025em;
+    text-shadow:0 2px 14px rgba(0,0,0,.45);
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(218,186,120,.22);
+  }
+  #p-vip .lead{color:#c5cfdf}
+  #p-vip .gsec, #p-vip .viplock{
+    background:linear-gradient(165deg,#13233e 0%,#0f1c32 100%);
+    border:1px solid rgba(218,186,120,.26);
+    box-shadow:0 18px 36px -20px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,236,194,.1);
+  }
+  #p-vip .gbadge{
+    background:linear-gradient(135deg,#e7c982,#b58b3a);
+    color:#16120b;box-shadow:0 2px 6px rgba(0,0,0,.35);
+  }
+  #p-vip .gsec-t, #p-vip .viplock h3{color:#fbf4e6}
+  #p-vip .plain, #p-vip .viplock p{color:#ced7e6}
+  #p-vip .q{color:#f3dfb0}
+  #p-vip .a{color:#ced7e6}
+  #p-vip .qa + .qa{border-top-color:rgba(218,186,120,.16)}
+  #p-vip .vipinput{
+    background:#091220;border-color:rgba(218,186,120,.32);color:#fbf4e6;
+  }
+  #p-vip .vipinput:focus{border-color:#e6c882}
+  #p-vip .vipsubmit{
+    background:linear-gradient(135deg,#e2c177,#b98f3d);color:#17120a;
+  }
+  #p-vip .vipbtn-soft{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:14px;padding:13px 16px;border-radius:12px;
+    background:rgba(218,186,120,.08);
+    border:1px solid rgba(218,186,120,.34);
+    color:#f3dfb0;text-decoration:none;
+    font-size:14px;font-weight:600;letter-spacing:-.015em;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  #p-vip .vipbtn-soft:active{background:rgba(218,186,120,.16)}
+  #p-vip .vipbtn-soft small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#b8c4d8}
+  #p-vip .sign{color:#9aa8bf;border-top-color:rgba(218,186,120,.18)}
+  #p-vip .sign b{color:#e6c882}
+  #p-vip .endnav a{
+    background:rgba(255,255,255,.05);border-color:rgba(218,186,120,.26);color:#e6c882;
+  }
+
   .foot{
     margin-top:clamp(16px,4.6vw,22px);
     padding-bottom:calc(26px + env(safe-area-inset-bottom));
@@ -1550,11 +1611,11 @@
   <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
   <article class="doc">
     <div id="vipLock">
-      <p class="eyebrow">VIP Only</p>
-      <h2>예약금 고객 전용 페이지</h2>
+      <p class="eyebrow">Private Lounge</p>
+      <h2>예약금 고객 전용 혜택</h2>
       <div class="viplock">
         <h3>비밀번호를 입력해 주세요</h3>
-        <p>예약금 고객님께만 별도로 안내해 드리는 전용 페이지입니다.</p>
+        <p>예약금 고객님께만 별도로 안내해 드리는 프라이빗 라운지입니다.</p>
         <form class="vipform" id="vipForm" autocomplete="off">
           <input class="vipinput" id="vipPw" type="text" placeholder="비밀번호 입력" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="비밀번호">
           <button class="vipsubmit" type="submit">입장</button>
@@ -1564,14 +1625,14 @@
     </div>
 
     <div id="vipBody" hidden>
-      <p class="eyebrow">VIP Only</p>
+      <p class="eyebrow">Private Lounge</p>
       <h2>예약금 고객 전용 혜택</h2>
-      <p class="lead">김수용 매니저를 믿고 예약해 주신 고객님만을 위한 전용 케어 공간입니다.</p>
+      <p class="lead">김수용 매니저를 믿고 예약해 주신 고객님만을 위한 전용 케어 라운지입니다.</p>
 
       <section class="gsec">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">도와줘요 SOS · 자스민 가격보장제</h3></div>
         <p class="plain">더 저렴한 견적서나 안내 문자를 보셨다면, 캡처해서 바로 보내주세요. 현대백화점 VIP 혜택과 품질·사후관리는 그대로 지키면서, 동일 조건에 맞춰 혜택을 지켜드릴 수 있도록 즉시 확인해 드립니다.</p>
-        <a class="ctadark" href="sms:01027059715?&amp;body=%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%2C%20%EA%B2%AC%EC%A0%81%20%ED%99%95%EC%9D%B8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A0%A4%EC%9A%94!"><span class="cd-ic" aria-hidden="true">🆘</span><span class="cd-t">견적 캡처 바로 보내기<br>김수용 매니저 010-2705-9715</span><span class="cd-ar" aria-hidden="true">→</span></a>
+        <a class="vipbtn-soft" href="sms:01027059715?&amp;body=%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%2C%20%EA%B2%AC%EC%A0%81%20%ED%99%95%EC%9D%B8%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A0%A4%EC%9A%94!"><span>견적 캡처 보내기<small>김수용 매니저 010-2705-9715</small></span><span aria-hidden="true">→</span></a>
       </section>
 
       <section class="gsec">
