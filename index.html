@@ -622,6 +622,17 @@
   .exk{color:var(--brass-t);font-weight:700}
   .exv{color:var(--ink);font-weight:600}
 
+  .specbox{
+    background:var(--paper);border:1px solid var(--line-soft);border-radius:10px;
+    padding:10px 14px;margin:10px 0 12px;display:flex;flex-direction:column;gap:5px;
+    font-size:13.2px;line-height:1.55;color:var(--ink-2);
+  }
+  .spechd{font-size:12px;color:var(--ink-3);margin:0 0 2px}
+  .specrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .speck{color:var(--ink-2);font-weight:400}
+  .specv{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .specnote{margin:4px 0 0;font-size:12.4px;line-height:1.5;color:var(--ink-3)}
+
   /* ---- Guide 03 : 구독 연결 도해 ---- */
   .diag-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
   .diag-box{background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--card-sh)}
@@ -877,6 +888,18 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">냉장고·김치냉장고</h3></div>
         <p class="pdesc">한 대 또는 조합 설치에 맞는 제품·가구장 공간을 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
+          <div class="specrow"><span class="speck">냉장고 4도어 프리스탠딩</span><span class="specv">912 × 1,853 × 916</span></div>
+          <div class="specrow"><span class="speck">냉장고 4도어 키친핏</span><span class="specv">912 × 1,853 × 683</span></div>
+          <div class="specrow"><span class="speck">냉장고 양문형</span><span class="specv">912 × 1,786 × 892</span></div>
+          <div class="specrow"><span class="speck">냉장고 1도어 키친핏</span><span class="specv">595 × 1,853 × 688</span></div>
+          <div class="specrow"><span class="speck">김치냉장고 4도어 프리스탠딩</span><span class="specv">799 × 1,853 × 794</span></div>
+          <div class="specrow"><span class="speck">김치냉장고 4도어 키친핏</span><span class="specv">799 × 1,853 × 697</span></div>
+          <div class="specrow"><span class="speck">김치냉장고 3도어 키친핏</span><span class="specv">695 × 1,853 × 600</span></div>
+          <div class="specrow"><span class="speck">김치냉장고 뚜껑형</span><span class="specv">925 × 923~973 × 702</span></div>
+          <p class="specnote">냉장고 후면 핸들 포함 시 깊이는 약 14mm 늘어납니다.</p>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="ll"><span class="ln">냉장고·김치냉장고 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="subnote">
           <span class="sl">※ 콘센트 위치에 따라 장 깊이 차이가 있어요.</span>
@@ -896,41 +919,85 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">식기세척기</h3></div>
         <p class="pdesc">일반 설치와 트루빌트인 패널 제작 안내를 한곳에서 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
+          <div class="specrow"><span class="speck">빌트인</span><span class="specv">595 × 815 × 572</span></div>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="ll"><span class="ln">식기세척기 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">인덕션·후드</h3></div>
         <p class="pdesc">제품 유형에 맞는 설치 조건과 타공 전 확인사항을 살펴보세요.</p>
+        <div class="specbox">
+          <p class="spechd">가로 × 깊이 × 두께 (단위 mm)</p>
+          <div class="specrow"><span class="speck">빌트인 인덕션 상판</span><span class="specv">600 × 520 × 48</span></div>
+          <div class="specrow"><span class="speck">싱크대 타공 사이즈</span><span class="specv">560 × 480</span></div>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="ll"><span class="ln">인덕션·후드 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">4</span><h3 class="gsec-t">정수기</h3></div>
         <p class="pdesc">구매 모델에 맞는 본체 공간과 급배수·타공 조건을 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">빌트인 본체 가로 × 깊이 × 높이 (단위 mm)</p>
+          <div class="specrow"><span class="speck">냉온정수기</span><span class="specv">170 × 490 × 405</span></div>
+          <div class="specrow"><span class="speck">냉정수기</span><span class="specv">170 × 490 × 405</span></div>
+          <div class="specrow"><span class="speck">정수기</span><span class="specv">170 × 490 × 180</span></div>
+          <p class="specnote">싱크대 타공은 메인 파우셋 25mm, 서브 파우셋 15mm입니다.</p>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="ll"><span class="ln">정수기 설치 공간 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">5</span><h3 class="gsec-t">세탁기·건조기·AI 콤보</h3></div>
         <p class="pdesc">설치 공간, 직렬 호환표, 모델별 호환 키트를 구분해 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
+          <div class="specrow"><span class="speck">드럼세탁기</span><span class="specv">686 × 984 × 850</span></div>
+          <div class="specrow"><span class="speck">건조기</span><span class="specv">686 × 984 × 872</span></div>
+          <div class="specrow"><span class="speck">AI 콤보</span><span class="specv">686 × 1,110 × 875</span></div>
+          <div class="specrow"><span class="speck">원바디 (세탁+건조 일체형)</span><span class="specv">686 × 1,890 × 875</span></div>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="ll"><span class="ln">세탁기·건조기·AI 콤보 안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">6</span><h3 class="gsec-t">에어드레서</h3></div>
         <p class="pdesc">제품 유형과 용량을 선택해 설치 공간과 진입 경로를 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
+          <div class="specrow"><span class="speck">일반형</span><span class="specv">445 × 1,960 × 595</span></div>
+          <div class="specrow"><span class="speck">대용량</span><span class="specv">595 × 1,960 × 595</span></div>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="ll"><span class="ln">에어드레서 설치 공간 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">7</span><h3 class="gsec-t">TV</h3></div>
         <p class="pdesc">벽걸이 또는 스탠드를 선택해 설치할 곳의 조건을 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="spechd">화면 사이즈 가로 × 세로 (단위 mm)</p>
+          <div class="specrow"><span class="speck">55인치</span><span class="specv">1,218 × 685</span></div>
+          <div class="specrow"><span class="speck">65인치</span><span class="specv">1,439 × 809</span></div>
+          <div class="specrow"><span class="speck">75인치</span><span class="specv">1,660 × 934</span></div>
+          <div class="specrow"><span class="speck">77인치</span><span class="specv">1,705 × 959</span></div>
+          <div class="specrow"><span class="speck">85인치</span><span class="specv">1,882 × 1,059</span></div>
+          <div class="specrow"><span class="speck">100인치</span><span class="specv">2,214 × 1,245</span></div>
+          <p class="specnote">상하좌우 베젤 두께는 모델별로 다르므로 삼성전자 홈페이지에서 모델명 검색으로 확인해 주세요.</p>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="ll"><span class="ln">TV 벽걸이·스탠드 설치 확인</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">8</span><h3 class="gsec-t">시스템에어컨</h3></div>
         <p class="pdesc">천장과 실외기실 등 시스템에어컨의 설치 조건을 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="specnote" style="margin:0">실내기·실외기 규격은 평형과 천장 구조, 모델별로 다르므로 아래 공식 안내에서 확인해 주세요.</p>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="ll"><span class="ln">시스템에어컨 설치 조건 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">9</span><h3 class="gsec-t">로봇청소기</h3></div>
         <p class="pdesc">모델과 설치 타입에 맞는 가구장·급배수 조건을 확인해 주세요.</p>
+        <div class="specbox">
+          <p class="specnote" style="margin:0">가구장 및 급배수 치수는 모델과 직배수·물통형 타입에 따라 다르므로 아래 안내에서 확인해 주세요.</p>
+        </div>
         <a class="actrow" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="ll"><span class="ln">로봇청소기 가구장·급배수 확인</span></span><span class="ar" aria-hidden="true">→</span></a>
       </li>
     </ul>
