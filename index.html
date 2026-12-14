@@ -1476,8 +1476,20 @@
     show(currentId());
   }, false);
 
+  window.addEventListener("pageshow", function(e){
+    if (e.persisted) {
+      location.reload();
+    }
+  }, false);
+
   window.addEventListener("load", function(){
     guardFit();
+    try {
+      document.querySelectorAll('a[href^="http"]').forEach(function(a){
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
+    } catch(e){}
     if (!location.hash || location.hash === "#"){
       try { history.replaceState({ page: "home" }, "", "#home"); } catch(e){}
     }
