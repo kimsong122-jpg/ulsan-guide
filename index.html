@@ -1342,6 +1342,13 @@
   var instDone     = document.getElementById("instDone");
   var instKakaoWarn = document.getElementById("instKakaoWarn");
 
+  /* 서비스워커 등록 — 캐시하지 않고 네트워크로만 통과시켜 페이지 수정이 바로 반영됩니다. */
+  if ("serviceWorker" in navigator && window.isSecureContext){
+    try {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+    } catch(e){}
+  }
+
   function isStandalone(){
     try{
       if (window.matchMedia){
