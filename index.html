@@ -176,46 +176,38 @@
     letter-spacing:-.026em;line-height:1.42;
   }
   .mgo{
-    justify-self:end;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
-    padding:7px 11px;border-radius:999px;
+    justify-self:end;flex:0 0 auto;display:grid;place-items:center;
+    width:32px;height:32px;border-radius:50%;
     background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);
-    font-size:12.3px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+    font-size:13px;font-weight:700;line-height:1;
   }
-  .mgo .ma{font-size:11.5px;line-height:1;font-weight:700}
+  .mgo .ma{font-size:13px;line-height:1;font-weight:700}
 
   .vipcard{
-    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
-    padding:14px 12px 14px 13px;
-    background:linear-gradient(135deg,#2a2117 0%,#3c2f1f 58%,#4b3b26 100%);
-    border:1.5px solid #c5a15a;border-radius:15px;
-    box-shadow:0 10px 22px -14px rgba(30,20,6,.72), inset 0 1px 0 rgba(255,235,190,.16);
-    text-decoration:none;color:#fbf4e4;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
+    padding:14px 14px 14px 18px;
+    background:linear-gradient(135deg,#0c192e 0%,#15294a 55%,#1c3866 100%);
+    border:1.5px solid #2d4f82;border-radius:15px;
+    box-shadow:0 10px 22px -14px rgba(10,24,48,.65), inset 0 1px 0 rgba(255,255,255,.14);
+    text-decoration:none;color:#ffffff;
     transition:transform .12s ease,filter .16s ease,box-shadow .16s ease;
   }
   .vipcard:active{transform:translateY(1px);box-shadow:none}
   @media (hover:hover){
-    .vipcard:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 14px 26px -14px rgba(30,20,6,.82)}
-  }
-  .vipno{
-    flex:0 0 auto;display:grid;place-items:center;
-    width:34px;height:34px;border-radius:50%;
-    background:linear-gradient(135deg,#e6c77e,#b88e3d);color:#241a0e;
-    font-family:"Barlow Condensed","Pretendard",sans-serif;
-    font-size:13.2px;font-weight:800;line-height:1;letter-spacing:.04em;
-    box-shadow:0 1px 0 rgba(0,0,0,.22);
+    .vipcard:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 14px 26px -14px rgba(10,24,48,.8)}
   }
   .viptt{
-    min-width:0;color:#fbf4e4;
+    min-width:0;color:#ffffff;
     font-size:clamp(14.8px,4.05vw,15.6px);font-weight:700;
     letter-spacing:-.026em;line-height:1.42;
   }
   .vipgo{
-    justify-self:end;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
-    padding:7px 11px;border-radius:999px;
-    background:rgba(230,199,126,.16);border:1px solid rgba(230,199,126,.48);color:#f3db9e;
-    font-size:12.3px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+    justify-self:end;flex:0 0 auto;display:grid;place-items:center;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#ffffff;
+    font-size:13px;font-weight:700;line-height:1;
   }
-  .vipgo .ma{font-size:11.5px;line-height:1;font-weight:700}
+  .vipgo .ma{font-size:13px;line-height:1;font-weight:700}
 
   .viplock{
     background:var(--card);border:1px solid var(--card-line);border-radius:16px;
@@ -793,51 +785,50 @@
     <ul class="homecards">
       <li>
         <a class="vipcard" href="#p-vip">
-          <span class="vipno" aria-hidden="true">VIP</span>
           <span class="viptt">예약금 고객 전용 혜택</span>
-          <span class="vipgo">입장<span class="ma" aria-hidden="true">→</span></span>
+          <span class="vipgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p1">
           <span class="mno" aria-hidden="true">01</span>
           <span class="mtt">추가 설치비 · 운반비</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p2">
           <span class="mno" aria-hidden="true">02</span>
           <span class="mtt">제품별 설치 · 가구장 사이즈</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p3">
           <span class="mno" aria-hidden="true">03</span>
           <span class="mtt">삼성 AI 구독 · 할인카드 연결</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p4">
           <span class="mno" aria-hidden="true">04</span>
           <span class="mtt">백화점 VIP · 포인트 적립&nbsp;준비</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p5">
           <span class="mno" aria-hidden="true">05</span>
           <span class="mtt">캐시백 · 상품권 환급 안내</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
       <li>
         <a class="mcard" href="#p6">
           <span class="mno" aria-hidden="true">06</span>
           <span class="mtt">시공 추천업체 · 무타공 TV</span>
-          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+          <span class="mgo" aria-hidden="true"><span class="ma">→</span></span>
         </a>
       </li>
     </ul>
