@@ -594,6 +594,18 @@
   .subnote .diag-box + .diag-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
   .subnote .diag-cap{margin:0 0 6px;font-size:13.1px;line-height:1.5}
   .subnote .diag-svg{display:block;width:100%;max-width:360px;height:auto}
+  .subnote .diag-img{display:block;width:100%;max-width:360px;height:auto;border-radius:8px}
+
+  .exbox{
+    background:var(--tint);border:1px solid var(--line-soft);border-radius:12px;
+    padding:12px 16px;margin:10px 0 4px;display:flex;flex-direction:column;gap:8px;
+  }
+  .exitem{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:14.5px;line-height:1.5;
+  }
+  .exk{color:var(--brass-t);font-weight:700}
+  .exv{color:var(--ink);font-weight:600}
 
   /* ---- Guide 03 : 구독 연결 도해 ---- */
   .diag-list{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
@@ -849,46 +861,11 @@
           <div class="diag-list">
             <div class="diag-box">
               <p class="diag-cap">① 콘센트가 냉장고 뒤</p>
-              <svg class="diag-svg" viewBox="0 0 260 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="냉장고 뒤 벽면에 콘센트가 있어 플러그가 20mm 튀어나오고, 그만큼 냉장고장 깊이를 720mm로 잡아야 하는 측면 단면 그림">
-                <path d="M52 6V120" fill="none" stroke="var(--ink-3)" stroke-width="2.2"/>
-                <rect x="40" y="6" width="12" height="114" fill="var(--ink-3)" fill-opacity="0.2" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="1.2"/>
-                <path d="M34 120H238" fill="none" stroke="var(--ink-3)" stroke-width="1.2" opacity="0.55"/>
-                <rect x="52" y="6" width="160" height="28" rx="3" fill="var(--card)" stroke="var(--ink-3)" stroke-width="1.3"/>
-                <text x="132" y="24.5" text-anchor="middle" font-size="11" fill="var(--ink-2)">상부장</text>
-                <rect x="66" y="40" width="146" height="80" rx="4" fill="var(--tint)" stroke="var(--brass-2)" stroke-width="1.6"/>
-                <text x="139" y="85" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">냉장고</text>
-                <rect x="40" y="68" width="12" height="20" rx="2" fill="var(--card)" stroke="var(--ink-3)" stroke-width="1.3"/>
-                <rect x="42.6" y="72" width="2.3" height="12" rx="1.15" fill="var(--ink-3)"/>
-                <rect x="46.6" y="72" width="2.3" height="12" rx="1.15" fill="var(--ink-3)"/>
-                <path d="M47 75H52M47 81H52" stroke="var(--brass)" stroke-width="1.8"/>
-                <rect x="52" y="71" width="12.5" height="14" rx="2.5" fill="var(--brass)"/>
-                <path d="M59 88V127" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 2.5" opacity="0.75"/>
-                <path d="M52 132H212" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/>
-                <path d="M52 132H66" fill="none" stroke="var(--brass)" stroke-width="4" stroke-linecap="round"/>
-                <path d="M52 124V136M212 124V136" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/>
-                <text x="59" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--brass-t)">+20mm</text>
-                <text x="136" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brass-t)">720mm</text>
-              </svg>
+              <img class="diag-img" src="kitchfit-case1.png" alt="콘센트가 냉장고 뒤일 때 앞으로 2cm 돌출되는 단면 일러스트" loading="lazy">
             </div>
             <div class="diag-box">
               <p class="diag-cap">② 콘센트가 상부장 안</p>
-              <svg class="diag-svg" viewBox="0 0 260 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상부장 안에 콘센트가 있어 냉장고 뒤가 비고, 냉장고장 깊이를 700mm로 맞출 수 있는 측면 단면 그림">
-                <path d="M52 6V120" fill="none" stroke="var(--ink-3)" stroke-width="2.2"/>
-                <rect x="40" y="6" width="12" height="114" fill="var(--ink-3)" fill-opacity="0.2" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="1.2"/>
-                <path d="M34 120H238" fill="none" stroke="var(--ink-3)" stroke-width="1.2" opacity="0.55"/>
-                <rect x="52" y="6" width="146" height="28" rx="3" fill="var(--card)" stroke="var(--ink-3)" stroke-width="1.3"/>
-                <rect x="52" y="40" width="146" height="80" rx="4" fill="var(--tint)" stroke="var(--brass-2)" stroke-width="1.6"/>
-                <text x="125" y="85" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">냉장고</text>
-                <text x="160" y="24.5" text-anchor="middle" font-size="11" fill="var(--ink-2)">상부장</text>
-                <rect x="78" y="11" width="20" height="18" rx="2" fill="var(--card)" stroke="var(--ink-3)" stroke-width="1.3"/>
-                <rect x="82.6" y="14" width="2.2" height="12" rx="1.1" fill="var(--ink-3)"/>
-                <rect x="87.4" y="14" width="2.2" height="12" rx="1.1" fill="var(--ink-3)"/>
-                <rect x="98" y="14" width="14" height="12" rx="2.5" fill="var(--brass)"/>
-                <path d="M112 20C120 20 122 27 122 40" fill="none" stroke="var(--ink-3)" stroke-width="1.4" stroke-linecap="round"/>
-                <path d="M52 132H198" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/>
-                <path d="M52 124V136M198 124V136" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/>
-                <text x="125" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brass-t)">700mm</text>
-              </svg>
+              <img class="diag-img" src="kitchfit-case2.png" alt="콘센트가 상부장 안일 때 앞면이 딱 맞는 단면 일러스트" loading="lazy">
             </div>
           </div>
           <span class="warn">냉장고 뒤 콘센트는 플러그가 꽂힐 자리 20mm를 더 잡아야 해요.</span>
@@ -1167,6 +1144,10 @@
           <tr><td>GREEN 1</td><td>최대 7%</td><td>연 2회</td></tr>
           <tr><td>SAGE</td><td>최대 10%</td><td>연 4회</td></tr>
           <tr><td>CLUB YP</td><td>최대 10%</td><td>연 6회</td></tr>
+          <tr><td>JASMIN</td><td>최대 10%</td><td>연 6회</td></tr>
+          <tr><td>JASMIN BLUE</td><td>최대 10%</td><td>연 6회</td></tr>
+          <tr><td>JASMIN BLACK</td><td>최대 10%</td><td>연 6회</td></tr>
+          <tr><td>JASMIN SIGNATURE</td><td>최대 10%</td><td>6개월 무이자 3매</td></tr>
         </tbody>
       </table>
       <p class="plain" style="margin-top:14px">현대백화점카드 결제 시 할인 한도가 적용되며, 가전·일부 명품·임대 매장 등은 할인 대상에서 제외되거나 사용이 제한돼요.</p>
@@ -1217,10 +1198,10 @@
       <div class="gsub">
         <h4 class="gsub-t">언제부터 신청할 수 있나요?</h4>
         <p class="plain">제품을 설치한 달에서 <b>2개월 뒤 5일부터</b> 신청할 수 있어요.</p>
-        <ul class="facts">
-          <li><b>3월 28일 설치</b>5월 5일부터</li>
-          <li><b>7월 2일 설치</b>9월 5일부터</li>
-        </ul>
+        <div class="exbox">
+          <div class="exitem"><span class="exk">3월 28일 설치</span><span class="exv">5월 5일부터</span></div>
+          <div class="exitem"><span class="exk">7월 2일 설치</span><span class="exv">9월 5일부터</span></div>
+        </div>
       </div>
 
       <div class="gsub">
@@ -1260,10 +1241,10 @@
       <p class="plain">통신사에서 지급하는 상품권은 설치 후 <b>2주 이내</b>, 삼성스토어에서 지급하는 상품권은 설치 <b>다음 달 15일</b>에 들어가요.</p>
       <div class="gsub">
         <h4 class="gsub-t">예시: 총 100만 원 지급 시</h4>
-        <ul class="facts">
-          <li><b>통신사 지급</b>약 45만 원 · 설치 후 2주 이내</li>
-          <li><b>삼성스토어 지급</b>55만 원 · 설치 다음 달 15일</li>
-        </ul>
+        <div class="exbox">
+          <div class="exitem"><span class="exk">통신사 지급</span><span class="exv">약 45만 원 · 설치 후 2주 이내</span></div>
+          <div class="exitem"><span class="exk">삼성스토어 지급</span><span class="exv">55만 원 · 설치 다음 달 15일</span></div>
+        </div>
       </div>
     </section>
 
