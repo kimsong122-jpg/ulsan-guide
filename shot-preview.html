@@ -20,7 +20,7 @@
   f.style.width = w + "px";
   f.style.height = h + "px";
   var p = q.get("p");
-  f.src = "./" + (p ? "#" + p : "#home");
+  f.src = "./?v=" + Date.now() + (p ? "#" + p : "#home");
 })();
 </script>
 </body>
