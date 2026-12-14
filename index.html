@@ -261,10 +261,10 @@
   }
   .gsec:first-of-type{margin-top:24px}
   .pcard{list-style:none;margin:0;min-width:0}
-  .gsec-h{display:flex;align-items:center;gap:10px;margin:0 0 11px;min-width:0}
+  .gsec-h{display:flex;align-items:flex-start;gap:10px;margin:0 0 11px;min-width:0}
   .gbadge{
     flex:0 0 auto;display:grid;place-items:center;
-    width:26px;height:26px;border-radius:50%;
+    width:26px;height:26px;border-radius:50%;margin-top:1px;
     background:var(--solid);color:var(--solid-ink);
     font-family:"Barlow Condensed","Pretendard",sans-serif;
     font-size:14.8px;font-weight:600;line-height:1;letter-spacing:.03em;
@@ -520,15 +520,18 @@
   /* ---- Guide 04 : 실적 · 등급 ---- */
   .rate{margin:0;padding:0}
   .rate > div{
-    display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);
-    column-gap:14px;row-gap:6px;padding:12px 0;
+    display:grid;grid-template-columns:minmax(0,1fr);
+    row-gap:5px;padding:12px 0;
     border-top:1px solid var(--line-soft);font-size:14px;line-height:1.65;
   }
   .rate > div:first-child{border-top:0;padding-top:2px}
-  .rate dt{font-size:14.2px;font-weight:800;color:var(--ink);white-space:nowrap}
-  .rate dd{grid-column:2;margin:0;text-align:right;color:var(--ink-2);display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+  .rate dt{font-size:14px;font-weight:800;color:var(--ink)}
+  .rate dd{
+    margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-width:0;color:var(--ink-2);text-align:left;
+  }
   .rate dd b{
-    flex:0 0 auto;display:inline-block;min-width:54px;padding:2px 8px;border-radius:8px;
+    flex:0 0 auto;display:inline-block;min-width:58px;padding:2px 9px;border-radius:8px;
     background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--ink);
     font-family:"JetBrains Mono",monospace;font-size:13.2px;font-weight:600;
     letter-spacing:-.03em;text-align:right;
