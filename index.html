@@ -401,6 +401,21 @@
   }
   .ctabox .ctanote b{font-weight:700;color:var(--ink)}
   .ctabox .ctadark{margin:0}
+  .ctabox .ctadark + .ctadark{margin-top:8px}
+  .ctadark .cd-ic{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--cta-chip);border:1px solid var(--cta-chip-line);
+    font-size:14px;line-height:1;
+  }
+  /* 두 번째 연결 수단은 한 단 가벼운 면으로 */
+  .ctadark.ghost{
+    background:var(--card);border-color:var(--card-line);color:var(--ink);
+    box-shadow:var(--card-sh);font-size:14.6px;
+  }
+  .ctadark.ghost .cd-ic{background:var(--tint);border-color:var(--line)}
+  .ctadark.ghost .cd-ar{opacity:.55}
+  .ctadark.ghost:active{background:var(--tint)}
 
   .say{
     margin:12px 0 0;padding:14px 14px 13px;
@@ -736,6 +751,13 @@
         <a class="mcard" href="#p5">
           <span class="mno" aria-hidden="true">05</span>
           <span class="mtt">캐시백 · 상품권 환급 안내</span>
+          <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="mcard" href="#p6">
+          <span class="mno" aria-hidden="true">06</span>
+          <span class="mtt">시공 추천업체 · 무타공 TV</span>
           <span class="mgo">보기<span class="ma" aria-hidden="true">→</span></span>
         </a>
       </li>
@@ -1254,6 +1276,61 @@
 </section>
 
 <!-- ============================================================
+     6 — 시공 추천업체 · 무타공 TV
+     ============================================================ -->
+<section class="screen" id="p6" hidden>
+  <div class="bar"><div class="in"><a class="back" href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div></div>
+  <article class="doc">
+    <p class="eyebrow">Guide 06</p>
+    <h2>시공 추천업체 · 벽걸이/무타공 TV</h2>
+    <p class="lead">벽 타공이 부담스럽거나 선 없는 깔끔한 벽걸이 TV 설치가 필요할 때 믿고 맡기실 수 있는 전문 업체예요.</p>
+
+    <div class="ctabox">
+      <p class="ctanote"><b>무타공 TV 설치 전문 GHG TV Care</b><br>전화 한 통이면 견적까지 바로 확인돼요.</p>
+      <a class="ctadark" href="tel:01098589844"><span class="cd-ic" aria-hidden="true">📞</span><span class="cd-t">GHG TV Care 바로 전화하기<br>010-9858-9844</span><span class="cd-ar" aria-hidden="true">→</span></a>
+      <a class="ctadark ghost" href="sms:01098589844?&amp;body=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EC%97%90%EA%B2%8C%20%EC%86%8C%EA%B0%9C%EB%B0%9B%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EB%AC%B8%EC%9D%98%20%ED%95%B4%EB%8F%84%EB%90%A0%EA%B9%8C%EC%9A%94%3F"><span class="cd-ic" aria-hidden="true">💬</span><span class="cd-t">소개받고 문자 문의하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
+    </div>
+
+    <a class="actrow" href="https://m.blog.naver.com/tokki9999"><span class="ll"><span class="ln">GHG TV Care 시공 사례 블로그 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+
+    <section class="gsec">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">무타공 TV 설치 단가</h3></div>
+      <p class="plain">벽에 구멍을 내지 않고 설치하며, <b>브라켓 · 셋탑 · 선매립 · 사운드바까지 한 가격에 포함</b>돼 있어요.</p>
+      <ul class="price">
+        <li><span class="k">60인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">25만 원</span></li>
+        <li><span class="k">80인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">27만 원</span></li>
+        <li><span class="k">80인치 ~ 90인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">29만 원</span></li>
+        <li><span class="k">90인치 이상</span><span class="ld" aria-hidden="true"></span><span class="v">별도 상담</span></li>
+      </ul>
+      <p class="softnote"><b>콘센트 박스가 벽 하단에 있는 경우</b> 가림막(프레임 커버) 설치비 <b>5만 원</b>이 추가될 수 있어요.</p>
+    </section>
+
+    <section class="gsec">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">일반 타공 벽걸이 TV 설치 단가</h3></div>
+      <ul class="price">
+        <li><span class="k">60인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">5만 원</span></li>
+        <li><span class="k">80인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">8만 원</span></li>
+        <li><span class="k">80인치 ~ 90인치 미만</span><span class="ld" aria-hidden="true"></span><span class="v">12만 원</span></li>
+        <li><span class="k">90인치 이상</span><span class="ld" aria-hidden="true"></span><span class="v">별도 상담</span></li>
+      </ul>
+
+      <div class="gsub">
+        <h4 class="gsub-t">현장 상황에 따라 붙는 비용</h4>
+        <div class="exbox">
+          <div class="exitem"><span class="exk">타일 · 대리석 · 가벽</span><span class="exv">+2만 원</span></div>
+          <div class="exitem"><span class="exk">셋탑박스 매립</span><span class="exv">+2만 원</span></div>
+          <div class="exitem"><span class="exk">사운드바 설치</span><span class="exv">+3만 원</span></div>
+          <div class="exitem"><span class="exk">선매립 (선 안 보이는 시공)</span><span class="exv">+4만 원</span></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
+    <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+<!-- ============================================================
      INSTALL — 홈 화면에 추가 안내
      ============================================================ -->
 <section class="screen" id="p-install" hidden>
@@ -1331,7 +1408,7 @@
 
 <script>
 (function(){
-  var PAGES = ["p1","p2","p3","p4","p5","p-install","home"];
+  var PAGES = ["p1","p2","p3","p4","p5","p6","p-install","home"];
   var screens = document.querySelectorAll(".screen");
 
   function currentId(){
