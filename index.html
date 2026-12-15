@@ -989,6 +989,47 @@
     .cmp-row .v{font-size:11.6px}
     .cmp-row.pay .v{font-size:13.4px}
   }
+
+  /* ===== 라운지 3·4번 비주얼 통일 : VIP 브로슈어 사진 프레임 ===== */
+  .vip-lounge .lux-shot{position:relative;display:block;aspect-ratio:16/10;margin:0 0 16px;
+    border-radius:12px;border:1px solid rgba(212,175,55,.28);overflow:hidden;background:#0b1626;
+    box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .vip-lounge .lux-shot img{display:block;width:100%;height:100%;object-fit:cover;
+    filter:contrast(1.03) brightness(.95)}
+  .vip-lounge .lux-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 26px 2px rgba(3,8,16,.5);
+    background:linear-gradient(to bottom,rgba(4,10,19,.14) 0%,rgba(4,10,19,0) 38%,rgba(4,10,19,.38) 100%)}
+  .vip-lounge .lux-cap{margin:-8px 0 16px;text-align:center;font-size:11.4px;font-weight:600;
+    color:#8ea1bc;line-height:1.55;letter-spacing:-.01em}
+
+  /* 어두운 네이비+골드 '실제 후기 인용 카드' */
+  .vip-lounge .lux-quote{position:relative;margin:0 0 16px;border-radius:12px;overflow:hidden;
+    background:linear-gradient(158deg,#14243d 0%,#0d1a2c 62%,#112033 100%);
+    border:1px solid rgba(212,175,55,.28);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .vip-lounge .lq-head{display:flex;align-items:center;gap:8px;padding:11px 14px;
+    background:rgba(212,175,55,.08);border-bottom:1px solid rgba(212,175,55,.18)}
+  .vip-lounge .lq-badge{font-size:11px;font-weight:800;color:#e8c882;letter-spacing:-.01em}
+  .vip-lounge .lq-meta{margin-left:auto;font-size:10.4px;font-weight:600;color:#7f92ad;white-space:nowrap}
+  .vip-lounge .lq-body{position:relative;padding:16px 16px 15px}
+  .vip-lounge .lq-mark{position:absolute;top:2px;right:12px;font-size:44px;line-height:1;
+    color:rgba(212,175,55,.16);font-family:Georgia,serif}
+  .vip-lounge .lq-title{margin:0 0 9px;font-size:14.6px;font-weight:800;color:#f3e2bb;
+    line-height:1.5;letter-spacing:-.02em}
+  .vip-lounge .lq-text{margin:0;font-size:13.2px;color:#c7d4e6;line-height:1.75;letter-spacing:-.01em}
+  .vip-lounge .lq-text b{color:#e8c882;font-weight:700}
+  .vip-lounge .lq-toggle{display:flex;width:100%;align-items:center;justify-content:center;gap:7px;
+    padding:11px 12px;background:transparent;border:0;border-top:1px solid rgba(212,175,55,.18);
+    color:#d9ba7c;font-size:11.6px;font-weight:700;font-family:inherit;letter-spacing:-.01em;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .vip-lounge .lq-toggle:active{background:rgba(212,175,55,.08)}
+  .vip-lounge .lq-chev{font-size:12px;transition:transform .32s ease}
+  .vip-lounge .lq-toggle[aria-expanded="true"] .lq-chev{transform:rotate(180deg)}
+  .vip-lounge .lq-shot{display:grid;grid-template-rows:0fr;opacity:0;background:#0a1424;
+    transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+  .vip-lounge .lq-shot.open{grid-template-rows:1fr;opacity:1}
+  .vip-lounge .lq-shot>div{overflow:hidden;min-height:0}
+  .vip-lounge .lq-shot img{display:block;width:100%;height:auto;
+    border-top:1px solid rgba(212,175,55,.16);filter:brightness(.97)}
 </style>
 </head>
 <body>
@@ -1895,8 +1936,8 @@
         <span style="font-size:12px; color:#6b82a6;">30초 컷</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:14px; border:1px solid rgba(198,156,109,0.2);">
-        <img src="assets/luxury-bed.jpg" alt="프리미엄 호텔급 침대" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
+      <div class="lux-shot">
+        <img src="assets/luxury-bed.jpg" alt="프리미엄 호텔급 침대">
       </div>
       
       <!-- 침대 비유 카드 박스 -->
@@ -1925,11 +1966,18 @@
         <span style="font-size:12px; color:#6b82a6;">필수 체크</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(56,189,248,0.25); background:#fff;">
-        <img src="assets/washer-real-review.jpg" alt="세탁건조기 자동문열림 기능 없이 사서 후회하는 실제 사용자 후기" style="width:100%; height:auto; display:block;">
-        <div style="padding:8px 12px; font-size:12px; font-weight:700; color:#9cb0cb; background:#0c1726; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-          💬 실제 가전 구매자 후기 캡처
+      <div class="lux-quote">
+        <div class="lq-head">
+          <span class="lq-badge">💬 맘이베베 실제 구매자 후기</span>
+          <span class="lq-meta">2026.07.31</span>
         </div>
+        <div class="lq-body">
+          <div class="lq-mark" aria-hidden="true">“</div>
+          <p class="lq-title">세탁건조기 자동문열림 기능이 이렇게 부러운거였나요 ㅠㅠ</p>
+          <p class="lq-text">처음 가전 살 때는 <b>자동 문열림</b> 기능 보고 굳이 저런 게 필요하나 싶어서 빼고 샀거든요… 근데 막상 써보니까 제때 <b>문 안 열어두면 꿉꿉</b>해서, 결국 빨래 끝나는 시간 맞춰 집으로 돌아와야 하는 신세가 참 웃프더라고요 ㅋㅋㅋ</p>
+        </div>
+        <button type="button" class="lq-toggle" aria-expanded="false" aria-controls="shot-washer"><span class="lq-label">🔍 원본 캡처 보기</span><span class="lq-chev" aria-hidden="true">⌄</span></button>
+        <div class="lq-shot" id="shot-washer"><div><img src="assets/washer-real-review.jpg?v=2" alt="세탁건조기 자동문열림 기능 없이 사서 후회하는 실제 사용자 후기 원본 캡처" loading="lazy"></div></div>
       </div>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
@@ -1949,12 +1997,10 @@
         <span style="font-size:12px; color:#6b82a6;">필수 체크</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(255,255,255,0.08); background:#0c1726;">
-        <img src="assets/tv-glare-real.jpg?v=2" alt="실제 김수용 매니저 집 거실 TV 빛 반사 예시" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
-        <div style="padding:8px 12px; font-size:12px; font-weight:700; color:#9cb0cb; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-          📸 실제 김수용 매니저 집 거실 TV (창문·조명 반사 예시)
-        </div>
+      <div class="lux-shot">
+        <img src="assets/tv-glare-real-1610.jpg?v=2" alt="실제 김수용 매니저 집 거실 TV 빛 반사 예시">
       </div>
+      <p class="lux-cap">📸 실제 김수용 매니저 집 거실 TV (창문·조명 반사 예시)</p>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
         매장에선 몰라도,<br><span style="color:#60a5fa;">대낮 우리 집 거실에선 '무반사'가 깡패입니다</span>
@@ -1975,12 +2021,10 @@
         <span style="font-size:12px; color:#34d399; font-weight:700;">10년 240만 원 절감</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(255,255,255,0.08); background:#0c1726;">
-        <img src="assets/fridge-ice.jpg" alt="냉동실 서랍 속 각얼음 위스키볼 자동 제빙기" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
-        <div style="padding:8px 12px; font-size:12px; font-weight:700; color:#9cb0cb; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-          ❄️ 냉동실 서랍 속 각얼음·위스키볼 오토 듀얼 아이스메이커
-        </div>
+      <div class="lux-shot">
+        <img src="assets/fridge-ice.jpg" alt="냉동실 서랍 속 각얼음 위스키볼 자동 제빙기">
       </div>
+      <p class="lux-cap">❄️ 냉동실 서랍 속 각얼음·위스키볼 오토 듀얼 아이스메이커</p>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
         혹시 ‘아아’ 드시나요, ‘따아’ 드시나요?<br><span style="color:#34d399;">얼음정수기 대신 10년 240만 원 아끼는 법</span>
@@ -1999,8 +2043,8 @@
         <span style="font-size:12px; color:#6b82a6;">귀띔</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:14px; border:1px solid rgba(250,204,21,0.2);">
-        <img src="assets/disguised-sales.jpg" alt="중립 가면 뒤에 특정 브랜드 카탈로그를 숨긴 상담원 일러스트" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
+      <div class="lux-shot">
+        <img src="assets/disguised-sales.jpg?v=2" alt="어두운 쇼룸에서 브랜드 브로슈어를 등 뒤에 살짝 숨기고 있는 정장 차림의 판매 직원">
       </div>
 
       <div style="background:#0c1726; border-radius:14px; padding:16px; margin-bottom:16px; border:1px solid rgba(255,255,255,0.06); text-align:center;">
@@ -2043,8 +2087,8 @@
         <span style="font-size:12px; color:#6b82a6;">사은품 폭탄</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:14px; border:1px solid rgba(198,156,109,0.28); background:#0c1726;">
-        <img src="assets/vip-gift-box.jpg" alt="무빙스타일 및 사운드바·우퍼·리어 스피커 사은품 세트" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
+      <div class="lux-shot">
+        <img src="assets/vip-gift-box.jpg" alt="무빙스타일 및 사운드바·우퍼·리어 스피커 사은품 세트">
       </div>
 
       <div style="background:#0c1726; border-radius:14px; padding:16px; margin-bottom:16px; border:1px solid rgba(255,255,255,0.06);">
@@ -2071,11 +2115,18 @@
         <span style="font-size:12px; color:#6b82a6;">수리비 200~300만 원</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(248,113,113,0.25); background:#fff;">
-        <img src="assets/sac-leak-review.jpg" alt="시스템에어컨 누수 수리 후 천장 파손 실제 후기" style="width:100%; height:auto; display:block;">
-        <div style="padding:8px 12px; font-size:12px; font-weight:700; color:#9cb0cb; background:#0c1726; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-          💬 실제 카페 누수 수리 후기 캡처
+      <div class="lux-quote">
+        <div class="lq-head">
+          <span class="lq-badge">💬 레몬테라스 실제 누수 수리 후기</span>
+          <span class="lq-meta">2024.12.29</span>
         </div>
+        <div class="lq-body">
+          <div class="lq-mark" aria-hidden="true">“</div>
+          <p class="lq-title">시스템 에어컨 누수는 100부터 시작ㅠㅠ</p>
+          <p class="lq-text">부르기 전부터 <b>비용도 부담</b>되고 원인 못 찾아도 돈 드려야 하니 찝찝하고.. 스트레스는 덤~~</p>
+        </div>
+        <button type="button" class="lq-toggle" aria-expanded="false" aria-controls="shot-sac"><span class="lq-label">🔍 원본 캡처 보기</span><span class="lq-chev" aria-hidden="true">⌄</span></button>
+        <div class="lq-shot" id="shot-sac"><div><img src="assets/sac-leak-review.jpg?v=2" alt="시스템에어컨 누수 수리 후 천장 파손 실제 후기 원본 캡처" loading="lazy"></div></div>
       </div>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
@@ -2094,12 +2145,10 @@
         <span style="font-size:12px; color:#6b82a6;">패널 교체비</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(251,146,60,0.25); background:#0c1726;">
-        <img src="assets/tv-panel-broken.jpg" alt="TV 액정 패널 파손 및 세로줄 고장 사례" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
-        <div style="padding:8px 12px; font-size:12px; font-weight:700; color:#fb923c; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-          ⚠️ 대형 TV 화면 패널 수리비 = 기계값의 70~80%
-        </div>
+      <div class="lux-shot">
+        <img src="assets/tv-panel-broken-1610.jpg?v=2" alt="TV 액정 패널 파손 및 세로줄 고장 사례">
       </div>
+      <p class="lux-cap">⚠️ 대형 TV 화면 패널 수리비 = 기계값의 70~80%</p>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
         화면 커질수록 패널 수리비가 기계값 맞먹습니다
@@ -2117,8 +2166,8 @@
         <span style="font-size:12px; color:#6b82a6;">귀차니즘 해결</span>
       </div>
 
-      <div style="border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(255,255,255,0.08);">
-        <img src="assets/care-panel.jpg" alt="전문가 가전 분해 세척 케어" style="width:100%; display:block; aspect-ratio:16/10; object-fit:cover;">
+      <div class="lux-shot">
+        <img src="assets/care-panel-1610.jpg?v=2" alt="전문가 가전 분해 세척 케어">
       </div>
 
       <h3 style="display:block; font-size:17px; font-weight:800; color:#fff; margin:0 0 10px; line-height:1.4;">
@@ -2346,6 +2395,26 @@
   if ("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
   show(currentId());
   guardFit();
+})();
+</script>
+
+<script>
+/* 라운지 후기 인용 카드: '원본 캡처 보기' 토글로 실제 캡처를 부드럽게 펼칩니다. */
+(function(){
+  var btns = document.querySelectorAll(".vip-lounge .lq-toggle");
+  function bind(b){
+    b.addEventListener("click", function(){
+      var isOpen = b.getAttribute("aria-expanded") === "true";
+      var next = !isOpen;
+      var box  = document.getElementById(b.getAttribute("aria-controls") || "");
+      if (!box) box = b.parentNode.querySelector(".lq-shot");
+      b.setAttribute("aria-expanded", next ? "true" : "false");
+      if (box) box.classList.toggle("open", next);
+      var label = b.querySelector(".lq-label");
+      if (label) label.textContent = next ? "원본 캡처 접기" : "🔍 원본 캡처 보기";
+    }, false);
+  }
+  for (var i = 0; i < btns.length; i++){ bind(btns[i]); }
 })();
 </script>
 </body>
