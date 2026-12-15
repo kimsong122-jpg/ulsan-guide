@@ -321,10 +321,11 @@
   .pill:active{transform:translateY(1px);box-shadow:none}
   @media (hover:hover){ .pill:hover{filter:brightness(1.04)} .pill.solid:hover{filter:brightness(1.08)} }
   .num{
-    margin:16px 0 0;text-align:center;
+    display:block;margin:16px 0 0;text-align:center;
     font-family:"JetBrains Mono",monospace;
     font-size:17px;font-weight:600;letter-spacing:.01em;color:var(--ink);
-    -webkit-user-select:text;user-select:text;cursor:text;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+    -webkit-user-select:text;user-select:text;cursor:pointer;
   }
   .fine{
     margin:8px 0 0;text-align:center;
@@ -1093,12 +1094,8 @@
   </div>
 
   <div class="wrap foot">
-    <div class="cta">
-      <a class="pill solid" href="tel:01027059715"><span class="ic" aria-hidden="true">☎</span>전화 걸기</a>
-      <a class="pill" href="sms:01027059715"><span class="ic" aria-hidden="true">💬</span>문자 보내기</a>
-    </div>
     <button class="install-btn" id="installBtn" type="button"><span class="ist" aria-hidden="true">⭐</span>홈 화면에 추가</button>
-    <p class="num" id="numText">010-2705-9715</p>
+    <a class="num" id="numText" href="tel:01027059715">010-2705-9715</a>
     <p class="fine">현대백화점 울산점 삼성스토어<br>매장 052-228-0745</p>
   </div>
 </main>
