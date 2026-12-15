@@ -1031,6 +1031,19 @@
   .vip-lounge .lq-shot>div{overflow:hidden;min-height:0}
   .vip-lounge .lq-shot img{display:block;width:100%;height:auto;
     border-top:1px solid rgba(212,175,55,.16);filter:brightness(.97)}
+
+  /* ================= GUIDE 05 (#p5) : 강조 굵기·톤 완화 ================= */
+  /* 이 화면 안에서만 본문 강조를 한 단계 낮추고, 검정 대신 따뜻한 잉크 브라운으로 맞춘다. */
+  #p5{--p5-em:#4a3720;--p5-em-soft:#6a5636}
+  @media (prefers-color-scheme: dark){
+    #p5{--p5-em:#e6d3ac;--p5-em-soft:#cdb98f}
+  }
+  #p5 .plain b,
+  #p5 .stx b,
+  #p5 .softnote b{font-weight:600;color:var(--p5-em);letter-spacing:-.01em}
+  #p5 .exk{font-weight:600;color:var(--p5-em-soft)}
+  #p5 .exv{font-weight:600}
+  #p5 .sign b{font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1624,7 +1637,7 @@
         <h4 class="gsub-t">어떻게 신청하나요?</h4>
         <ol class="steps">
           <li><p class="stx"><span class="stn">STEP 1</span><b>1688-3091</b>로 전화해 주세요.</p></li>
-          <li><p class="stx"><span class="stn">STEP 2</span><b>"삼성포인트 현금으로 환불해 주세요"</b>라고 말씀해 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 2</span>"삼성포인트 현금으로 환불해 주세요"라고 말씀해 주세요.</p></li>
           <li><p class="stx"><span class="stn">STEP 3</span>계좌를 확인한 뒤 입금돼요. <b>자동 입금이 아니니 직접 전화해 주셔야</b> 해요.</p></li>
         </ol>
       </div>
@@ -1634,18 +1647,18 @@
 
     <section class="gsec">
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">모바일 상품권 수령</h3></div>
-      <p class="softnote"><b>유효기간이 있습니다.</b> 기간이 지나면 연장이 안 되니 문자를 받으시면 빠르게 수령해 주세요.</p>
+      <p class="softnote">유효기간이 있습니다. 기간이 지나면 연장이 안 되니 문자를 받으시면 빠르게 수령해 주세요.</p>
 
       <div class="gsub">
         <h4 class="gsub-t">언제 받을 수 있나요?</h4>
-        <p class="plain">제품 설치 후 <b>약 1개월 이내</b>에 휴대폰 문자로 발송돼요.</p>
+        <p class="plain">제품 설치 후 약 1개월 이내에 휴대폰 문자로 발송돼요.</p>
       </div>
 
       <div class="gsub">
         <h4 class="gsub-t">문자가 보이지 않을 땐?</h4>
         <ol class="steps">
-          <li><p class="stx"><span class="stn">STEP 1</span>갤럭시는 <b>문자 앱</b>, 아이폰은 <b>메시지 앱</b>을 열어 주세요.</p></li>
-          <li><p class="stx"><span class="stn">STEP 2</span>검색창에 <b>'상품권'</b>을 입력해 확인해 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 1</span>갤럭시는 문자 앱, 아이폰은 메시지 앱을 열어 주세요.</p></li>
+          <li><p class="stx"><span class="stn">STEP 2</span>검색창에 '상품권'을 입력해 확인해 주세요.</p></li>
           <li><p class="stx"><span class="stn">STEP 3</span>설치 1개월이 지나도 없다면 <b>매장에 알려 주세요.</b> 지급처에 따라 발송 시점이 달라요.</p></li>
         </ol>
       </div>
@@ -1653,8 +1666,8 @@
 
     <section class="gsec">
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">인터넷 · IPTV 상품권</h3></div>
-      <p class="softnote"><b>유효기간이 있습니다.</b> 기간이 지나면 연장이 안 되니 문자를 받으시면 빠르게 수령해 주세요.</p>
-      <p class="plain">통신사에서 지급하는 상품권은 설치 후 <b>2주 이내</b>, 삼성스토어에서 지급하는 상품권은 설치 <b>다음 달 15일</b>에 들어가요.</p>
+      <p class="softnote">유효기간이 있습니다. 기간이 지나면 연장이 안 되니 문자를 받으시면 빠르게 수령해 주세요.</p>
+      <p class="plain">통신사에서 지급하는 상품권은 설치 후 2주 이내, 삼성스토어에서 지급하는 상품권은 설치 다음 달 15일에 들어가요.</p>
       <div class="gsub">
         <h4 class="gsub-t">예시: 총 100만 원 지급 시</h4>
         <div class="exbox">
