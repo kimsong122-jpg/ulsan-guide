@@ -352,8 +352,42 @@
   .blankdots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
   .blankdots i.on{background:var(--brass)}
 
+  /* ── STEP 3 · 비교 트리 ─────────────── */
+  .escrow{margin:2px 0 2px}
+  .chip.esc{border-style:dashed;border-color:var(--btn-line);background:var(--card);color:var(--ink-2)}
+  .chip.esc[aria-pressed="true"]{border-style:solid;background:var(--tint);border-color:var(--brass);color:var(--brass-t)}
+  .escnote{margin:9px 0 0;font-size:11.8px;line-height:1.62;color:var(--ink-3)}
+
+  .cmpcard{
+    margin-top:12px;padding:15px 14px 16px;border-radius:15px;
+    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+  }
+  .cmpcard .ctitle{
+    margin:0 0 11px;font-size:13.8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+  }
+  .cmpcard .chip{min-height:36px;padding:8px 12px;font-size:12.6px}
+  .chgroup{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+  .chlabel{
+    display:flex;align-items:center;gap:6px;margin:0 0 9px;
+    font-size:11.6px;font-weight:800;letter-spacing:0;color:var(--brass-t);
+  }
+  .chlabel span{font-size:10.4px;font-weight:700;color:var(--ink-3)}
+
+  .basket{display:flex;flex-wrap:wrap;gap:7px}
+  .btag{
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:8px 12px;
+    border-radius:999px;cursor:pointer;
+    font-size:12.6px;font-weight:700;letter-spacing:-0.015em;
+    background:var(--tint);border:1px solid var(--brass);color:var(--brass-t);
+  }
+  .btag .x{font-size:12px;font-weight:800;opacity:.62}
+  .btag:active{transform:scale(.985)}
+  .basketEmpty{margin:2px 0 0;font-size:11.8px;line-height:1.6;color:var(--ink-3)}
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
+    .cmpcard{padding:13px 12px 14px}
+    .cmpcard .chip,.btag{font-size:12px;padding:7px 10px}
   }
 </style>
 </head>
@@ -461,13 +495,44 @@
     <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
   </section>
 
-  <!-- ───────── Step 2 (화면상 STEP 3/6) · 설계 예정 ───────── -->
+  <!-- ───────── Step 2 (화면상 STEP 3/6) · 비교 경험 ───────── -->
   <section class="step" data-step="2" hidden>
-    <div class="blankcard">
-      <span class="blankstep">STEP 3 / 6</span>
-      <h1 class="blanktitle">비교 경험 <em>(설계 예정)</em></h1>
-      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
-      <div class="blankdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <h1>다른 곳도 <span class="gold">보고 오셨나요?</span></h1>
+    <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳과 비교해서 어땠는지까지 후기에 담아 드립니다. 비교하지 않고 바로 오셨다면 아래 칩 하나만 눌러 주세요.</p>
+
+    <div class="escrow">
+      <button class="chip esc" id="cmpNoneBtn" type="button" aria-pressed="false">비교 없이 바로 왔어요</button>
+      <p class="escnote" id="cmpNoneNote" hidden>지역·매장 선택을 접어 두고, 비교 문단 없이 다음으로 넘어갑니다. 다시 누르면 펼쳐집니다.</p>
+    </div>
+
+    <div id="cmpTree">
+      <h2 class="qh">비교한 지역 <span class="opt">여러 개 선택</span></h2>
+      <div class="chips" id="cmpRegions"></div>
+
+      <div id="cmpCards"></div>
+
+      <h2 class="qh">고른 곳 <span class="opt">탭하면 빠져요</span></h2>
+      <div class="basket" id="cmpBasket" hidden></div>
+      <p class="basketEmpty" id="cmpBasketEmpty">아직 고른 곳이 없습니다. 지역을 누르면 그 지역에서 보신 채널과 매장이 열립니다.</p>
+
+      <div id="cmpFeelWrap" hidden>
+        <h2 class="qh">그곳들과 비교해 보니 어땠나요? <span class="opt">선택</span></h2>
+        <div class="chips" data-group="cmpFeel" data-multi="1" id="cmpFeelChips">
+          <button class="chip" type="button" data-value="contract" aria-pressed="false">계약부터 하라고 함</button>
+          <button class="chip" type="button" data-value="quote" aria-pressed="false">견적서 바로 안 줌</button>
+          <button class="chip" type="button" data-value="vague" aria-pressed="false">설명이 겉돌았음</button>
+          <button class="chip" type="button" data-value="price" aria-pressed="false">가격·조건이 더 비쌌음</button>
+          <button class="chip" type="button" data-value="option" aria-pressed="false">불필요한 옵션 권유</button>
+          <button class="chip" type="button" data-value="likable" aria-pressed="false">비슷했는데 여기가 더 편했음</button>
+        </div>
+        <div class="field">
+          <label for="cmpNote">한 줄로 남기고 싶은 점 <span class="skip">(선택)</span></label>
+          <input id="cmpNote" type="text" maxlength="80" placeholder="예: 견적서를 바로 안 줘서 비교가 어려웠어요">
+          <span class="optnote">적어 주신 한 줄은 그대로 후기에 넣습니다.</span>
+        </div>
+      </div>
+
+      <p class="hint" id="cmpHint"></p>
     </div>
   </section>
 
@@ -599,6 +664,72 @@
     }}
   };
 
+  /* ── Step 3 비교 경험 — 트리 데이터 ── */
+  const CMP_REGIONS = ['울산','부산','대구','그외·온라인'];
+  const CMP_CHANNELS = ['백화점','삼성스토어','LG베스트샵','하이마트','전자랜드'];
+  const CMP = {
+    '울산':{
+      '백화점':['현대울산(LG)','현대동구(삼성)','현대동구(LG)','롯데울산(삼성)','롯데울산(LG)'],
+      '삼성스토어':['울산(달동)','북울산','서울산','동울산'],
+      'LG베스트샵':['울산본점','북울산본점','울산달동','울산중구','무거','동울산'],
+      '하이마트':['울산(메가스토어)','신정','효문','동구일산'],
+      '전자랜드':['울산삼산','효문']
+    },
+    '부산':{
+      '백화점':['신세계 센텀(삼성)','신세계 센텀(LG)','롯데 부산본점(삼성)','롯데 부산본점(LG)','롯데 동래(삼성)','롯데 동래(LG)','롯데 광복(삼성)','롯데 광복(LG)','롯데 센텀(삼성)','롯데 센텀(LG)','커넥트현대 부산(전자랜드)'],
+      '삼성스토어':['부산','센텀','해운대','동래','연제','대연','광안','사상','구포','가야'],
+      'LG베스트샵':['부산본점','동래본점','부산연제본점','사상본점','센텀','해운대','대연','남천','화명','덕천','가야','금정'],
+      '하이마트':['동래(메가)','부곡(메가)','덕천(메가)','해운대','센텀','대연','사상','연산','가야','사하'],
+      '전자랜드':['대연','화명']
+    },
+    '대구':{
+      '백화점':['더현대 대구(삼성)','더현대 대구(LG)','신세계 대구(삼성)','신세계 대구(LG)','롯데 대구(삼성)','롯데 대구(LG)','롯데 상인(삼성)','롯데 상인(LG)','대백프라자(삼성)','대백프라자(LG)'],
+      '삼성스토어':['남대구','동대구','북대구','서대구','성서'],
+      'LG베스트샵':['달서본점','북대구본점','서대구본점','황금본점','범어','성서','송현','칠곡','율하'],
+      '하이마트':['월배(메가)','황금','범어네거리','죽전','성서','칠곡','침산','송현','평리'],
+      '전자랜드':['죽전','현대아울렛 대구']
+    },
+    '그외·온라인':{ direct:['쿠팡','삼성전자 공식몰','타지역 매장'] }
+  };
+
+  /* 비교 소감 칩 */
+  const FEEL = {
+    contract:{label:'계약부터 하라고 함', clause:'계약부터 하라고 하는 곳'},
+    quote:{label:'견적서 바로 안 줌', clause:'견적서를 바로 주지 않는 곳'},
+    vague:{label:'설명이 겉돌았음', clause:'설명이 조금 겉도는 곳'},
+    price:{label:'가격·조건이 더 비쌌음', clause:'같은 조건인데 가격과 카드 조건이 더 높은 곳'},
+    option:{label:'불필요한 옵션 권유', clause:'쓰지 않을 옵션을 권하는 곳'},
+    likable:{label:'비슷했는데 여기가 더 편했음', clause:''}
+  };
+
+  /* ── STEP 3 → 원고 조각 ── */
+  const CMP_NONE = {
+    calm:'여기만 보러 왔습니다. 여러 곳을 도는 대신 한 곳에서 제대로 정리하는 편이 낫다고 봤거든요.',
+    fun:'사실 여러 곳 안 돌고 여기 바로 왔어요 ㅋㅋ 한 군데에서 제대로 보는 게 저는 편하더라고요.',
+    direct:'다른 곳은 안 봤습니다. 처음부터 여기만 보기로 했죠.'
+  };
+  const CMP_HEAD = { calm:'다른 곳과 비교해 보니', fun:'다른 데도 좀 돌아봤는데', direct:'다른 곳과 비교' };
+  const CMP_INTRO = {
+    calm:function(n){ return '여기 오기 전에 ' + n + '도 함께 봐 두었습니다. 같은 품목을 놓고 봐도 매장마다 설명하는 방식이 달라서, 두세 곳만 봐도 기준이 잡히더라고요.'; },
+    fun:function(n){ return '여기 오기 전에 ' + n + '도 같이 돌아봤거든요 ㅋㅋ 같은 물건인데 매장마다 말이 다 달라서 헷갈리더라고요.'; },
+    direct:function(n){ return '여기 오기 전에 ' + n + '도 봤죠. 같은 품목인데 매장마다 설명이 다릅니다.'; }
+  };
+  const CMP_NEG = {
+    calm:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었습니다.'; },
+    fun:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었어요.'; },
+    direct:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었죠.'; }
+  };
+  const CMP_POS = {
+    calm:'반대로 조건은 비슷한데 설명이 더 편했던 곳도 있었습니다. 결국 여기서 정리하기로 했거든요.',
+    fun:'반대로 조건은 비슷한데 설명이 더 편했던 데도 있었어요. 결국 여기서 정리했죠 ㅋㅋ',
+    direct:'조건은 비슷한데 설명이 더 편했던 곳도 있습니다. 그래서 여기서 정리하기로 했죠.'
+  };
+  const CMP_NOTE = {
+    calm:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄입니다.'; },
+    fun:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄이죠.'; },
+    direct:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄이죠.'; }
+  };
+
   /* 김수용 대리 추천은 항상 포함 */
   const REC = {
     calm:'혹시 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.',
@@ -610,6 +741,7 @@
   const state = {
     step:0, persona:null, purpose:null,
     items:[], region:null, housing:null, complex:'', size:null, route:[],
+    cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpFeel:[], cmpNote:'',
     view:'calm'
   };
 
@@ -668,13 +800,62 @@
     return n;
   }
 
+  /* ── Step 3 비교 트리 도우미 ── */
+  function cmpId(region, channel, branch){ return region + '|' + channel + '|' + branch; }
+  function cmpParse(id){
+    const p = String(id).split('|');
+    return {region:p[0]||'', channel:p[1]||'', branch:p.slice(2).join('|')};
+  }
+  function cmpFullName(region, channel, branch){
+    if(region === '그외·온라인' || channel === '백화점') return branch;
+    return channel + ' ' + branch;
+  }
+  /* 원고에 넣을 때 읽히는 매장 표기 — 백화점은 (LG)/(삼성)을 매장 표기로 풀어 쓴다 */
+  function cmpProseName(region, channel, branch){
+    if(region === '그외·온라인') return branch;
+    if(channel === '백화점'){
+      const m = String(branch).match(/^(.*)\s*\(([^)]+)\)\s*$/);
+      if(m) return m[1] + ' ' + m[2] + ' 매장';
+      return branch;
+    }
+    return channel + ' ' + branch;
+  }
+  function cmpProseList(){
+    const names = state.cmpStores.map(function(id){ const p = cmpParse(id); return cmpProseName(p.region, p.channel, p.branch); });
+    if(!names.length) return '';
+    if(names.length <= 3) return names.join(', ');
+    return names.slice(0,2).join(', ') + ' 등 ' + names.length + '곳';
+  }
+  function cmpFeelKeys(){
+    return Object.keys(FEEL).filter(function(k){ return (state.cmpFeel||[]).indexOf(k) > -1; });
+  }
+  /* 비교 경험 → 원고 블록 (고른 것만) */
+  function cmpBlocks(persona){
+    const out = [];
+    if(state.cmpNone){
+      out.push(blockP(CMP_NONE[persona]));
+      return out;
+    }
+    if(!state.cmpStores.length) return out;
+    out.push(blockH(CMP_HEAD[persona]));
+    out.push(blockP(CMP_INTRO[persona](cmpProseList())));
+    const keys = cmpFeelKeys();
+    const neg = keys.filter(function(k){ return k !== 'likable'; }).map(function(k){ return FEEL[k].clause; }).filter(Boolean);
+    if(neg.length) out.push(blockP(CMP_NEG[persona](neg)));
+    if(keys.indexOf('likable') > -1) out.push(blockP(CMP_POS[persona]));
+    const note = String(state.cmpNote || '').trim();
+    if(note) out.push(blockP(CMP_NOTE[persona](note)));
+    return out;
+  }
+
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
 
   function valid(step){
     if(step===0) return !!state.persona;
     if(step===1) return !!(state.purpose && state.items.length);
-    return true; /* STEP 3·4·5는 빈칸(설계 예정)이라 아무것도 고르지 않아도 통과 */
+    if(step===2) return !!(state.cmpNone || state.cmpStores.length);
+    return true; /* STEP 4·5는 아직 빈칸(설계 예정)이라 아무것도 고르지 않아도 통과 */
   }
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
@@ -701,6 +882,8 @@
       blocks.push(blockH('품목별로 먼저 확인한 것'));
       blocks.push(blockP('품목마다 챙길 것이 달라서 미리 적어 두었습니다. ' + tips + '. 이 정도만 알고 가도 고를 때 훨씬 수월합니다.'));
 
+      cmpBlocks('calm').forEach(function(b){ blocks.push(b); });
+
       blocks.push(blockP(p.advice.calm));
       blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건이더라고요. 그래서 처음 며칠의 판단이 오래 갑니다.'));
       if(!one){
@@ -719,6 +902,8 @@
 
       blocks.push(blockH('품목별로 챙길 것'));
       blocks.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 알아도 고를 때 훨씬 수월해요 ㅎㅎ'));
+
+      cmpBlocks('fun').forEach(function(b){ blocks.push(b); });
 
       blocks.push(blockP(p.advice.fun));
       blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 그래서 처음 며칠 판단이 오래 갑니다.'));
@@ -739,6 +924,8 @@
       blocks.push(blockH('품목별로 먼저 볼 것'));
       blocks.push(blockP('품목마다 먼저 볼 것이 다르죠. ' + tips + '. 이 정도만 챙기면 됩니다.'));
 
+      cmpBlocks('direct').forEach(function(b){ blocks.push(b); });
+
       blocks.push(blockP(p.advice.direct));
       blocks.push(blockP('가전은 한 번 사면 몇 년 씁니다. 처음 판단이 오래 가죠.'));
       if(!one){
@@ -752,7 +939,7 @@
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['말투','상황 · 품목','비교 경험 (설계 예정)','상담·할인 (설계 예정)','마무리·사진 (설계 예정)','완성'];
+  const STEP_NAME = ['말투','상황 · 품목','비교 경험','상담·할인 (설계 예정)','마무리·사진 (설계 예정)','완성'];
 
   function paint(){
     const cb = $('#btnCopy');
@@ -777,6 +964,7 @@
     }
     if(state.step===0) syncPersonaHint();
     if(state.step===1){ syncStep1Hint(); syncComplexField(); }
+    if(state.step===2) renderCmp();
   }
 
   /* 주택·빌라일 때만 단지명 입력칸 숨김 */
@@ -798,6 +986,83 @@
         else on = state[key] === v;
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+    });
+  }
+
+  /* ── STEP 3/6 비교 트리 그리기 ── */
+  function escAttr(s){
+    return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  }
+  function cmpBranchChip(region, channel, branch){
+    const id = cmpId(region, channel, branch);
+    const on = state.cmpStores.indexOf(id) > -1;
+    return '<button class="chip" type="button" data-cmp="store" data-region="' + escAttr(region) + '" data-channel="' + escAttr(channel) + '" data-value="' + escAttr(branch) + '" aria-pressed="' + (on?'true':'false') + '">' + esc(branch) + '</button>';
+  }
+  function cmpCardHTML(region){
+    const cfg = CMP[region];
+    if(!cfg) return '';
+    let h = '<div class="cmpcard">';
+    h += '<p class="ctitle">' + esc(region === '그외·온라인' ? '온라인·다른 지역은 어디였나요?' : region + ' 어디를 보셨나요?') + '</p>';
+    if(cfg.direct){
+      h += '<div class="chips">' + cfg.direct.map(function(b){
+        return cmpBranchChip(region, '', b);
+      }).join('') + '</div>';
+    } else {
+      const picked = state.cmpChannels[region] || [];
+      h += '<div class="chips">' + CMP_CHANNELS.filter(function(ch){ return !!cfg[ch]; }).map(function(ch){
+        const on = picked.indexOf(ch) > -1;
+        return '<button class="chip" type="button" data-cmp="channel" data-region="' + escAttr(region) + '" data-value="' + escAttr(ch) + '" aria-pressed="' + (on?'true':'false') + '">' + esc(ch) + '</button>';
+      }).join('') + '</div>';
+      picked.forEach(function(ch){
+        if(!cfg[ch]) return;
+        h += '<div class="chgroup"><p class="chlabel">' + esc(ch) + ' <span>' + cfg[ch].length + '곳</span></p>';
+        h += '<div class="chips">' + cfg[ch].map(function(b){ return cmpBranchChip(region, ch, b); }).join('') + '</div></div>';
+      });
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderCmp(){
+    const rb = $('#cmpRegions');
+    if(!rb) return;
+    rb.innerHTML = CMP_REGIONS.map(function(r){
+      const on = state.cmpRegions.indexOf(r) > -1;
+      return '<button class="chip" type="button" data-cmp="region" data-value="' + escAttr(r) + '" aria-pressed="' + (on?'true':'false') + '">' + esc(r) + '</button>';
+    }).join('');
+
+    $('#cmpCards').innerHTML = state.cmpRegions.map(cmpCardHTML).join('');
+
+    const basket = $('#cmpBasket'), empty = $('#cmpBasketEmpty');
+    basket.innerHTML = state.cmpStores.map(function(id){
+      const p = cmpParse(id);
+      return '<button class="btag" type="button" data-cmp="remove" data-id="' + escAttr(id) + '">' +
+        '✓ ' + esc(cmpFullName(p.region, p.channel, p.branch)) +
+        '<span class="x" aria-hidden="true">×</span></button>';
+    }).join('');
+    basket.hidden = state.cmpStores.length === 0;
+    empty.hidden = state.cmpStores.length > 0;
+
+    $('#cmpFeelWrap').hidden = state.cmpStores.length === 0;
+
+    const hint = $('#cmpHint');
+    if(state.cmpNone){
+      hint.innerHTML = '<b>비교 없이 바로 왔어요</b>로 접수했습니다. 이대로 다음으로 넘어가실 수 있습니다.';
+    } else if(state.cmpStores.length){
+      hint.innerHTML = '고른 곳 <b>' + state.cmpStores.length + '</b>곳과 비교 소감을 후기에 반영합니다.';
+    } else {
+      hint.innerHTML = '비교한 지역·매장을 하나 골라 주시거나, 맨 위의 <b>비교 없이 바로 왔어요</b> 칩을 눌러 주세요.';
+    }
+  }
+  function syncCmpNone(){
+    const on = !!state.cmpNone;
+    $('#cmpNoneBtn').setAttribute('aria-pressed', on?'true':'false');
+    $('#cmpNoneNote').hidden = !on;
+    $('#cmpTree').hidden = on;
+  }
+  function removeCmpStores(filter){
+    state.cmpStores = state.cmpStores.filter(function(id){
+      const p = cmpParse(id);
+      return !filter(p);
     });
   }
 
@@ -842,6 +1107,50 @@
   });
 
   $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
+
+  /* STEP 3/6 — 비교 트리 클릭 (지역 → 채널 → 지점 / 바구니 제거) */
+  $('[data-step="2"]').addEventListener('click', function(e){
+    const t = e.target.closest('[data-cmp]');
+    if(!t || !this.contains(t)) return;
+    const kind = t.dataset.cmp;
+    if(kind === 'region'){
+      const v = t.dataset.value, i = state.cmpRegions.indexOf(v);
+      if(i < 0){
+        state.cmpRegions.push(v);
+        if(!state.cmpChannels[v]) state.cmpChannels[v] = [];
+      } else {
+        state.cmpRegions.splice(i,1);
+        state.cmpChannels[v] = [];
+        removeCmpStores(function(p){ return p.region === v; });
+      }
+    } else if(kind === 'channel'){
+      const r = t.dataset.region, v = t.dataset.value;
+      if(!state.cmpChannels[r]) state.cmpChannels[r] = [];
+      const arr = state.cmpChannels[r];
+      const i = arr.indexOf(v);
+      if(i < 0) arr.push(v);
+      else { arr.splice(i,1); removeCmpStores(function(p){ return p.region === r && p.channel === v; }); }
+    } else if(kind === 'store'){
+      const r = t.dataset.region, ch = t.dataset.channel || '', b = t.dataset.value;
+      const id = cmpId(r, ch, b), i = state.cmpStores.indexOf(id);
+      if(i < 0) state.cmpStores.push(id); else state.cmpStores.splice(i,1);
+    } else if(kind === 'remove'){
+      const id = t.dataset.id, i = state.cmpStores.indexOf(id);
+      if(i > -1) state.cmpStores.splice(i,1);
+    }
+    renderCmp();
+    syncCmpNone();
+    $('#btnNext').disabled = !valid(state.step);
+  });
+
+  $('#cmpNoneBtn').addEventListener('click', function(){
+    state.cmpNone = !state.cmpNone;
+    syncCmpNone();
+    renderCmp();
+    $('#btnNext').disabled = !valid(state.step);
+  });
+
+  $('#cmpNote').addEventListener('input', function(){ state.cmpNote = this.value; });
 
   /* 이전 / 다음 */
   $('#btnPrev').addEventListener('click', function(){
@@ -981,10 +1290,12 @@
     Object.assign(state, {
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[],
+      cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpFeel:[], cmpNote:'',
       view:'calm'
     });
     $('#complexName').value = '';
-    syncChips(); paint();
+    $('#cmpNote').value = '';
+    syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
@@ -997,6 +1308,7 @@
     fill:function(s){
       Object.keys(s).forEach(function(k){ state[k] = s[k]; });
       if(s.complex !== undefined) $('#complexName').value = s.complex;
+      if(s.cmpNote !== undefined) $('#cmpNote').value = s.cmpNote;
       syncChips(); paint();
     },
     go:function(n){ state.step = n; paint(); if(n===5){ state.view = state.persona||'calm'; render(); } },
