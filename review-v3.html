@@ -168,37 +168,56 @@
     content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);
   }
 
-  /* 리액션 말풍선 (STEP 2) — 선택하면 부드럽게 열리고, 해제하면 접힌다 */
+  /* 하단 고정 다크 토스트 (STEP 2) — 이전/다음 바 바로 위 한 자리에서 최신 리액션이 통통 튄다 */
   .mininote{
     margin:9px 0 0;font-size:11.4px;line-height:1.5;color:var(--ink-3);
   }
   .mininote b{color:var(--brass-t);font-weight:700}
-  .react{
-    display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
-    transition:grid-template-rows .26s cubic-bezier(.2,.7,.3,1), opacity .22s ease, margin-top .26s ease;
+  .rt{
+    position:fixed;left:0;right:0;z-index:40;
+    bottom:calc(var(--navh, 75px) + 10px);
+    display:flex;justify-content:center;
+    padding:0 clamp(16px,4.6vw,22px);
+    pointer-events:none;
+    opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);
+    transition:opacity .2s ease, transform .26s cubic-bezier(.22,.7,.3,1), visibility .26s;
   }
-  .react.on{grid-template-rows:1fr;opacity:1;margin-top:3px}
-  .react > .rw{overflow:hidden;min-height:0}
-  .react.on > .rw{padding-top:6px}
-  .bub{
-    position:relative;display:block;margin:0 0 7px;padding:9px 12px 8px;
-    border-radius:4px 12px 12px 12px;
-    background:linear-gradient(var(--tint),var(--tint)) var(--paper);
-    border:1px solid var(--btn-line);
-    font-size:12.3px;font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:var(--ink-2);
-    animation:bubIn .3s cubic-bezier(.2,.7,.3,1) both;
+  .rt.on{opacity:1;visibility:visible;transform:none}
+  .rt-card{
+    display:flex;align-items:flex-start;gap:10px;width:100%;max-width:516px;
+    padding:11px 14px 11px 12px;border-radius:16px;
+    background:#261c12;
+    border:1px solid rgba(216,180,110,.62);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 16px 30px -18px rgba(0,0,0,.85);
+    color:#fdf7ea;
   }
-  .bub:last-child{margin-bottom:0}
-  .bub::before{
-    content:"";position:absolute;left:14px;top:-5px;width:10px;height:10px;
-    background:linear-gradient(var(--tint),var(--tint)) var(--paper);
-    border-left:1px solid var(--btn-line);border-top:1px solid var(--btn-line);
-    transform:rotate(45deg);border-top-left-radius:2px;
+  .rt-card.pop{animation:rtBounce .46s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rtBounce{
+    0%{opacity:.35;transform:translateY(6px) scale(.94)}
+    55%{opacity:1;transform:translateY(-5px) scale(1.025)}
+    78%{transform:translateY(2px) scale(.995)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
   }
-  @keyframes bubIn{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:none}}
+  .rt-badge{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:11px;font-size:16px;line-height:1;
+    background:linear-gradient(160deg, rgba(230,201,136,.28), rgba(230,201,136,.1));
+    border:1px solid rgba(230,201,136,.45);
+  }
+  .rt-body{flex:1 1 auto;min-width:0}
+  .rt-label{
+    display:block;font-size:10.6px;font-weight:800;line-height:1.3;
+    letter-spacing:.03em;color:#e2bd75;
+  }
+  .rt-text{
+    margin:2px 0 0;font-size:13px;line-height:1.5;font-weight:700;
+    letter-spacing:-.012em;color:#fdf7ea;
+  }
+  /* STEP 2에서만 하단 여백을 넓혀 스크롤 최하단에서도 칩·안내문이 토스트에 가리지 않게 한다 */
+  body.step2 .app{padding-bottom:232px}
   @media (prefers-reduced-motion:reduce){
-    .react{transition:none}
-    .bub{animation:none}
+    .rt{transition:none}
+    .rt-card.pop{animation:none}
   }
 
   /* 말투 카드 (STEP 1) */
@@ -683,7 +702,10 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .bub{font-size:11.9px;padding:8px 11px 7px}
+    .rt-card{padding:10px 12px 10px 10px;gap:8px;border-radius:14px}
+    .rt-badge{width:30px;height:30px;border-radius:9px;font-size:14px}
+    .rt-label{font-size:10px}
+    .rt-text{font-size:12px;line-height:1.48}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -749,7 +771,6 @@
       <button class="chip" type="button" data-value="move" aria-pressed="false">이사</button>
       <button class="chip" type="button" data-value="replace" aria-pressed="false">노후교체</button>
     </div>
-    <div class="react" data-react="purpose" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
     <div class="chips" data-group="items" data-multi="1">
@@ -768,7 +789,6 @@
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
-    <div class="react" data-react="items" role="status" aria-live="polite"><div class="rw"></div></div>
     <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 13개</p>
     <p class="hint" id="step1Hint"></p>
 
@@ -782,7 +802,6 @@
       <button class="chip" type="button" data-value="ulju" aria-pressed="false">울주군(범서·언양 등)</button>
       <button class="chip" type="button" data-value="near" aria-pressed="false">인근(경주·양산 등)</button>
     </div>
-    <div class="react" data-react="region" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
     <div class="chips" data-group="housing">
@@ -790,7 +809,6 @@
       <button class="chip" type="button" data-value="officetel" aria-pressed="false">오피스텔</button>
       <button class="chip" type="button" data-value="house" aria-pressed="false">주택·빌라</button>
     </div>
-    <div class="react" data-react="housing" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <div class="field" id="complexField">
       <label for="complexName">아파트·단지명 / 오피스텔명 <span class="skip">(선택)</span></label>
@@ -803,7 +821,6 @@
       <button class="chip" type="button" data-value="s30" aria-pressed="false">30평대</button>
       <button class="chip" type="button" data-value="s40" aria-pressed="false">40평대 이상</button>
     </div>
-    <div class="react" data-react="size" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
     <div class="chips" data-group="route" data-multi="1">
@@ -812,7 +829,6 @@
       <button class="chip" type="button" data-value="blog" aria-pressed="false">블로그·후기 보고</button>
       <button class="chip" type="button" data-value="dept" aria-pressed="false">백화점 들렀다 방문</button>
     </div>
-    <div class="react" data-react="route" role="status" aria-live="polite"><div class="rw"></div></div>
     <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
   </section>
 
@@ -910,6 +926,16 @@
   </div>
 </div>
 
+<div class="rt" id="reactToast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="rt-card" id="reactToastCard">
+    <span class="rt-badge" aria-hidden="true">💬</span>
+    <div class="rt-body">
+      <span class="rt-label" id="reactToastLabel"></span>
+      <p class="rt-text" id="reactToastText"></p>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
 
 <script>
@@ -995,7 +1021,7 @@
     }}
   };
 
-  /* ── STEP 2 리액션 말풍선 (화면 표시용 — state에 저장하지 않고 원고에도 넣지 않는다) ── */
+  /* ── STEP 2 리액션 문구 34종 (하단 고정 다크 토스트 전용 — state·원고에 넣지 않는다) ── */
   const REACT_PURPOSE = {
     honeymoon:'엇 결혼하세요?! 축하합니다! (통장 눈 감아 🙈)',
     newhome:'새 집 부럽다… 첫 가전 쫙 깔면 기분 째지죠 🏠',
@@ -1510,6 +1536,9 @@
     if(state.step===1){ syncStep1Hint(); syncComplexField(); }
     if(state.step===2) renderCmp();
     if(state.step===3) renderMemoStep();
+    document.body.classList.toggle('step2', state.step === 1);
+    syncNavH();
+    syncReactToast(false);
   }
 
   /* 주택·빌라일 때만 단지명 입력칸 숨김 */
@@ -1521,39 +1550,67 @@
     el.setAttribute('aria-hidden', hide ? 'true' : 'false');
   }
 
-  /* ── STEP 2 리액션 말풍선 ── */
+  /* ── STEP 2 하단 고정 다크 토스트 ── */
   const REACT_KEYS = ['purpose','items','region','housing','size','route'];
-  function reactLines(key){
-    if(key === 'purpose') return REACT_PURPOSE[state.purpose] ? [REACT_PURPOSE[state.purpose]] : [];
-    if(key === 'items'){
+  const REACT_LABEL = {purpose:'구매 목적', items:'산 품목', region:'거주 지역', housing:'주거 형태', size:'집 평수', route:'방문 계기'};
+  let lastReact = null; /* 가장 최근에 누른 칩 {key, val} — 화면 표시용, 원고엔 절대 넣지 않는다 */
+
+  function reactMessage(){
+    if(!lastReact || REACT_KEYS.indexOf(lastReact.key) < 0) return null;
+    const key = lastReact.key;
+    let label = REACT_LABEL[key], text = '';
+    if(key === 'purpose'){
+      text = REACT_PURPOSE[state.purpose] || '';
+    } else if(key === 'items'){
       const n = state.items.length;
-      return (n && REACT_ITEMS[n-1]) ? [REACT_ITEMS[n-1]] : [];
+      if(!n) return null;
+      text = REACT_ITEMS[n-1] || '';
+      label = '산 품목 ' + n + '개';
+    } else if(key === 'region'){
+      text = REACT_REGION[state.region] || '';
+    } else if(key === 'housing'){
+      text = REACT_HOUSING[state.housing] || '';
+    } else if(key === 'size'){
+      text = REACT_SIZE[state.size] || '';
+    } else if(key === 'route'){
+      const arr = state.route || [];
+      if(!arr.length) return null;
+      let v = lastReact.val;
+      if(v == null || arr.indexOf(v) < 0) v = arr[arr.length-1];
+      text = REACT_ROUTE[v] || '';
+      label = arr.length > 1 ? '방문 계기 ' + arr.length + '개' : '방문 계기';
     }
-    if(key === 'region') return REACT_REGION[state.region] ? [REACT_REGION[state.region]] : [];
-    if(key === 'housing') return REACT_HOUSING[state.housing] ? [REACT_HOUSING[state.housing]] : [];
-    if(key === 'size') return REACT_SIZE[state.size] ? [REACT_SIZE[state.size]] : [];
-    if(key === 'route') return (state.route || []).map(function(k){ return REACT_ROUTE[k] || ''; }).filter(Boolean);
-    return [];
+    return text ? {label:label, text:text} : null;
   }
-  function paintReact(key){
-    const box = $('[data-react="' + key + '"]');
-    if(!box) return;
-    const wrap = box.firstElementChild;
-    const lines = reactLines(key);
-    if(!lines.length){
-      box.classList.remove('on');
-      box.dataset.sig = '';
-      if(wrap) wrap.innerHTML = '';
+  function syncReactToast(animate){
+    const el = $('#reactToast');
+    if(!el) return;
+    const msg = (state.step === 1) ? reactMessage() : null;
+    if(!msg){
+      el.classList.remove('on');
+      el.dataset.sig = '';
+      const c0 = $('#reactToastCard');
+      if(c0) c0.classList.remove('pop');
       return;
     }
-    const sig = lines.join('|');
-    if(box.dataset.sig !== sig){
-      box.dataset.sig = sig;
-      if(wrap) wrap.innerHTML = lines.map(function(t){ return '<p class="bub">' + esc(t) + '</p>'; }).join('');
+    const sig = msg.label + '|' + msg.text;
+    $('#reactToastLabel').textContent = msg.label;
+    $('#reactToastText').textContent = msg.text;
+    el.dataset.sig = sig;
+    el.classList.add('on');
+    if(animate){
+      const card = $('#reactToastCard');
+      if(card){
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+      }
     }
-    box.classList.add('on');
   }
-  function paintReacts(){ REACT_KEYS.forEach(paintReact); }
+  function syncNavH(){
+    const nav = document.querySelector('.nav');
+    if(nav) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
+  }
 
   function syncChips(){
     $$('[data-group]').forEach(function(g){
@@ -1566,7 +1623,6 @@
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
-    paintReacts();
   }
 
   /* ── STEP 3/7 비교 트리 그리기 ── */
@@ -1878,6 +1934,18 @@
     $('#btnNext').disabled = !valid(state.step);
     if(state.step===0) syncPersonaHint();
     if(state.step===1) syncStep1Hint();
+    if(state.step===1 && REACT_KEYS.indexOf(key) > -1){
+      const pressed = el.getAttribute('aria-pressed') === 'true';
+      if(key === 'items'){
+        lastReact = state.items.length ? {key:'items', val:state.items[state.items.length-1]} : null;
+      } else if(key === 'route'){
+        if(pressed) lastReact = {key:'route', val:v};
+        else lastReact = state.route.length ? {key:'route', val:state.route[state.route.length-1]} : null;
+      } else {
+        lastReact = pressed ? {key:key, val:v} : null;
+      }
+      syncReactToast(true);
+    }
     if(key==='persona') state.view = state.persona || state.view;
   });
 
@@ -2113,11 +2181,14 @@
     });
     $('#complexName').value = '';
     $('#memoCards').innerHTML = '';
+    lastReact = null;
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
   /* 시작 */
+  window.addEventListener('resize', syncNavH);
+  syncNavH();
   syncChips(); paint();
 
   /* 테스트용 훅 */
