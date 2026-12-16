@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f0e6">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>후기 OS v3.0 · 3분 후기 작성</title>
-<meta property="og:title" content="후기 OS v3.0 · 3분 후기 작성">
-<meta property="og:description" content="몇 가지만 골라 주시면 네이버 블로그에 그대로 올릴 수 있는 후기를 만들어 드립니다.">
+<title>후기 OS v3.0 · 편한 인터뷰 가전 후기</title>
+<meta property="og:title" content="후기 OS v3.0 · 편한 인터뷰 가전 후기">
+<meta property="og:description" content="질문 몇 개에 톡 치고 넘어가면 네이버 블로그에 그대로 올릴 수 있는 후기가 완성됩니다.">
 <style>
   :root{
     --paper:#f5f0e6;
@@ -150,23 +150,6 @@
     border-radius:999px;padding:2px 8px 1px;letter-spacing:0;
   }
 
-  /* 코스 카드 */
-  .courses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .bigcard{
-    display:flex;flex-direction:column;gap:5px;align-items:flex-start;
-    padding:14px 13px 13px;border-radius:14px;cursor:pointer;text-align:left;
-    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
-    transition:border-color .15s,background .15s,transform .1s;
-  }
-  .bigcard .em{font-size:17px;line-height:1}
-  .bigcard b{font-size:13.6px;font-weight:800;letter-spacing:-0.02em}
-  .bigcard span{font-size:11.4px;line-height:1.5;color:var(--ink-3)}
-  .bigcard[aria-pressed="true"]{
-    border-color:var(--brass);background:var(--tint);
-    box-shadow:0 0 0 1px var(--brass) inset,var(--card-sh);
-  }
-  .bigcard[aria-pressed="true"] b{color:var(--brass-t)}
-
   /* 칩 */
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{
@@ -210,6 +193,11 @@
   .field input:focus,.field textarea:focus{
     outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint);
   }
+  .field textarea{min-height:76px;line-height:1.62}
+  .field .optnote{
+    display:block;margin-top:6px;font-size:11.2px;line-height:1.5;color:var(--ink-3);
+  }
+  .field label .skip{font-weight:500;color:var(--ink-3)}
 
   /* 추천 토글 */
   .toggleRow{
@@ -231,16 +219,6 @@
   }
   .switch[aria-checked="true"]{background:var(--brass);border-color:var(--brass)}
   .switch[aria-checked="true"]::after{transform:translateX(20px)}
-
-  /* 10분 코스 추가 */
-  .extra{
-    margin-top:24px;padding:15px;border-radius:14px;
-    background:var(--tint);border:1px dashed var(--btn-line);
-  }
-  .extra .extag{
-    display:inline-flex;align-items:center;gap:5px;margin-bottom:4px;
-    font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--brass-t);
-  }
 
   /* ── 결과 ─────────────────────────────── */
   .tabs{
@@ -347,7 +325,6 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:359px){
-    .courses{grid-template-columns:1fr}
     .step h1{font-size:22.5px}
   }
 </style>
@@ -370,22 +347,8 @@
 
   <!-- ───────── Step 0 ───────── -->
   <section class="step" data-step="0">
-    <h1>3분이면 끝나는<br><span class="gold">가전 후기</span></h1>
-    <p class="sub">몇 가지만 골라 주시면 네이버 블로그에 그대로 올릴 수 있는 후기를 만들어 드립니다. 사진은 자리만 잡아 드려요.</p>
-
-    <h2 class="qh">작성 코스</h2>
-    <div class="courses" data-group="course">
-      <button class="bigcard" type="button" data-value="fast" aria-pressed="false">
-        <span class="em" aria-hidden="true">⚡</span>
-        <b>3분 빠른 작성</b>
-        <span>핵심만 콕콕, 짧고 담백하게</span>
-      </button>
-      <button class="bigcard" type="button" data-value="full" aria-pressed="false">
-        <span class="em" aria-hidden="true">✨</span>
-        <b>10분 정성 작성</b>
-        <span>한 가지만 더, 길고 자세하게</span>
-      </button>
-    </div>
+    <h1>편한 인터뷰로 끝나는<br><span class="gold">가전 후기</span></h1>
+    <p class="sub">질문 몇 개에 톡 치고 넘어가면 블로그 후기가 완성돼요. 한 줄만 더 적어 주시면 글이 훨씬 풍성해집니다.</p>
 
     <h2 class="qh">말투 성향</h2>
     <div class="chips" data-group="persona">
@@ -401,24 +364,40 @@
   <!-- ───────── Step 1 ───────── -->
   <section class="step" data-step="1" hidden>
     <h1>어떤 상황이었나요?</h1>
-    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 두 가지만 골라 주세요.</p>
+    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적 하나와 품목만 골라 주세요.</p>
 
     <h2 class="qh">구매 목적</h2>
     <div class="chips" data-group="purpose">
-      <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">혼수</button>
+      <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">신혼가전</button>
       <button class="chip" type="button" data-value="newhome" aria-pressed="false">신축입주</button>
-      <button class="chip" type="button" data-value="move" aria-pressed="false">이사·교체</button>
+      <button class="chip" type="button" data-value="move" aria-pressed="false">이사</button>
+      <button class="chip" type="button" data-value="replace" aria-pressed="false">노후교체</button>
     </div>
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
     <div class="chips" data-group="items" data-multi="1">
       <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고·키친핏</button>
+      <button class="chip" type="button" data-value="kimchi" aria-pressed="false">김치냉장고</button>
       <button class="chip" type="button" data-value="tv" aria-pressed="false">TV</button>
       <button class="chip" type="button" data-value="wash" aria-pressed="false">세탁건조기</button>
+      <button class="chip" type="button" data-value="dresser" aria-pressed="false">에어드레서</button>
       <button class="chip" type="button" data-value="dish" aria-pressed="false">식기세척기</button>
+      <button class="chip" type="button" data-value="induction" aria-pressed="false">인덕션</button>
+      <button class="chip" type="button" data-value="water" aria-pressed="false">정수기</button>
       <button class="chip" type="button" data-value="ac" aria-pressed="false">에어컨</button>
+      <button class="chip" type="button" data-value="sac" aria-pressed="false">시스템에어컨</button>
+      <button class="chip" type="button" data-value="robot" aria-pressed="false">로봇청소기</button>
+      <button class="chip" type="button" data-value="hujent" aria-pressed="false">휴젠트</button>
+      <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
+      <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
     <p class="hint" id="step1Hint"></p>
+
+    <div class="field">
+      <label for="situationText">어떤 집이나 상황인지 편하게 적어 주세요 <span class="skip">(선택)</span></label>
+      <textarea id="situationText" rows="3" maxlength="300" placeholder="예: 신축 입주라 주방 폭이 애매했어요 / 신혼집 살림을 처음 맞췄어요"></textarea>
+      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
+    </div>
   </section>
 
   <!-- ───────── Step 2 ───────── -->
@@ -434,8 +413,9 @@
     </div>
 
     <div class="field">
-      <label for="painText">한 줄로 더 얘기해 주실래요? <span style="font-weight:500;color:var(--ink-3)">(선택)</span></label>
-      <input id="painText" type="text" maxlength="90" placeholder="예: 계약해야 견적서를 준다고 해서 그냥 나왔어요">
+      <label for="painText">그때 어떤 말이나 상황이 제일 답답하셨나요? <span class="skip">(선택)</span></label>
+      <textarea id="painText" rows="3" maxlength="300" placeholder="예: 계약해야 견적서를 준다고 해서 그냥 나왔어요&#10;값도 모르는데 사인부터 하라고 해서요"></textarea>
+      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
     </div>
     <p class="hint">여기 써 주신 문장은 그대로 인용해서 넣습니다.</p>
   </section>
@@ -453,8 +433,9 @@
     </div>
 
     <div class="field">
-      <label for="dealText">한 줄로 더 얘기해 주실래요? <span style="font-weight:500;color:var(--ink-3)">(선택)</span></label>
-      <input id="dealText" type="text" maxlength="90" placeholder="예: 로봇청소기 쓴다고 하니 무선청소기는 빼 주셨어요">
+      <label for="dealText">김수용 대리님 상담에서 기억나는 한마디나 좋았던 점을 자유롭게 적어 주세요 <span class="skip">(선택)</span></label>
+      <textarea id="dealText" rows="3" maxlength="300" placeholder="예: “그건 굳이 안 사셔도 돼요”라고 먼저 빼 주셨어요&#10;우리 집 구조까지 물어보고 자리를 잡아 주셨어요"></textarea>
+      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
     </div>
 
     <div class="toggleRow">
@@ -485,16 +466,10 @@
     </div>
     <p class="hint">사진은 올리지 않습니다. 네이버 에디터에서 자리에 맞춰 넣으시면 됩니다.</p>
 
-    <div class="extra" id="extraBox" hidden>
-      <span class="extag">✨ 10분 정성 작성 · 두 가지만 더</span>
-      <div class="field">
-        <label for="keyLine">결정적이었던 한마디</label>
-        <input id="keyLine" type="text" maxlength="90" placeholder="예: 그건 굳이 안 사셔도 돼요">
-      </div>
-      <div class="field">
-        <label for="friendLine">친구에게 보낼 첫마디</label>
-        <input id="friendLine" type="text" maxlength="90" placeholder="예: 거기 견적서부터 보여주는 데야">
-      </div>
+    <div class="field">
+      <label for="extraText">더 남기고 싶은 에피소드나 지인에게 해주고 싶은 한마디가 있나요? <span class="skip">(선택)</span></label>
+      <textarea id="extraText" rows="3" maxlength="300" placeholder="예: 설치 기사님이 오셔서 배수까지 확인해 주셨어요&#10;지인에게도 여기서 견적부터 보라고 말해 주고 싶어요"></textarea>
+      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
     </div>
   </section>
 
@@ -530,29 +505,44 @@
   /* ═══════════════ 데이터 ═══════════════ */
   const ITEM = {
     fridge:{label:'냉장고·키친핏', tip:'키친핏은 주방 폭'},
+    kimchi:{label:'김치냉장고', tip:'김치냉장고는 문 열림 방향과 자리 폭'},
     tv:{label:'TV', tip:'TV는 벽걸이 브라켓'},
     wash:{label:'세탁건조기', tip:'세탁건조기는 배수와 전기 조건'},
+    dresser:{label:'에어드레서', tip:'에어드레서는 전원과 배수 위치'},
     dish:{label:'식기세척기', tip:'식기세척기는 설치 자리 폭'},
-    ac:{label:'에어컨', tip:'에어컨은 실외기 자리와 배관'}
+    induction:{label:'인덕션', tip:'인덕션은 상판 아래 전기 용량'},
+    water:{label:'정수기', tip:'정수기는 급수·배수 위치'},
+    ac:{label:'에어컨', tip:'에어컨은 실외기 자리와 배관'},
+    sac:{label:'시스템에어컨', tip:'시스템에어컨은 천장 배관과 실외기실'},
+    robot:{label:'로봇청소기', tip:'로봇청소기는 문턱 높이'},
+    hujent:{label:'휴젠트', tip:'휴젠트(욕실 환풍기)는 설치비가 따로 붙음'},
+    rice:{label:'밥솥', tip:'밥솥은 설치 없이 전원 자리만'},
+    food:{label:'음식물처리기', tip:'음식물처리기는 싱크대 아래 전원과 배수'}
   };
   const PURPOSE = {
     honeymoon:{
-      label:'혼수', scene:'신혼집 살림을 준비하면서',
-      advice:{calm:'혼수는 품목이 한 묶음이라 하나를 정하면 나머지도 같이 따라오거든요. 그래서 첫 견적을 어디서 받느냐가 오래 남습니다.',
-              fun:'혼수는 하나 정하면 나머지도 줄줄이 따라오잖아요. 그래서 첫 견적이 진짜 중요합니다 ㅋㅋ',
-              direct:'혼수는 품목이 한 묶음입니다. 하나를 정하면 나머지도 같이 오죠. 그래서 첫 견적이 오래 남습니다.'}
+      label:'신혼가전', head:'신혼 가전', scene:'신혼집 살림을 준비하면서',
+      advice:{calm:'신혼 가전은 품목이 한 묶음이라 하나를 정하면 나머지도 같이 따라오거든요. 그래서 첫 견적을 어디서 받느냐가 오래 남습니다.',
+              fun:'신혼 가전은 하나 정하면 나머지도 줄줄이 따라오잖아요. 그래서 첫 견적이 진짜 중요합니다 ㅋㅋ',
+              direct:'신혼 가전은 품목이 한 묶음입니다. 하나를 정하면 나머지도 같이 오죠. 그래서 첫 견적이 오래 남습니다.'}
     },
     newhome:{
-      label:'신축 입주', scene:'새 집에 들일 가전을 맞추면서',
+      label:'신축입주', head:'신축 입주 가전', scene:'새 집에 들일 가전을 맞추면서',
       advice:{calm:'입주 날짜가 정해져 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 통째로 밀리거든요.',
               fun:'입주 날짜 있으면 배송 일정까지 같이 봐야 해요. 제품 늦으면 집 정리가 통째로 밀립니다 ㅠㅠ',
               direct:'입주 날짜가 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 밀리죠.'}
     },
     move:{
-      label:'이사·교체', scene:'이사하면서 묵은 가전을 한 번에 바꾸면서',
+      label:'이사', head:'이사 가전', scene:'이사하면서 가전을 한 번에 바꾸면서',
       advice:{calm:'이사 날짜에 맞춰 설치일을 맞추는 게 제일 까다롭더라고요. 그래서 순서를 미리 정해 두면 편합니다.',
               fun:'이사 날짜에 설치일 맞추는 게 은근 제일 어려워요. 순서 미리 정해 두면 편합니다 ㅎㅎ',
               direct:'이사 날짜에 설치일을 맞추는 게 제일 까다롭습니다. 순서를 미리 정해 두면 편하죠.'}
+    },
+    replace:{
+      label:'노후교체', head:'노후 교체 가전', scene:'오래 쓴 가전을 하나씩 바꾸면서',
+      advice:{calm:'오래 쓴 가전은 어느 게 먼저 망가지는지 알고 바꾸면 순서가 훨씬 편합니다. 한 번에 다 바꾸지 않아도 되니까요.',
+              fun:'오래 쓴 가전은 한 번에 다 바꾸려면 지갑이 아파요. 바꿀 순서만 정해 두면 생각보다 편합니다 ㅎㅎ',
+              direct:'노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 망가질 것부터 순서대로 바꾸면 되죠.'}
     }
   };
 
@@ -718,16 +708,16 @@
 
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
-    step:0, course:null, persona:null, purpose:null,
-    items:[], pain:[], painText:'', deal:[], dealText:'',
-    rec:true, regret:null, photos:[], keyLine:'', friendLine:'',
+    step:0, persona:null, purpose:null,
+    items:[], situation:'', pain:[], painText:'', deal:[], dealText:'',
+    rec:true, regret:null, photos:[], extraText:'',
     view:'calm'
   };
 
   /* ═══════════════ 도우미 ═══════════════ */
   const $  = (s,r)=> (r||document).querySelector(s);
   const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
-  const countWord = n => ['','한','두','세','네','다섯'][n] || String(n);
+  const countWord = n => ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][n] || String(n);
   const label = k => ITEM[k] ? ITEM[k].label : k;
   const itemPhrase = () => state.items.map(label).join(', ');
   const photoOn = k => state.photos.indexOf(k) > -1;
@@ -738,7 +728,7 @@
   function blockPhoto(k){ return {t:'photo', v:k}; }
 
   function valid(step){
-    if(step===0) return !!(state.course && state.persona);
+    if(step===0) return !!state.persona;
     if(step===1) return !!(state.purpose && state.items.length);
     return true;
   }
@@ -750,7 +740,10 @@
     const items = itemPhrase();
     const painKeys = state.pain.slice(0,2);
     const dealKeys = state.deal.slice(0,3);
-    const full = state.course === 'full';
+    const sit = String(state.situation||'').trim();
+    const painStory = String(state.painText||'').trim();
+    const dealStory = String(state.dealText||'').trim();
+    const extra = String(state.extraText||'').trim();
     const blocks = [];
     let title = '';
 
@@ -769,17 +762,18 @@
                     : dealKeys.indexOf('slim')>-1 ? '필요 없는 걸 빼 준'
                     : dealKeys.indexOf('card')>-1 ? '할인까지 정리해 준'
                     : '견적을 먼저 보여준';
-      title = p.label + ' 가전, ' + dealKey + ' 매장에서 정했습니다';
+      title = p.head + ', ' + dealKey + ' 매장에서 정했습니다';
 
-      blocks.push(blockP(p.label + ' 가전 ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 가장 먼저 걸린 건 가격이 아니라 순서였거든요.'));
+      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 가장 먼저 걸린 건 가격이 아니라 순서였거든요.'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
+      if(sit) blocks.push(blockP('저희 집은 “' + sit + '” 이런 상황이었습니다.'));
 
       if(painKeys.length){
         blocks.push(blockH(PAIN[painKeys[0]].head.calm));
         blocks.push(blockP('처음 들른 곳에서는 ' + PAIN[painKeys[0]].line.calm + '.'));
         if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.calm + '.'));
         blocks.push(blockP(PAIN[painKeys[0]].after.calm + '.'));
-        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
         blocks.push(blockP(PAIN[painKeys[0]].close.calm + '.'));
         if(state.items.length > 1) blocks.push(blockP('품목 여러 개를 한 번에 사는 자리라면 그 순서가 더 크게 느껴지더라고요.'));
       }
@@ -788,26 +782,29 @@
         blocks.push(blockH('앉자마자 표부터'));
         blocks.push(blockP('여기서는 달랐습니다. ' + dealKeys.map(function(k){ return DEAL[k].calm; }).join('. ') + '.'));
         blocks.push(blockP(viewLine));
-        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
         if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인과 행사 할인은 조건이 붙습니다. 그 조건까지 같은 자리에 있어야 실제로 비교가 되더라고요.'));
       }
       if(photoOn('table')) blocks.push(blockPhoto('table'));
 
+      if(dealStory){
+        blocks.push(blockH('기억에 남은 한마디'));
+        blocks.push(blockP('상담 중에 이 말이 제일 기억에 남습니다.'));
+        blocks.push(blockQ('“' + dealStory + '”'));
+      } else if(dealKeys.indexOf('slim')>-1){
+        blocks.push(blockP('하나라도 더 얹으려는 곳이 많은데 먼저 빼 주시니, 오히려 믿음이 가더라고요.'));
+      }
+
       blocks.push(blockP(p.advice.calm));
       blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건이더라고요. 그래서 처음 며칠의 판단이 오래 갑니다.'));
-      if(full){
-        blocks.push(blockP('같은 내용을 놓고도 보여주는 순서 하나로 이렇게 달라지나 싶더라고요.'));
+      if(state.items.length > 1){
         blocks.push(blockP('품목이 여러 개면 하나씩 다른 곳에서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고, 조건을 맞춰 비교하기도 어렵거든요. ' + cw + ' 가지를 같은 자리에 놓고 보니 그게 제일 편했습니다.'));
         blocks.push(blockP('참고로 품목별로 챙길 것도 적어 둘게요. ' + tipsFor() + '까지 미리 확인해 두면 편합니다.'));
       }
 
-      if(state.keyLine.trim()){
-        blocks.push(blockH('결정적이었던 한마디'));
-        blocks.push(blockP('마음이 정해진 건 이 한마디였습니다.'));
-        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
-        blocks.push(blockP('하나라도 더 얹으려는 말이 아니라 덜 팔려는 말이라 더 믿음이 갔습니다.'));
-      } else if(dealKeys.indexOf('slim')>-1){
-        blocks.push(blockP('하나라도 더 얹으려는 곳이 많은데 먼저 빼 주시니, 오히려 믿음이 가더라고요.'));
+      if(extra){
+        blocks.push(blockH('덧붙이고 싶은 이야기'));
+        blocks.push(blockP('한 가지만 더 남겨 두고 싶습니다.'));
+        blocks.push(blockQ('“' + extra + '”'));
       }
 
       if(photoOn('install')) blocks.push(blockPhoto('install'));
@@ -816,26 +813,26 @@
       blocks.push(blockP('이 후기를 남기는 이유는 간단합니다. 저도 누군가의 후기 덕을 많이 봤거든요.'));
       blocks.push(blockP('처음 가전을 한 번에 사는 분들이 같은 시행착오를 줄이면 좋겠어요.'));
       if(state.regret) blocks.push(blockP(REGRET[state.regret].calm + '.'));
-      blocks.push(blockP('정리하면, ' + p.label + ' 가전은 어디서 사느냐보다 무엇을 먼저 보여주는지가 남습니다. ' + (state.rec ? REC.calm : REC_OFF.calm)));
+      blocks.push(blockP('정리하면, ' + p.head + '은 어디서 사느냐보다 무엇을 먼저 보여주는지가 남습니다. ' + (state.rec ? REC.calm : REC_OFF.calm)));
       blocks.push(blockP('혹시 여러 곳을 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담을 시작해 보세요.'));
-      if(state.friendLine.trim()) blocks.push(blockP('친구에게는 이렇게 말할 것 같습니다. “' + state.friendLine.trim() + '”'));
     }
 
     /* ── ② 유쾌·수다형 ── */
     if(persona === 'fun'){
       title = painKeys.length
-        ? PAIN[painKeys[0]].short.fun + ' 매장은 나왔습니다, ' + p.label + ' 가전 후기 ㅋㅋ'
-        : p.label + ' 가전 후기, 표만 봐도 결론 납니다 ㅋㅋ';
+        ? PAIN[painKeys[0]].short.fun + ' 매장은 나왔습니다, ' + p.head + ' 후기 ㅋㅋ'
+        : p.head + ' 후기, 표만 봐도 결론 납니다 ㅋㅋ';
 
-      blocks.push(blockP(p.label + ' 가전 ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 결론부터 말하면 어디서 사느냐보다 누구 만나느냐가 진짜 크더라고요 ㅋㅋ'));
+      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 결론부터 말하면 어디서 사느냐보다 누구 만나느냐가 진짜 크더라고요 ㅋㅋ'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
+      if(sit) blocks.push(blockP('저희 집은 “' + sit + '” 이런 상황이었고요.'));
 
       if(painKeys.length){
         blocks.push(blockH(PAIN[painKeys[0]].head.fun));
         blocks.push(blockP('처음 간 매장에서 ' + PAIN[painKeys[0]].line.fun + '.'));
         if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.fun + '.'));
         blocks.push(blockP(PAIN[painKeys[0]].after.fun));
-        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
         blocks.push(blockP(PAIN[painKeys[0]].close.fun + '.'));
         if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 더 크게 느껴져요. 하나 정하면 나머지도 따라오니까요 ㅋㅋ'));
       }
@@ -844,26 +841,29 @@
         blocks.push(blockH('여긴 앉자마자 표부터'));
         blocks.push(blockP('다음에 간 곳은 달랐어요. ' + dealKeys.map(function(k){ return DEAL[k].fun; }).join('. ') + '.'));
         blocks.push(blockP(one ? '한자리에 딱 놓고 조건까지 같이 보니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ' : cw + ' 개가 한 화면에 딱 놓이니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ'));
-        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
         if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인도 행사 할인도 조건이 붙어요. 그 조건까지 같은 자리에 있어야 진짜 비교가 됩니다.'));
       }
       if(photoOn('table')) blocks.push(blockPhoto('table'));
 
+      if(dealStory){
+        blocks.push(blockH('제일 기억에 남는 말'));
+        blocks.push(blockP('그날 들은 말 중에 이 한마디가 제일 남더라고요.'));
+        blocks.push(blockQ('“' + dealStory + '”'));
+      } else if(dealKeys.indexOf('slim')>-1){
+        blocks.push(blockP('하나라도 더 팔려고 할 법한데 먼저 빼 주시니까, 그 순간 믿음이 확 갔습니다 ㅎㅎ'));
+      }
+
       blocks.push(blockP(p.advice.fun));
       blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 그래서 처음 며칠 판단이 오래 갑니다.'));
-      if(full){
-        blocks.push(blockP('같은 내용인데 보여주는 순서만 바꿨을 뿐인데 이렇게 다르네요 ㅎㅎ'));
+      if(state.items.length > 1){
         blocks.push(blockP('사실 하나씩 다른 데서 사면 배송 날짜도 제각각이고, 조건 맞춰 비교하는 것도 일이에요. ' + cw + ' 개를 같은 자리에 놓고 보니까 그게 얼마나 편한지 알겠더라고요 ㅎㅎ'));
         blocks.push(blockP('참고로 품목마다 챙길 것도 있죠. ' + tipsFor() + '까지 미리 확인해 두면 편하더라고요 ㅎㅎ'));
       }
 
-      if(state.keyLine.trim()){
-        blocks.push(blockH('제일 기억에 남는 한마디'));
-        blocks.push(blockP('그날 제일 기억에 남는 건 이 한마디였어요.'));
-        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
-        blocks.push(blockP('더 팔려는 말이 아니라 덜 팔려는 말이라, 그 말 듣고 믿음이 확 갔습니다.'));
-      } else if(dealKeys.indexOf('slim')>-1){
-        blocks.push(blockP('하나라도 더 팔려고 할 법한데 먼저 빼 주시니까, 그 순간 믿음이 확 갔습니다 ㅎㅎ'));
+      if(extra){
+        blocks.push(blockH('그리고 하나 더'));
+        blocks.push(blockP('이건 꼭 남겨 두고 싶더라고요.'));
+        blocks.push(blockQ('“' + extra + '”'));
       }
 
       if(photoOn('install')) blocks.push(blockPhoto('install'));
@@ -873,7 +873,6 @@
       if(state.regret) blocks.push(blockP(REGRET[state.regret].fun));
       blocks.push(blockP('정리하면요, 가전은 견적과 조건을 먼저 보여주는 곳에서 하세요. ' + (state.rec ? REC.fun : REC_OFF.fun)));
       blocks.push(blockP('여러 곳 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담 시작해 보세요 ㅎㅎ'));
-      if(state.friendLine.trim()) blocks.push(blockP('친구한테는 “' + state.friendLine.trim() + '”라고 말해 줄 생각입니다.'));
     }
 
     /* ── ③ 솔직·직관형 ── */
@@ -882,38 +881,41 @@
                     : dealKeys.indexOf('slim')>-1 ? '덜 팔아 주는 곳'
                     : dealKeys.indexOf('card')>-1 ? '할인 조건까지'
                     : '견적 먼저';
-      title = p.label + ' 가전, 결론은 ‘' + dealKey + '’입니다';
+      title = p.head + ', 결론은 ‘' + dealKey + '’입니다';
 
-      blocks.push(blockP(p.label + ' 가전 ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 결론부터 말하면 가격보다 순서였죠.'));
+      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 결론부터 말하면 가격보다 순서였죠.'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
+      if(sit) blocks.push(blockP('집은 “' + sit + '” 이런 상황이었죠.'));
 
       if(painKeys.length){
         blocks.push(blockP('첫 매장은 ' + PAIN[painKeys[0]].line.direct + '. ' + PAIN[painKeys[0]].after.direct + '. ' + PAIN[painKeys[0]].close.direct + '.'));
         if(painKeys[1]) blocks.push(blockP('다른 곳은 ' + PAIN[painKeys[1]].line.direct + '.'));
-        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
         if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 먼저 걸리죠.'));
       }
 
       if(dealKeys.length){
-        blocks.push(blockP('여긴 달랐습니다. ' + dealKeys.map(function(k){ return DEAL[k].direct; }).join('. ') + '. ' + (one ? '한자리에 놓고 조건까지 같이 보니 비교가 바로 됐습니다.' : cw + ' 가지가 한 화면에 놓이니 비교가 바로 됐습니다.')));
-        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
+        blocks.push(blockP('여긴 달랐죠. ' + dealKeys.map(function(k){ return DEAL[k].direct; }).join('. ') + '. ' + (one ? '한자리에 놓고 조건까지 같이 보니 비교가 바로 됐습니다.' : cw + ' 가지가 한 화면에 놓이니 비교가 바로 됐습니다.')));
       }
       if(photoOn('table')) blocks.push(blockPhoto('table'));
+
+      if(dealStory){
+        blocks.push(blockP('제일 기억에 남는 말은 이겁니다.'));
+        blocks.push(blockQ('“' + dealStory + '”'));
+      }
 
       blocks.push(blockP('순서가 중요한 이유는 간단하죠. 계약 전에 견적을 봐야 비교할 것이 생깁니다. 계약 뒤에 견적서를 받으면 비교할 타이밍은 이미 지나 있죠.'));
       blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰죠. 처음 판단이 오래 갑니다.'));
 
       blocks.push(blockP(p.advice.direct));
-      if(full){
-        blocks.push(blockP('같은 내용이라도 보여주는 순서가 다르면 판단이 달라지죠.'));
+      if(state.items.length > 1){
         blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고 조건 맞추기도 어렵죠. ' + cw + ' 가지를 한자리에서 정리한 게 제일 편했습니다.'));
         blocks.push(blockP('품목별로 챙길 것도 있죠. ' + tipsFor() + '까지 확인해 두면 됩니다.'));
       }
 
-      if(state.keyLine.trim()){
-        blocks.push(blockP('결정적이었던 건 이 한마디입니다.'));
-        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
-        blocks.push(blockP('그 말 하나로 마음이 정해졌습니다.'));
+      if(extra){
+        blocks.push(blockP('덧붙이자면 이렇습니다.'));
+        blocks.push(blockQ('“' + extra + '”'));
       }
 
       if(photoOn('install')) blocks.push(blockPhoto('install'));
@@ -923,14 +925,13 @@
       if(state.regret) blocks.push(blockP(REGRET[state.regret].direct + '.'));
       blocks.push(blockP((state.rec ? REC.direct : REC_OFF.direct)));
       blocks.push(blockP('여러 곳을 돌고 있다면 견적서를 먼저 보여주는 곳에서 시작하세요.'));
-      if(state.friendLine.trim()) blocks.push(blockP('친구에게는 “' + state.friendLine.trim() + '”라고 말할 겁니다.'));
     }
 
     return {title:title, blocks:blocks};
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['코스 · 말투','상황 · 품목','타 매장 고비','가격 · 할인','아쉬움 · 사진','완성'];
+  const STEP_NAME = ['말투','상황 · 품목','타 매장 고비','가격 · 상담','아쉬움 · 사진','완성'];
 
   function paint(){
     const cb = $('#btnCopy');
@@ -955,7 +956,6 @@
     }
     if(state.step===0) syncPersonaHint();
     if(state.step===1) syncStep1Hint();
-    if(state.step===4) $('#extraBox').hidden = state.course !== 'full';
   }
 
   function syncChips(){
@@ -965,7 +965,7 @@
         const v = el.dataset.value;
         let on;
         if(multi) on = (state[key]||[]).indexOf(v) > -1;
-        else if(key==='course' || key==='persona' || key==='purpose' || key==='regret') on = state[key]===v;
+        else if(key==='persona' || key==='purpose' || key==='regret') on = state[key]===v;
         else on = false;
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -1016,10 +1016,10 @@
     this.setAttribute('aria-checked', state.rec ? 'true':'false');
   });
 
+  $('#situationText').addEventListener('input', function(){ state.situation = this.value; });
   $('#painText').addEventListener('input', function(){ state.painText = this.value; });
   $('#dealText').addEventListener('input', function(){ state.dealText = this.value; });
-  $('#keyLine').addEventListener('input', function(){ state.keyLine = this.value; });
-  $('#friendLine').addEventListener('input', function(){ state.friendLine = this.value; });
+  $('#extraText').addEventListener('input', function(){ state.extraText = this.value; });
 
   /* 이전 / 다음 */
   $('#btnPrev').addEventListener('click', function(){
@@ -1161,12 +1161,12 @@
   /* 처음부터 */
   $('#btnReset').addEventListener('click', function(){
     Object.assign(state, {
-      step:0, course:null, persona:null, purpose:null,
-      items:[], pain:[], painText:'', deal:[], dealText:'',
-      rec:true, regret:null, photos:[], keyLine:'', friendLine:'', view:'calm'
+      step:0, persona:null, purpose:null,
+      items:[], situation:'', pain:[], painText:'', deal:[], dealText:'',
+      rec:true, regret:null, photos:[], extraText:'', view:'calm'
     });
-    $('#painText').value = ''; $('#dealText').value = '';
-    $('#keyLine').value = ''; $('#friendLine').value = '';
+    $('#situationText').value = ''; $('#painText').value = '';
+    $('#dealText').value = ''; $('#extraText').value = '';
     syncChips(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
@@ -1179,10 +1179,10 @@
     state:state,
     fill:function(s){
       Object.keys(s).forEach(function(k){ state[k] = s[k]; });
+      if(s.situation !== undefined) $('#situationText').value = s.situation;
       if(s.painText !== undefined) $('#painText').value = s.painText;
       if(s.dealText !== undefined) $('#dealText').value = s.dealText;
-      if(s.keyLine !== undefined) $('#keyLine').value = s.keyLine;
-      if(s.friendLine !== undefined) $('#friendLine').value = s.friendLine;
+      if(s.extraText !== undefined) $('#extraText').value = s.extraText;
       syncChips(); paint();
     },
     go:function(n){ state.step = n; paint(); if(n===5){ state.view = state.persona||'calm'; render(); } },
