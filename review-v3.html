@@ -324,6 +324,34 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ── 설계 예정 빈칸 카드 ─────────────── */
+  .blankcard{
+    margin-top:4px;padding:34px 20px 32px;border-radius:16px;
+    background:var(--sheet);border:1px dashed var(--btn-line);
+    box-shadow:var(--shadow);text-align:center;
+  }
+  .blankstep{
+    display:inline-block;padding:4px 11px 3px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:.09em;color:var(--brass-t);
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+    font-variant-numeric:tabular-nums;
+  }
+  .step .blanktitle{
+    margin:15px 0 0;font-size:22px;line-height:1.4;font-weight:800;
+    letter-spacing:-0.025em;color:var(--ink);
+  }
+  .step .blanktitle em{
+    margin-left:4px;font-style:normal;font-size:13px;font-weight:700;
+    letter-spacing:-0.01em;color:var(--ink-3);
+  }
+  .blanktext{
+    margin:14px auto 0;max-width:290px;
+    font-size:13px;line-height:1.72;color:var(--ink-2);
+  }
+  .blankdots{display:flex;justify-content:center;gap:5px;margin-top:20px}
+  .blankdots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+  .blankdots i.on{background:var(--brass)}
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
   }
@@ -433,76 +461,33 @@
     <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
   </section>
 
-  <!-- ───────── Step 2 ───────── -->
+  <!-- ───────── Step 2 (화면상 STEP 3/6) · 설계 예정 ───────── -->
   <section class="step" data-step="2" hidden>
-    <h1>다른 데서 제일<br>답답했던 순간은?</h1>
-    <p class="sub">그 장면을 후기 <b>앞쪽에 먼저</b> 배치합니다. 읽는 사람이 끝까지 읽게 되는 자리예요.</p>
-
-    <div class="chips" data-group="pain" data-multi="1">
-      <button class="chip" type="button" data-value="contract" aria-pressed="false">계약부터 하라고 함</button>
-      <button class="chip" type="button" data-value="quote" aria-pressed="false">견적서 안 줌</button>
-      <button class="chip" type="button" data-value="upsell" aria-pressed="false">고가 옵션 강요</button>
-      <button class="chip" type="button" data-value="nocompare" aria-pressed="false">비교가 안 됨</button>
+    <div class="blankcard">
+      <span class="blankstep">STEP 3 / 6</span>
+      <h1 class="blanktitle">비교 경험 <em>(설계 예정)</em></h1>
+      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
+      <div class="blankdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
-
-    <div class="field">
-      <label for="painText">그때 어떤 말이나 상황이 제일 답답하셨나요? <span class="skip">(선택)</span></label>
-      <textarea id="painText" rows="3" maxlength="300" placeholder="예: 계약해야 견적서를 준다고 해서 그냥 나왔어요&#10;값도 모르는데 사인부터 하라고 해서요"></textarea>
-      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
-    </div>
-    <p class="hint">여기 써 주신 문장은 그대로 인용해서 넣습니다.</p>
   </section>
 
-  <!-- ───────── Step 3 ───────── -->
+  <!-- ───────── Step 3 (화면상 STEP 4/6) · 설계 예정 ───────── -->
   <section class="step" data-step="3" hidden>
-    <h1>여기서는 어땠나요?</h1>
-    <p class="sub">가격과 할인 이야기는 후기에서 제일 많이 읽히는 부분입니다.</p>
-
-    <h2 class="qh">좋았던 것 <span class="opt">여러 개 선택</span></h2>
-    <div class="chips" data-group="deal" data-multi="1">
-      <button class="chip" type="button" data-value="table" aria-pressed="false">품목별 비교표 바로 공개</button>
-      <button class="chip" type="button" data-value="card" aria-pressed="false">카드·백화점 행사 정리</button>
-      <button class="chip" type="button" data-value="slim" aria-pressed="false">불필요한 고사양 빼줌</button>
-    </div>
-
-    <div class="field">
-      <label for="dealText">김수용 대리님 상담에서 기억나는 한마디나 좋았던 점을 자유롭게 적어 주세요 <span class="skip">(선택)</span></label>
-      <textarea id="dealText" rows="3" maxlength="300" placeholder="예: “그건 굳이 안 사셔도 돼요”라고 먼저 빼 주셨어요&#10;우리 집 구조까지 물어보고 자리를 잡아 주셨어요"></textarea>
-      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
-    </div>
-
-    <div class="toggleRow">
-      <div class="tl">김수용 대리 추천 넣기
-        <span class="ts">마지막 문단에 자연스럽게 한 줄 들어갑니다</span>
-      </div>
-      <button class="switch" id="recToggle" type="button" role="switch" aria-checked="true" aria-label="김수용 대리 추천 넣기"></button>
+    <div class="blankcard">
+      <span class="blankstep">STEP 4 / 6</span>
+      <h1 class="blanktitle">상담·할인 <em>(설계 예정)</em></h1>
+      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
+      <div class="blankdots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
     </div>
   </section>
 
-  <!-- ───────── Step 4 ───────── -->
+  <!-- ───────── Step 4 (화면상 STEP 5/6) · 설계 예정 ───────── -->
   <section class="step" data-step="4" hidden>
-    <h1>마지막으로<br>살짝 아쉬웠던 점</h1>
-    <p class="sub">아쉬움은 소제목 없이 <b>마지막에 1~2줄</b>만 가볍게 넣습니다. 하나만 골라 주세요.</p>
-
-    <div class="chips" data-group="regret">
-      <button class="chip" type="button" data-value="weekend" aria-pressed="false">주말엔 대기 있어서 예약 필수</button>
-      <button class="chip" type="button" data-value="indecision" aria-pressed="false">내 선택장애로 고민만 길어짐</button>
-      <button class="chip" type="button" data-value="wallet" aria-pressed="false">통장 잔고 쓰린 것 빼곤 만족</button>
-      <button class="chip" type="button" data-value="none" aria-pressed="false">아쉬운 점 없음</button>
-    </div>
-
-    <h2 class="qh">사진 넣을 자리 <span class="opt">체크한 곳만 만듭니다</span></h2>
-    <div class="chips" data-group="photos" data-multi="1">
-      <button class="chip" type="button" data-value="store" aria-pressed="false">매장 상담</button>
-      <button class="chip" type="button" data-value="table" aria-pressed="false">품목 비교표</button>
-      <button class="chip" type="button" data-value="install" aria-pressed="false">설치·실물</button>
-    </div>
-    <p class="hint">사진은 올리지 않습니다. 네이버 에디터에서 자리에 맞춰 넣으시면 됩니다.</p>
-
-    <div class="field">
-      <label for="extraText">더 남기고 싶은 에피소드나 지인에게 해주고 싶은 한마디가 있나요? <span class="skip">(선택)</span></label>
-      <textarea id="extraText" rows="3" maxlength="300" placeholder="예: 설치 기사님이 오셔서 배수까지 확인해 주셨어요&#10;지인에게도 여기서 견적부터 보라고 말해 주고 싶어요"></textarea>
-      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
+    <div class="blankcard">
+      <span class="blankstep">STEP 5 / 6</span>
+      <h1 class="blanktitle">마무리·사진 <em>(설계 예정)</em></h1>
+      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
+      <div class="blankdots" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
     </div>
   </section>
 
@@ -579,156 +564,7 @@
     }
   };
 
-  const PAIN = {
-    contract:{
-      label:'계약부터 하라고 함',
-      short:{calm:'계약보다 견적서가 먼저', fun:'계약부터 하라는', direct:''},
-      head:{calm:'계약보다 견적서가 먼저', fun:'계약부터? 그건 좀 아니죠'},
-      line:{
-        calm:'계약을 해야 견적서를 준다고 했습니다',
-        fun:'계약을 해야 견적서를 준대요',
-        direct:'계약을 해야 견적서를 준다고 했습니다'
-      },
-      after:{
-        calm:'값을 비교하기도 전에 사인부터 하라는 소리처럼 들렸거든요',
-        fun:'값도 모르는 물건에 사인부터 찍으라니, 그 순간 진짜 답답해서 그냥 나왔습니다 ㅜㅜ',
-        direct:'값을 모르는 물건에 사인부터 하라는 얘기죠'
-      },
-      second:{
-        calm:'거기서는 계약부터 하자고 하더라고요',
-        fun:'거기선 계약을 먼저 해야 견적서를 준대요'
-      },
-      close:{
-        calm:'결국 그냥 나왔습니다',
-        fun:'발품 팔러 왔는데 서류 사인하러 온 기분이었어요',
-        direct:'답답해서 그냥 나왔습니다'
-      }
-    },
-    quote:{
-      label:'견적서 안 줌',
-      short:{calm:'견적서를 안 주는 곳', fun:'견적서도 안 주는', direct:''},
-      head:{calm:'견적서를 보여주지 않는 곳', fun:'견적서 달라니까 조건부터'},
-      line:{
-        calm:'견적서를 보여 달라고 했더니 조건부터 정하자고 했습니다',
-        fun:'견적서 좀 보여 달라고 했더니 조건부터 정하재요',
-        direct:'견적서를 달라고 했더니 조건부터 정하자고 했습니다'
-      },
-      after:{
-        calm:'값을 모르면 비교도 못 하는데, 그 자리에서는 더 물어볼 말이 없더라고요',
-        fun:'값을 모르면 비교도 못 하잖아요. 비교를 못 하면 고르는 게 아니라 그냥 넘어가는 거고요 ㅜㅜ',
-        direct:'값을 모르면 비교도 못 합니다'
-      },
-      second:{
-        calm:'거기서는 조건부터 정하자고 하더라고요',
-        fun:'거기선 조건부터 정하재요'
-      },
-      close:{
-        calm:'결국 결정을 미룬 채 나왔습니다',
-        fun:'그래서 그냥 나왔어요 ㅋㅋ',
-        direct:'결국 결정을 못 하고 나왔죠'
-      }
-    },
-    upsell:{
-      label:'고가 옵션 강요',
-      short:{calm:'비싼 것부터 권하는 곳', fun:'고사양만 권하는', direct:''},
-      head:{calm:'비싼 것부터 권하는 순서', fun:'비싼 것부터 가즈아'},
-      line:{
-        calm:'제일 비싼 사양부터 권했습니다',
-        fun:'제일 비싼 것부터 권하시더라고요',
-        direct:'필요 없는 고사양부터 권했습니다'
-      },
-      after:{
-        calm:'필요한 것보다 비싼 것부터 권하는 순서가 부담스러웠거든요',
-        fun:'그 순간 지갑이 먼저 도망갔습니다 ㅋㅋ',
-        direct:'필요한 것보다 비싼 것을 먼저 권하면 판단이 흐려집니다'
-      },
-      second:{
-        calm:'거기서는 고사양부터 권하더라고요',
-        fun:'거기선 고사양부터 권하시더라고요'
-      },
-      close:{
-        calm:'그래서 다른 곳을 더 알아봤죠',
-        fun:'이건 좀 아니지 싶어서 나왔습니다 ㅎㅎ',
-        direct:'그래서 자리를 옮겼죠'
-      }
-    },
-    nocompare:{
-      label:'비교가 안 됨',
-      short:{calm:'비교가 안 되던 곳', fun:'비교도 안 되는', direct:''},
-      head:{calm:'비교가 안 되던 이유', fun:'하나씩만 보여 주면 비교가 안 되죠'},
-      line:{
-        calm:'품목이 여러 개인데도 하나씩만 보여 줘서 비교가 되지 않았습니다',
-        fun:'품목이 여러 개인데 하나씩만 보여 주셨어요',
-        direct:'품목이 여러 개인데 하나씩만 보여 줘서 비교가 안 됐습니다'
-      },
-      after:{
-        calm:'비교할 기준이 없으니 고르는 게 아니라 넘어가는 기분이었습니다',
-        fun:'뭘 비교해야 할지부터 막막하더라고요 ㅎㅎ',
-        direct:'비교할 기준이 없으면 고르는 게 아닙니다'
-      },
-      second:{
-        calm:'거기서는 하나씩만 보여 주더라고요',
-        fun:'거기선 하나씩만 보여 주시더라고요'
-      },
-      close:{
-        calm:'그래서 한자리에서 정리해 주는 곳을 찾았죠',
-        fun:'그래서 표로 보여 주는 데를 찾아 나섰어요',
-        direct:'그래서 표로 보여 주는 곳을 찾았죠'
-      }
-    }
-  };
-
-  const DEAL = {
-    table:{
-      label:'품목별 비교표 바로 공개',
-      calm:'앉자마자 품목별 비교표를 띄워 주셨고요',
-      fun:'앉자마자 품목별 비교표를 띄워 주시더라고요',
-      direct:'품목별 비교표도 앉은 자리에서 바로 나왔습니다'
-    },
-    card:{
-      label:'카드·백화점 행사 정리',
-      calm:'카드 할인과 행사 조건도 표 옆에 나란히 정리해 주셨어요',
-      fun:'카드 할인에 행사 조건까지 표 옆에 나란히 붙여 주셨고요',
-      direct:'카드·행사 할인 조건도 표 옆에 붙여 줬고요'
-    },
-    slim:{
-      label:'불필요한 고사양 빼줌',
-      calm:'필요 없는 고사양은 먼저 빼 주셨습니다',
-      fun:'"그건 굳이 안 사셔도 돼요" 하면서 먼저 빼 주시더라고요',
-      direct:'필요 없는 고사양은 먼저 빼 줬죠'
-    }
-  };
-
-  const REGRET = {
-    weekend:{
-      calm:'주말에는 대기가 있어서 예약하고 가시는 게 좋더라고요',
-      fun:'주말엔 대기가 있어서 예약이 필수예요. 그것만 빼면 만족 ㅎㅎ',
-      direct:'아쉬운 건 주말 대기입니다. 예약하고 가면 시간이 아깝지 않죠'
-    },
-    indecision:{
-      calm:'제 선택장애 때문에 고르는 시간이 길어진 건 어쩔 수 없습니다',
-      fun:'제 선택장애 때문에 고민만 길어졌습니다. 그건 제 문제죠 ㅋㅋ',
-      direct:'아쉬운 건 제 우유부단함입니다. 매장 탓은 아니죠'
-    },
-    wallet:{
-      calm:'통장 잔고가 쓰린 것 빼고는 만족합니다',
-      fun:'통장 잔고 쓰린 것 빼곤 만족합니다 ㅎㅎ',
-      direct:'솔직히 통장 잔고가 쓰립니다. 물건은 만족하고요'
-    },
-    none:{
-      calm:'아쉬운 점은 딱히 없습니다',
-      fun:'아쉬운 점은 없어요. 진짜로요 ㅋㅋ',
-      direct:'아쉬운 점은 없죠'
-    }
-  };
-
-  const PHOTO = {
-    store:{label:'매장 상담', cap:'상담 받으실 때 찍은 사진'},
-    table:{label:'품목 비교표', cap:'금액·개인정보는 가리고'},
-    install:{label:'설치·실물', cap:'설치된 제품 사진'}
-  };
-
-  /* ── Step 1 키워드 재료 ── */
+  /* ── Step 2 키워드 재료 ── */
   const REGION = {
     'nam-samsan':{label:'남구(삼산·달동)', area:'울산 남구 삼산·달동'},
     'nam-ok':{label:'남구(옥동·신정·야음)', area:'울산 남구 옥동·신정·야음'},
@@ -763,23 +599,17 @@
     }}
   };
 
+  /* 김수용 대리 추천은 항상 포함 */
   const REC = {
-    calm:'저는 그 두 가지를 다 갖춘 삼성스토어 현대울산점 김수용 대리님 덕분에 필요한 것만 제대로 산 느낌이에요. 김수용 대리님께 한 번 상담받아 보시길 권합니다.',
-    fun:'그리고 울산이면 삼성스토어 현대울산점 김수용 대리님 추천합니다. 필요한 것만 딱 맞춰 산 느낌, 그게 제일 좋았어요 ㅋㅋ',
-    direct:'삼성스토어 현대울산점 김수용 대리님이 그런 분이었습니다. 덕분에 필요한 것만 샀고요. 추천합니다.'
-  };
-  const REC_OFF = {
-    calm:'다음에도 같은 기준으로 고를 생각이에요.',
-    fun:'그게 제일 속 편합니다.',
-    direct:'다음에도 같은 기준으로 볼 생각입니다.'
+    calm:'혹시 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.',
+    fun:'울산에서 가전 알아보고 계시다면 삼성스토어 현대울산점 김수용 대리님 추천합니다 ㅋㅋ',
+    direct:'가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.'
   };
 
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
     step:0, persona:null, purpose:null,
     items:[], region:null, housing:null, complex:'', size:null, route:[],
-    pain:[], painText:'', deal:[], dealText:'',
-    rec:true, regret:null, photos:[], extraText:'',
     view:'calm'
   };
 
@@ -789,9 +619,15 @@
   const countWord = n => ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][n] || String(n);
   const label = k => ITEM[k] ? ITEM[k].label : k;
   const itemPhrase = () => state.items.map(label).join(', ');
-  const photoOn = k => state.photos.indexOf(k) > -1;
+  function itemTitle(){
+    const ls = state.items.map(label);
+    return ls.length <= 2 ? ls.join('·') : ls.slice(0,2).join('·') + ' 등 ' + ls.length + '종';
+  }
+  function tipList(){
+    return state.items.map(function(k){ return ITEM[k].tip + '까지'; }).join(', ');
+  }
 
-  /* ── Step 1 키워드 재료 → 문장 (고른 것만) ── */
+  /* ── Step 2 키워드 재료 → 문장 (고른 것만) ── */
   function complexText(){
     return state.housing === 'house' ? '' : String(state.complex || '').trim();
   }
@@ -834,216 +670,89 @@
 
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
-  function blockQ(v){ return {t:'q', v:v}; }
-  function blockPhoto(k){ return {t:'photo', v:k}; }
 
   function valid(step){
     if(step===0) return !!state.persona;
     if(step===1) return !!(state.purpose && state.items.length);
-    return true;
+    return true; /* STEP 3·4·5는 빈칸(설계 예정)이라 아무것도 고르지 않아도 통과 */
   }
 
-  /* ═══════════════ 원고 생성 ═══════════════ */
+  /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
   function gen(persona){
     const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
+    const one = state.items.length === 1;
     const cw = countWord(state.items.length);
     const items = itemPhrase();
-    const painKeys = state.pain.slice(0,2);
-    const dealKeys = state.deal.slice(0,3);
-    const painStory = String(state.painText||'').trim();
-    const dealStory = String(state.dealText||'').trim();
-    const extra = String(state.extraText||'').trim();
+    const tips = tipList();
+    const home = homeLine(persona);
+    const it = itemTitle();
     const blocks = [];
     let title = '';
 
-    const one = state.items.length === 1;
     const buyPhrase = one ? '한 가지를' : cw + ' 가지를 한 번에';
-    const viewLine = one ? '한자리에 놓고 조건까지 같이 보니 판단이 빨랐거든요.'
-                         : cw + ' 가지를 한 화면에 놓고 보니 뭘 더 확인해야 하는지가 바로 보이더라고요.';
-
-    function tipsFor(){
-      return state.items.map(function(k){ return ITEM[k].tip; }).join(', ');
-    }
 
     /* ── ① 차분·꼼꼼형 ── */
     if(persona === 'calm'){
-      const dealKey = dealKeys.indexOf('table')>-1 ? '비교표를 먼저 보여준'
-                    : dealKeys.indexOf('slim')>-1 ? '필요 없는 걸 빼 준'
-                    : dealKeys.indexOf('card')>-1 ? '할인까지 정리해 준'
-                    : '견적을 먼저 보여준';
-      title = p.head + ', ' + dealKey + ' 매장에서 정했습니다';
+      title = p.head + ' ' + it + ', 고르며 정리한 기준';
 
-      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 가장 먼저 걸린 건 가격이 아니라 순서였거든요.'));
-      if(photoOn('store')) blocks.push(blockPhoto('store'));
-      const home = homeLine('calm');
+      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 고르기 전에 무엇을 먼저 볼지부터 정리했거든요.'));
       if(home) blocks.push(blockP(home));
 
-      if(painKeys.length){
-        blocks.push(blockH(PAIN[painKeys[0]].head.calm));
-        blocks.push(blockP('처음 들른 곳에서는 ' + PAIN[painKeys[0]].line.calm + '.'));
-        if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.calm + '.'));
-        blocks.push(blockP(PAIN[painKeys[0]].after.calm + '.'));
-        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
-        blocks.push(blockP(PAIN[painKeys[0]].close.calm + '.'));
-        if(state.items.length > 1) blocks.push(blockP('품목 여러 개를 한 번에 사는 자리라면 그 순서가 더 크게 느껴지더라고요.'));
-      }
-
-      if(dealKeys.length){
-        blocks.push(blockH('앉자마자 표부터'));
-        blocks.push(blockP('여기서는 달랐습니다. ' + dealKeys.map(function(k){ return DEAL[k].calm; }).join('. ') + '.'));
-        blocks.push(blockP(viewLine));
-        if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인과 행사 할인은 조건이 붙습니다. 그 조건까지 같은 자리에 있어야 실제로 비교가 되더라고요.'));
-      }
-      if(photoOn('table')) blocks.push(blockPhoto('table'));
-
-      if(dealStory){
-        blocks.push(blockH('기억에 남은 한마디'));
-        blocks.push(blockP('상담 중에 이 말이 제일 기억에 남습니다.'));
-        blocks.push(blockQ('“' + dealStory + '”'));
-      } else if(dealKeys.indexOf('slim')>-1){
-        blocks.push(blockP('하나라도 더 얹으려는 곳이 많은데 먼저 빼 주시니, 오히려 믿음이 가더라고요.'));
-      }
+      blocks.push(blockH('품목별로 먼저 확인한 것'));
+      blocks.push(blockP('품목마다 챙길 것이 달라서 미리 적어 두었습니다. ' + tips + '. 이 정도만 알고 가도 고를 때 훨씬 수월합니다.'));
 
       blocks.push(blockP(p.advice.calm));
       blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건이더라고요. 그래서 처음 며칠의 판단이 오래 갑니다.'));
-      if(state.items.length > 1){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 곳에서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고, 조건을 맞춰 비교하기도 어렵거든요. ' + cw + ' 가지를 같은 자리에 놓고 보니 그게 제일 편했습니다.'));
-        blocks.push(blockP('참고로 품목별로 챙길 것도 적어 둘게요. ' + tipsFor() + '까지 미리 확인해 두면 편합니다.'));
+      if(!one){
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 곳에서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고, 조건을 맞춰 비교하기도 어렵거든요. ' + cw + ' 가지를 한 번에 정리해 두면 그게 제일 편합니다.'));
       }
-
-      if(extra){
-        blocks.push(blockH('덧붙이고 싶은 이야기'));
-        blocks.push(blockP('한 가지만 더 남겨 두고 싶습니다.'));
-        blocks.push(blockQ('“' + extra + '”'));
-      }
-
-      if(photoOn('install')) blocks.push(blockPhoto('install'));
-
-      blocks.push(blockP('결국 남는 기준은 두 가지였습니다. 견적을 언제 보여주는지, 필요 없는 걸 빼 줄 줄 아는지.'));
-      blocks.push(blockP('이 후기를 남기는 이유는 간단합니다. 저도 누군가의 후기 덕을 많이 봤거든요.'));
-      blocks.push(blockP('처음 가전을 한 번에 사는 분들이 같은 시행착오를 줄이면 좋겠어요.'));
-      if(state.regret) blocks.push(blockP(REGRET[state.regret].calm + '.'));
-      blocks.push(blockP('정리하면, ' + p.head + '은 어디서 사느냐보다 무엇을 먼저 보여주는지가 남습니다. ' + (state.rec ? REC.calm : REC_OFF.calm)));
-      blocks.push(blockP('혹시 여러 곳을 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담을 시작해 보세요.'));
+      blocks.push(blockP('이 후기가 비슷한 상황에서 품목을 고르는 분들께 작은 참고가 되면 좋겠어요.'));
+      blocks.push(blockP(REC.calm));
     }
 
     /* ── ② 유쾌·수다형 ── */
     if(persona === 'fun'){
-      title = painKeys.length
-        ? PAIN[painKeys[0]].short.fun + ' 매장은 나왔습니다, ' + p.head + ' 후기 ㅋㅋ'
-        : p.head + ' 후기, 표만 봐도 결론 납니다 ㅋㅋ';
+      title = p.head + ' ' + it + ', 한 번에 정리했어요 ㅋㅋ';
 
-      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 결론부터 말하면 어디서 사느냐보다 누구 만나느냐가 진짜 크더라고요 ㅋㅋ'));
-      if(photoOn('store')) blocks.push(blockPhoto('store'));
-      const home = homeLine('fun');
+      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 뭘 먼저 봐야 할지부터 막막했거든요 ㅋㅋ'));
       if(home) blocks.push(blockP(home));
 
-      if(painKeys.length){
-        blocks.push(blockH(PAIN[painKeys[0]].head.fun));
-        blocks.push(blockP('처음 간 매장에서 ' + PAIN[painKeys[0]].line.fun + '.'));
-        if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.fun + '.'));
-        blocks.push(blockP(PAIN[painKeys[0]].after.fun));
-        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
-        blocks.push(blockP(PAIN[painKeys[0]].close.fun + '.'));
-        if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 더 크게 느껴져요. 하나 정하면 나머지도 따라오니까요 ㅋㅋ'));
-      }
-
-      if(dealKeys.length){
-        blocks.push(blockH('여긴 앉자마자 표부터'));
-        blocks.push(blockP('다음에 간 곳은 달랐어요. ' + dealKeys.map(function(k){ return DEAL[k].fun; }).join('. ') + '.'));
-        blocks.push(blockP(one ? '한자리에 딱 놓고 조건까지 같이 보니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ' : cw + ' 개가 한 화면에 딱 놓이니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ'));
-        if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인도 행사 할인도 조건이 붙어요. 그 조건까지 같은 자리에 있어야 진짜 비교가 됩니다.'));
-      }
-      if(photoOn('table')) blocks.push(blockPhoto('table'));
-
-      if(dealStory){
-        blocks.push(blockH('제일 기억에 남는 말'));
-        blocks.push(blockP('그날 들은 말 중에 이 한마디가 제일 남더라고요.'));
-        blocks.push(blockQ('“' + dealStory + '”'));
-      } else if(dealKeys.indexOf('slim')>-1){
-        blocks.push(blockP('하나라도 더 팔려고 할 법한데 먼저 빼 주시니까, 그 순간 믿음이 확 갔습니다 ㅎㅎ'));
-      }
+      blocks.push(blockH('품목별로 챙길 것'));
+      blocks.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 알아도 고를 때 훨씬 수월해요 ㅎㅎ'));
 
       blocks.push(blockP(p.advice.fun));
       blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 그래서 처음 며칠 판단이 오래 갑니다.'));
-      if(state.items.length > 1){
-        blocks.push(blockP('사실 하나씩 다른 데서 사면 배송 날짜도 제각각이고, 조건 맞춰 비교하는 것도 일이에요. ' + cw + ' 개를 같은 자리에 놓고 보니까 그게 얼마나 편한지 알겠더라고요 ㅎㅎ'));
-        blocks.push(blockP('참고로 품목마다 챙길 것도 있죠. ' + tipsFor() + '까지 미리 확인해 두면 편하더라고요 ㅎㅎ'));
+      if(!one){
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 배송 날짜도 제각각이고 조건 맞추기도 일이에요. ' + cw + ' 개를 한 번에 정리해 두면 생각보다 훨씬 편하더라고요 ㅎㅎ'));
       }
-
-      if(extra){
-        blocks.push(blockH('그리고 하나 더'));
-        blocks.push(blockP('이건 꼭 남겨 두고 싶더라고요.'));
-        blocks.push(blockQ('“' + extra + '”'));
-      }
-
-      if(photoOn('install')) blocks.push(blockPhoto('install'));
-
-      blocks.push(blockP('결국 남는 건 두 가지더라고요. 견적을 먼저 보여주는지, 필요 없는 걸 빼 줄 줄 아는지 ㅋㅋ'));
-      blocks.push(blockP('이 후기 남기는 이유는 간단해요. 처음 가전 한 번에 사는 분들이 같은 시행착오 안 겪으면 좋겠어서요.'));
-      if(state.regret) blocks.push(blockP(REGRET[state.regret].fun));
-      blocks.push(blockP('정리하면요, 가전은 견적과 조건을 먼저 보여주는 곳에서 하세요. ' + (state.rec ? REC.fun : REC_OFF.fun)));
-      blocks.push(blockP('여러 곳 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담 시작해 보세요 ㅎㅎ'));
+      blocks.push(blockP('이 후기가 비슷한 상황에서 고민 중이신 분들께 조금이나마 도움이 되면 좋겠어요.'));
+      blocks.push(blockP(REC.fun));
     }
 
     /* ── ③ 솔직·직관형 ── */
     if(persona === 'direct'){
-      const dealKey = dealKeys.indexOf('table')>-1 ? '비교표 먼저'
-                    : dealKeys.indexOf('slim')>-1 ? '덜 팔아 주는 곳'
-                    : dealKeys.indexOf('card')>-1 ? '할인 조건까지'
-                    : '견적 먼저';
-      title = p.head + ', 결론은 ‘' + dealKey + '’입니다';
+      title = p.head + ' ' + it + ', 결론만 말합니다';
 
-      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 결론부터 말하면 가격보다 순서였죠.'));
-      if(photoOn('store')) blocks.push(blockPhoto('store'));
-      const home = homeLine('direct');
+      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 기준은 간단했습니다.'));
       if(home) blocks.push(blockP(home));
 
-      if(painKeys.length){
-        blocks.push(blockP('첫 매장은 ' + PAIN[painKeys[0]].line.direct + '. ' + PAIN[painKeys[0]].after.direct + '. ' + PAIN[painKeys[0]].close.direct + '.'));
-        if(painKeys[1]) blocks.push(blockP('다른 곳은 ' + PAIN[painKeys[1]].line.direct + '.'));
-        if(painStory) blocks.push(blockQ('“' + painStory + '”'));
-        if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 먼저 걸리죠.'));
-      }
-
-      if(dealKeys.length){
-        blocks.push(blockP('여긴 달랐죠. ' + dealKeys.map(function(k){ return DEAL[k].direct; }).join('. ') + '. ' + (one ? '한자리에 놓고 조건까지 같이 보니 비교가 바로 됐습니다.' : cw + ' 가지가 한 화면에 놓이니 비교가 바로 됐습니다.')));
-      }
-      if(photoOn('table')) blocks.push(blockPhoto('table'));
-
-      if(dealStory){
-        blocks.push(blockP('제일 기억에 남는 말은 이겁니다.'));
-        blocks.push(blockQ('“' + dealStory + '”'));
-      }
-
-      blocks.push(blockP('순서가 중요한 이유는 간단하죠. 계약 전에 견적을 봐야 비교할 것이 생깁니다. 계약 뒤에 견적서를 받으면 비교할 타이밍은 이미 지나 있죠.'));
-      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰죠. 처음 판단이 오래 갑니다.'));
+      blocks.push(blockH('품목별로 먼저 볼 것'));
+      blocks.push(blockP('품목마다 먼저 볼 것이 다르죠. ' + tips + '. 이 정도만 챙기면 됩니다.'));
 
       blocks.push(blockP(p.advice.direct));
-      if(state.items.length > 1){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고 조건 맞추기도 어렵죠. ' + cw + ' 가지를 한자리에서 정리한 게 제일 편했습니다.'));
-        blocks.push(blockP('품목별로 챙길 것도 있죠. ' + tipsFor() + '까지 확인해 두면 됩니다.'));
+      blocks.push(blockP('가전은 한 번 사면 몇 년 씁니다. 처음 판단이 오래 가죠.'));
+      if(!one){
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 번거롭습니다. 배송 날짜도 제각각이고 조건 맞추기도 어렵죠. ' + cw + ' 가지를 한 번에 정리해 두면 편합니다.'));
       }
-
-      if(extra){
-        blocks.push(blockP('덧붙이자면 이렇습니다.'));
-        blocks.push(blockQ('“' + extra + '”'));
-      }
-
-      if(photoOn('install')) blocks.push(blockPhoto('install'));
-
-      blocks.push(blockP('결국 기준은 두 개입니다. 견적을 먼저 보여주는 곳, 필요 없는 걸 빼 줄 줄 아는 사람.'));
-      blocks.push(blockP('이 후기를 남기는 이유는 간단하죠. 같은 시행착오를 줄이면 좋겠습니다.'));
-      if(state.regret) blocks.push(blockP(REGRET[state.regret].direct + '.'));
-      blocks.push(blockP((state.rec ? REC.direct : REC_OFF.direct)));
-      blocks.push(blockP('여러 곳을 돌고 있다면 견적서를 먼저 보여주는 곳에서 시작하세요.'));
+      blocks.push(blockP('이 후기가 같은 고민을 하는 분들께 참고가 되죠.'));
+      blocks.push(blockP(REC.direct));
     }
 
     return {title:title, blocks:blocks};
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['말투','상황 · 품목','타 매장 고비','가격 · 상담','아쉬움 · 사진','완성'];
+  const STEP_NAME = ['말투','상황 · 품목','비교 경험 (설계 예정)','상담·할인 (설계 예정)','마무리·사진 (설계 예정)','완성'];
 
   function paint(){
     const cb = $('#btnCopy');
@@ -1090,7 +799,6 @@
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
-    $('#recToggle').setAttribute('aria-checked', state.rec ? 'true' : 'false');
   }
 
   function syncPersonaHint(){
@@ -1133,20 +841,13 @@
     if(key==='persona') state.view = state.persona || state.view;
   });
 
-  $('#recToggle').addEventListener('click', function(){
-    state.rec = !state.rec;
-    this.setAttribute('aria-checked', state.rec ? 'true':'false');
-  });
-
   $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
-  $('#painText').addEventListener('input', function(){ state.painText = this.value; });
-  $('#dealText').addEventListener('input', function(){ state.dealText = this.value; });
-  $('#extraText').addEventListener('input', function(){ state.extraText = this.value; });
 
   /* 이전 / 다음 */
   $('#btnPrev').addEventListener('click', function(){
     if(state.step===0) return;
-    state.step = state.step===5 ? 4 : state.step-1;
+    /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/6(코드상 1)로 돌아갑니다 */
+    state.step = state.step===5 ? 1 : state.step-1;
     paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
@@ -1187,7 +888,6 @@
       if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
       else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
       else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
-      else if(b.t==='photo') html += '<div class="photo"><b>[여기에 ' + esc(PHOTO[b.v].label) + ' 사진]</b><small>' + esc(PHOTO[b.v].cap) + '</small></div>';
     });
     html += '<span class="stamp">프로토타입 미리보기</span>';
     paper.innerHTML = html;
@@ -1195,12 +895,10 @@
     const body = r.blocks.filter(function(b){ return b.t==='p' || b.t==='q'; })
                         .map(function(b){ return b.v; }).join(' ');
     const len = body.replace(/\s/g,'').length;
-    const photos = r.blocks.filter(function(b){ return b.t==='photo'; }).length;
     const runs = sameEndingRuns(body);
 
     const stats = [
       '본문 <b>' + len.toLocaleString() + '</b>자',
-      '사진 자리 <b>' + photos + '</b>',
       '소제목 <b>' + r.blocks.filter(function(b){return b.t==='h';}).length + '</b>'
     ];
     $('#resStats').innerHTML = stats.map(function(s){
@@ -1238,7 +936,6 @@
   }
 
   /* 복사 */
-  $('#resPaper'); /* noop */
   const copyBtn = document.createElement('button');
   copyBtn.className = 'btn primary';
   copyBtn.type = 'button';
@@ -1249,8 +946,7 @@
     if(!lastResult) return;
     const lines = [lastResult.title, ''];
     lastResult.blocks.forEach(function(b){
-      if(b.t==='photo') lines.push('[여기에 ' + PHOTO[b.v].label + ' 사진]');
-      else lines.push(b.v);
+      lines.push(b.v);
       lines.push('');
     });
     const text = lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
@@ -1285,11 +981,9 @@
     Object.assign(state, {
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[],
-      pain:[], painText:'', deal:[], dealText:'',
-      rec:true, regret:null, photos:[], extraText:'', view:'calm'
+      view:'calm'
     });
-    $('#complexName').value = ''; $('#painText').value = '';
-    $('#dealText').value = ''; $('#extraText').value = '';
+    $('#complexName').value = '';
     syncChips(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
@@ -1303,9 +997,6 @@
     fill:function(s){
       Object.keys(s).forEach(function(k){ state[k] = s[k]; });
       if(s.complex !== undefined) $('#complexName').value = s.complex;
-      if(s.painText !== undefined) $('#painText').value = s.painText;
-      if(s.dealText !== undefined) $('#dealText').value = s.dealText;
-      if(s.extraText !== undefined) $('#extraText').value = s.extraText;
       syncChips(); paint();
     },
     go:function(n){ state.step = n; paint(); if(n===5){ state.view = state.persona||'calm'; render(); } },
