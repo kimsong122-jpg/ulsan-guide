@@ -185,59 +185,55 @@
     .topbar.stuck{box-shadow:0 12px 22px -20px rgba(0,0,0,.92)}
   }
 
-  /* STEP 2 다크 에스프레소 토스트 — 상단 고정 진행바 바로 아래 한 자리 */
   .mininote{
     margin:9px 0 0;font-size:11.4px;line-height:1.5;color:var(--ink-3);
   }
   .mininote b{color:var(--brass-t);font-weight:700}
-  .rtslot{position:relative;height:0;transition:height .3s cubic-bezier(.22,.7,.3,1)}
-  body.rt-live .rtslot{height:var(--rtpad, 74px)}
-  body.rt-live .progwrap{padding-bottom:10px}
+
+  /* STEP 2 리액션 토스트 — 헤더에서 떼어 내 화면 32% 높이에 둥실 뜨는 플로팅 카드
+     (헤더 높이를 건드리지 않으므로 본문이 밀리지 않는다) */
   .rt{
-    position:absolute;left:0;right:0;top:2px;z-index:1;
+    position:fixed;top:32vh;left:50%;transform:translateX(-50%);
+    width:min(352px, calc(100vw - 32px));z-index:45;
     display:flex;justify-content:center;
     pointer-events:none;
-    opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);
-    transition:opacity .2s ease, transform .26s cubic-bezier(.22,.7,.3,1), visibility .26s;
+    opacity:0;visibility:hidden;
+    transition:opacity .25s ease, visibility .25s;
   }
-  .rt.on{opacity:1;visibility:visible;transform:none}
+  .rt.on{opacity:1;visibility:visible}
   .rt-card{
-    display:flex;align-items:flex-start;gap:10px;width:100%;max-width:100%;
-    padding:11px 14px 11px 12px;border-radius:16px;
-    background:#261c12;
-    border:1px solid rgba(216,180,110,.62);
-    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 16px 30px -18px rgba(0,0,0,.85);
-    color:#fdf7ea;
+    display:flex;align-items:flex-start;gap:11px;width:100%;max-width:100%;
+    padding:14px 18px;border-radius:16px;
+    background:rgba(76, 57, 43, 0.86);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255, 246, 232, 0.24);
+    box-shadow:0 12px 28px rgba(45, 32, 22, 0.22);
+    color:#fffaf1;
   }
-  .rt-card.pop{animation:rtBounce .46s cubic-bezier(.2,.8,.3,1)}
-  @keyframes rtBounce{
-    0%{opacity:.35;transform:translateY(6px) scale(.94)}
-    55%{opacity:1;transform:translateY(-5px) scale(1.025)}
-    78%{transform:translateY(2px) scale(.995)}
+  .rt-card.pop{animation:rtPop .34s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rtPop{
+    0%{opacity:.5;transform:translateY(4px) scale(.955)}
+    60%{opacity:1;transform:translateY(-2px) scale(1.014)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
   .rt-badge{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:34px;height:34px;border-radius:11px;font-size:16px;line-height:1;
-    background:linear-gradient(160deg, rgba(230,201,136,.28), rgba(230,201,136,.1));
-    border:1px solid rgba(230,201,136,.45);
+    width:32px;height:32px;border-radius:10px;font-size:15px;line-height:1;
+    background:rgba(255,246,232,.14);
+    border:1px solid rgba(255,246,232,.26);
   }
   .rt-body{flex:1 1 auto;min-width:0}
   .rt-label{
-    display:block;font-size:10.6px;font-weight:800;line-height:1.3;
-    letter-spacing:.03em;color:#e2bd75;
+    display:block;font-size:12px;font-weight:800;line-height:1.3;
+    letter-spacing:.02em;color:rgba(255, 236, 205, .84);
   }
   .rt-text{
-    margin:2px 0 0;font-size:13px;line-height:1.5;font-weight:700;
-    letter-spacing:-.012em;color:#fdf7ea;
+    margin:3px 0 0;font-size:15px;line-height:1.45;font-weight:600;
+    letter-spacing:-.011em;color:#fffaf1;
   }
-  /* 토스트가 떠 있는 동안에는 상단 고정 헤더가 그만큼 높아져 본문이 토스트 아래에서 시작한다 */
-  .step{transition:padding-top .3s cubic-bezier(.22,.7,.3,1)}
   @media (prefers-reduced-motion:reduce){
     .rt{transition:none}
     .rt-card.pop{animation:none}
-    .rtslot,.progwrap{transition:none}
-    .step{transition:none}
   }
 
   /* 말투 카드 (STEP 1) */
@@ -774,10 +770,8 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .rt-card{padding:10px 12px 10px 10px;gap:8px;border-radius:14px}
+    .rt-card{padding:13px 16px;gap:9px;border-radius:15px}
     .rt-badge{width:30px;height:30px;border-radius:9px;font-size:14px}
-    .rt-label{font-size:10px}
-    .rt-text{font-size:12px;line-height:1.48}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -792,6 +786,17 @@
 </head>
 <body>
 
+<!-- STEP 2 리액션 토스트 — 화면 위 32% 높이에 뜨는 플로팅 카드 -->
+<div class="rt" id="reactToast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="rt-card" id="reactToastCard">
+    <span class="rt-badge" aria-hidden="true">💬</span>
+    <div class="rt-body">
+      <span class="rt-label" id="reactToastLabel"></span>
+      <p class="rt-text" id="reactToastText"></p>
+    </div>
+  </div>
+</div>
+
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
@@ -804,18 +809,6 @@
       <div class="progline">
         <span><b id="progStep">STEP 1</b> / 7</span>
         <span id="progName">코스 · 말투</span>
-      </div>
-    </div>
-
-    <div class="rtslot">
-      <div class="rt" id="reactToast" role="status" aria-live="polite" aria-atomic="true">
-        <div class="rt-card" id="reactToastCard">
-          <span class="rt-badge" aria-hidden="true">💬</span>
-          <div class="rt-body">
-            <span class="rt-label" id="reactToastLabel"></span>
-            <p class="rt-text" id="reactToastText"></p>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -1818,7 +1811,14 @@
     if(state.step===3) renderMemoStep();
     document.body.classList.toggle('step2', state.step === 1);
     syncNavH();
-    syncReactToast(false);
+    /* STEP 2에 다시 들어오면 지난 멘트는 띄우지 않는다(칩을 누를 때만 뜬다) */
+    if(state.step === 1){
+      hideReactToast();
+      const c1 = $('#reactToastCard');
+      if(c1) c1.classList.remove('pop');
+    } else {
+      syncReactToast(false);
+    }
   }
 
   /* 주택·빌라일 때만 단지명 입력칸 숨김 */
@@ -1862,29 +1862,29 @@
     }
     return text ? {label:label, text:text} : null;
   }
+  let rtTimer = null;
+  const RT_HOLD_MS = 1200; /* 멘트가 떠 있는 시간 — 1.2초 뒤 스스로 사라진다 */
+  function hideReactToast(){
+    if(rtTimer){ clearTimeout(rtTimer); rtTimer = null; }
+    const el = $('#reactToast');
+    if(el) el.classList.remove('on');
+  }
   function syncReactToast(animate){
     const el = $('#reactToast');
     if(!el) return;
     const msg = (state.step === 1) ? reactMessage() : null;
     if(!msg){
-      el.classList.remove('on');
       el.dataset.sig = '';
-      document.body.classList.remove('rt-live');
+      hideReactToast();
       const c0 = $('#reactToastCard');
       if(c0) c0.classList.remove('pop');
       return;
     }
-    const sig = msg.label + '|' + msg.text;
     $('#reactToastLabel').textContent = msg.label;
     $('#reactToastText').textContent = msg.text;
-    el.dataset.sig = sig;
-    /* 본문이 토스트 아래에서 시작하도록 높이를 재서 자리(--rtpad)를 비워 준다 */
-    const card0 = $('#reactToastCard');
-    if(card0){
-      const h = Math.round(card0.getBoundingClientRect().height);
-      if(h > 0) document.documentElement.style.setProperty('--rtpad', (h + 14) + 'px');
-    }
-    document.body.classList.add('rt-live');
+    el.dataset.sig = msg.label + '|' + msg.text;
+    /* 연속 클릭 — 이전 타이머를 즉시 지우고 새 멘트로 바로 교체한 뒤 새 1.2초를 다시 시작한다 */
+    if(rtTimer){ clearTimeout(rtTimer); rtTimer = null; }
     el.classList.add('on');
     if(animate){
       const card = $('#reactToastCard');
@@ -1894,6 +1894,10 @@
         card.classList.add('pop');
       }
     }
+    rtTimer = setTimeout(function(){
+      rtTimer = null;
+      el.classList.remove('on');
+    }, RT_HOLD_MS);
   }
   /* 스크롤하면 상단 헤더에 얇은 경계선을 준다 */
   function syncTopbarStuck(){
@@ -2502,13 +2506,13 @@
     $('#complexName').value = '';
     $('#memoCards').innerHTML = '';
     lastReact = null;
+    hideReactToast();
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
   /* 시작 */
   window.addEventListener('resize', syncNavH);
-  window.addEventListener('resize', function(){ syncReactToast(false); });
   syncNavH();
   syncTopbarStuck();
   syncChips(); paint();
