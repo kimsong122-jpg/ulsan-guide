@@ -168,6 +168,39 @@
     content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);
   }
 
+  /* 리액션 말풍선 (STEP 2) — 선택하면 부드럽게 열리고, 해제하면 접힌다 */
+  .mininote{
+    margin:9px 0 0;font-size:11.4px;line-height:1.5;color:var(--ink-3);
+  }
+  .mininote b{color:var(--brass-t);font-weight:700}
+  .react{
+    display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;
+    transition:grid-template-rows .26s cubic-bezier(.2,.7,.3,1), opacity .22s ease, margin-top .26s ease;
+  }
+  .react.on{grid-template-rows:1fr;opacity:1;margin-top:3px}
+  .react > .rw{overflow:hidden;min-height:0}
+  .react.on > .rw{padding-top:6px}
+  .bub{
+    position:relative;display:block;margin:0 0 7px;padding:9px 12px 8px;
+    border-radius:4px 12px 12px 12px;
+    background:linear-gradient(var(--tint),var(--tint)) var(--paper);
+    border:1px solid var(--btn-line);
+    font-size:12.3px;font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:var(--ink-2);
+    animation:bubIn .3s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .bub:last-child{margin-bottom:0}
+  .bub::before{
+    content:"";position:absolute;left:14px;top:-5px;width:10px;height:10px;
+    background:linear-gradient(var(--tint),var(--tint)) var(--paper);
+    border-left:1px solid var(--btn-line);border-top:1px solid var(--btn-line);
+    transform:rotate(45deg);border-top-left-radius:2px;
+  }
+  @keyframes bubIn{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .react{transition:none}
+    .bub{animation:none}
+  }
+
   /* 말투 카드 (STEP 1) */
   .pcards{display:grid;grid-template-columns:1fr;gap:9px}
   .pcard{
@@ -583,6 +616,7 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
+    .bub{font-size:11.9px;padding:8px 11px 7px}
     .priceRow{gap:6px}
     .priceRow .plabel{font-size:10.8px}
     .storecard textarea{font-size:13px}
@@ -645,6 +679,7 @@
       <button class="chip" type="button" data-value="move" aria-pressed="false">이사</button>
       <button class="chip" type="button" data-value="replace" aria-pressed="false">노후교체</button>
     </div>
+    <div class="react" data-react="purpose" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
     <div class="chips" data-group="items" data-multi="1">
@@ -663,6 +698,8 @@
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
+    <div class="react" data-react="items" role="status" aria-live="polite"><div class="rw"></div></div>
+    <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 13개</p>
     <p class="hint" id="step1Hint"></p>
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
@@ -675,6 +712,7 @@
       <button class="chip" type="button" data-value="ulju" aria-pressed="false">울주군(범서·언양 등)</button>
       <button class="chip" type="button" data-value="near" aria-pressed="false">인근(경주·양산 등)</button>
     </div>
+    <div class="react" data-react="region" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
     <div class="chips" data-group="housing">
@@ -682,6 +720,7 @@
       <button class="chip" type="button" data-value="officetel" aria-pressed="false">오피스텔</button>
       <button class="chip" type="button" data-value="house" aria-pressed="false">주택·빌라</button>
     </div>
+    <div class="react" data-react="housing" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <div class="field" id="complexField">
       <label for="complexName">아파트·단지명 / 오피스텔명 <span class="skip">(선택)</span></label>
@@ -694,6 +733,7 @@
       <button class="chip" type="button" data-value="s30" aria-pressed="false">30평대</button>
       <button class="chip" type="button" data-value="s40" aria-pressed="false">40평대 이상</button>
     </div>
+    <div class="react" data-react="size" role="status" aria-live="polite"><div class="rw"></div></div>
 
     <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
     <div class="chips" data-group="route" data-multi="1">
@@ -702,6 +742,7 @@
       <button class="chip" type="button" data-value="blog" aria-pressed="false">블로그·후기 보고</button>
       <button class="chip" type="button" data-value="dept" aria-pressed="false">백화점 들렀다 방문</button>
     </div>
+    <div class="react" data-react="route" role="status" aria-live="polite"><div class="rw"></div></div>
     <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
   </section>
 
@@ -882,6 +923,55 @@
       fun:'백화점 볼일 있다가 들렀고',
       direct:'백화점에 볼일이 있어 들렀다가'
     }}
+  };
+
+  /* ── STEP 2 리액션 말풍선 (화면 표시용 — state에 저장하지 않고 원고에도 넣지 않는다) ── */
+  const REACT_PURPOSE = {
+    honeymoon:'엇 결혼하세요?! 축하합니다! (통장 눈 감아 🙈)',
+    newhome:'새 집 부럽다… 첫 가전 쫙 깔면 기분 째지죠 🏠',
+    move:'짐 싸다 현타 오셨죠… 후기는 제가 1분 만에 끝내드릴게요',
+    replace:'수고했다 옛 가전아… 이제 새 걸로 호강할 시간 ✨'
+  };
+  /* 산 품목 — 고른 개수(1~13)마다 다른 한 줄, index = 개수-1 */
+  const REACT_ITEMS = [
+    '단품 하나? 에이~ 구경하다 하나 더 담으신 거 아니에요? 👀',
+    '2개! 소소하게 시작하셨네요? (아직까지는요 😏)',
+    '3개부터 슬슬 다품목 할인 냄새가 나기 시작하는데… 👃',
+    '4개! 오, 이 정도면 견적서 꽤 묵직해졌을 듯?',
+    '5개 돌파! 여기까지 오면 집안 분위기 싹 바뀝니다 🔥',
+    '6개요?! 잠깐만요, 혹시 삼성 주주이세요? 📈',
+    '7개…! 오늘 결제하실 때 손가락 좀 떨리셨겠는데요 💳',
+    '8개! 이쯤 되면 매장 직원분이 버선발로 마중 나오셨을 듯 🙇',
+    '9개! 이제 거실·주방·안방 가전이 한 팀이네요 🏠',
+    '10개! 슬슬 "집에 콘센트가 모자란 거 아니에요?" 걱정될 정도 ⚡',
+    '11개…! 이 집 이사하는 날 사다리차가 쉬지를 못하겠는데요 🚚',
+    '12개! 이제 집에 없는 게 전자레인지 말곤 없으신 듯 ㅋㅋ',
+    '13개 올클리어! 님 혹시 새 집이 아니라 리조트 차리세요? 👑'
+  ];
+  const REACT_REGION = {
+    'nam-samsan':'삼산·달동 라인… 울산 핫플 권역 거주 확인 완료. 📋',
+    'nam-ok':'옥동·신정·야음 라인… 남구 생활권 정밀 확인 대상으로 분류합니다. 📋',
+    'jung':'중구 태화·우정 라인… 강바람 감성 보유자로 분류합니다.',
+    'buk':'북구 신축 벨트… 요즘 가전 트럭 제일 많이 들어가는 동네죠. 🚛',
+    'dong':'동구 오션뷰 권역… 바다 보고 사시는 거 전혀 부럽지 않습니다. (진짜 아님)',
+    'ulju':'울주군… 맑은 공기와 함께 냉철한 견적 비교 예상됩니다. 🌲',
+    'near':'울산 원정 쇼핑… 이 정도 열정이면 가전 진심러 인정합니다. 🫡'
+  };
+  const REACT_HOUSING = {
+    apt:'엘리베이터·사다리차 각 완벽히 잡혔습니다. 🏢',
+    officetel:'콤팩트한 동선 최적화 시급. 사이즈 체크 필수입니다.',
+    house:'계단·현관 폭부터 진지하게 계산 들어갑니다. 📐'
+  };
+  const REACT_SIZE = {
+    s10:"'실속형 알짜배기' 스펙으로 정밀 조율 요망.",
+    s30:'국민 평형. 가장 치열한 견적 전쟁 구간입니다. ⚔️',
+    s40:'대형 가전 들어가면 거실이 쇼룸 되는 평수군요. 🖼️'
+  };
+  const REACT_ROUTE = {
+    wedding:'박람회 도장 깨기 하다가 여기까지 오셨네요? 💐',
+    refer:"'야 거기 가봐' 한마디에 믿고 오셨군요 👂",
+    blog:'폭풍 검색의 끝에서 만났네요! 손가락 고생하셨어요 🔍',
+    dept:'그냥 구경만 하려다 견적까지?! (이건 운명 💘)'
   };
 
   /* ── Step 3 비교 경험 — 트리 데이터 ── */
@@ -1361,6 +1451,40 @@
     el.setAttribute('aria-hidden', hide ? 'true' : 'false');
   }
 
+  /* ── STEP 2 리액션 말풍선 ── */
+  const REACT_KEYS = ['purpose','items','region','housing','size','route'];
+  function reactLines(key){
+    if(key === 'purpose') return REACT_PURPOSE[state.purpose] ? [REACT_PURPOSE[state.purpose]] : [];
+    if(key === 'items'){
+      const n = state.items.length;
+      return (n && REACT_ITEMS[n-1]) ? [REACT_ITEMS[n-1]] : [];
+    }
+    if(key === 'region') return REACT_REGION[state.region] ? [REACT_REGION[state.region]] : [];
+    if(key === 'housing') return REACT_HOUSING[state.housing] ? [REACT_HOUSING[state.housing]] : [];
+    if(key === 'size') return REACT_SIZE[state.size] ? [REACT_SIZE[state.size]] : [];
+    if(key === 'route') return (state.route || []).map(function(k){ return REACT_ROUTE[k] || ''; }).filter(Boolean);
+    return [];
+  }
+  function paintReact(key){
+    const box = $('[data-react="' + key + '"]');
+    if(!box) return;
+    const wrap = box.firstElementChild;
+    const lines = reactLines(key);
+    if(!lines.length){
+      box.classList.remove('on');
+      box.dataset.sig = '';
+      if(wrap) wrap.innerHTML = '';
+      return;
+    }
+    const sig = lines.join('|');
+    if(box.dataset.sig !== sig){
+      box.dataset.sig = sig;
+      if(wrap) wrap.innerHTML = lines.map(function(t){ return '<p class="bub">' + esc(t) + '</p>'; }).join('');
+    }
+    box.classList.add('on');
+  }
+  function paintReacts(){ REACT_KEYS.forEach(paintReact); }
+
   function syncChips(){
     $$('[data-group]').forEach(function(g){
       const key = g.dataset.group, multi = g.dataset.multi === '1';
@@ -1372,6 +1496,7 @@
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
+    paintReacts();
   }
 
   /* ── STEP 3/7 비교 트리 그리기 ── */
@@ -1597,7 +1722,17 @@
     if(multi){
       const arr = state[key];
       const i = arr.indexOf(v);
-      if(i<0) arr.push(v); else arr.splice(i,1);
+      if(i < 0){
+        /* 에어컨 ↔ 시스템에어컨은 둘 중 1택 — 하나를 고르면 다른 하나는 자동 해제 */
+        if(key === 'items'){
+          const twin = v === 'ac' ? 'sac' : (v === 'sac' ? 'ac' : null);
+          const t = twin ? arr.indexOf(twin) : -1;
+          if(t > -1) arr.splice(t, 1);
+        }
+        arr.push(v);
+      } else {
+        arr.splice(i,1);
+      }
     } else {
       state[key] = (state[key]===v) ? null : v;
     }
