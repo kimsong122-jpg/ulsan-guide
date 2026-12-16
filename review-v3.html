@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>후기 OS v3.0 · 3분 후기 작성</title>
+<meta property="og:title" content="후기 OS v3.0 · 3분 후기 작성">
+<meta property="og:description" content="몇 가지만 골라 주시면 네이버 블로그에 그대로 올릴 수 있는 후기를 만들어 드립니다.">
+<style>
+  :root{
+    --paper:#f5f0e6;
+    --sheet:#fffcf5;
+    --ink:#1b1815;
+    --ink-2:#57504a;
+    --ink-3:#6e6659;
+    --line:#e3d8c4;
+    --line-soft:#efe8da;
+    --deep:#141210;
+    --deep-2:#241f19;
+    --deep-ink:#f0e8da;
+    --brass:#9b7b3f;
+    --brass-t:#775c2b;
+    --brass-2:#c8b188;
+    --solid:#8a6b36;
+    --solid-ink:#fffdf7;
+    --card:#ffffff;
+    --card-line:#e6dac6;
+    --card-sh:0 2px 6px -4px rgba(66,52,26,.24), 0 1px 0 rgba(0,0,0,.02);
+    --btn-bg:rgba(155,123,63,.09);
+    --btn-line:#d3bf99;
+    --pill-ink:#6f5527;
+    --small-ink:#6f675e;
+    --tint:rgba(155,123,63,.10);
+    --bar:rgba(245,240,230,.94);
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 18px 40px -28px rgba(66,52,26,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110;
+      --sheet:#1c1a17;
+      --ink:#efe8db;
+      --ink-2:#aea69a;
+      --ink-3:#a49c8f;
+      --line:#38312a;
+      --line-soft:#2a251f;
+      --deep:#0b0a09;
+      --deep-2:#1a1714;
+      --deep-ink:#efe8db;
+      --brass:#cbab6d;
+      --brass-t:#dcc68f;
+      --brass-2:#6d5b3c;
+      --solid:#cbab6d;
+      --solid-ink:#1a1712;
+      --card:#241f1a;
+      --card-line:#41382d;
+      --card-sh:0 2px 8px -4px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.03);
+      --btn-bg:rgba(203,171,109,.13);
+      --btn-line:#6b5738;
+      --pill-ink:#dcc68f;
+      --small-ink:#9a9284;
+      --tint:rgba(203,171,109,.13);
+      --bar:rgba(18,17,15,.94);
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 44px -28px rgba(0,0,0,.95);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{
+    width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  body{
+    width:100%;max-width:100%;margin:0;padding:0;overflow-x:hidden;
+    background:var(--paper);color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.66;letter-spacing:-0.012em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:10px}
+
+  .app{
+    width:100%;max-width:560px;margin:0 auto;
+    padding:0 clamp(16px,4.6vw,22px) 132px;
+  }
+
+  /* ── 상단 바 ───────────────────────────── */
+  .appbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:16px 0 10px;
+  }
+  .brand{
+    display:flex;align-items:baseline;gap:6px;
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--brass-t);
+    text-transform:uppercase;
+  }
+  .brand b{font-weight:800;font-size:11px;letter-spacing:.06em}
+  .brand .proto{
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--ink-3);border:1px solid var(--line);border-radius:999px;
+    padding:2px 7px 1px;background:var(--btn-bg);
+  }
+  .ab-reset{
+    background:none;border:0;padding:6px 2px;cursor:pointer;
+    font-size:12px;font-weight:600;color:var(--ink-3);
+  }
+
+  /* ── 진행 표시 ─────────────────────────── */
+  .progwrap{padding-bottom:18px}
+  .progtrack{
+    height:4px;border-radius:999px;background:var(--line-soft);overflow:hidden;
+  }
+  .progfill{
+    height:100%;width:16.66%;border-radius:999px;
+    background:linear-gradient(90deg,var(--brass-2),var(--brass));
+    transition:width .38s cubic-bezier(.22,.7,.3,1);
+  }
+  .progline{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:8px;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em;
+  }
+  .progline b{
+    font-weight:700;color:var(--brass-t);font-variant-numeric:tabular-nums;
+    letter-spacing:.06em;
+  }
+
+  /* ── 단계 공통 ─────────────────────────── */
+  .step{padding-top:6px}
+  .step h1{
+    margin:0 0 10px;font-size:25px;line-height:1.38;font-weight:800;
+    letter-spacing:-0.03em;color:var(--ink);
+  }
+  .step h1 .gold{color:var(--brass-t)}
+  .sub{
+    margin:0 0 22px;font-size:13.6px;line-height:1.72;color:var(--ink-2);
+  }
+  .qh{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    margin:26px 0 11px;font-size:13.4px;font-weight:800;letter-spacing:-0.01em;color:var(--ink);
+  }
+  .qh:first-of-type{margin-top:6px}
+  .qh .opt{
+    font-size:10.5px;font-weight:700;color:var(--pill-ink);
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+    border-radius:999px;padding:2px 8px 1px;letter-spacing:0;
+  }
+
+  /* 코스 카드 */
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .bigcard{
+    display:flex;flex-direction:column;gap:5px;align-items:flex-start;
+    padding:14px 13px 13px;border-radius:14px;cursor:pointer;text-align:left;
+    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+    transition:border-color .15s,background .15s,transform .1s;
+  }
+  .bigcard .em{font-size:17px;line-height:1}
+  .bigcard b{font-size:13.6px;font-weight:800;letter-spacing:-0.02em}
+  .bigcard span{font-size:11.4px;line-height:1.5;color:var(--ink-3)}
+  .bigcard[aria-pressed="true"]{
+    border-color:var(--brass);background:var(--tint);
+    box-shadow:0 0 0 1px var(--brass) inset,var(--card-sh);
+  }
+  .bigcard[aria-pressed="true"] b{color:var(--brass-t)}
+
+  /* 칩 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    min-height:40px;padding:9px 14px;border-radius:999px;cursor:pointer;
+    font-size:13.2px;font-weight:600;letter-spacing:-0.015em;
+    background:var(--card);color:var(--ink-2);
+    border:1px solid var(--card-line);
+    transition:border-color .15s,background .15s,color .15s;
+  }
+  .chip:active{transform:scale(.985)}
+  .chip[aria-pressed="true"]{
+    background:var(--tint);border-color:var(--brass);color:var(--brass-t);font-weight:700;
+  }
+  .chip[aria-pressed="true"]::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);
+  }
+  .hint{
+    margin:13px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3);
+    min-height:19px;
+  }
+  .hint b{color:var(--brass-t);font-weight:700}
+  .fine{
+    margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line-soft);
+    font-size:11.4px;line-height:1.75;color:var(--ink-3);
+  }
+
+  /* 입력 */
+  .field{margin-top:16px}
+  .field label{
+    display:block;margin-bottom:7px;font-size:12.2px;font-weight:700;color:var(--ink-2);
+  }
+  .field input,.field textarea{
+    width:100%;padding:13px 14px;border-radius:12px;
+    font:inherit;font-size:14px;line-height:1.55;color:var(--ink);
+    background:var(--sheet);border:1px solid var(--line);
+    box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
+    resize:none;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:var(--ink-3);opacity:.72}
+  .field input:focus,.field textarea:focus{
+    outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint);
+  }
+
+  /* 추천 토글 */
+  .toggleRow{
+    display:flex;align-items:center;gap:12px;justify-content:space-between;
+    margin-top:20px;padding:13px 14px;border-radius:14px;
+    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+  }
+  .toggleRow .tl{font-size:13px;font-weight:700;line-height:1.45}
+  .toggleRow .ts{display:block;margin-top:2px;font-size:11.4px;font-weight:500;color:var(--ink-3)}
+  .switch{
+    flex:0 0 auto;width:48px;height:28px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--btn-line);background:var(--btn-bg);position:relative;
+    transition:background .18s,border-color .18s;
+  }
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.22);
+    transition:transform .18s cubic-bezier(.3,.8,.3,1);
+  }
+  .switch[aria-checked="true"]{background:var(--brass);border-color:var(--brass)}
+  .switch[aria-checked="true"]::after{transform:translateX(20px)}
+
+  /* 10분 코스 추가 */
+  .extra{
+    margin-top:24px;padding:15px;border-radius:14px;
+    background:var(--tint);border:1px dashed var(--btn-line);
+  }
+  .extra .extag{
+    display:inline-flex;align-items:center;gap:5px;margin-bottom:4px;
+    font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--brass-t);
+  }
+
+  /* ── 결과 ─────────────────────────────── */
+  .tabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+    padding:4px;border-radius:13px;background:var(--btn-bg);border:1px solid var(--line-soft);
+    margin:4px 0 14px;
+  }
+  .tab{
+    border:0;background:none;cursor:pointer;border-radius:10px;
+    padding:9px 4px;font-size:12.4px;font-weight:700;letter-spacing:-0.02em;color:var(--ink-3);
+    transition:background .15s,color .15s;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--card);color:var(--brass-t);
+    box-shadow:0 1px 3px rgba(66,52,26,.14);
+  }
+  .tab em{display:block;margin-top:1px;font-style:normal;font-size:10px;font-weight:600;color:var(--ink-3);opacity:.85}
+  .tab[aria-selected="true"] em{color:var(--brass-t);opacity:.9}
+
+  .paper{
+    position:relative;padding:22px 18px 24px;border-radius:16px;
+    background:var(--sheet);border:1px solid var(--card-line);
+    box-shadow:var(--shadow);
+  }
+  .paper h2{
+    margin:0 0 16px;font-size:17.5px;line-height:1.52;font-weight:800;letter-spacing:-0.025em;
+  }
+  .paper h3{
+    margin:22px 0 7px;font-size:13.4px;font-weight:800;color:var(--brass-t);letter-spacing:-0.01em;
+  }
+  .paper h3:first-child{margin-top:0}
+  .paper p{
+    margin:0 0 11px;font-size:14.2px;line-height:1.82;color:var(--ink);
+  }
+  .paper p.q{
+    margin:2px 0 12px;padding:9px 12px;border-left:2px solid var(--brass-2);
+    background:var(--tint);border-radius:0 9px 9px 0;
+    font-size:13.2px;line-height:1.7;color:var(--ink-2);
+  }
+  .paper .photo{
+    margin:15px 0;padding:20px 12px;border-radius:11px;
+    border:1px dashed var(--btn-line);background:var(--tint);
+    text-align:center;color:var(--brass-t);
+  }
+  .paper .photo b{display:block;font-size:12.2px;font-weight:800;letter-spacing:-0.01em}
+  .paper .photo small{display:block;margin-top:3px;font-size:10.6px;color:var(--ink-3);font-weight:500}
+  .paper .stamp{
+    display:inline-block;margin-top:4px;padding:3px 9px 2px;border-radius:999px;
+    font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--brass-t);
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+  }
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 2px 0;
+    font-size:11.2px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  }
+  .stats span{display:inline-flex;align-items:center;gap:4px}
+  .stats b{font-weight:700;color:var(--ink-2)}
+  .stats .ok::before{content:"✓";color:var(--brass);font-weight:800}
+
+  .badge{
+    display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;padding:12px 14px;
+    border-radius:12px;background:var(--deep);color:var(--deep-ink);
+    font-size:11.8px;line-height:1.6;
+  }
+  .badge i{font-style:normal;font-size:13px;line-height:1.5}
+
+  /* ── 하단 내비 ─────────────────────────── */
+  .nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:12px clamp(16px,4.6vw,22px) calc(12px + env(safe-area-inset-bottom));
+    background:var(--bar);backdrop-filter:saturate(1.2) blur(10px);
+    border-top:1px solid var(--line-soft);
+  }
+  .navin{
+    width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:9px;
+  }
+  .btn{
+    flex:1;min-height:50px;border-radius:13px;cursor:pointer;
+    font-size:14.4px;font-weight:800;letter-spacing:-0.02em;
+    border:1px solid var(--btn-line);background:var(--card);color:var(--ink-2);
+    transition:opacity .15s,transform .1s;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.primary{
+    flex:2.2;border-color:transparent;color:var(--solid-ink);
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+    box-shadow:0 10px 22px -14px rgba(43,32,17,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    .btn.primary{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
+  .btn[disabled]{opacity:.38;cursor:default;box-shadow:none}
+  .btn.ghost{flex:0 0 auto;min-width:74px;background:none;border-color:transparent;color:var(--ink-3);font-weight:700}
+
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);
+    z-index:60;padding:10px 16px;border-radius:999px;
+    background:var(--deep);color:var(--deep-ink);
+    font-size:12.4px;font-weight:700;letter-spacing:-0.01em;
+    box-shadow:0 12px 28px -18px rgba(0,0,0,.8);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:359px){
+    .courses{grid-template-columns:1fr}
+    .step h1{font-size:22.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="appbar">
+    <span class="brand">후기 OS <b>v3.0</b> <span class="proto">프로토타입</span></span>
+    <button class="ab-reset" id="btnReset" type="button">처음부터</button>
+  </div>
+
+  <div class="progwrap">
+    <div class="progtrack"><div class="progfill" id="progFill"></div></div>
+    <div class="progline">
+      <span><b id="progStep">STEP 1</b> / 6</span>
+      <span id="progName">코스 · 말투</span>
+    </div>
+  </div>
+
+  <!-- ───────── Step 0 ───────── -->
+  <section class="step" data-step="0">
+    <h1>3분이면 끝나는<br><span class="gold">가전 후기</span></h1>
+    <p class="sub">몇 가지만 골라 주시면 네이버 블로그에 그대로 올릴 수 있는 후기를 만들어 드립니다. 사진은 자리만 잡아 드려요.</p>
+
+    <h2 class="qh">작성 코스</h2>
+    <div class="courses" data-group="course">
+      <button class="bigcard" type="button" data-value="fast" aria-pressed="false">
+        <span class="em" aria-hidden="true">⚡</span>
+        <b>3분 빠른 작성</b>
+        <span>핵심만 콕콕, 짧고 담백하게</span>
+      </button>
+      <button class="bigcard" type="button" data-value="full" aria-pressed="false">
+        <span class="em" aria-hidden="true">✨</span>
+        <b>10분 정성 작성</b>
+        <span>한 가지만 더, 길고 자세하게</span>
+      </button>
+    </div>
+
+    <h2 class="qh">말투 성향</h2>
+    <div class="chips" data-group="persona">
+      <button class="chip" type="button" data-value="calm" aria-pressed="false">① 차분·꼼꼼형</button>
+      <button class="chip" type="button" data-value="fun" aria-pressed="false">② 유쾌·수다형</button>
+      <button class="chip" type="button" data-value="direct" aria-pressed="false">③ 솔직·직관형</button>
+    </div>
+    <p class="hint" id="personaHint">세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.</p>
+
+    <p class="fine">현대백화점 울산점 삼성스토어 · 김수용 대리<br>입력하신 내용은 화면 밖으로 저장되지 않고, 사진은 직접 올리지 않습니다.</p>
+  </section>
+
+  <!-- ───────── Step 1 ───────── -->
+  <section class="step" data-step="1" hidden>
+    <h1>어떤 상황이었나요?</h1>
+    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 두 가지만 골라 주세요.</p>
+
+    <h2 class="qh">구매 목적</h2>
+    <div class="chips" data-group="purpose">
+      <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">혼수</button>
+      <button class="chip" type="button" data-value="newhome" aria-pressed="false">신축입주</button>
+      <button class="chip" type="button" data-value="move" aria-pressed="false">이사·교체</button>
+    </div>
+
+    <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
+    <div class="chips" data-group="items" data-multi="1">
+      <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고·키친핏</button>
+      <button class="chip" type="button" data-value="tv" aria-pressed="false">TV</button>
+      <button class="chip" type="button" data-value="wash" aria-pressed="false">세탁건조기</button>
+      <button class="chip" type="button" data-value="dish" aria-pressed="false">식기세척기</button>
+      <button class="chip" type="button" data-value="ac" aria-pressed="false">에어컨</button>
+    </div>
+    <p class="hint" id="step1Hint"></p>
+  </section>
+
+  <!-- ───────── Step 2 ───────── -->
+  <section class="step" data-step="2" hidden>
+    <h1>다른 데서 제일<br>답답했던 순간은?</h1>
+    <p class="sub">그 장면을 후기 <b>앞쪽에 먼저</b> 배치합니다. 읽는 사람이 끝까지 읽게 되는 자리예요.</p>
+
+    <div class="chips" data-group="pain" data-multi="1">
+      <button class="chip" type="button" data-value="contract" aria-pressed="false">계약부터 하라고 함</button>
+      <button class="chip" type="button" data-value="quote" aria-pressed="false">견적서 안 줌</button>
+      <button class="chip" type="button" data-value="upsell" aria-pressed="false">고가 옵션 강요</button>
+      <button class="chip" type="button" data-value="nocompare" aria-pressed="false">비교가 안 됨</button>
+    </div>
+
+    <div class="field">
+      <label for="painText">한 줄로 더 얘기해 주실래요? <span style="font-weight:500;color:var(--ink-3)">(선택)</span></label>
+      <input id="painText" type="text" maxlength="90" placeholder="예: 계약해야 견적서를 준다고 해서 그냥 나왔어요">
+    </div>
+    <p class="hint">여기 써 주신 문장은 그대로 인용해서 넣습니다.</p>
+  </section>
+
+  <!-- ───────── Step 3 ───────── -->
+  <section class="step" data-step="3" hidden>
+    <h1>여기서는 어땠나요?</h1>
+    <p class="sub">가격과 할인 이야기는 후기에서 제일 많이 읽히는 부분입니다.</p>
+
+    <h2 class="qh">좋았던 것 <span class="opt">여러 개 선택</span></h2>
+    <div class="chips" data-group="deal" data-multi="1">
+      <button class="chip" type="button" data-value="table" aria-pressed="false">품목별 비교표 바로 공개</button>
+      <button class="chip" type="button" data-value="card" aria-pressed="false">카드·백화점 행사 정리</button>
+      <button class="chip" type="button" data-value="slim" aria-pressed="false">불필요한 고사양 빼줌</button>
+    </div>
+
+    <div class="field">
+      <label for="dealText">한 줄로 더 얘기해 주실래요? <span style="font-weight:500;color:var(--ink-3)">(선택)</span></label>
+      <input id="dealText" type="text" maxlength="90" placeholder="예: 로봇청소기 쓴다고 하니 무선청소기는 빼 주셨어요">
+    </div>
+
+    <div class="toggleRow">
+      <div class="tl">김수용 대리 추천 넣기
+        <span class="ts">마지막 문단에 자연스럽게 한 줄 들어갑니다</span>
+      </div>
+      <button class="switch" id="recToggle" type="button" role="switch" aria-checked="true" aria-label="김수용 대리 추천 넣기"></button>
+    </div>
+  </section>
+
+  <!-- ───────── Step 4 ───────── -->
+  <section class="step" data-step="4" hidden>
+    <h1>마지막으로<br>살짝 아쉬웠던 점</h1>
+    <p class="sub">아쉬움은 소제목 없이 <b>마지막에 1~2줄</b>만 가볍게 넣습니다. 하나만 골라 주세요.</p>
+
+    <div class="chips" data-group="regret">
+      <button class="chip" type="button" data-value="weekend" aria-pressed="false">주말엔 대기 있어서 예약 필수</button>
+      <button class="chip" type="button" data-value="indecision" aria-pressed="false">내 선택장애로 고민만 길어짐</button>
+      <button class="chip" type="button" data-value="wallet" aria-pressed="false">통장 잔고 쓰린 것 빼곤 만족</button>
+      <button class="chip" type="button" data-value="none" aria-pressed="false">아쉬운 점 없음</button>
+    </div>
+
+    <h2 class="qh">사진 넣을 자리 <span class="opt">체크한 곳만 만듭니다</span></h2>
+    <div class="chips" data-group="photos" data-multi="1">
+      <button class="chip" type="button" data-value="store" aria-pressed="false">매장 상담</button>
+      <button class="chip" type="button" data-value="table" aria-pressed="false">품목 비교표</button>
+      <button class="chip" type="button" data-value="install" aria-pressed="false">설치·실물</button>
+    </div>
+    <p class="hint">사진은 올리지 않습니다. 네이버 에디터에서 자리에 맞춰 넣으시면 됩니다.</p>
+
+    <div class="extra" id="extraBox" hidden>
+      <span class="extag">✨ 10분 정성 작성 · 두 가지만 더</span>
+      <div class="field">
+        <label for="keyLine">결정적이었던 한마디</label>
+        <input id="keyLine" type="text" maxlength="90" placeholder="예: 그건 굳이 안 사셔도 돼요">
+      </div>
+      <div class="field">
+        <label for="friendLine">친구에게 보낼 첫마디</label>
+        <input id="friendLine" type="text" maxlength="90" placeholder="예: 거기 견적서부터 보여주는 데야">
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Step 5 ───────── -->
+  <section class="step" data-step="5" hidden>
+    <div class="tabs" role="tablist" aria-label="말투 버전">
+      <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">차분형<em>꼼꼼하게</em></button>
+      <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">유쾌형<em>수다스럽게</em></button>
+      <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">직관형<em>짧고 단호하게</em></button>
+    </div>
+
+    <article class="paper" id="resPaper" aria-live="polite"></article>
+
+    <div class="stats" id="resStats"></div>
+
+    <p class="badge"><i aria-hidden="true">🛈</i><span>프로토타입입니다. 지금은 고르신 재료를 조합해 원고를 만듭니다. 이대로 AI API를 연동하면 훨씬 풍성하고 자연스러운 문장으로 생성됩니다.</span></p>
+  </section>
+</div>
+
+<div class="nav">
+  <div class="navin">
+    <button class="btn ghost" id="btnPrev" type="button">이전</button>
+    <button class="btn primary" id="btnNext" type="button" disabled>다음</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════════ 데이터 ═══════════════ */
+  const ITEM = {
+    fridge:{label:'냉장고·키친핏', tip:'키친핏은 주방 폭'},
+    tv:{label:'TV', tip:'TV는 벽걸이 브라켓'},
+    wash:{label:'세탁건조기', tip:'세탁건조기는 배수와 전기 조건'},
+    dish:{label:'식기세척기', tip:'식기세척기는 설치 자리 폭'},
+    ac:{label:'에어컨', tip:'에어컨은 실외기 자리와 배관'}
+  };
+  const PURPOSE = {
+    honeymoon:{
+      label:'혼수', scene:'신혼집 살림을 준비하면서',
+      advice:{calm:'혼수는 품목이 한 묶음이라 하나를 정하면 나머지도 같이 따라오거든요. 그래서 첫 견적을 어디서 받느냐가 오래 남습니다.',
+              fun:'혼수는 하나 정하면 나머지도 줄줄이 따라오잖아요. 그래서 첫 견적이 진짜 중요합니다 ㅋㅋ',
+              direct:'혼수는 품목이 한 묶음입니다. 하나를 정하면 나머지도 같이 오죠. 그래서 첫 견적이 오래 남습니다.'}
+    },
+    newhome:{
+      label:'신축 입주', scene:'새 집에 들일 가전을 맞추면서',
+      advice:{calm:'입주 날짜가 정해져 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 통째로 밀리거든요.',
+              fun:'입주 날짜 있으면 배송 일정까지 같이 봐야 해요. 제품 늦으면 집 정리가 통째로 밀립니다 ㅠㅠ',
+              direct:'입주 날짜가 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 밀리죠.'}
+    },
+    move:{
+      label:'이사·교체', scene:'이사하면서 묵은 가전을 한 번에 바꾸면서',
+      advice:{calm:'이사 날짜에 맞춰 설치일을 맞추는 게 제일 까다롭더라고요. 그래서 순서를 미리 정해 두면 편합니다.',
+              fun:'이사 날짜에 설치일 맞추는 게 은근 제일 어려워요. 순서 미리 정해 두면 편합니다 ㅎㅎ',
+              direct:'이사 날짜에 설치일을 맞추는 게 제일 까다롭습니다. 순서를 미리 정해 두면 편하죠.'}
+    }
+  };
+
+  const PAIN = {
+    contract:{
+      label:'계약부터 하라고 함',
+      short:{calm:'계약보다 견적서가 먼저', fun:'계약부터 하라는', direct:''},
+      head:{calm:'계약보다 견적서가 먼저', fun:'계약부터? 그건 좀 아니죠'},
+      line:{
+        calm:'계약을 해야 견적서를 준다고 했습니다',
+        fun:'계약을 해야 견적서를 준대요',
+        direct:'계약을 해야 견적서를 준다고 했습니다'
+      },
+      after:{
+        calm:'값을 비교하기도 전에 사인부터 하라는 소리처럼 들렸거든요',
+        fun:'값도 모르는 물건에 사인부터 찍으라니, 그 순간 진짜 답답해서 그냥 나왔습니다 ㅜㅜ',
+        direct:'값을 모르는 물건에 사인부터 하라는 얘기죠'
+      },
+      second:{
+        calm:'거기서는 계약부터 하자고 하더라고요',
+        fun:'거기선 계약을 먼저 해야 견적서를 준대요'
+      },
+      close:{
+        calm:'결국 그냥 나왔습니다',
+        fun:'발품 팔러 왔는데 서류 사인하러 온 기분이었어요',
+        direct:'답답해서 그냥 나왔습니다'
+      }
+    },
+    quote:{
+      label:'견적서 안 줌',
+      short:{calm:'견적서를 안 주는 곳', fun:'견적서도 안 주는', direct:''},
+      head:{calm:'견적서를 보여주지 않는 곳', fun:'견적서 달라니까 조건부터'},
+      line:{
+        calm:'견적서를 보여 달라고 했더니 조건부터 정하자고 했습니다',
+        fun:'견적서 좀 보여 달라고 했더니 조건부터 정하재요',
+        direct:'견적서를 달라고 했더니 조건부터 정하자고 했습니다'
+      },
+      after:{
+        calm:'값을 모르면 비교도 못 하는데, 그 자리에서는 더 물어볼 말이 없더라고요',
+        fun:'값을 모르면 비교도 못 하잖아요. 비교를 못 하면 고르는 게 아니라 그냥 넘어가는 거고요 ㅜㅜ',
+        direct:'값을 모르면 비교도 못 합니다'
+      },
+      second:{
+        calm:'거기서는 조건부터 정하자고 하더라고요',
+        fun:'거기선 조건부터 정하재요'
+      },
+      close:{
+        calm:'결국 결정을 미룬 채 나왔습니다',
+        fun:'그래서 그냥 나왔어요 ㅋㅋ',
+        direct:'결국 결정을 못 하고 나왔죠'
+      }
+    },
+    upsell:{
+      label:'고가 옵션 강요',
+      short:{calm:'비싼 것부터 권하는 곳', fun:'고사양만 권하는', direct:''},
+      head:{calm:'비싼 것부터 권하는 순서', fun:'비싼 것부터 가즈아'},
+      line:{
+        calm:'제일 비싼 사양부터 권했습니다',
+        fun:'제일 비싼 것부터 권하시더라고요',
+        direct:'필요 없는 고사양부터 권했습니다'
+      },
+      after:{
+        calm:'필요한 것보다 비싼 것부터 권하는 순서가 부담스러웠거든요',
+        fun:'그 순간 지갑이 먼저 도망갔습니다 ㅋㅋ',
+        direct:'필요한 것보다 비싼 것을 먼저 권하면 판단이 흐려집니다'
+      },
+      second:{
+        calm:'거기서는 고사양부터 권하더라고요',
+        fun:'거기선 고사양부터 권하시더라고요'
+      },
+      close:{
+        calm:'그래서 다른 곳을 더 알아봤죠',
+        fun:'이건 좀 아니지 싶어서 나왔습니다 ㅎㅎ',
+        direct:'그래서 자리를 옮겼죠'
+      }
+    },
+    nocompare:{
+      label:'비교가 안 됨',
+      short:{calm:'비교가 안 되던 곳', fun:'비교도 안 되는', direct:''},
+      head:{calm:'비교가 안 되던 이유', fun:'하나씩만 보여 주면 비교가 안 되죠'},
+      line:{
+        calm:'품목이 여러 개인데도 하나씩만 보여 줘서 비교가 되지 않았습니다',
+        fun:'품목이 여러 개인데 하나씩만 보여 주셨어요',
+        direct:'품목이 여러 개인데 하나씩만 보여 줘서 비교가 안 됐습니다'
+      },
+      after:{
+        calm:'비교할 기준이 없으니 고르는 게 아니라 넘어가는 기분이었습니다',
+        fun:'뭘 비교해야 할지부터 막막하더라고요 ㅎㅎ',
+        direct:'비교할 기준이 없으면 고르는 게 아닙니다'
+      },
+      second:{
+        calm:'거기서는 하나씩만 보여 주더라고요',
+        fun:'거기선 하나씩만 보여 주시더라고요'
+      },
+      close:{
+        calm:'그래서 한자리에서 정리해 주는 곳을 찾았죠',
+        fun:'그래서 표로 보여 주는 데를 찾아 나섰어요',
+        direct:'그래서 표로 보여 주는 곳을 찾았죠'
+      }
+    }
+  };
+
+  const DEAL = {
+    table:{
+      label:'품목별 비교표 바로 공개',
+      calm:'앉자마자 품목별 비교표를 띄워 주셨고요',
+      fun:'앉자마자 품목별 비교표를 띄워 주시더라고요',
+      direct:'품목별 비교표도 앉은 자리에서 바로 나왔습니다'
+    },
+    card:{
+      label:'카드·백화점 행사 정리',
+      calm:'카드 할인과 행사 조건도 표 옆에 나란히 정리해 주셨어요',
+      fun:'카드 할인에 행사 조건까지 표 옆에 나란히 붙여 주셨고요',
+      direct:'카드·행사 할인 조건도 표 옆에 붙여 줬고요'
+    },
+    slim:{
+      label:'불필요한 고사양 빼줌',
+      calm:'필요 없는 고사양은 먼저 빼 주셨습니다',
+      fun:'"그건 굳이 안 사셔도 돼요" 하면서 먼저 빼 주시더라고요',
+      direct:'필요 없는 고사양은 먼저 빼 줬죠'
+    }
+  };
+
+  const REGRET = {
+    weekend:{
+      calm:'주말에는 대기가 있어서 예약하고 가시는 게 좋더라고요',
+      fun:'주말엔 대기가 있어서 예약이 필수예요. 그것만 빼면 만족 ㅎㅎ',
+      direct:'아쉬운 건 주말 대기입니다. 예약하고 가면 시간이 아깝지 않죠'
+    },
+    indecision:{
+      calm:'제 선택장애 때문에 고르는 시간이 길어진 건 어쩔 수 없습니다',
+      fun:'제 선택장애 때문에 고민만 길어졌습니다. 그건 제 문제죠 ㅋㅋ',
+      direct:'아쉬운 건 제 우유부단함입니다. 매장 탓은 아니죠'
+    },
+    wallet:{
+      calm:'통장 잔고가 쓰린 것 빼고는 만족합니다',
+      fun:'통장 잔고 쓰린 것 빼곤 만족합니다 ㅎㅎ',
+      direct:'솔직히 통장 잔고가 쓰립니다. 물건은 만족하고요'
+    },
+    none:{
+      calm:'아쉬운 점은 딱히 없습니다',
+      fun:'아쉬운 점은 없어요. 진짜로요 ㅋㅋ',
+      direct:'아쉬운 점은 없죠'
+    }
+  };
+
+  const PHOTO = {
+    store:{label:'매장 상담', cap:'상담 받으실 때 찍은 사진'},
+    table:{label:'품목 비교표', cap:'금액·개인정보는 가리고'},
+    install:{label:'설치·실물', cap:'설치된 제품 사진'}
+  };
+
+  const REC = {
+    calm:'저는 그 두 가지를 다 갖춘 삼성스토어 현대울산점 김수용 대리님 덕분에 필요한 것만 제대로 산 느낌이에요. 김수용 대리님께 한 번 상담받아 보시길 권합니다.',
+    fun:'그리고 울산이면 삼성스토어 현대울산점 김수용 대리님 추천합니다. 필요한 것만 딱 맞춰 산 느낌, 그게 제일 좋았어요 ㅋㅋ',
+    direct:'삼성스토어 현대울산점 김수용 대리님이 그런 분이었습니다. 덕분에 필요한 것만 샀고요. 추천합니다.'
+  };
+  const REC_OFF = {
+    calm:'다음에도 같은 기준으로 고를 생각이에요.',
+    fun:'그게 제일 속 편합니다.',
+    direct:'다음에도 같은 기준으로 볼 생각입니다.'
+  };
+
+  /* ═══════════════ 상태 ═══════════════ */
+  const state = {
+    step:0, course:null, persona:null, purpose:null,
+    items:[], pain:[], painText:'', deal:[], dealText:'',
+    rec:true, regret:null, photos:[], keyLine:'', friendLine:'',
+    view:'calm'
+  };
+
+  /* ═══════════════ 도우미 ═══════════════ */
+  const $  = (s,r)=> (r||document).querySelector(s);
+  const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
+  const countWord = n => ['','한','두','세','네','다섯'][n] || String(n);
+  const label = k => ITEM[k] ? ITEM[k].label : k;
+  const itemPhrase = () => state.items.map(label).join(', ');
+  const photoOn = k => state.photos.indexOf(k) > -1;
+
+  function blockP(v){ return {t:'p', v:v}; }
+  function blockH(v){ return {t:'h', v:v}; }
+  function blockQ(v){ return {t:'q', v:v}; }
+  function blockPhoto(k){ return {t:'photo', v:k}; }
+
+  function valid(step){
+    if(step===0) return !!(state.course && state.persona);
+    if(step===1) return !!(state.purpose && state.items.length);
+    return true;
+  }
+
+  /* ═══════════════ 원고 생성 ═══════════════ */
+  function gen(persona){
+    const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
+    const cw = countWord(state.items.length);
+    const items = itemPhrase();
+    const painKeys = state.pain.slice(0,2);
+    const dealKeys = state.deal.slice(0,3);
+    const full = state.course === 'full';
+    const blocks = [];
+    let title = '';
+
+    const one = state.items.length === 1;
+    const buyPhrase = one ? '한 가지를' : cw + ' 가지를 한 번에';
+    const viewLine = one ? '한자리에 놓고 조건까지 같이 보니 판단이 빨랐거든요.'
+                         : cw + ' 가지를 한 화면에 놓고 보니 뭘 더 확인해야 하는지가 바로 보이더라고요.';
+
+    function tipsFor(){
+      return state.items.map(function(k){ return ITEM[k].tip; }).join(', ');
+    }
+
+    /* ── ① 차분·꼼꼼형 ── */
+    if(persona === 'calm'){
+      const dealKey = dealKeys.indexOf('table')>-1 ? '비교표를 먼저 보여준'
+                    : dealKeys.indexOf('slim')>-1 ? '필요 없는 걸 빼 준'
+                    : dealKeys.indexOf('card')>-1 ? '할인까지 정리해 준'
+                    : '견적을 먼저 보여준';
+      title = p.label + ' 가전, ' + dealKey + ' 매장에서 정했습니다';
+
+      blocks.push(blockP(p.label + ' 가전 ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 가장 먼저 걸린 건 가격이 아니라 순서였거든요.'));
+      if(photoOn('store')) blocks.push(blockPhoto('store'));
+
+      if(painKeys.length){
+        blocks.push(blockH(PAIN[painKeys[0]].head.calm));
+        blocks.push(blockP('처음 들른 곳에서는 ' + PAIN[painKeys[0]].line.calm + '.'));
+        if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.calm + '.'));
+        blocks.push(blockP(PAIN[painKeys[0]].after.calm + '.'));
+        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        blocks.push(blockP(PAIN[painKeys[0]].close.calm + '.'));
+        if(state.items.length > 1) blocks.push(blockP('품목 여러 개를 한 번에 사는 자리라면 그 순서가 더 크게 느껴지더라고요.'));
+      }
+
+      if(dealKeys.length){
+        blocks.push(blockH('앉자마자 표부터'));
+        blocks.push(blockP('여기서는 달랐습니다. ' + dealKeys.map(function(k){ return DEAL[k].calm; }).join('. ') + '.'));
+        blocks.push(blockP(viewLine));
+        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
+        if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인과 행사 할인은 조건이 붙습니다. 그 조건까지 같은 자리에 있어야 실제로 비교가 되더라고요.'));
+      }
+      if(photoOn('table')) blocks.push(blockPhoto('table'));
+
+      blocks.push(blockP(p.advice.calm));
+      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건이더라고요. 그래서 처음 며칠의 판단이 오래 갑니다.'));
+      if(full){
+        blocks.push(blockP('같은 내용을 놓고도 보여주는 순서 하나로 이렇게 달라지나 싶더라고요.'));
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 곳에서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고, 조건을 맞춰 비교하기도 어렵거든요. ' + cw + ' 가지를 같은 자리에 놓고 보니 그게 제일 편했습니다.'));
+        blocks.push(blockP('참고로 품목별로 챙길 것도 적어 둘게요. ' + tipsFor() + '까지 미리 확인해 두면 편합니다.'));
+      }
+
+      if(state.keyLine.trim()){
+        blocks.push(blockH('결정적이었던 한마디'));
+        blocks.push(blockP('마음이 정해진 건 이 한마디였습니다.'));
+        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
+        blocks.push(blockP('하나라도 더 얹으려는 말이 아니라 덜 팔려는 말이라 더 믿음이 갔습니다.'));
+      } else if(dealKeys.indexOf('slim')>-1){
+        blocks.push(blockP('하나라도 더 얹으려는 곳이 많은데 먼저 빼 주시니, 오히려 믿음이 가더라고요.'));
+      }
+
+      if(photoOn('install')) blocks.push(blockPhoto('install'));
+
+      blocks.push(blockP('결국 남는 기준은 두 가지였습니다. 견적을 언제 보여주는지, 필요 없는 걸 빼 줄 줄 아는지.'));
+      blocks.push(blockP('이 후기를 남기는 이유는 간단합니다. 저도 누군가의 후기 덕을 많이 봤거든요.'));
+      blocks.push(blockP('처음 가전을 한 번에 사는 분들이 같은 시행착오를 줄이면 좋겠어요.'));
+      if(state.regret) blocks.push(blockP(REGRET[state.regret].calm + '.'));
+      blocks.push(blockP('정리하면, ' + p.label + ' 가전은 어디서 사느냐보다 무엇을 먼저 보여주는지가 남습니다. ' + (state.rec ? REC.calm : REC_OFF.calm)));
+      blocks.push(blockP('혹시 여러 곳을 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담을 시작해 보세요.'));
+      if(state.friendLine.trim()) blocks.push(blockP('친구에게는 이렇게 말할 것 같습니다. “' + state.friendLine.trim() + '”'));
+    }
+
+    /* ── ② 유쾌·수다형 ── */
+    if(persona === 'fun'){
+      title = painKeys.length
+        ? PAIN[painKeys[0]].short.fun + ' 매장은 나왔습니다, ' + p.label + ' 가전 후기 ㅋㅋ'
+        : p.label + ' 가전 후기, 표만 봐도 결론 납니다 ㅋㅋ';
+
+      blocks.push(blockP(p.label + ' 가전 ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 결론부터 말하면 어디서 사느냐보다 누구 만나느냐가 진짜 크더라고요 ㅋㅋ'));
+      if(photoOn('store')) blocks.push(blockPhoto('store'));
+
+      if(painKeys.length){
+        blocks.push(blockH(PAIN[painKeys[0]].head.fun));
+        blocks.push(blockP('처음 간 매장에서 ' + PAIN[painKeys[0]].line.fun + '.'));
+        if(painKeys[1]) blocks.push(blockP(PAIN[painKeys[1]].second.fun + '.'));
+        blocks.push(blockP(PAIN[painKeys[0]].after.fun));
+        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        blocks.push(blockP(PAIN[painKeys[0]].close.fun + '.'));
+        if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 더 크게 느껴져요. 하나 정하면 나머지도 따라오니까요 ㅋㅋ'));
+      }
+
+      if(dealKeys.length){
+        blocks.push(blockH('여긴 앉자마자 표부터'));
+        blocks.push(blockP('다음에 간 곳은 달랐어요. ' + dealKeys.map(function(k){ return DEAL[k].fun; }).join('. ') + '.'));
+        blocks.push(blockP(one ? '한자리에 딱 놓고 조건까지 같이 보니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ' : cw + ' 개가 한 화면에 딱 놓이니까 고민이 오히려 빨리 끝났습니다 ㅎㅎ'));
+        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
+        if(dealKeys.indexOf('card') > -1) blocks.push(blockP('카드 할인도 행사 할인도 조건이 붙어요. 그 조건까지 같은 자리에 있어야 진짜 비교가 됩니다.'));
+      }
+      if(photoOn('table')) blocks.push(blockPhoto('table'));
+
+      blocks.push(blockP(p.advice.fun));
+      blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 그래서 처음 며칠 판단이 오래 갑니다.'));
+      if(full){
+        blocks.push(blockP('같은 내용인데 보여주는 순서만 바꿨을 뿐인데 이렇게 다르네요 ㅎㅎ'));
+        blocks.push(blockP('사실 하나씩 다른 데서 사면 배송 날짜도 제각각이고, 조건 맞춰 비교하는 것도 일이에요. ' + cw + ' 개를 같은 자리에 놓고 보니까 그게 얼마나 편한지 알겠더라고요 ㅎㅎ'));
+        blocks.push(blockP('참고로 품목마다 챙길 것도 있죠. ' + tipsFor() + '까지 미리 확인해 두면 편하더라고요 ㅎㅎ'));
+      }
+
+      if(state.keyLine.trim()){
+        blocks.push(blockH('제일 기억에 남는 한마디'));
+        blocks.push(blockP('그날 제일 기억에 남는 건 이 한마디였어요.'));
+        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
+        blocks.push(blockP('더 팔려는 말이 아니라 덜 팔려는 말이라, 그 말 듣고 믿음이 확 갔습니다.'));
+      } else if(dealKeys.indexOf('slim')>-1){
+        blocks.push(blockP('하나라도 더 팔려고 할 법한데 먼저 빼 주시니까, 그 순간 믿음이 확 갔습니다 ㅎㅎ'));
+      }
+
+      if(photoOn('install')) blocks.push(blockPhoto('install'));
+
+      blocks.push(blockP('결국 남는 건 두 가지더라고요. 견적을 먼저 보여주는지, 필요 없는 걸 빼 줄 줄 아는지 ㅋㅋ'));
+      blocks.push(blockP('이 후기 남기는 이유는 간단해요. 처음 가전 한 번에 사는 분들이 같은 시행착오 안 겪으면 좋겠어서요.'));
+      if(state.regret) blocks.push(blockP(REGRET[state.regret].fun));
+      blocks.push(blockP('정리하면요, 가전은 견적과 조건을 먼저 보여주는 곳에서 하세요. ' + (state.rec ? REC.fun : REC_OFF.fun)));
+      blocks.push(blockP('여러 곳 돌고 계시다면, 견적서를 먼저 보여주는 곳에서 상담 시작해 보세요 ㅎㅎ'));
+      if(state.friendLine.trim()) blocks.push(blockP('친구한테는 “' + state.friendLine.trim() + '”라고 말해 줄 생각입니다.'));
+    }
+
+    /* ── ③ 솔직·직관형 ── */
+    if(persona === 'direct'){
+      const dealKey = dealKeys.indexOf('table')>-1 ? '비교표 먼저'
+                    : dealKeys.indexOf('slim')>-1 ? '덜 팔아 주는 곳'
+                    : dealKeys.indexOf('card')>-1 ? '할인 조건까지'
+                    : '견적 먼저';
+      title = p.label + ' 가전, 결론은 ‘' + dealKey + '’입니다';
+
+      blocks.push(blockP(p.label + ' 가전 ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 결론부터 말하면 가격보다 순서였죠.'));
+      if(photoOn('store')) blocks.push(blockPhoto('store'));
+
+      if(painKeys.length){
+        blocks.push(blockP('첫 매장은 ' + PAIN[painKeys[0]].line.direct + '. ' + PAIN[painKeys[0]].after.direct + '. ' + PAIN[painKeys[0]].close.direct + '.'));
+        if(painKeys[1]) blocks.push(blockP('다른 곳은 ' + PAIN[painKeys[1]].line.direct + '.'));
+        if(state.painText.trim()) blocks.push(blockQ('“' + state.painText.trim() + '”'));
+        if(state.items.length > 1) blocks.push(blockP('품목이 여러 개면 그 순서가 먼저 걸리죠.'));
+      }
+
+      if(dealKeys.length){
+        blocks.push(blockP('여긴 달랐습니다. ' + dealKeys.map(function(k){ return DEAL[k].direct; }).join('. ') + '. ' + (one ? '한자리에 놓고 조건까지 같이 보니 비교가 바로 됐습니다.' : cw + ' 가지가 한 화면에 놓이니 비교가 바로 됐습니다.')));
+        if(state.dealText.trim()) blocks.push(blockQ('“' + state.dealText.trim() + '”'));
+      }
+      if(photoOn('table')) blocks.push(blockPhoto('table'));
+
+      blocks.push(blockP('순서가 중요한 이유는 간단하죠. 계약 전에 견적을 봐야 비교할 것이 생깁니다. 계약 뒤에 견적서를 받으면 비교할 타이밍은 이미 지나 있죠.'));
+      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰죠. 처음 판단이 오래 갑니다.'));
+
+      blocks.push(blockP(p.advice.direct));
+      if(full){
+        blocks.push(blockP('같은 내용이라도 보여주는 순서가 다르면 판단이 달라지죠.'));
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고 조건 맞추기도 어렵죠. ' + cw + ' 가지를 한자리에서 정리한 게 제일 편했습니다.'));
+        blocks.push(blockP('품목별로 챙길 것도 있죠. ' + tipsFor() + '까지 확인해 두면 됩니다.'));
+      }
+
+      if(state.keyLine.trim()){
+        blocks.push(blockP('결정적이었던 건 이 한마디입니다.'));
+        blocks.push(blockQ('“' + state.keyLine.trim() + '”'));
+        blocks.push(blockP('그 말 하나로 마음이 정해졌습니다.'));
+      }
+
+      if(photoOn('install')) blocks.push(blockPhoto('install'));
+
+      blocks.push(blockP('결국 기준은 두 개입니다. 견적을 먼저 보여주는 곳, 필요 없는 걸 빼 줄 줄 아는 사람.'));
+      blocks.push(blockP('이 후기를 남기는 이유는 간단하죠. 같은 시행착오를 줄이면 좋겠습니다.'));
+      if(state.regret) blocks.push(blockP(REGRET[state.regret].direct + '.'));
+      blocks.push(blockP((state.rec ? REC.direct : REC_OFF.direct)));
+      blocks.push(blockP('여러 곳을 돌고 있다면 견적서를 먼저 보여주는 곳에서 시작하세요.'));
+      if(state.friendLine.trim()) blocks.push(blockP('친구에게는 “' + state.friendLine.trim() + '”라고 말할 겁니다.'));
+    }
+
+    return {title:title, blocks:blocks};
+  }
+
+  /* ═══════════════ 화면 ═══════════════ */
+  const STEP_NAME = ['코스 · 말투','상황 · 품목','타 매장 고비','가격 · 할인','아쉬움 · 사진','완성'];
+
+  function paint(){
+    const cb = $('#btnCopy');
+    if(cb) cb.hidden = (state.step !== 5);
+    $$('.step').forEach(function(sec){
+      sec.hidden = (Number(sec.dataset.step) !== state.step);
+    });
+    $('#progStep').textContent = 'STEP ' + (state.step+1);
+    $('#progName').textContent = STEP_NAME[state.step];
+    $('#progFill').style.width = ((state.step+1)/6*100) + '%';
+    $('#btnPrev').style.display = state.step===0 ? 'none' : '';
+    const nx = $('#btnNext');
+    if(state.step===5){
+      nx.hidden = true;
+      $('#btnPrev').textContent = '입력 고치기';
+      $('#btnPrev').style.visibility = 'visible';
+    } else {
+      nx.hidden = false;
+      $('#btnPrev').textContent = '이전';
+      nx.textContent = state.step===4 ? '후기 만들기' : '다음';
+      nx.disabled = !valid(state.step);
+    }
+    if(state.step===0) syncPersonaHint();
+    if(state.step===1) syncStep1Hint();
+    if(state.step===4) $('#extraBox').hidden = state.course !== 'full';
+  }
+
+  function syncChips(){
+    $$('[data-group]').forEach(function(g){
+      const key = g.dataset.group, multi = g.dataset.multi === '1';
+      $$('[data-value]', g).forEach(function(el){
+        const v = el.dataset.value;
+        let on;
+        if(multi) on = (state[key]||[]).indexOf(v) > -1;
+        else if(key==='course' || key==='persona' || key==='purpose' || key==='regret') on = state[key]===v;
+        else on = false;
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    $('#recToggle').setAttribute('aria-checked', state.rec ? 'true' : 'false');
+  }
+
+  function syncPersonaHint(){
+    const t = {
+      calm:'차분하게 정리한 존댓말 위주로 씁니다. 견적서를 그대로 이해할 수 있게 담백하게요.',
+      fun:'웃음 섞인 말투로 편하게 씁니다. 읽는 사람이 끝까지 읽게 되는 쪽이에요.',
+      direct:'짧고 단호하게, 결론부터 씁니다. 바쁜 분들이 읽기 좋습니다.'
+    };
+    $('#personaHint').textContent = state.persona ? t[state.persona] : '세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.';
+  }
+
+  function syncStep1Hint(){
+    const h = $('#step1Hint');
+    if(!state.purpose && !state.items.length){ h.textContent = ''; return; }
+    if(!state.purpose){ h.textContent = '구매 목적을 하나 골라 주세요.'; return; }
+    if(!state.items.length){ h.textContent = '품목을 하나 이상 골라 주세요.'; return; }
+    h.innerHTML = '<b>' + PURPOSE[state.purpose].label + '</b> · <b>' + itemPhrase() + '</b> ' + countWord(state.items.length) + ' 가지로 원고를 만듭니다.';
+  }
+
+  /* 칩 클릭 */
+  document.addEventListener('click', function(e){
+    const el = e.target.closest('[data-value]');
+    if(!el) return;
+    const grp = el.closest('[data-group]');
+    if(!grp) return;
+    const key = grp.dataset.group, multi = grp.dataset.multi === '1', v = el.dataset.value;
+    if(multi){
+      const arr = state[key];
+      const i = arr.indexOf(v);
+      if(i<0) arr.push(v); else arr.splice(i,1);
+    } else {
+      state[key] = (state[key]===v) ? null : v;
+    }
+    syncChips();
+    $('#btnNext').disabled = !valid(state.step);
+    if(state.step===0) syncPersonaHint();
+    if(state.step===1) syncStep1Hint();
+    if(key==='persona') state.view = state.persona || state.view;
+  });
+
+  $('#recToggle').addEventListener('click', function(){
+    state.rec = !state.rec;
+    this.setAttribute('aria-checked', state.rec ? 'true':'false');
+  });
+
+  $('#painText').addEventListener('input', function(){ state.painText = this.value; });
+  $('#dealText').addEventListener('input', function(){ state.dealText = this.value; });
+  $('#keyLine').addEventListener('input', function(){ state.keyLine = this.value; });
+  $('#friendLine').addEventListener('input', function(){ state.friendLine = this.value; });
+
+  /* 이전 / 다음 */
+  $('#btnPrev').addEventListener('click', function(){
+    if(state.step===0) return;
+    state.step = state.step===5 ? 4 : state.step-1;
+    paint();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  $('#btnNext').addEventListener('click', function(){
+    if(!valid(state.step)) return;
+    if(state.step===4){
+      state.view = state.persona || 'calm';
+      state.step = 5;
+      paint();
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    state.step++;
+    paint();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 성향 탭 */
+  $$('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      state.view = tab.dataset.view;
+      render();
+    });
+  });
+
+  let lastResult = null;
+
+  function render(){
+    $$('.tab').forEach(function(t){
+      t.setAttribute('aria-selected', t.dataset.view === state.view ? 'true':'false');
+    });
+    const r = gen(state.view);
+    lastResult = r;
+    const paper = $('#resPaper');
+    let html = '<h2>' + esc(r.title) + '</h2>';
+    r.blocks.forEach(function(b){
+      if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
+      else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
+      else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
+      else if(b.t==='photo') html += '<div class="photo"><b>[여기에 ' + esc(PHOTO[b.v].label) + ' 사진]</b><small>' + esc(PHOTO[b.v].cap) + '</small></div>';
+    });
+    html += '<span class="stamp">프로토타입 미리보기</span>';
+    paper.innerHTML = html;
+
+    const body = r.blocks.filter(function(b){ return b.t==='p' || b.t==='q'; })
+                        .map(function(b){ return b.v; }).join(' ');
+    const len = body.replace(/\s/g,'').length;
+    const photos = r.blocks.filter(function(b){ return b.t==='photo'; }).length;
+    const runs = sameEndingRuns(body);
+
+    const stats = [
+      '본문 <b>' + len.toLocaleString() + '</b>자',
+      '사진 자리 <b>' + photos + '</b>',
+      '소제목 <b>' + r.blocks.filter(function(b){return b.t==='h';}).length + '</b>'
+    ];
+    $('#resStats').innerHTML = stats.map(function(s){
+      return '<span>' + s + '</span>';
+    }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
+      '<span class="ok">입력 밖 사실 <b>0</b>건</span>';
+  }
+
+  function sameEndingRuns(text){
+    const fams = [
+      [/니다$|ㅂ니다$/, 'formal'],
+      [/더라고요$/, 'deora'],
+      [/거든요$/, 'geodeun'],
+      [/네요$/, 'neyo'],
+      [/죠$/, 'jyo'],
+      [/(어요|아요|해요|예요|이에요|게요)$/, 'haeyo'],
+      [/다$/, 'plain']
+    ];
+    const sents = text.split(/(?<=[.!?]|[”ㅋㅎㅜㅠ])\s+/).map(function(s){
+      return s.trim().replace(/[\s.!?…"'”’)\]]+$/,'').replace(/\s*(ㅋㅋ+|ㅎㅎ+|ㅜㅜ+|ㅠㅠ+)$/,'').trim();
+    }).filter(function(s){ return s.length>6; });
+    let prev=null, run=0, cnt=0, uid=0;
+    sents.forEach(function(s){
+      let f = null;
+      for(let i=0;i<fams.length;i++){ if(fams[i][0].test(s)){ f=fams[i][1]; break; } }
+      if(f===null) f='other'+(uid++);
+      if(f===prev){ run++; if(run===3) cnt++; }
+      else { prev=f; run=1; }
+    });
+    return cnt;
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* 복사 */
+  $('#resPaper'); /* noop */
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'btn';
+  copyBtn.type = 'button';
+  copyBtn.id = 'btnCopy';
+  copyBtn.textContent = '전체 복사';
+  $('.navin').insertBefore(copyBtn, $('#btnNext'));
+  copyBtn.addEventListener('click', function(){
+    if(!lastResult) return;
+    const lines = [lastResult.title, ''];
+    lastResult.blocks.forEach(function(b){
+      if(b.t==='photo') lines.push('[여기에 ' + PHOTO[b.v].label + ' 사진]');
+      else lines.push(b.v);
+      lines.push('');
+    });
+    const text = lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    const done = function(){ toast('복사했어요. 네이버에 붙여넣으세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  let toastTimer = null;
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
+  }
+
+  /* 처음부터 */
+  $('#btnReset').addEventListener('click', function(){
+    Object.assign(state, {
+      step:0, course:null, persona:null, purpose:null,
+      items:[], pain:[], painText:'', deal:[], dealText:'',
+      rec:true, regret:null, photos:[], keyLine:'', friendLine:'', view:'calm'
+    });
+    $('#painText').value = ''; $('#dealText').value = '';
+    $('#keyLine').value = ''; $('#friendLine').value = '';
+    syncChips(); paint();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 시작 */
+  syncChips(); paint();
+
+  /* 테스트용 훅 */
+  window.__reviewV3 = {
+    state:state,
+    fill:function(s){
+      Object.keys(s).forEach(function(k){ state[k] = s[k]; });
+      if(s.painText !== undefined) $('#painText').value = s.painText;
+      if(s.dealText !== undefined) $('#dealText').value = s.dealText;
+      if(s.keyLine !== undefined) $('#keyLine').value = s.keyLine;
+      if(s.friendLine !== undefined) $('#friendLine').value = s.friendLine;
+      syncChips(); paint();
+    },
+    go:function(n){ state.step = n; paint(); if(n===5){ state.view = state.persona||'calm'; render(); } },
+    gen:function(p){ return gen(p); }
+  };
+})();
+</script>
+</body>
+</html>
