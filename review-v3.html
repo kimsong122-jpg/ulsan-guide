@@ -116,7 +116,7 @@
     height:4px;border-radius:999px;background:var(--line-soft);overflow:hidden;
   }
   .progfill{
-    height:100%;width:16.66%;border-radius:999px;
+    height:100%;width:14.28%;border-radius:999px;
     background:linear-gradient(90deg,var(--brass-2),var(--brass));
     transition:width .38s cubic-bezier(.22,.7,.3,1);
   }
@@ -384,10 +384,56 @@
   .btag:active{transform:scale(.985)}
   .basketEmpty{margin:2px 0 0;font-size:11.8px;line-height:1.6;color:var(--ink-3)}
 
+  /* ── STEP 4 · 비교 상세 메모 ─────────── */
+  .cheer{
+    position:relative;margin:2px 0 20px;padding:17px 16px 16px;border-radius:16px;
+    background:var(--deep);color:var(--deep-ink);box-shadow:var(--shadow);
+  }
+  .cheer .ceyebrow{
+    margin:0 0 8px;font-size:11.6px;font-weight:700;letter-spacing:0;
+    color:var(--deep-ink);opacity:.68;
+  }
+  .cheer .cnames{
+    margin:0;font-size:14.8px;font-weight:800;line-height:1.58;letter-spacing:-0.02em;
+    color:var(--deep-ink);
+  }
+  .cheer .cline{
+    margin:12px 0 0;padding-top:11px;font-size:13.6px;font-weight:700;line-height:1.6;
+    letter-spacing:-0.015em;border-top:1px solid rgba(255,255,255,.14);
+  }
+
+  .memocard{
+    margin-top:12px;padding:15px 14px 14px;border-radius:15px;
+    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+  }
+  .memocard .mcname{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    margin:0 0 10px;font-size:13.8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+  }
+  .memocard .mcname::before{
+    content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--brass);
+  }
+  .memocard textarea{
+    display:block;width:100%;min-height:88px;padding:12px 13px;border-radius:12px;
+    font:inherit;font-size:13.4px;line-height:1.66;color:var(--ink);
+    background:var(--sheet);border:1px solid var(--line);resize:none;
+    box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
+  }
+  .memocard textarea::placeholder{color:var(--ink-3);opacity:.72}
+  .memocard textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .memoFoot{
+    margin:16px 0 0;font-size:11.8px;line-height:1.68;color:var(--ink-3);
+  }
+  .memoFoot b{color:var(--brass-t);font-weight:700}
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
     .cmpcard{padding:13px 12px 14px}
     .cmpcard .chip,.btag{font-size:12px;padding:7px 10px}
+    .cheer{padding:15px 13px 14px}
+    .cheer .cnames{font-size:13.6px}
+    .cheer .cline{font-size:12.8px}
+    .memocard{padding:13px 12px 12px}
   }
 </style>
 </head>
@@ -402,7 +448,7 @@
   <div class="progwrap">
     <div class="progtrack"><div class="progfill" id="progFill"></div></div>
     <div class="progline">
-      <span><b id="progStep">STEP 1</b> / 6</span>
+      <span><b id="progStep">STEP 1</b> / 7</span>
       <span id="progName">코스 · 말투</span>
     </div>
   </div>
@@ -498,7 +544,7 @@
   <!-- ───────── Step 2 (화면상 STEP 3/6) · 비교 경험 ───────── -->
   <section class="step" data-step="2" hidden>
     <h1>다른 곳도 <span class="gold">보고 오셨나요?</span></h1>
-    <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳과 비교해서 어땠는지까지 후기에 담아 드립니다. 비교하지 않고 바로 오셨다면 아래 칩 하나만 눌러 주세요.</p>
+    <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 담아 드립니다. 비교하지 않고 바로 오셨다면 아래 칩 하나만 눌러 주세요.</p>
 
     <div class="escrow">
       <button class="chip esc" id="cmpNoneBtn" type="button" aria-pressed="false">비교 없이 바로 왔어요</button>
@@ -515,49 +561,48 @@
       <div class="basket" id="cmpBasket" hidden></div>
       <p class="basketEmpty" id="cmpBasketEmpty">아직 고른 곳이 없습니다. 지역을 누르면 그 지역에서 보신 채널과 매장이 열립니다.</p>
 
-      <div id="cmpFeelWrap" hidden>
-        <h2 class="qh">그곳들과 비교해 보니 어땠나요? <span class="opt">선택</span></h2>
-        <div class="chips" data-group="cmpFeel" data-multi="1" id="cmpFeelChips">
-          <button class="chip" type="button" data-value="contract" aria-pressed="false">계약부터 하라고 함</button>
-          <button class="chip" type="button" data-value="quote" aria-pressed="false">견적서 바로 안 줌</button>
-          <button class="chip" type="button" data-value="vague" aria-pressed="false">설명이 겉돌았음</button>
-          <button class="chip" type="button" data-value="price" aria-pressed="false">가격·조건이 더 비쌌음</button>
-          <button class="chip" type="button" data-value="option" aria-pressed="false">불필요한 옵션 권유</button>
-          <button class="chip" type="button" data-value="likable" aria-pressed="false">비슷했는데 여기가 더 편했음</button>
-        </div>
-        <div class="field">
-          <label for="cmpNote">한 줄로 남기고 싶은 점 <span class="skip">(선택)</span></label>
-          <input id="cmpNote" type="text" maxlength="80" placeholder="예: 견적서를 바로 안 줘서 비교가 어려웠어요">
-          <span class="optnote">적어 주신 한 줄은 그대로 후기에 넣습니다.</span>
-        </div>
-      </div>
-
       <p class="hint" id="cmpHint"></p>
     </div>
   </section>
 
-  <!-- ───────── Step 3 (화면상 STEP 4/6) · 설계 예정 ───────── -->
+  <!-- ───────── Step 3 (화면상 STEP 4/7) · 비교 상세 메모 ───────── -->
   <section class="step" data-step="3" hidden>
-    <div class="blankcard">
-      <span class="blankstep">STEP 4 / 6</span>
-      <h1 class="blanktitle">상담·할인 <em>(설계 예정)</em></h1>
-      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
-      <div class="blankdots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+    <div class="cheer" id="cmpCheer">
+      <p class="ceyebrow" id="cheerEyebrow"></p>
+      <p class="cnames" id="cheerNames"></p>
+      <p class="cline" id="cheerLine"></p>
     </div>
+
+    <h1>각 곳에서 <span class="gold">견적이 어땠나요?</span></h1>
+    <p class="sub">고르신 곳마다 한두 줄이면 충분합니다. 예시를 보고 그대로 고쳐 쓰셔도 되고, 비워 두셔도 다음으로 넘어갈 수 있어요.</p>
+
+    <div id="memoCards"></div>
+
+    <p class="memoFoot" id="memoFoot">비워 두셔도 다음으로 넘어갈 수 있어요. 적어 주신 곳만 후기에 그대로 넣습니다.</p>
   </section>
 
-  <!-- ───────── Step 4 (화면상 STEP 5/6) · 설계 예정 ───────── -->
+  <!-- ───────── Step 4 (화면상 STEP 5/7) · 설계 예정 ───────── -->
   <section class="step" data-step="4" hidden>
     <div class="blankcard">
-      <span class="blankstep">STEP 5 / 6</span>
-      <h1 class="blanktitle">마무리·사진 <em>(설계 예정)</em></h1>
-      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 Step 1·2 재료만으로 미리보기를 확인하실 수 있어요.</p>
-      <div class="blankdots" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
+      <span class="blankstep">STEP 5 / 7</span>
+      <h1 class="blanktitle">상담·할인 <em>(설계 예정)</em></h1>
+      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 지금까지 고르신 재료로 미리보기를 확인하실 수 있어요.</p>
+      <div class="blankdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- ───────── Step 5 ───────── -->
+  <!-- ───────── Step 5 (화면상 STEP 6/7) · 설계 예정 ───────── -->
   <section class="step" data-step="5" hidden>
+    <div class="blankcard">
+      <span class="blankstep">STEP 6 / 7</span>
+      <h1 class="blanktitle">마무리·사진 <em>(설계 예정)</em></h1>
+      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 지금까지 고르신 재료로 미리보기를 확인하실 수 있어요.</p>
+      <div class="blankdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- ───────── Step 6 (화면상 STEP 7/7) · 완성 ───────── -->
+  <section class="step" data-step="6" hidden>
     <div class="tabs" role="tablist" aria-label="말투 버전">
       <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">차분형<em>꼼꼼하게</em></button>
       <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">유쾌형<em>수다스럽게</em></button>
@@ -692,16 +737,6 @@
     '그외·온라인':{ direct:['쿠팡','삼성전자 공식몰','타지역 매장'] }
   };
 
-  /* 비교 소감 칩 */
-  const FEEL = {
-    contract:{label:'계약부터 하라고 함', clause:'계약부터 하라고 하는 곳'},
-    quote:{label:'견적서 바로 안 줌', clause:'견적서를 바로 주지 않는 곳'},
-    vague:{label:'설명이 겉돌았음', clause:'설명이 조금 겉도는 곳'},
-    price:{label:'가격·조건이 더 비쌌음', clause:'같은 조건인데 가격과 카드 조건이 더 높은 곳'},
-    option:{label:'불필요한 옵션 권유', clause:'쓰지 않을 옵션을 권하는 곳'},
-    likable:{label:'비슷했는데 여기가 더 편했음', clause:''}
-  };
-
   /* ── STEP 3 → 원고 조각 ── */
   const CMP_NONE = {
     calm:'여기만 보러 왔습니다. 여러 곳을 도는 대신 한 곳에서 제대로 정리하는 편이 낫다고 봤거든요.',
@@ -714,20 +749,24 @@
     fun:function(n){ return '여기 오기 전에 ' + n + '도 같이 돌아봤거든요 ㅋㅋ 같은 물건인데 매장마다 말이 다 달라서 헷갈리더라고요.'; },
     direct:function(n){ return '여기 오기 전에 ' + n + '도 봤죠. 같은 품목인데 매장마다 설명이 다릅니다.'; }
   };
-  const CMP_NEG = {
-    calm:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었습니다.'; },
-    fun:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었어요.'; },
-    direct:function(cl){ return '그중에는 ' + cl.join(', ') + '도 있었죠.'; }
+  const CMP_CLOSE = {
+    calm:'결국 이곳에서 조건과 설명을 같이 놓고 정리하기로 했거든요.',
+    fun:'결국 여기서 다 정리했어요 ㅋㅋ 여러 곳 돌아본 보람이 있네요.',
+    direct:'그래서 여기서 정리했죠.'
   };
-  const CMP_POS = {
-    calm:'반대로 조건은 비슷한데 설명이 더 편했던 곳도 있었습니다. 결국 여기서 정리하기로 했거든요.',
-    fun:'반대로 조건은 비슷한데 설명이 더 편했던 데도 있었어요. 결국 여기서 정리했죠 ㅋㅋ',
-    direct:'조건은 비슷한데 설명이 더 편했던 곳도 있습니다. 그래서 여기서 정리하기로 했죠.'
+  /* STEP 4 매장별 메모 → 비교 문단 안에 매장명과 함께 넣는다 */
+  const CMP_MEMO_LEAD = {
+    calm:'곳마다 견적과 설명이 달라서 비교하면서 적어 둔 것이 있습니다.',
+    fun:'곳마다 말이 다 달라서 비교하면서 적어 둔 게 있는데요 ㅋㅋ',
+    direct:'곳마다 적어 둔 견적은 이렇죠.'
   };
-  const CMP_NOTE = {
-    calm:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄이지요.'; },
-    fun:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄이지요.'; },
-    direct:function(t){ return '"' + t + '" — 비교하면서 적어 둔 한 줄이지요.'; }
+
+  /* STEP 4 채널 성격별 메모 예시(placeholder) */
+  const MEMO_EX = {
+    mart:'예: 가격은 저렴해 보였는데 보급형 모델이었고 상조·제휴카드 조건이 거슬렸어요',
+    direct:'예: 설명은 무난했는데 견적서를 바로 안 주거나 조건이 복잡했어요',
+    dept:'예: 상품권·카드 혜택 조건이 아쉬웠거나 상담 대기가 길었어요',
+    online:'예: 단품 가격은 쌌는데 묶음 할인이나 설치·사은품 챙기기가 애매했어요'
   };
 
   /* 김수용 대리 추천은 항상 포함 */
@@ -741,7 +780,7 @@
   const state = {
     step:0, persona:null, purpose:null,
     items:[], region:null, housing:null, complex:'', size:null, route:[],
-    cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpFeel:[], cmpNote:'',
+    cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpMemo:{},
     view:'calm'
   };
 
@@ -823,12 +862,31 @@
   function cmpProseList(){
     const names = state.cmpStores.map(function(id){ const p = cmpParse(id); return cmpProseName(p.region, p.channel, p.branch); });
     if(!names.length) return '';
-    if(names.length <= 3) return names.join(', ');
-    return names.slice(0,2).join(', ') + ' 등 ' + names.length + '곳';
+    /* 발품 다니신 곳은 되도록 다 짚어 준다 — 5곳까지는 이름을 그대로, 그 이상은 앞 3곳 + 몇 곳 */
+    if(names.length <= 5) return names.join(', ');
+    return names.slice(0,3).join(', ') + ' 등 ' + names.length + '곳';
   }
-  function cmpFeelKeys(){
-    return Object.keys(FEEL).filter(function(k){ return (state.cmpFeel||[]).indexOf(k) > -1; });
+  /* STEP 4 매장별 메모 입력값 */
+  function cmpMemoRows(){
+    return state.cmpStores.map(function(id){
+      const p = cmpParse(id);
+      return {
+        id:id,
+        prose:cmpProseName(p.region, p.channel, p.branch),
+        full:cmpFullName(p.region, p.channel, p.branch),
+        region:p.region, channel:p.channel,
+        memo:String((state.cmpMemo||{})[id]||'').trim()
+      };
+    });
   }
+  /* 채널 성격별 메모 예시 */
+  function memoExample(row){
+    if(row.channel === '하이마트' || row.channel === '전자랜드' || /전자랜드/.test(row.full)) return MEMO_EX.mart;
+    if(row.channel === '백화점') return MEMO_EX.dept;
+    if(row.region === '그외·온라인') return MEMO_EX.online;
+    return MEMO_EX.direct;
+  }
+  function withDot(t){ return /[.!?…]$/.test(t) ? t : t + '.'; }
   /* 비교 경험 → 원고 블록 (고른 것만) */
   function cmpBlocks(persona){
     const out = [];
@@ -839,23 +897,24 @@
     if(!state.cmpStores.length) return out;
     out.push(blockH(CMP_HEAD[persona]));
     out.push(blockP(CMP_INTRO[persona](cmpProseList())));
-    const keys = cmpFeelKeys();
-    const neg = keys.filter(function(k){ return k !== 'likable'; }).map(function(k){ return FEEL[k].clause; }).filter(Boolean);
-    if(neg.length) out.push(blockP(CMP_NEG[persona](neg)));
-    if(keys.indexOf('likable') > -1) out.push(blockP(CMP_POS[persona]));
-    const note = String(state.cmpNote || '').trim();
-    if(note) out.push(blockP(CMP_NOTE[persona](note)));
+    const rows = cmpMemoRows().filter(function(r){ return !!r.memo; });
+    if(rows.length){
+      out.push(blockP(CMP_MEMO_LEAD[persona]));
+      rows.forEach(function(r){ out.push(blockQ(r.prose + ' — ' + withDot(r.memo))); });
+    }
+    out.push(blockP(CMP_CLOSE[persona]));
     return out;
   }
 
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
+  function blockQ(v){ return {t:'q', v:v}; }
 
   function valid(step){
     if(step===0) return !!state.persona;
     if(step===1) return !!(state.purpose && state.items.length);
     if(step===2) return !!(state.cmpNone || state.cmpStores.length);
-    return true; /* STEP 4·5는 아직 빈칸(설계 예정)이라 아무것도 고르지 않아도 통과 */
+    return true; /* STEP 4 메모는 선택 입력, STEP 5·6은 아직 빈칸(설계 예정)이라 그냥 통과 */
   }
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
@@ -939,32 +998,34 @@
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['말투','상황 · 품목','비교 경험','상담·할인 (설계 예정)','마무리·사진 (설계 예정)','완성'];
+  const STEP_NAME = ['말투','상황 · 품목','비교 경험','비교 상세 메모','상담·할인 (설계 예정)','마무리·사진 (설계 예정)','완성'];
+  const TOTAL_STEPS = 7;
 
   function paint(){
     const cb = $('#btnCopy');
-    if(cb) cb.hidden = (state.step !== 5);
+    if(cb) cb.hidden = (state.step !== 6);
     $$('.step').forEach(function(sec){
       sec.hidden = (Number(sec.dataset.step) !== state.step);
     });
     $('#progStep').textContent = 'STEP ' + (state.step+1);
     $('#progName').textContent = STEP_NAME[state.step];
-    $('#progFill').style.width = ((state.step+1)/6*100) + '%';
+    $('#progFill').style.width = ((state.step+1)/TOTAL_STEPS*100) + '%';
     $('#btnPrev').style.display = state.step===0 ? 'none' : '';
     const nx = $('#btnNext');
-    if(state.step===5){
+    if(state.step===6){
       nx.hidden = true;
       $('#btnPrev').textContent = '입력 고치기';
       $('#btnPrev').style.visibility = 'visible';
     } else {
       nx.hidden = false;
       $('#btnPrev').textContent = '이전';
-      nx.textContent = state.step===4 ? '후기 만들기' : '다음';
+      nx.textContent = state.step===5 ? '후기 만들기' : '다음';
       nx.disabled = !valid(state.step);
     }
     if(state.step===0) syncPersonaHint();
     if(state.step===1){ syncStep1Hint(); syncComplexField(); }
     if(state.step===2) renderCmp();
+    if(state.step===3) renderMemoStep();
   }
 
   /* 주택·빌라일 때만 단지명 입력칸 숨김 */
@@ -989,7 +1050,7 @@
     });
   }
 
-  /* ── STEP 3/6 비교 트리 그리기 ── */
+  /* ── STEP 3/7 비교 트리 그리기 ── */
   function escAttr(s){
     return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   }
@@ -1042,13 +1103,11 @@
     basket.hidden = state.cmpStores.length === 0;
     empty.hidden = state.cmpStores.length > 0;
 
-    $('#cmpFeelWrap').hidden = state.cmpStores.length === 0;
-
     const hint = $('#cmpHint');
     if(state.cmpNone){
       hint.innerHTML = '<b>비교 없이 바로 왔어요</b>로 접수했습니다. 이대로 다음으로 넘어가실 수 있습니다.';
     } else if(state.cmpStores.length){
-      hint.innerHTML = '고른 곳 <b>' + state.cmpStores.length + '</b>곳과 비교 소감을 후기에 반영합니다.';
+      hint.innerHTML = '고른 곳 <b>' + state.cmpStores.length + '</b>곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 반영합니다.';
     } else {
       hint.innerHTML = '비교한 지역·매장을 하나 골라 주시거나, 맨 위의 <b>비교 없이 바로 왔어요</b> 칩을 눌러 주세요.';
     }
@@ -1064,6 +1123,44 @@
       const p = cmpParse(id);
       return !filter(p);
     });
+  }
+
+  /* ── STEP 4/7 비교 상세 메모 ── */
+  function cheerEyebrow(n){
+    if(n <= 1) return '여기 한 곳, 비교해 보셨군요?';
+    if(n === 2) return '여기, 여기 — 두 곳 비교해 보셨군요?';
+    return '여기, 여기, 여기… ' + n + '곳이나 비교해 보셨군요?';
+  }
+  function cheerLine(n){
+    if(n <= 1) return '한 군데 더 비교해 보셨군요! 딱 핵심만 보셨네요 👍';
+    if(n === 2) return '2군데 비교 완료! 벌써 발품 좀 파셨는데요? 👀';
+    if(n <= 4) return '헉, ' + n + '군데나?! 꼼꼼함 상위 1% 인정합니다 🔥';
+    return '헐… 당신은 진정한 발품왕 👑 이 정도면 가전 박사님!';
+  }
+  function renderMemoStep(){
+    const rows = cmpMemoRows();
+    const n = rows.length;
+    const cheer = $('#cmpCheer');
+    if(cheer) cheer.hidden = (n === 0);
+    if(n === 0){
+      $('#cheerEyebrow').textContent = '';
+      $('#cheerNames').textContent = '';
+      $('#cheerLine').textContent = '';
+    } else {
+      $('#cheerEyebrow').textContent = cheerEyebrow(n);
+      $('#cheerNames').textContent = rows.map(function(r){ return r.full; }).join('  ·  ');
+      $('#cheerLine').textContent = cheerLine(n);
+    }
+    $('#memoCards').innerHTML = rows.map(function(r){
+      return '<div class="memocard">' +
+        '<p class="mcname">' + esc(r.full) + '</p>' +
+        '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" ' +
+          'aria-label="' + escAttr(r.full) + ' 견적 메모" ' +
+          'placeholder="' + escAttr(memoExample(r)) + '">' + esc(String((state.cmpMemo||{})[r.id]||'')) + '</textarea>' +
+      '</div>';
+    }).join('');
+    const foot = $('#memoFoot');
+    if(foot) foot.hidden = (n === 0);
   }
 
   function syncPersonaHint(){
@@ -1108,7 +1205,7 @@
 
   $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
 
-  /* STEP 3/6 — 비교 트리 클릭 (지역 → 채널 → 지점 / 바구니 제거) */
+  /* STEP 3/7 — 비교 트리 클릭 (지역 → 채널 → 지점 / 바구니 제거) */
   $('[data-step="2"]').addEventListener('click', function(e){
     const t = e.target.closest('[data-cmp]');
     if(!t || !this.contains(t)) return;
@@ -1150,23 +1247,39 @@
     $('#btnNext').disabled = !valid(state.step);
   });
 
-  $('#cmpNote').addEventListener('input', function(){ state.cmpNote = this.value; });
+  /* STEP 4/7 — 매장별 메모 입력 */
+  $('#memoCards').addEventListener('input', function(e){
+    const t = e.target.closest('[data-memo]');
+    if(!t) return;
+    state.cmpMemo[t.dataset.memo] = t.value;
+    $('#btnNext').disabled = !valid(state.step);
+  });
 
   /* 이전 / 다음 */
   $('#btnPrev').addEventListener('click', function(){
     if(state.step===0) return;
-    /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/6(코드상 1)로 돌아갑니다 */
-    state.step = state.step===5 ? 1 : state.step-1;
+    /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/7(코드상 1)로 돌아갑니다 */
+    if(state.step===6) state.step = 1;
+    /* '비교 없이 바로 왔어요'로 STEP 4를 건너뛴 경우 STEP 5의 이전은 STEP 3으로 */
+    else if(state.step===4 && state.cmpNone) state.step = 2;
+    else state.step--;
     paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
   $('#btnNext').addEventListener('click', function(){
     if(!valid(state.step)) return;
-    if(state.step===4){
+    if(state.step===5){
       state.view = state.persona || 'calm';
-      state.step = 5;
+      state.step = 6;
       paint();
       render();
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    /* STEP 3에서 '비교 없이 바로 왔어요'를 골랐으면 STEP 4를 건너뜁니다 */
+    if(state.step===2 && state.cmpNone){
+      state.step = 4;
+      paint();
       window.scrollTo({top:0, behavior:'smooth'});
       return;
     }
@@ -1201,15 +1314,20 @@
     html += '<span class="stamp">프로토타입 미리보기</span>';
     paper.innerHTML = html;
 
-    const body = r.blocks.filter(function(b){ return b.t==='p' || b.t==='q'; })
+    const body = r.blocks.filter(function(b){ return b.t==='p'; })
                         .map(function(b){ return b.v; }).join(' ');
-    const len = body.replace(/\s/g,'').length;
+    const full = r.blocks.filter(function(b){ return b.t==='p' || b.t==='q'; })
+                        .map(function(b){ return b.v; }).join(' ');
+    const len = full.replace(/\s/g,'').length;
+    const memoN = r.blocks.filter(function(b){ return b.t==='q'; }).length;
+    /* 같은 어미 3연속은 생성 문장만 본다 — 인용 블록(p.q)은 고객이 직접 쓴 문장이라 제외 */
     const runs = sameEndingRuns(body);
 
     const stats = [
       '본문 <b>' + len.toLocaleString() + '</b>자',
       '소제목 <b>' + r.blocks.filter(function(b){return b.t==='h';}).length + '</b>'
     ];
+    if(memoN) stats.push('매장 메모 <b>' + memoN + '</b>곳 반영');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
@@ -1290,11 +1408,10 @@
     Object.assign(state, {
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[],
-      cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpFeel:[], cmpNote:'',
+      cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpMemo:{},
       view:'calm'
     });
     $('#complexName').value = '';
-    $('#cmpNote').value = '';
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
@@ -1308,10 +1425,9 @@
     fill:function(s){
       Object.keys(s).forEach(function(k){ state[k] = s[k]; });
       if(s.complex !== undefined) $('#complexName').value = s.complex;
-      if(s.cmpNote !== undefined) $('#cmpNote').value = s.cmpNote;
       syncChips(); paint();
     },
-    go:function(n){ state.step = n; paint(); if(n===5){ state.view = state.persona||'calm'; render(); } },
+    go:function(n){ state.step = n; paint(); if(n===6){ state.view = state.persona||'calm'; render(); } },
     gen:function(p){ return gen(p); }
   };
 })();
