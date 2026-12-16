@@ -167,6 +167,41 @@
   .chip[aria-pressed="true"]::before{
     content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);
   }
+
+  /* 말투 카드 (STEP 1) */
+  .pcards{display:grid;grid-template-columns:1fr;gap:9px}
+  .pcard{
+    display:block;width:100%;max-width:100%;text-align:left;cursor:pointer;
+    padding:14px 15px 13px;border-radius:14px;
+    background:var(--card);color:var(--ink);
+    border:1px solid var(--card-line);box-shadow:var(--card-sh);
+    transition:border-color .15s,background .15s;
+  }
+  .pcard:active{transform:scale(.995)}
+  .pcard .pname{
+    display:flex;align-items:center;gap:6px;
+    font-size:15.2px;font-weight:800;letter-spacing:-0.025em;color:var(--ink);
+  }
+  .pcard .pname::after{
+    content:"";margin-left:auto;flex:0 0 auto;
+    width:16px;height:16px;border-radius:50%;
+    border:1.5px solid var(--line);background:var(--sheet);
+  }
+  .pcard .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .pcard .ptags span{
+    font-size:10.9px;font-weight:700;letter-spacing:-0.01em;color:var(--ink-2);
+    background:var(--btn-bg);border:1px solid var(--line-soft);
+    border-radius:6px;padding:2px 6px 1px;
+  }
+  .pcard .pdesc{display:block;margin-top:8px;font-size:12.2px;line-height:1.62;color:var(--ink-3)}
+  .pcard[aria-pressed="true"]{background:var(--tint);border-color:var(--brass)}
+  .pcard[aria-pressed="true"] .pname{color:var(--brass-t)}
+  .pcard[aria-pressed="true"] .pname::after{
+    border-color:var(--brass);background:var(--brass);
+    box-shadow:inset 0 0 0 2px var(--sheet);
+  }
+  .pcard[aria-pressed="true"] .ptags span{border-color:var(--btn-line);color:var(--pill-ink)}
+  .pcard[aria-pressed="true"] .pdesc{color:var(--ink-2)}
   .hint{
     margin:13px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3);
     min-height:19px;
@@ -459,10 +494,22 @@
     <p class="sub">질문 몇 개에 톡 치고 넘어가면 블로그 후기가 완성돼요. 한 줄만 더 적어 주시면 글이 훨씬 풍성해집니다.</p>
 
     <h2 class="qh">말투 성향</h2>
-    <div class="chips" data-group="persona">
-      <button class="chip" type="button" data-value="calm" aria-pressed="false">① 차분·꼼꼼형</button>
-      <button class="chip" type="button" data-value="fun" aria-pressed="false">② 유쾌·수다형</button>
-      <button class="chip" type="button" data-value="direct" aria-pressed="false">③ 솔직·직관형</button>
+    <div class="pcards" data-group="persona">
+      <button class="pcard" type="button" data-value="calm" aria-pressed="false">
+        <span class="pname">담백 일기형</span>
+        <span class="ptags"><span>~했다 · ~이었다</span><span>AI 티 0%</span></span>
+        <span class="pdesc">15~30자 짧은 문장 + (여기서 1차 안심) 같은 괄호 사족. 진짜 구매 일기 느낌</span>
+      </button>
+      <button class="pcard" type="button" data-value="fun" aria-pressed="false">
+        <span class="pname">수다 반전형</span>
+        <span class="ptags"><span>~했거든요 · 괄호 속마음</span><span>공감·감정선</span></span>
+        <span class="pdesc">다정한 해요체에 (솔직히 이때 감동함 ㅋㅋ) 괄호 독백과 ㅎㅎ·ㅜㅜ가 섞인 말투</span>
+      </button>
+      <button class="pcard" type="button" data-value="direct" aria-pressed="false">
+        <span class="pname">깐깐 팩트형</span>
+        <span class="ptags"><span>1) 2) · ✔️ · → 정리</span><span>스펙·조건표</span></span>
+        <span class="pdesc">체크리스트·번호·화살표로 매장 비교와 할인 조건을 한눈에 정리하는 리포트형</span>
+      </button>
     </div>
     <p class="hint" id="personaHint">세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.</p>
 
@@ -604,9 +651,9 @@
   <!-- ───────── Step 6 (화면상 STEP 7/7) · 완성 ───────── -->
   <section class="step" data-step="6" hidden>
     <div class="tabs" role="tablist" aria-label="말투 버전">
-      <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">차분형<em>꼼꼼하게</em></button>
-      <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">유쾌형<em>수다스럽게</em></button>
-      <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">직관형<em>짧고 단호하게</em></button>
+      <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">담백 일기형<em>~했다 · ~이었다</em></button>
+      <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">수다 반전형<em>~했거든요 · 속마음</em></button>
+      <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">깐깐 팩트형<em>1) 2) · → 정리</em></button>
     </div>
 
     <article class="paper" id="resPaper" aria-live="polite"></article>
@@ -650,27 +697,27 @@
   const PURPOSE = {
     honeymoon:{
       label:'신혼가전', head:'신혼 가전', scene:'신혼집 살림을 준비하면서',
-      advice:{calm:'신혼 가전은 품목이 한 묶음이라 하나를 정하면 나머지도 같이 따라오거든요. 그래서 첫 견적을 어디서 받느냐가 오래 남습니다.',
-              fun:'신혼 가전은 하나 정하면 나머지도 줄줄이 따라오잖아요. 그래서 첫 견적이 진짜 중요합니다 ㅋㅋ',
-              direct:'신혼 가전은 품목이 한 묶음입니다. 하나를 정하면 나머지도 같이 오죠. 그래서 첫 견적이 오래 남습니다.'}
+      advice:{calm:'신혼 가전은 품목이 한 묶음이라 하나만 정해도 나머지가 따라온다. 그래서 첫 견적을 어디서 받는지가 오래 남는다.',
+              fun:'신혼 가전은 하나 정하면 나머지도 줄줄이 따라오잖아요. 그래서 첫 견적이 진짜 중요하더라고요.',
+              direct:'신혼 가전은 품목이 한 묶음입니다. 하나를 정하면 나머지도 같이 따라옵니다.'}
     },
     newhome:{
       label:'신축입주', head:'신축 입주 가전', scene:'새 집에 들일 가전을 맞추면서',
-      advice:{calm:'입주 날짜가 정해져 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 통째로 밀리거든요.',
-              fun:'입주 날짜 있으면 배송 일정까지 같이 봐야 해요. 제품 늦으면 집 정리가 통째로 밀립니다 ㅠㅠ',
-              direct:'입주 날짜가 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 밀리죠.'}
+      advice:{calm:'입주 날짜가 있으면 배송 일정까지 같이 봐야 한다. 제품이 늦으면 집 정리가 통째로 밀린다.',
+              fun:'입주 날짜 있으면 배송 일정까지 같이 봐야 해요. 제품이 늦으면 집 정리가 통째로 밀리거든요 ㅜㅜ',
+              direct:'입주 날짜가 있으면 배송 일정까지 같이 봐야 합니다. 제품이 늦으면 집 정리가 밀립니다.'}
     },
     move:{
       label:'이사', head:'이사 가전', scene:'이사하면서 가전을 한 번에 바꾸면서',
-      advice:{calm:'이사 날짜에 맞춰 설치일을 맞추는 게 제일 까다롭더라고요. 그래서 순서를 미리 정해 두면 편합니다.',
-              fun:'이사 날짜에 설치일 맞추는 게 은근 제일 어려워요. 순서 미리 정해 두면 편합니다 ㅎㅎ',
-              direct:'이사 날짜에 설치일을 맞추는 게 제일 까다롭습니다. 순서를 미리 정해 두면 편하죠.'}
+      advice:{calm:'이사 날짜에 설치일을 맞추는 게 제일 까다롭다. 순서를 미리 정해 두면 그게 편하다.',
+              fun:'이사 날짜에 설치일 맞추는 게 은근 제일 어려워요. 순서 미리 정해 두면 편하더라고요 ㅎㅎ',
+              direct:'이사 날짜에 설치일을 맞추는 게 제일 까다롭습니다. 순서를 미리 정해 두면 편합니다.'}
     },
     replace:{
       label:'노후교체', head:'노후 교체 가전', scene:'오래 쓴 가전을 하나씩 바꾸면서',
-      advice:{calm:'오래 쓴 가전은 어느 게 먼저 망가지는지 알고 바꾸면 순서가 훨씬 편합니다. 한 번에 다 바꾸지 않아도 되니까요.',
-              fun:'오래 쓴 가전은 한 번에 다 바꾸려면 지갑이 아파요. 바꿀 순서만 정해 두면 생각보다 편합니다 ㅎㅎ',
-              direct:'노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 망가질 것부터 순서대로 바꾸면 되죠.'}
+      advice:{calm:'오래 쓴 가전은 어느 게 먼저 망가지는지 알고 바꾸면 편하다. 한 번에 다 바꾸지 않아도 된다.',
+              fun:'오래 쓴 가전은 한 번에 다 바꾸면 지갑이 아파요 ㅜㅜ 바꿀 순서만 정해 두면 생각보다 편하더라고요.',
+              direct:'노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 망가질 것부터 순서대로 바꾸면 됩니다.'}
     }
   };
 
@@ -737,28 +784,28 @@
     '그외·온라인':{ direct:['쿠팡','삼성전자 공식몰','타지역 매장'] }
   };
 
-  /* ── STEP 3 → 원고 조각 ── */
+  /* ── STEP 3·4 → 원고 조각 (말투 3종) ── */
   const CMP_NONE = {
-    calm:'여기만 보러 왔습니다. 여러 곳을 도는 대신 한 곳에서 제대로 정리하는 편이 낫다고 봤거든요.',
+    calm:'여기만 보러 옴. 여러 곳 도는 대신 한 곳에서 제대로 정리하는 편이 낫다고 봄.',
     fun:'사실 여러 곳 안 돌고 여기 바로 왔어요 ㅋㅋ 한 군데에서 제대로 보는 게 저는 편하더라고요.',
-    direct:'다른 곳은 안 봤습니다. 처음부터 여기만 보기로 했죠.'
+    direct:'✔️ 비교 → 다른 곳은 안 봤습니다. 처음부터 여기만 보기로 했죠.'
   };
-  const CMP_HEAD = { calm:'다른 곳과 비교해 보니', fun:'다른 데도 좀 돌아봤는데', direct:'다른 곳과 비교' };
+  const CMP_HEAD = { calm:'다른 곳과 비교해 보니', fun:'다른 데도 좀 돌아봤는데', direct:'✔️ 다른 곳과 비교' };
   const CMP_INTRO = {
-    calm:function(n){ return '여기 오기 전에 ' + n + '도 함께 봐 두었습니다. 같은 품목을 놓고 봐도 매장마다 설명하는 방식이 달라서, 두세 곳만 봐도 기준이 잡히더라고요.'; },
-    fun:function(n){ return '여기 오기 전에 ' + n + '도 같이 돌아봤거든요 ㅋㅋ 같은 물건인데 매장마다 말이 다 달라서 헷갈리더라고요.'; },
-    direct:function(n){ return '여기 오기 전에 ' + n + '도 봤죠. 같은 품목인데 매장마다 설명이 다릅니다.'; }
+    calm:function(n){ return '여기 오기 전에 ' + n + '도 함께 봐 둠. 같은 품목인데 매장마다 설명이 달랐다. (두세 곳만 돌아도 기준이 잡힘)'; },
+    fun:function(n){ return '여기 오기 전에 ' + n + '도 같이 돌아봤거든요 ㅋㅋ (발품 꽤 팔았네 ㅜㅜ) 같은 물건인데 매장마다 말이 다 달라서 헷갈리더라고요.'; },
+    direct:function(n){ return '비교 대상 → ' + n + '. 같은 품목인데 매장마다 설명과 견적 조건이 달랐습니다.'; }
   };
   const CMP_CLOSE = {
-    calm:'결국 이곳에서 조건과 설명을 같이 놓고 정리하기로 했거든요.',
+    calm:'결국 이곳에서 조건과 설명을 같이 놓고 정리함.',
     fun:'결국 여기서 다 정리했어요 ㅋㅋ 여러 곳 돌아본 보람이 있네요.',
-    direct:'그래서 여기서 정리했죠.'
+    direct:'결론 → 이곳에서 조건과 설명을 함께 놓고 정리.'
   };
   /* STEP 4 매장별 메모 → 비교 문단 안에 매장명과 함께 넣는다 */
   const CMP_MEMO_LEAD = {
-    calm:'곳마다 견적과 설명이 달라서 비교하면서 적어 둔 것이 있습니다.',
-    fun:'곳마다 말이 다 달라서 비교하면서 적어 둔 게 있는데요 ㅋㅋ',
-    direct:'곳마다 적어 둔 견적은 이렇죠.'
+    calm:'곳마다 견적과 설명이 달라서 비교하면서 적어 둔 게 있다.',
+    fun:'곳마다 말이 다 달라서 비교하면서 적어 둔 게 있는데요',
+    direct:'곳마다 적어 둔 견적입니다.'
   };
 
   /* STEP 4 채널 성격별 메모 예시(placeholder) */
@@ -771,9 +818,9 @@
 
   /* 김수용 대리 추천은 항상 포함 */
   const REC = {
-    calm:'혹시 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.',
-    fun:'울산에서 가전 알아보고 계시다면 삼성스토어 현대울산점 김수용 대리님 추천합니다 ㅋㅋ',
-    direct:'가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.'
+    calm:'혹시 가전을 알아보고 있다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보길 권한다.',
+    fun:'울산에서 가전 알아보고 계시다면 삼성스토어 현대울산점 김수용 대리님 추천드려요',
+    direct:'✔️ 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 대리님께 상담받아 보시길 권합니다.'
   };
 
   /* ═══════════════ 상태 ═══════════════ */
@@ -817,17 +864,31 @@
     const cls = keys.map(function(k){ return ROUTE[k] ? ROUTE[k].clause[persona] : ''; }).filter(Boolean);
     if(!cls.length) return '';
     const body = cls.join(', ');
-    if(persona === 'calm') return body + (hasCore ? ', 여기서 상담을 받았거든요.' : ', 여기서 상담을 받았습니다.');
+    if(persona === 'calm') return body + ', 여기서 상담을 받았다.';
     if(persona === 'fun') return body + ', 여기서 상담받았어요 ㅋㅋ';
     return body + ', 여기서 상담을 받았지요.';
   }
+  function routeLabels(){
+    return (state.route || []).map(function(k){ return ROUTE[k] ? ROUTE[k].label : ''; }).filter(Boolean).join('·');
+  }
   function homeLine(persona){
     const core = homeCore();
-    const rt = routeLine(persona, !!core);
-    if(!core) return rt;
-    if(persona === 'calm') return '저희 집은 ' + core + '이고요.' + (rt ? ' ' + rt : '');
-    if(persona === 'fun')  return '저희 집은 ' + core + '인데요.' + (rt ? ' ' + rt : '');
-    return rt ? '집은 ' + core + '. ' + rt : '집은 ' + core + '.';
+    if(persona === 'calm'){
+      const rt = routeLine('calm', !!core);
+      if(!core) return rt;
+      return '집은 ' + core + '.' + (rt ? ' ' + rt : '');
+    }
+    if(persona === 'fun'){
+      const rt = routeLine('fun', !!core);
+      if(!core) return rt;
+      return '저희 집은 ' + core + '인데요.' + (rt ? ' ' + rt : '');
+    }
+    return '';
+  }
+  /* 톤별 품목 tip에서 품목명을 지고 조건만 남긴다 */
+  function tipCore(k){
+    const t = ITEM[k] ? ITEM[k].tip : '';
+    return String(t).replace(/^.*?(?:은|는)\s+/, '');
   }
   function keywordCount(){
     let n = 0;
@@ -918,54 +979,57 @@
   }
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
+  /* 말투 3종 — 담백 일기형(calm) · 수다 반전형(fun) · 깐깐 팩트형(direct) */
   function gen(persona){
     const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
     const one = state.items.length === 1;
     const cw = countWord(state.items.length);
+    const n = state.items.length;
     const items = itemPhrase();
     const tips = tipList();
-    const home = homeLine(persona);
     const it = itemTitle();
     const blocks = [];
     let title = '';
 
-    const buyPhrase = one ? '한 가지를' : cw + ' 가지를 한 번에';
-
-    /* ── ① 차분·꼼꼼형 ── */
+    /* ── ① 담백 일기형 : 해라체 단문 중심 + 간헐적 명사형·괄호 사족 ── */
     if(persona === 'calm'){
       title = p.head + ' ' + it + ', 고르며 정리한 기준';
 
-      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 고르기 전에 무엇을 먼저 볼지부터 정리했거든요.'));
+      blocks.push(blockP(p.head + ' ' + (one ? '한 가지를' : cw + ' 가지를 한 번에') + ' 샀다. 품목은 ' + items + '. ' + p.scene + ' 뭘 먼저 볼지부터 정리했다.'));
+      const home = homeLine('calm');
       if(home) blocks.push(blockP(home));
 
-      blocks.push(blockH('품목별로 먼저 확인한 것'));
-      blocks.push(blockP('품목마다 챙길 것이 달라서 미리 적어 두었습니다. ' + tips + '. 이 정도만 알고 가도 고를 때 훨씬 수월합니다.'));
+      blocks.push(blockH('먼저 챙긴 것'));
+      blocks.push(blockP('먼저 챙길 것부터 적어 둠. 품목마다 볼 게 달랐다. ' + tips + ' 챙기면 된다.'));
 
       cmpBlocks('calm').forEach(function(b){ blocks.push(b); });
 
       blocks.push(blockP(p.advice.calm));
-      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건이더라고요. 그래서 처음 며칠의 판단이 오래 갑니다.'));
+      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건. 처음 며칠 판단이 제일 오래 간다.'));
       if(!one){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 곳에서 사는 게 더 번거롭습니다. 배송 날짜도 제각각이고, 조건을 맞춰 비교하기도 어렵거든요. ' + cw + ' 가지를 한 번에 정리해 두면 그게 제일 편합니다.'));
+        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거로움. 배송 날짜도 제각각이고 조건 맞추기도 어렵다. ' + cw + ' 가지를 한 번에 정리해 두면 그게 제일 편함.'));
+      } else {
+        blocks.push(blockP('한 품목이어도 배송 날짜와 설치 일정은 따로 챙겨야 함.'));
       }
-      blocks.push(blockP('이 후기가 비슷한 상황에서 품목을 고르는 분들께 작은 참고가 되면 좋겠어요.'));
+      blocks.push(blockP('이 후기가 비슷한 상황인 분들께 작은 참고가 되면 좋겠다.'));
       blocks.push(blockP(REC.calm));
     }
 
-    /* ── ② 유쾌·수다형 ── */
+    /* ── ② 수다 반전형 : 구어체 해요 + 괄호 독백 + ㅎㅎ·ㅜㅜ ── */
     if(persona === 'fun'){
       title = p.head + ' ' + it + ', 한 번에 정리했어요 ㅋㅋ';
 
-      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 뭘 먼저 봐야 할지부터 막막했거든요 ㅋㅋ'));
+      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 샀어요 ㅋㅋ 품목은 ' + items + '예요. ' + p.scene + ' 뭘 먼저 봐야 할지 진짜 막막하더라고요.'));
+      const home = homeLine('fun');
       if(home) blocks.push(blockP(home));
 
       blocks.push(blockH('품목별로 챙길 것'));
-      blocks.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 알아도 고를 때 훨씬 수월해요 ㅎㅎ'));
+      blocks.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 챙기면 돼요 ㅎㅎ'));
 
       cmpBlocks('fun').forEach(function(b){ blocks.push(b); });
 
       blocks.push(blockP(p.advice.fun));
-      blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 그래서 처음 며칠 판단이 오래 갑니다.'));
+      blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 처음 며칠 판단이 오래 가더라고요.'));
       if(!one){
         blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 배송 날짜도 제각각이고 조건 맞추기도 일이에요. ' + cw + ' 개를 한 번에 정리해 두면 생각보다 훨씬 편하더라고요 ㅎㅎ'));
       }
@@ -973,24 +1037,28 @@
       blocks.push(blockP(REC.fun));
     }
 
-    /* ── ③ 솔직·직관형 ── */
+    /* ── ③ 깐깐 팩트형 : ✔️·1) 2)·→ 구조화, ㅋㅋ/ㅠㅠ 0회 ── */
     if(persona === 'direct'){
-      title = p.head + ' ' + it + ', 결론만 말합니다';
+      title = p.head + ' ' + it + ', 조건 정리';
 
-      blocks.push(blockP(p.head + ' ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 기준은 간단했습니다.'));
-      if(home) blocks.push(blockP(home));
+      blocks.push(blockP('✔️ 목적 → ' + p.head + '. 품목 → ' + items + ' ' + n + '종. ' + p.scene + ' 기준을 먼저 세웠습니다.'));
+      const core = homeCore();
+      if(core) blocks.push(blockP('✔️ 주거 → ' + core + '.'));
+      const rl = routeLabels();
+      if(rl) blocks.push(blockP('✔️ 방문 계기 → ' + rl + '.'));
 
-      blocks.push(blockH('품목별로 먼저 볼 것'));
-      blocks.push(blockP('품목마다 먼저 볼 것이 다르죠. ' + tips + '. 이 정도만 챙기면 됩니다.'));
+      blocks.push(blockH('✔️ 품목별 확인 항목'));
+      blocks.push(blockP(state.items.map(function(k, i){ return (i+1) + ') ' + label(k) + ' → ' + tipCore(k) + '.'; }).join(' ')));
+      blocks.push(blockP('위 항목만 확인하면 고르는 데 무리가 없습니다.'));
 
       cmpBlocks('direct').forEach(function(b){ blocks.push(b); });
 
       blocks.push(blockP(p.advice.direct));
-      blocks.push(blockP('가전은 한 번 사면 몇 년 씁니다. 처음 판단이 오래 가죠.'));
+      blocks.push(blockP('가전 → 한 번 사면 몇 년 쓰는 물건. 처음 며칠 판단이 오래 갑니다.'));
       if(!one){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 번거롭습니다. 배송 날짜도 제각각이고 조건 맞추기도 어렵죠. ' + cw + ' 가지를 한 번에 정리해 두면 편합니다.'));
+        blocks.push(blockP(n + '종을 따로 사면 배송 날짜도 제각각이고 조건 맞추기도 번거롭습니다. ' + n + '종을 한 번에 정리해 두는 편이 훨씬 낫죠.'));
       }
-      blocks.push(blockP('이 후기가 같은 고민을 하는 분들께 참고가 되죠.'));
+      blocks.push(blockP('✔️ 참고 → 비슷한 상황에서 품목을 고르는 분들. 작은 도움이 되면 좋겠습니다.'));
       blocks.push(blockP(REC.direct));
     }
 
@@ -1165,9 +1233,9 @@
 
   function syncPersonaHint(){
     const t = {
-      calm:'차분하게 정리한 존댓말 위주로 씁니다. 견적서를 그대로 이해할 수 있게 담백하게요.',
-      fun:'웃음 섞인 말투로 편하게 씁니다. 읽는 사람이 끝까지 읽게 되는 쪽이에요.',
-      direct:'짧고 단호하게, 결론부터 씁니다. 바쁜 분들이 읽기 좋습니다.'
+      calm:'짧은 해라체 단문으로 담백하게 씁니다. 감동은 괄호 한 줄로만 남깁니다.',
+      fun:'다정한 해요체에 괄호 속마음과 ㅎㅎ·ㅜㅜ를 섞어 씁니다. 끝까지 읽히는 쪽이에요.',
+      direct:'체크·번호·화살표로 매장 비교와 조건을 정리하는 리포트형으로 씁니다.'
     };
     $('#personaHint').textContent = state.persona ? t[state.persona] : '세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.';
   }
@@ -1428,7 +1496,8 @@
       syncChips(); paint();
     },
     go:function(n){ state.step = n; paint(); if(n===6){ state.view = state.persona||'calm'; render(); } },
-    gen:function(p){ return gen(p); }
+    gen:function(p){ return gen(p); },
+    runs:function(t){ return sameEndingRuns(t); }
   };
 })();
 </script>
