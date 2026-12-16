@@ -532,6 +532,42 @@
   .ctadark.ghost .cd-ar{opacity:.55}
   .ctadark.ghost:active{background:var(--tint)}
 
+  /* ---- Guide 04 : 백화점카드 발급 안내 박스 (배경에 묻히지 않게 한 겹 띄움) ---- */
+  #p4 .ctabox{
+    position:relative;margin:6px 0 0;padding:17px 14px 14px;overflow:hidden;
+    background:#fffdf8;
+    border:1px solid #d5bf93;border-radius:14px;
+    box-shadow:0 0 0 3px rgba(155,123,63,.13), 0 16px 28px -22px rgba(66,52,26,.75), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  #p4 .ctabox::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--brass),var(--brass-2));
+  }
+  #p4 .ctabadge{
+    display:inline-flex;align-items:center;gap:5px;
+    margin:2px 0 9px;padding:4px 10px 4px 9px;border-radius:999px;
+    background:var(--brass);color:#fffdf7;
+    font-size:10.9px;font-weight:800;line-height:1.15;letter-spacing:.03em;
+    box-shadow:0 4px 10px -6px rgba(66,52,26,.9);
+  }
+  #p4 .ctabadge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
+  #p4 .ctabox .ctanote{
+    margin:0 0 12px;padding:0;
+    font-size:13.6px;font-weight:500;line-height:1.62;letter-spacing:-.004em;color:var(--ink-3);
+  }
+  #p4 .ctabox .ctanote b{
+    display:block;margin-top:3px;
+    font-size:16.4px;font-weight:800;line-height:1.42;letter-spacing:-.032em;color:var(--ink);
+  }
+  #p4 .ctabox .ctanote b em{font-style:normal;font-weight:800;color:var(--brass-t);margin:0 1px}
+  @media (prefers-color-scheme: dark){
+    #p4 .ctabox{
+      background:#211c16;border-color:#5a4830;
+      box-shadow:0 0 0 3px rgba(203,171,109,.12), 0 16px 26px -20px rgba(0,0,0,.95);
+    }
+    #p4 .ctabadge{background:var(--brass);color:#14110c;box-shadow:0 4px 10px -6px rgba(0,0,0,.95)}
+  }
+
   .say{
     margin:12px 0 0;padding:14px 14px 13px;
     background:var(--card);border:1px solid var(--card-line);border-radius:13px;
@@ -1466,7 +1502,8 @@
     <p class="lead">삼성 가전 구매하고, 백화점 VIP 혜택까지 누리세요!</p>
 
     <div class="ctabox">
-      <p class="ctanote">현장 발급 시 대기 1~2시간<br><b>방문 전 모바일로 3분 만에 준비하기</b></p>
+      <p class="ctabadge">방문 전 필수</p>
+      <p class="ctanote">현장 발급 시 대기 1~2시간<br><b>방문 전 모바일로 <em>3분</em> 만에 준비하기</b></p>
       <a class="ctadark" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="cd-t">백화점카드 · 포인트 적립 준비하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
     </div>
 
