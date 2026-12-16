@@ -620,6 +620,18 @@
   .sbody input[type="text"]::placeholder{color:var(--ink-3);opacity:.72}
   .sbody input[type="text"]:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
   .sbody .memotop{margin:0 0 7px}
+  /* ① 대략 체감가 — 카드 좌우 폭 100% */
+  .prow{margin:0}
+  .prow-head{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+  .prow-head .snum{margin-top:0}
+  .prow-head .slab{margin:0}
+  .prow input[type="text"]{
+    display:block;width:100%;min-width:0;min-height:46px;padding:12px 14px;border-radius:12px;
+    font:inherit;font-size:13.8px;line-height:1.4;color:var(--ink);background:var(--sheet);
+    border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
+  }
+  .prow input[type="text"]::placeholder{color:var(--ink-3);opacity:.72}
+  .prow input[type="text"]:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
   .reassure{
     display:inline-flex;align-items:center;margin:8px 0 0;padding:5px 9px 4px;
     border-radius:999px;background:rgba(213,191,147,.14);border:1px solid rgba(213,191,147,.6);
@@ -633,13 +645,24 @@
     box-shadow:0 1px 0 rgba(255,255,255,.72) inset, 0 3px 10px -6px rgba(102,76,27,.55);
   }
   .donebtn:active{transform:scale(.99)}
+  /* 바깥 유도 버튼 — 골드 실선 버튼 1개(누르고 싶게) */
   .sc-toggle{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
-    margin:12px 0 0;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;
-    background:var(--btn-bg);border:1px dashed var(--btn-line);
-    font-size:12.4px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    min-height:46px;margin:14px 0 0;padding:12px 14px;border-radius:13px;cursor:pointer;text-align:left;
+    background:linear-gradient(180deg,#fdf8ee,#fbf4e7);
+    border:1.5px solid #c5a059;
+    font:inherit;font-size:12.8px;font-weight:700;letter-spacing:-.02em;color:#3b2a10;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 3px 10px -6px rgba(120,90,35,.55);
+    transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease;
   }
-  .sc-toggle .arr{font-size:11px;line-height:1;transition:transform .26s ease}
+  .sc-toggle [data-tglabel]{flex:1 1 auto;min-width:0}
+  .sc-toggle .arr{flex:0 0 auto;font-size:11.5px;line-height:1;color:#a4813f}
+  .sc-toggle:hover{background:linear-gradient(180deg,#faf3e6,#f6efe2);border-color:#b8934b}
+  .sc-toggle:active{
+    transform:translateY(1px);background:#f2ebdc;border-color:#a9853f;
+    box-shadow:0 2px 5px -3px rgba(120,90,35,.45) inset, 0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .sc-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px var(--tint), 0 3px 10px -6px rgba(120,90,35,.55)}
   .storecard.open .sc-toggle{display:none}
   /* 정리 완료한 매장 — 1줄 슬림 바 */
   .donewrap{margin:18px 0 0;padding-top:14px;border-top:1px dashed rgba(155,123,63,.45)}
@@ -727,6 +750,10 @@
     .snum{background:linear-gradient(180deg,#d9c496,#b99c63);color:#241c0d;box-shadow:none}
     .reassure{background:rgba(203,171,109,.13);border-color:rgba(203,171,109,.42);color:#e0c894}
     .donebtn{background:linear-gradient(180deg,#d9c496,#b99c63);border-color:#8a7448;color:#241c0d;box-shadow:none}
+    .sc-toggle{background:linear-gradient(180deg,#322a1a,#2a2419);border-color:#c5a059;color:#f4e6c6;box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 3px 10px -6px rgba(0,0,0,.6)}
+    .sc-toggle:hover{background:linear-gradient(180deg,#382f1d,#2f2718);border-color:#d3b274}
+    .sc-toggle:active{background:#241e14;border-color:#bfa06a}
+    .sc-toggle .arr{color:#dcc68f}
     .donebar{background:rgba(203,171,109,.08);border-color:#6b5c3b}
     .donebar .dedit{background:var(--card);border-color:#8a7448;color:#e0c894}
     .donehead b{color:#e7d09d}
@@ -754,6 +781,9 @@
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
+    .prow-head{gap:6px;margin-bottom:6px}
+    .prow input[type="text"]{font-size:13px;padding:11px 12px;min-height:44px}
+    .sc-toggle{font-size:12.1px;padding:11px 12px;min-height:44px}
     .reassure{font-size:10.2px;padding:4px 8px 3px}
     .donebar{font-size:11.9px;padding:9px 10px}
     .storecard textarea{font-size:13px}
@@ -1977,6 +2007,10 @@
         '<span aria-hidden="true">' + MOOD[k].emoji + '</span>' + esc(MOOD[k].label) + '</button>';
     }).join('');
   }
+  function toggleLabel(id){
+    const has = !!moodOf(id) || !!String((state.cmpMemo || {})[id] || '').trim();
+    return has ? '✨ 적은 이야기 더 풀기 · 수정하기' : '✨ 여기 어땠는지 10초만 더 풀기';
+  }
   function storeCardHTML(r, i){
     const open = !!((state.cmpOpen || {})[r.id]) || !!moodOf(r.id) || !!String((state.cmpMemo || {})[r.id] || '').trim();
     const price = String((state.cmpPrice || {})[r.id] || '');
@@ -1988,16 +2022,16 @@
           '<button class="sc-close" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '" aria-label="' + escAttr(r.full) + ' 카드 접기">접기 ▴</button>' +
         '</div>' +
       '</div>' +
-      '<div class="srow">' +
-        '<span class="snum" aria-hidden="true">①</span>' +
-        '<div class="sbody">' +
-          '<label class="slab" for="pr' + i + '">대략 체감가</label>' +
-          '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
-            'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대 (기억나는 금액만)" value="' + escAttr(price) + '">' +
+      '<div class="prow">' +
+        '<div class="prow-head">' +
+          '<span class="snum" aria-hidden="true">①</span>' +
+          '<label class="slab" for="pr' + i + '">대략 체감가 <em>기억나는 금액만</em></label>' +
         '</div>' +
+        '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
+          'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대" value="' + escAttr(price) + '">' +
       '</div>' +
       '<button class="sc-toggle" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '">' +
-        '<span data-tglabel>💬 기억나요! 이 매장 이야기 더 풀기</span>' +
+        '<span data-tglabel>' + esc(toggleLabel(r.id)) + '</span>' +
         '<span class="arr" aria-hidden="true">▾</span>' +
       '</button>' +
       '<div class="sc-panel">' +
@@ -2098,7 +2132,7 @@
     state.cmpOpen[id] = open;
     $$('[data-toggle]', card).forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     const lb = card.querySelector('[data-tglabel]');
-    if(lb) lb.textContent = '💬 기억나요! 이 매장 이야기 더 풀기';
+    if(lb) lb.textContent = toggleLabel(id);
   }
   /* ✓ 이 매장 정리 끝 → 1줄 슬림 바로 접힘 */
   function markDone(id){
