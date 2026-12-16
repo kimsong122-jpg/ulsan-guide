@@ -325,6 +325,23 @@
   .tab em{display:block;margin-top:1px;font-style:normal;font-size:10px;font-weight:600;color:var(--ink-3);opacity:.85}
   .tab[aria-selected="true"] em{color:var(--brass-t);opacity:.9}
 
+  /* 글 뼈대(전개) 4종 셔플 바 */
+  .flowbar{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+  .flowbtn{
+    width:100%;min-height:44px;border-radius:12px;cursor:pointer;
+    border:1px dashed var(--btn-line);background:var(--tint);color:var(--brass-t);
+    font-size:13.2px;font-weight:800;letter-spacing:-0.02em;
+    transition:transform .12s,background .15s,border-color .15s;
+  }
+  .flowbtn:active{transform:scale(.985);background:var(--btn-bg)}
+  .flowtag{
+    display:block;text-align:center;font-size:10.8px;font-weight:700;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;letter-spacing:-0.01em;
+  }
+  .flowtag b{color:var(--brass-t)}
+  .paper.swap{animation:paperSwap .26s cubic-bezier(.3,.8,.3,1)}
+  @keyframes paperSwap{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
   .paper{
     position:relative;padding:22px 18px 24px;border-radius:16px;
     background:var(--sheet);border:1px solid var(--card-line);
@@ -905,6 +922,11 @@
 
   <!-- ───────── Step 6 (화면상 STEP 7/7) · 완성 ───────── -->
   <section class="step" data-step="6" hidden>
+    <div class="flowbar">
+      <button class="flowbtn" type="button" id="btnFlow">🔀 다른 전개로 다시 쓰기</button>
+      <span class="flowtag" id="flowTag">흐름 1/4 · <b>비교 고생담 → 결정</b></span>
+    </div>
+
     <div class="tabs" role="tablist" aria-label="말투 버전">
       <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">담백 일기형<em>~했다 · ~이었다</em></button>
       <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">수다 반전형<em>~했거든요 · 속마음</em></button>
@@ -1158,7 +1180,7 @@
     items:[], region:null, housing:null, complex:'', size:null, route:[],
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    view:'calm'
+    view:'calm', flow:0
   };
 
   /* ═══════════════ 도우미 ═══════════════ */
@@ -1290,12 +1312,19 @@
   }
   function priceOf(id){ return String((state.cmpPrice || {})[id] || '').trim(); }
   function moodOf(id){ const k = (state.cmpMood || {})[id]; return (k && MOOD[k]) ? k : ''; }
+  function hasJong(s){
+    const ch = String(s).slice(-1);
+    const c = ch.charCodeAt(0);
+    if(c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+    const up = ch.toUpperCase();
+    if('LMRNSX'.indexOf(up) > -1) return true;          /* 엘·엠·알·엔·에스·엑스 */
+    if('0123456789'.indexOf(up) > -1) return '013678'.indexOf(up) > -1; /* 영일삼육칠팔 */
+    return false;
+  }
   function subjOf(t){
     const s = String(t);
     if(/[)\]]$/.test(s)) return s + ' 쪽은';
-    const c = s.charCodeAt(s.length - 1);
-    if(c >= 0xAC00 && c <= 0xD7A3) return s + (((c - 0xAC00) % 28) ? '은' : '는');
-    return s + '은';
+    return s + (hasJong(s) ? '은' : '는');
   }
   function rankOf(n){
     if(n <= 1) return {title:'👍 핵심만 콕!', sub:'딱 보고 싶은 곳만 추리셨네요'};
@@ -1391,15 +1420,15 @@
     return out;
   }
   /* 비교 경험 → 원고 블록 (고른 것만) */
-  function cmpBlocks(persona){
+  function cmpBlocks(persona, head, lead){
     const out = [];
     if(state.cmpNone){
       out.push(blockP(CMP_NONE[persona]));
       return out;
     }
     if(!state.cmpStores.length) return out;
-    out.push(blockH(CMP_HEAD[persona]));
-    out.push(blockP(CMP_INTRO[persona](cmpProseList())));
+    out.push(blockH(head || CMP_HEAD[persona]));
+    out.push(blockP((lead ? lead + ' ' : '') + CMP_INTRO[persona](cmpProseList())));
     const lines = cmpStoreLines(persona);
     if(lines.length){
       out.push(blockP(CMP_MEMO_LEAD[persona]));
@@ -1422,89 +1451,246 @@
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
   /* 말투 3종 — 담백 일기형(calm) · 수다 반전형(fun) · 깐깐 팩트형(direct) */
-  function gen(persona){
+  /* 글 뼈대(전개 순서) 4종 — STEP 7 🔀 버튼이 0→1→2→3→0 순환 */
+  const FLOW = ['비교 고생담 → 결정', '결론부터 쾅', '체크리스트 중심', '질문·고민 → 해결'];
+
+  /* 소제목 — 흐름·말투마다 겹치지 않게 따로 둔다 */
+  const H_CHECK = [
+    {calm:'먼저 챙긴 것', fun:'품목별로 챙길 것', direct:'✔️ 품목별 확인 항목'},
+    {calm:'품목마다 따져 본 기준', fun:'품목마다 따진 기준', direct:'✔️ 품목별 기준'},
+    {calm:'고르기 전 체크 포인트', fun:'사기 전에 체크한 것들', direct:'✔️ 품목 체크리스트'},
+    {calm:'품목별 정리', fun:'품목 하나씩 정리', direct:'✔️ 품목별 정리'}
+  ];
+  const H_CMP = [
+    null, /* 흐름 1은 CMP_HEAD 그대로 */
+    {calm:'타매장 돌아본 상세 메모', fun:'다른 데 돌아본 자세한 얘기', direct:'✔️ 타매장 상세 메모'},
+    {calm:'비교 매장 썰', fun:'매장마다 있었던 일', direct:'✔️ 비교 매장 기록'},
+    {calm:'기준이 잡힌 과정', fun:'기준 잡히던 과정', direct:'✔️ 기준이 잡힌 과정'}
+  ];
+  const H_WHY = {calm:'왜 이렇게 정했나', fun:'왜 여기로 정했냐면', direct:'✔️ 결정 기준'};
+  const LONGEV = {
+    calm:'가전은 한 번 사면 몇 년을 쓰는 물건. 처음 며칠 판단이 제일 오래 감.',
+    fun:'가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 처음 며칠 판단이 오래 가더라고요.',
+    direct:'가전 → 한 번 사면 몇 년 쓰는 물건. 처음 며칠 판단이 오래 감.'
+  };
+
+  /* 후기 재료 창고(work/review-warehouse-v1.json · 우수 후기 20건)에서 뽑은 표현 5세트
+     — 금액·매장명·할인은 담지 않는다. 도입(느낌)·전환(비교로 넘어갈 때)·공감(맺음)만 톤별로 섞는다 */
+  const WARE = [
+    {intro:{calm:'가전은 제품보다 견적이 더 어렵다는 말을 실감했다.',
+            fun:'가전은 제품 공부보다 견적 공부가 더 어렵다더라고요 ㅋㅋ',
+            direct:'가전은 제품 정보보다 견적 조건이 더 어렵습니다.'},
+     turn:{calm:'그래서 다른 곳도 직접 가 봤음.', fun:'그래서 다른 데도 좀 돌아봤거든요.', direct:'→ 다른 곳 견적도 확인.'},
+     emp:{calm:'이 후기가 비슷한 상황인 분들께 작은 참고가 되면 좋겠다. (다들 이 막막함 아실 듯)',
+          fun:'이 후기가 비슷한 상황에서 고민 중이신 분들께 조금이나마 도움이 되면 좋겠어요 ㅎㅎ',
+          direct:'✔️ 참고 → 비슷한 상황에서 품목을 고르는 분들. 이 순서대로 확인하시면 됩니다.'}},
+    {intro:{calm:'처음 사는 가전이라 모든 게 낯설고 선택의 연속이었다.',
+            fun:'처음 사는 가전이라 모든 게 낯설고 선택의 연속이더라고요 ㅜㅜ',
+            direct:'처음 구매하는 가전이라 선택지가 많고 기준이 없었습니다.'},
+     turn:{calm:'그래서 기준을 잡으려고 몇 곳을 더 봤음.', fun:'그래서 기준 잡으려고 몇 곳 더 돌아봤거든요.', direct:'→ 기준을 잡기 위해 비교 견적을 받음.'},
+     emp:{calm:'처음 준비하는 분들이라면 이 순서가 조금은 덜 막막하게 느껴지면 좋겠다.',
+          fun:'처음 준비하시는 분들께 이 후기가 조금이나마 도움이 되면 좋겠어요.',
+          direct:'✔️ 참고 → 처음 준비하는 분들은 이 순서대로 확인하시면 됩니다.'}},
+    {intro:{calm:'같은 제품인데도 견적과 혜택 차이가 꽤 난다는 걸 알았다.',
+            fun:'같은 제품인데도 견적이랑 혜택 차이가 은근 크더라고요.',
+            direct:'같은 제품이라도 매장별 견적·혜택 차이가 발생합니다.'},
+     turn:{calm:'그래서 매장마다 견적을 직접 적어 봄.', fun:'그래서 매장마다 견적을 적어 봤거든요.', direct:'→ 매장별 견적을 직접 기록.'},
+     emp:{calm:'같은 고민 중이라면 이 후기가 작은 지도가 되면 좋겠다.',
+          fun:'저처럼 고민 중이신 분들께 작은 지도가 되면 좋겠어요.',
+          direct:'✔️ 참고 → 같은 고민이라면 이 기록을 참고하시면 됩니다.'}},
+    {intro:{calm:'한 번 사면 오래 쓰는 물건이라 발품을 아끼지 않았다.',
+            fun:'한 번 사면 오래 쓰는 물건이라 발품을 좀 팔았어요 ㅋㅋ',
+            direct:'장기 사용 품목이라 비교 발품을 먼저 계획했습니다.'},
+     turn:{calm:'발품을 팔아 보니 차이가 눈에 보였음.', fun:'발품 팔아 보니까 차이가 보이더라고요.', direct:'→ 발품 결과 차이를 확인.'},
+     emp:{calm:'발품 앞두고 망설이는 분들께 이 후기가 도움이 되면 좋겠다.',
+          fun:'발품 앞두고 망설이시는 분들께 도움이 되면 좋겠어요 ㅎㅎ',
+          direct:'✔️ 참고 → 발품 전에 이 항목부터 확인하시면 됩니다.'}},
+    {intro:{calm:'준비하면서 제일 손이 많이 간 항목이 이 가전이었다.',
+            fun:'준비하면서 제일 손 많이 간 게 이 가전이었어요 ㅋㅋ',
+            direct:'준비 항목 중 의사결정 비용이 가장 큰 항목은 가전이었습니다.'},
+     turn:{calm:'그래서 한 곳만 믿지 않고 돌아봄.', fun:'그래서 한 곳만 믿지 않고 돌아봤거든요.', direct:'→ 한 곳에 의존하지 않고 비교.'},
+     emp:{calm:'한 번 사면 오래 쓰는 물건이니 이 후기가 참고가 되면 좋겠다.',
+          fun:'한 번 사면 오래 쓰는 물건이니 이 후기가 참고가 되면 좋겠어요.',
+          direct:'✔️ 참고 → 장기 사용 품목이니 이 기준을 참고하시면 됩니다.'}}
+  ];
+
+  function pushAll(dst, src){ src.forEach(function(b){ dst.push(b); }); }
+
+  /* ── 도입: 상황·집 (흐름 1·2·4는 창고 도입 표현, 흐름 3은 질문 도입) ── */
+  function introBlocks(persona, fl){
     const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
     const one = state.items.length === 1;
     const cw = countWord(state.items.length);
-    const n = state.items.length;
     const items = itemPhrase();
-    const tips = tipList();
-    const it = itemTitle();
-    const blocks = [];
-    let title = '';
-
-    /* ── ① 담백 일기형 : 해라체 단문 중심 + 간헐적 명사형·괄호 사족 ── */
+    /* 흐름 3은 '상황 요약'이라 창고 도입 표현을 붙이지 않는다 */
+    const ware = fl === 2 ? '' : (' ' + WARE[fl].intro[persona]);
+    const out = [];
     if(persona === 'calm'){
-      title = p.head + ' ' + it + ', 고르며 정리한 기준';
-
-      blocks.push(blockP(p.head + ' ' + (one ? '한 가지를' : cw + ' 가지를 한 번에') + ' 샀다. 품목은 ' + items + '. ' + p.scene + ' 뭘 먼저 볼지부터 정리했다.'));
+      const lead = p.head + ' ' + (one ? '한 가지를' : cw + ' 가지를 한 번에') + ' 샀다. 품목은 ' + items + '. ' + p.scene + ' 뭘 먼저 볼지부터 정리했다.';
+      if(fl === 3) out.push(blockP('뭐부터 봐야 하지? 가전을 처음 사면서 제일 먼저 든 생각이었다.'));
+      out.push(blockP(lead + ware));
       const home = homeLine('calm');
-      if(home) blocks.push(blockP(home));
-
-      blocks.push(blockH('먼저 챙긴 것'));
-      blocks.push(blockP('먼저 챙길 것부터 적어 둠. 품목마다 볼 게 달랐다. ' + tips + ' 챙기면 된다.'));
-
-      cmpBlocks('calm').forEach(function(b){ blocks.push(b); });
-
-      blocks.push(blockP(p.advice.calm));
-      blocks.push(blockP('가전은 한 번 사면 몇 년을 쓰는 물건. 처음 며칠 판단이 제일 오래 간다.'));
-      if(!one){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거로움. 배송 날짜도 제각각이고 조건 맞추기도 어렵다. ' + cw + ' 가지를 한 번에 정리해 두면 그게 제일 편함.'));
-      } else {
-        blocks.push(blockP('한 품목이어도 배송 날짜와 설치 일정은 따로 챙겨야 함.'));
-      }
-      blocks.push(blockP('이 후기가 비슷한 상황인 분들께 작은 참고가 되면 좋겠다.'));
-      blocks.push(blockP(REC.calm));
+      if(home) out.push(blockP(home));
+      return out;
     }
-
-    /* ── ② 수다 반전형 : 구어체 해요 + 괄호 독백 + ㅎㅎ·ㅜㅜ ── */
     if(persona === 'fun'){
-      title = p.head + ' ' + it + ', 한 번에 정리했어요 ㅋㅋ';
-
-      blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 샀어요 ㅋㅋ 품목은 ' + items + '예요. ' + p.scene + ' 뭘 먼저 봐야 할지 진짜 막막하더라고요.'));
+      const lead = p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 샀어요 ㅋㅋ 품목은 ' + items + '예요. ' + p.scene + ' 뭘 먼저 봐야 할지 진짜 막막하더라고요.';
+      const leadQ = p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 샀거든요 ㅋㅋ 품목은 ' + items + '예요. ' + p.scene + ' 뭘 먼저 봐야 할지 진짜 막막하더라고요.';
+      if(fl === 3) out.push(blockP('뭐부터 봐야 하지? 가전을 처음 사면서 제일 먼저 든 생각이었어요 ㅋㅋ'));
+      out.push(blockP((fl === 3 ? leadQ : lead) + ware));
       const home = homeLine('fun');
-      if(home) blocks.push(blockP(home));
+      if(home) out.push(blockP(home));
+      return out;
+    }
+    const lead = '✔️ 목적 → ' + p.head + '. 품목 → ' + items + ' ' + state.items.length + '종. ' + p.scene + ' 기준을 먼저 세웠습니다.';
+    if(fl === 3) out.push(blockP('✔️ 질문 → 뭐부터 확인해야 하나. 처음엔 이 지점에서 막힘.'));
+    out.push(blockP(lead + ware));
+    const core = homeCore();
+    if(core) out.push(blockP('✔️ 주거 → ' + core + '.'));
+    const rl = routeLabels();
+    if(rl) out.push(blockP('✔️ 방문 계기 → ' + rl + '.'));
+    return out;
+  }
 
-      blocks.push(blockH('품목별로 챙길 것'));
-      blocks.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 챙기면 돼요 ㅎㅎ'));
-
-      cmpBlocks('fun').forEach(function(b){ blocks.push(b); });
-
-      blocks.push(blockP(p.advice.fun));
-      blocks.push(blockP('가전은 한 번 사면 몇 년 쓰는 물건이잖아요. 처음 며칠 판단이 오래 가더라고요.'));
-      if(!one){
-        blocks.push(blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 배송 날짜도 제각각이고 조건 맞추기도 일이에요. ' + cw + ' 개를 한 번에 정리해 두면 생각보다 훨씬 편하더라고요 ㅎㅎ'));
+  /* ── 품목 체크: 흐름마다 소제목·전개 밀도가 달라진다 ── */
+  function checkBlocks(persona, fl){
+    const out = [blockH(H_CHECK[fl][persona])];
+    const tips = tipList();
+    if(persona === 'calm'){
+      if(fl === 2){
+        const each = state.items.map(function(k){ return subjOf(label(k)) + ' ' + tipCore(k); }).join(', ');
+        out.push(blockP('품목마다 볼 게 달랐다. ' + each + '. 설치 전에 이 정도는 확인해 두면 된다.'));
+      } else if(fl === 1){
+        out.push(blockP('기준은 단순했음. ' + tips + ' 챙기면 된다.'));
+      } else if(fl === 3){
+        out.push(blockP(tips + ' 챙기면 된다.'));
+      } else {
+        out.push(blockP('먼저 챙길 것부터 적어 둠. 품목마다 볼 게 달랐다. ' + tips + ' 챙기면 된다.'));
       }
-      blocks.push(blockP('이 후기가 비슷한 상황에서 고민 중이신 분들께 조금이나마 도움이 되면 좋겠어요.'));
-      blocks.push(blockP(REC.fun));
+    } else if(persona === 'fun'){
+      if(fl === 2){
+        const each = state.items.map(function(k){ return subjOf(label(k)) + ' ' + tipCore(k); }).join(', ');
+        out.push(blockP('품목마다 본 게 다르더라고요. ' + each + '까지 봤어요.'));
+      } else if(fl === 1){
+        out.push(blockP('기준은 간단했어요. ' + tips + '. 이 정도만 챙기면 돼요 ㅎㅎ'));
+      } else if(fl === 3){
+        out.push(blockP('품목 하나씩 보면 ' + tips + '. 이 정도만 챙기면 돼요 ㅎㅎ'));
+      } else {
+        out.push(blockP('품목마다 볼 게 다르더라고요. ' + tips + '. 이 정도만 챙기면 돼요 ㅎㅎ'));
+      }
+    } else {
+      out.push(blockP(state.items.map(function(k, i){ return (i+1) + ') ' + label(k) + ' → ' + tipCore(k) + '.'; }).join(' ')));
+      out.push(blockP(fl === 2 ? '위 체크리스트만 확인하면 고르는 데 무리가 없죠.' : '위 항목만 확인하면 고르는 데 무리가 없죠.'));
+    }
+    return out;
+  }
+
+  function whyBlocks(persona){
+    const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
+    return [blockP(p.advice[persona]), blockP(LONGEV[persona])];
+  }
+
+  /* ── 흐름 2 전용: 결론·체감가 요약을 맨 앞에 ── */
+  function verdictBlocks(persona){
+    const rows = cmpMemoRows().filter(function(r){ return !!priceOf(r.id); });
+    const priceTxt = rows.map(function(r){ return r.prose + ' ' + priceOf(r.id); }).join(', ');
+    if(persona === 'calm'){
+      return [blockP(priceTxt
+        ? '결론부터 적으면 이곳에서 정했다. 체감가는 ' + priceTxt + ' 정도.'
+        : '결론부터 적으면 이곳에서 정했다. 여러 곳을 돌아본 뒤 조건과 설명을 같이 놓고 고른 결과임.')];
+    }
+    if(persona === 'fun'){
+      return [blockP(priceTxt
+        ? '결론부터 말하면 여기서 다 정했거든요 ㅋㅋ 체감가는 ' + priceTxt + ' 정도였어요.'
+        : '결론부터 말하면 여기서 다 정했거든요 ㅋㅋ 여러 곳 돌아본 끝에 조건이 제일 맞았어요.')];
+    }
+    return [blockP(priceTxt
+      ? '✔️ 결론 → 이곳에서 정리. 체감가 → ' + priceTxt + '.'
+      : '✔️ 결론 → 이곳에서 정리. 비교 후 조건이 가장 맞음.')];
+  }
+
+  function closingBlocks(persona){
+    const one = state.items.length === 1;
+    const cw = countWord(state.items.length);
+    const n = state.items.length;
+    if(persona === 'calm'){
+      if(one) return [blockP('한 품목이어도 배송 날짜와 설치 일정은 따로 챙겨야 함.')];
+      return [blockP('품목이 여러 개면 하나씩 다른 데서 사는 게 더 번거로움. 배송 날짜도 제각각이고 조건 맞추기도 어렵다. ' + cw + ' 가지를 한 번에 정리해 두면 그게 제일 편함.')];
+    }
+    if(persona === 'fun'){
+      if(one) return [];
+      return [blockP('품목이 여러 개면 하나씩 다른 데서 사는 건 배송 날짜도 제각각이고 조건 맞추기도 일이에요. ' + cw + ' 개를 한 번에 정리해 두면 생각보다 훨씬 편하더라고요 ㅎㅎ')];
+    }
+    if(one) return [];
+    return [blockP(n + '종을 따로 사면 배송 날짜도 제각각이고 조건 맞추기도 번거롭습니다. ' + n + '종을 한 번에 정리해 두는 편이 훨씬 낫죠.')];
+  }
+
+  function closeBlocks(persona, fl){
+    return [blockP(WARE[fl].emp[persona])];
+  }
+
+  function gen(persona, flowIdx){
+    const fl = (((typeof flowIdx === 'number' ? flowIdx : state.flow) % 4) + 4) % 4;
+    const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
+    const one = state.items.length === 1;
+    const items = itemTitle();
+    let title = '';
+    if(persona === 'calm') title = p.head + ' ' + items + ', 고르며 정리한 기준';
+    else if(persona === 'fun') title = p.head + ' ' + items + ', 한 번에 정리했어요 ㅋㅋ';
+    else title = p.head + ' ' + items + ', 조건 정리';
+
+    const intro = introBlocks(persona, fl);
+    const checks = checkBlocks(persona, fl);
+    const cmpHead = H_CMP[fl] ? H_CMP[fl][persona] : null;
+    const cmpLead = state.cmpStores.length ? WARE[fl].turn[persona] : '';
+    const cmp = cmpBlocks(persona, cmpHead, cmpLead);
+    const why = whyBlocks(persona);
+    const closing = closingBlocks(persona);
+    const close = closeBlocks(persona, fl);
+    const rec = [blockP(REC[persona])];
+
+    const blocks = [];
+    if(fl === 0){
+      /* 흐름 1 · 비교 고생담 → 결정: 도입 → 먼저 챙긴 것 → 비교 → 마무리 추천 */
+      pushAll(blocks, intro);
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      pushAll(blocks, why);
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      pushAll(blocks, rec);
+    } else if(fl === 1){
+      /* 흐름 2 · 결론·체감가부터 쾅: 도입 → 결론 요약 → 왜 그렇게 정했는지 → 타매장 상세 → 추천 */
+      pushAll(blocks, intro);
+      pushAll(blocks, verdictBlocks(persona));
+      blocks.push(blockH(H_WHY[persona]));
+      pushAll(blocks, why);
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      pushAll(blocks, rec);
+    } else if(fl === 2){
+      /* 흐름 3 · 품목 체크리스트 중심: 상황 요약 → 체크 포인트 상세 → 비교 매장 썰 → 추천 */
+      pushAll(blocks, intro);
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      pushAll(blocks, why);
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      pushAll(blocks, rec);
+    } else {
+      /* 흐름 4 · 질문·고민 도입 → 해결: 질문 도입 → 비교하며 기준 잡힌 과정 → 품목별 정리 → 추천 */
+      pushAll(blocks, intro);
+      pushAll(blocks, cmp);
+      pushAll(blocks, checks);
+      pushAll(blocks, closing);
+      pushAll(blocks, why);
+      pushAll(blocks, close);
+      pushAll(blocks, rec);
     }
 
-    /* ── ③ 깐깐 팩트형 : ✔️·1) 2)·→ 구조화, ㅋㅋ/ㅠㅠ 0회 ── */
-    if(persona === 'direct'){
-      title = p.head + ' ' + it + ', 조건 정리';
-
-      blocks.push(blockP('✔️ 목적 → ' + p.head + '. 품목 → ' + items + ' ' + n + '종. ' + p.scene + ' 기준을 먼저 세웠습니다.'));
-      const core = homeCore();
-      if(core) blocks.push(blockP('✔️ 주거 → ' + core + '.'));
-      const rl = routeLabels();
-      if(rl) blocks.push(blockP('✔️ 방문 계기 → ' + rl + '.'));
-
-      blocks.push(blockH('✔️ 품목별 확인 항목'));
-      blocks.push(blockP(state.items.map(function(k, i){ return (i+1) + ') ' + label(k) + ' → ' + tipCore(k) + '.'; }).join(' ')));
-      blocks.push(blockP('위 항목만 확인하면 고르는 데 무리가 없습니다.'));
-
-      cmpBlocks('direct').forEach(function(b){ blocks.push(b); });
-
-      blocks.push(blockP(p.advice.direct));
-      blocks.push(blockP('가전 → 한 번 사면 몇 년 쓰는 물건. 처음 며칠 판단이 오래 갑니다.'));
-      if(!one){
-        blocks.push(blockP(n + '종을 따로 사면 배송 날짜도 제각각이고 조건 맞추기도 번거롭습니다. ' + n + '종을 한 번에 정리해 두는 편이 훨씬 낫죠.'));
-      }
-      blocks.push(blockP('✔️ 참고 → 비슷한 상황에서 품목을 고르는 분들. 작은 도움이 되면 좋겠습니다.'));
-      blocks.push(blockP(REC.direct));
-    }
-
-    return {title:title, blocks:blocks};
+    return {title:title, blocks:blocks, flow:fl};
   }
 
   /* ═══════════════ 화면 ═══════════════ */
@@ -2051,6 +2237,16 @@
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
+  /* 🔀 다른 전개로 다시 쓰기 — 글 뼈대 4종을 0→1→2→3→0 순환 */
+  const flowBtn = $('#btnFlow');
+  if(flowBtn){
+    flowBtn.addEventListener('click', function(){
+      state.flow = ((state.flow || 0) + 1) % 4;
+      if(state.step === 6) render();
+      else syncFlowTag();
+    });
+  }
+
   /* 성향 탭 */
   $$('.tab').forEach(function(tab){
     tab.addEventListener('click', function(){
@@ -2061,12 +2257,20 @@
 
   let lastResult = null;
 
+  function syncFlowTag(){
+    const el = $('#flowTag');
+    if(!el) return;
+    const fl = ((state.flow % 4) + 4) % 4;
+    el.innerHTML = '흐름 ' + (fl + 1) + '/4 · <b>' + esc(FLOW[fl]) + '</b>';
+  }
+
   function render(){
     $$('.tab').forEach(function(t){
       t.setAttribute('aria-selected', t.dataset.view === state.view ? 'true':'false');
     });
-    const r = gen(state.view);
+    const r = gen(state.view, state.flow);
     lastResult = r;
+    syncFlowTag();
     const paper = $('#resPaper');
     let html = '<h2>' + esc(r.title) + '</h2>';
     r.blocks.forEach(function(b){
@@ -2076,6 +2280,9 @@
     });
     html += '<span class="stamp">프로토타입 미리보기</span>';
     paper.innerHTML = html;
+    paper.classList.remove('swap');
+    void paper.offsetWidth;
+    paper.classList.add('swap');
 
     const body = r.blocks.filter(function(b){ return b.t==='p'; })
                         .map(function(b){ return b.v; }).join(' ');
@@ -2177,7 +2384,7 @@
       items:[], region:null, housing:null, complex:'', size:null, route:[],
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      view:'calm'
+      view:'calm', flow:0
     });
     $('#complexName').value = '';
     $('#memoCards').innerHTML = '';
@@ -2200,7 +2407,9 @@
       syncChips(); paint();
     },
     go:function(n){ state.step = n; paint(); if(n===6){ state.view = state.persona||'calm'; render(); } },
-    gen:function(p){ return gen(p); },
+    gen:function(p, f){ return gen(p, f); },
+    flow:function(){ return state.flow; },
+    setFlow:function(f){ state.flow = ((f % 4) + 4) % 4; if(state.step === 6) render(); else syncFlowTag(); return state.flow; },
     runs:function(t){ return sameEndingRuns(t); },
     charge:function(){ return chargeStats(); },
     rank:function(n){ return rankOf(n); },
