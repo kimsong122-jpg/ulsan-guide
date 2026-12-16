@@ -390,6 +390,13 @@
     font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--brass-t);
     background:var(--btn-bg);border:1px solid var(--btn-line);
   }
+  /* STEP 7 사진 넣을 자리 — 복사 텍스트에는 □ 한 글자만 들어간다 */
+  .paper p.phmark{
+    margin:15px 0;padding:16px 10px;border-radius:11px;
+    border:1px dashed var(--btn-line);background:var(--tint);
+    text-align:center;font-size:19px;line-height:1;font-weight:800;
+    letter-spacing:.08em;color:var(--brass-t);
+  }
 
   .stats{
     display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 2px 0;
@@ -404,6 +411,13 @@
     margin:14px 0 0;padding:11px 13px;border-radius:12px;
     background:var(--tint);border:1px solid var(--btn-line);
     font-size:11.9px;line-height:1.6;font-weight:700;color:var(--brass-t);
+    letter-spacing:-.012em;
+  }
+  /* 복사에는 들어가지 않는 사진 자리 안내 1줄 */
+  .phototip{
+    margin:8px 0 0;padding:10px 13px;border-radius:12px;
+    background:var(--card);border:1px dashed var(--btn-line);
+    font-size:11.9px;line-height:1.6;font-weight:700;color:var(--ink-2);
     letter-spacing:-.012em;
   }
 
@@ -845,8 +859,88 @@
     .chip.hchip[aria-pressed="true"]::before{color:#ff8c96}
   }
 
+  /* ── STEP 6 · 살짝 아쉬웠던 점 + 사진 가이드 + 사진 요청 문자 ── */
+  .reghint{margin:-4px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
+  .whyta.regta{min-height:84px}
+  .photoguide{
+    position:relative;margin:24px 0 0;padding:19px 17px 18px;border-radius:18px;
+    background:
+      radial-gradient(132% 100% at 50% -22%, rgba(232,209,166,.58), rgba(232,209,166,0) 72%),
+      linear-gradient(180deg,#fdf8ec,#f8efdb);
+    border:1px solid #d5bf93;
+    box-shadow:0 2px 0 rgba(213,191,147,.3) inset, var(--card-sh);
+    overflow:hidden;
+  }
+  .photoguide::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,rgba(213,191,147,0),#d5bf93 20%,#f0ddb6 50%,#d5bf93 80%,rgba(213,191,147,0));
+  }
+  .pg-title{
+    margin:2px 0 0;font-size:17px;line-height:1.42;font-weight:800;
+    letter-spacing:-.028em;color:#7a5a1d;
+  }
+  .pg-lead{
+    margin:10px 0 0;font-size:12.7px;line-height:1.72;font-weight:600;
+    letter-spacing:-.015em;color:#57472a;
+  }
+  .pg-sq{
+    display:inline-block;padding:0 4px 1px;margin:0 1px;border-radius:5px;
+    background:var(--card);border:1px solid #c5a059;
+    font-weight:800;color:#8a6a2f;line-height:1.35;
+  }
+  .pg-list{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:8px}
+  .pg-item{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;
+    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+  }
+  .pg-num{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:25px;height:25px;border-radius:50%;
+    background:linear-gradient(180deg,#ecdcb8,#d3b47c);color:#3b2d11;
+    font-size:12.2px;font-weight:800;line-height:1;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 2px 6px -3px rgba(102,76,27,.5);
+  }
+  .pg-body{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .pg-name{font-size:13.7px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .pg-desc{font-size:11.7px;font-weight:600;letter-spacing:-.01em;color:var(--ink-3)}
+  .pg-caution{
+    margin:13px 0 0;padding:8px 10px;border-radius:10px;
+    background:rgba(201,79,92,.08);border:1px solid rgba(201,79,92,.28);
+    font-size:11.4px;line-height:1.55;font-weight:700;letter-spacing:-.01em;color:#9c3d48;
+  }
+  .pg-sms{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:54px;margin:13px 0 0;padding:14px 12px;border-radius:14px;
+    text-decoration:none;text-align:center;
+    font-size:15px;font-weight:800;letter-spacing:-.022em;
+    color:var(--solid-ink);
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+    box-shadow:0 10px 22px -14px rgba(43,32,17,.9);
+    transition:transform .12s;
+  }
+  .pg-sms:active{transform:scale(.99)}
+  @media (prefers-color-scheme: dark){
+    .photoguide{
+      background:
+        radial-gradient(132% 100% at 50% -22%, rgba(203,171,109,.26), rgba(203,171,109,0) 72%),
+        linear-gradient(180deg,#2b2419,#231e16);
+      border-color:#8a7448;
+      box-shadow:0 2px 0 rgba(203,171,109,.16) inset, var(--card-sh);
+    }
+    .pg-title{color:#f2dfae}
+    .pg-lead{color:#e6dac2}
+    .pg-sq{background:#33291b;border-color:#c5a059;color:#f6e6bd}
+    .pg-caution{background:rgba(255,140,150,.1);border-color:rgba(255,140,150,.32);color:#ffb3ba}
+    .pg-sms{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c;box-shadow:none}
+  }
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
+    .photoguide{padding:17px 14px 16px}
+    .pg-title{font-size:15.4px}
+    .pg-lead{font-size:12px}
+    .pg-name{font-size:13px}
+    .pg-sms{font-size:13.8px;min-height:50px;padding:13px 10px}
     .thanks{padding:17px 14px 16px}
     .thanks-text{font-size:12.8px}
     .thanks-ask{font-size:13.6px}
@@ -928,7 +1022,7 @@
     </div>
     <p class="hint" id="personaHint">세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.</p>
 
-    <p class="fine">현대백화점 울산점 삼성스토어 · 김수용 대리<br>입력하신 내용은 화면 밖으로 저장되지 않고, 사진은 직접 올리지 않습니다.</p>
+    <p class="fine">현대백화점 울산점 삼성스토어 · 김수용 매니저<br>입력하신 내용은 화면 밖으로 저장되지 않고, 사진은 직접 올리지 않습니다.</p>
   </section>
 
   <!-- ───────── Step 1 ───────── -->
@@ -1098,13 +1192,53 @@
     </div>
   </section>
 
-  <!-- ───────── Step 5 (화면상 STEP 6/7) · 설계 예정 ───────── -->
+  <!-- ───────── Step 5 (화면상 STEP 6/7) · 마무리 · 사진 ───────── -->
   <section class="step" data-step="5" hidden>
-    <div class="blankcard">
-      <span class="blankstep">STEP 6 / 7</span>
-      <h1 class="blanktitle">마무리·사진 <em>(설계 예정)</em></h1>
-      <p class="blanktext">이 단계는 아직 비어 있습니다.<br>다음 단계로 넘어가면 지금까지 고르신 재료로 미리보기를 확인하실 수 있어요.</p>
-      <div class="blankdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+    <h1>마무리 · <span class="gold">사진</span></h1>
+    <p class="sub">거의 다 오셨어요! 마지막으로 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
+
+    <h2 class="qh" id="regretLabel">혹시 살짝 아쉬웠던 점이 있었나요? <span class="opt">(선택)</span></h2>
+    <p class="reghint">없으시면 비워 두고 넘어가셔도 됩니다.</p>
+    <div class="whyfield">
+      <textarea id="regretMemo" class="whyta regta" maxlength="300" aria-labelledby="regretLabel"
+        placeholder="예: 주말 오후라 상담 대기가 조금 있었어요 (없으면 비워 두세요)"></textarea>
+    </div>
+
+    <div class="photoguide" id="photoGuide">
+      <h2 class="pg-title">📷 블로그 사진, 이렇게 4장만 넣으시면 완벽해요!</h2>
+      <p class="pg-lead">다음 단계에서 글을 복사하면 사진 넣을 자리에 <b class="pg-sq">□</b> 네모가 들어가 있어요. 블로그에 붙여넣고 <b class="pg-sq">□</b> 를 지운 뒤 아래 사진을 순서대로 1장씩 넣어 주세요!</p>
+      <ol class="pg-list">
+        <li class="pg-item">
+          <span class="pg-num" aria-hidden="true">1</span>
+          <span class="pg-body">
+            <b class="pg-name">구매 제품 모델명 사진</b>
+            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
+          </span>
+        </li>
+        <li class="pg-item">
+          <span class="pg-num" aria-hidden="true">2</span>
+          <span class="pg-body">
+            <b class="pg-name">매장 전경 · 전시장 사진</b>
+            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
+          </span>
+        </li>
+        <li class="pg-item">
+          <span class="pg-num" aria-hidden="true">3</span>
+          <span class="pg-body">
+            <b class="pg-name">설치받은 제품 직접 촬영</b>
+            <span class="pg-desc">고객님 폰으로 찍은 사진</span>
+          </span>
+        </li>
+        <li class="pg-item">
+          <span class="pg-num" aria-hidden="true">4</span>
+          <span class="pg-body">
+            <b class="pg-name">김수용 매니저 현장 상담 사진</b>
+            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
+          </span>
+        </li>
+      </ol>
+      <p class="pg-caution">🔒 계약서·견적서 사진은 개인정보가 담길 수 있어 절대 올리지 마세요!</p>
+      <a class="pg-sms" id="btnSmsPhoto" href="sms:01027059715?body=%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%20%ED%9B%84%EA%B8%B0%20%EC%82%AC%EC%A7%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A0%A4%EC%9A%94!%20%EB%A7%A4%EC%9E%A5%20%EC%82%AC%EC%A7%84%203%EC%9E%A5%2C%20%EA%B5%AC%EB%A7%A4%20%EC%A0%9C%ED%92%88%20%EB%AA%A8%EB%8D%B8%EB%AA%85%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%201%EC%9E%A5%2C%20%EC%83%81%EB%8B%B4%ED%95%98%EC%8B%9C%EB%8A%94%20%EC%82%AC%EC%A7%84%201%EC%9E%A5%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94%20%3A)">📩 김수용 매니저에게 사진 요청하기</a>
     </div>
   </section>
 
@@ -1126,6 +1260,7 @@
     <div class="stats" id="resStats"></div>
 
     <p class="placetip">📍 네이버 블로그 올리실 때 '장소 추가'에서 '삼성스토어 현대울산점' 1곳만 꼭 찍어 주세요!</p>
+    <p class="phototip">💡 복사된 본문의 □ 표시를 지우고 그 자리에 사진을 넣어 주세요!</p>
 
     <p class="badge"><i aria-hidden="true">🛈</i><span>프로토타입입니다. 지금은 고르신 재료를 조합해 원고를 만듭니다. 이대로 AI API를 연동하면 훨씬 풍성하고 자연스러운 문장으로 생성됩니다.</span></p>
   </section>
@@ -1377,6 +1512,7 @@
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
     whyChips:[], whyMemo:'', recOn:true, visitOn:false,
+    regret:'',
     view:'calm', flow:0
   };
 
@@ -1638,12 +1774,25 @@
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
   function blockQ(v){ return {t:'q', v:v}; }
+  function blockPh(){ return {t:'ph', v:'□'}; }
+
+  /* STEP 6 — 살짝 아쉬웠던 점(선택) → STEP 7 마지막 문단 앞 1줄(비우면 미포함).
+     고객님 문장은 그대로 따옴표 안에 넣고, 앞뒤 문장과 같은 어미가 3연속되지 않게 맺는다. */
+  function regretText(){ return String(state.regret || '').trim().replace(/\s*\n+\s*/g, ' '); }
+  function regretBlock(persona){
+    const m = regretText();
+    if(!m) return null;
+    const q = '\u2018' + m.replace(/[.!?…]+$/, '') + '\u2019';
+    if(persona === 'calm') return blockP('살짝 아쉬웠던 건 ' + q + ' 정도였음.');
+    if(persona === 'fun') return blockP('굳이 하나 꼽자면 ' + q + ' 정도였네요 ㅎㅎ');
+    return blockP('✔️ 아쉬웠던 점 → ' + q);
+  }
 
   function valid(step){
     if(step===0) return !!state.persona;
     if(step===1) return !!(state.purpose && state.items.length);
     if(step===2) return !!(state.cmpNone || state.cmpStores.length);
-    return true; /* STEP 4 메모·STEP 5 결정 이유는 선택 입력, STEP 6은 빈칸(설계 예정)이라 그냥 통과 */
+    return true; /* STEP 4 메모·STEP 5 결정 이유·STEP 6 아쉬웠던 점은 선택 입력이라 그냥 통과 */
   }
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
@@ -1913,56 +2062,90 @@
     if(state.recOn !== false) rec.push(blockP(REC[persona]));
     if(state.visitOn) rec.push(blockP(VISIT[persona]));
 
+    /* 사진 넣을 자리 □ 4곳 — 도입 뒤 · 비교/상담 뒤 · 결정 이유 뒤 · 마무리 뒤.
+       어느 흐름에서나 정확히 4곳이고, 두 자리가 붙어 나오지 않게 빈 섹션을 피해 넣는다. */
     const blocks = [];
     if(fl === 0){
       /* 흐름 1 · 비교 고생담 → 결정: 도입 → 먼저 챙긴 것 → 비교 → 결정 이유 → 마무리 추천 */
       pushAll(blocks, intro);
+      blocks.push(blockPh());
       pushAll(blocks, checks);
       pushAll(blocks, cmp);
+      blocks.push(blockPh());
       pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
       pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
       pushAll(blocks, closing);
       pushAll(blocks, close);
-      pushAll(blocks, rec);
+      blocks.push(blockPh());
     } else if(fl === 1){
       /* 흐름 2 · 결론·체감가부터 쾅: 도입 → 결론 요약 → 왜 그렇게 정했는지 → 타매장 상세 → 결정 이유 → 추천 */
       pushAll(blocks, intro);
+      blocks.push(blockPh());
       pushAll(blocks, verdictBlocks(persona));
       blocks.push(blockH(H_WHY[persona]));
       pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
       pushAll(blocks, checks);
       pushAll(blocks, cmp);
+      blocks.push(blockPh());
       pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
       pushAll(blocks, closing);
       pushAll(blocks, close);
-      pushAll(blocks, rec);
+      blocks.push(blockPh());
     } else if(fl === 2){
       /* 흐름 3 · 품목 체크리스트 중심: 상황 요약 → 체크 포인트 상세 → 비교 매장 썰 → 결정 이유 → 추천 */
       pushAll(blocks, intro);
+      blocks.push(blockPh());
       pushAll(blocks, checks);
       pushAll(blocks, cmp);
+      blocks.push(blockPh());
       pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
       pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
       pushAll(blocks, closing);
       pushAll(blocks, close);
-      pushAll(blocks, rec);
+      blocks.push(blockPh());
     } else {
       /* 흐름 4 · 질문·고민 도입 → 해결: 질문 도입 → 비교하며 기준 잡힌 과정 → 품목별 정리 → 결정 이유 → 추천 */
       pushAll(blocks, intro);
+      blocks.push(blockPh());
       pushAll(blocks, cmp);
+      if(cmp.length) blocks.push(blockPh());
       pushAll(blocks, checks);
+      if(!cmp.length) blocks.push(blockPh());
       pushAll(blocks, closing);
       pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
       pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
       pushAll(blocks, close);
-      pushAll(blocks, rec);
+      blocks.push(blockPh());
     }
+
+    /* 살짝 아쉬웠던 점 — 추천·안내 꼬리 묶음 앞(마지막 사진 자리 □ 앞)에 소제목 없이 1줄.
+       추천을 모두 끈 경우에도 본문 마지막 문단 앞에 둔다. */
+    const reg = regretBlock(persona);
+    if(reg){
+      if(rec.length){
+        const at = (blocks.length && blocks[blocks.length-1].t === 'ph') ? blocks.length - 1 : blocks.length;
+        blocks.splice(at, 0, reg);
+      } else {
+        let lastP = blocks.length - 1;
+        while(lastP >= 0 && blocks[lastP].t !== 'p') lastP--;
+        if(lastP >= 0) blocks.splice(lastP, 0, reg); else blocks.push(reg);
+      }
+    }
+    pushAll(blocks, rec);
 
     return {title:title, blocks:blocks, flow:fl};
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['말투','상황 · 품목','비교 경험','비교 상세 메모','결정적 이유','마무리·사진 (설계 예정)','완성'];
+  const STEP_NAME = ['말투','상황 · 품목','비교 경험','비교 상세 메모','결정적 이유','마무리 · 사진','완성'];
   const TOTAL_STEPS = 7;
 
   function paint(){
@@ -1991,6 +2174,7 @@
     if(state.step===2) renderCmp();
     if(state.step===3) renderMemoStep();
     if(state.step===4) syncWhyStep();
+    if(state.step===5) syncRegretStep();
     document.body.classList.toggle('step2', state.step === 1);
     syncNavH();
     /* STEP 2에 다시 들어오면 지난 멘트는 띄우지 않는다(칩을 누를 때만 뜬다) */
@@ -2374,11 +2558,11 @@
 
   /* ── STEP 5 — 입력칸 자동 세로 확장 · 스위치 ── */
   const WHY_MIN_H = 140;
-  function autoGrow(ta){
+  function autoGrow(ta, minH){
     if(!ta) return;
     ta.style.height = 'auto';
     const h = ta.scrollHeight + 2; /* border-box — 테두리 1px×2 */
-    ta.style.height = Math.max(WHY_MIN_H, h) + 'px';
+    ta.style.height = Math.max((typeof minH === 'number' ? minH : WHY_MIN_H), h) + 'px';
   }
   function syncWhyCount(){
     const el = $('#whyCount');
@@ -2398,6 +2582,17 @@
     }
     syncWhyCount();
     syncSwitches();
+  }
+
+  /* ── STEP 6 — 살짝 아쉬웠던 점 입력칸(선택 · min-height 84px 자동 확장) ── */
+  const REGRET_MIN_H = 84;
+  function syncRegretStep(){
+    const ta = $('#regretMemo');
+    if(ta){
+      const val = String(state.regret || '');
+      if(ta.value !== val) ta.value = val;
+      autoGrow(ta, REGRET_MIN_H);
+    }
   }
 
   function syncPersonaHint(){
@@ -2481,6 +2676,15 @@
       syncSwitches();
     });
   });
+
+  /* STEP 6 — 살짝 아쉬웠던 점 입력(선택, 자동 세로 확장) */
+  const regretTa = $('#regretMemo');
+  if(regretTa){
+    regretTa.addEventListener('input', function(){
+      state.regret = this.value;
+      autoGrow(this, REGRET_MIN_H);
+    });
+  }
 
   /* STEP 3/7 — 비교 트리 클릭 (지역 → 채널 → 지점 / 바구니 제거) */
   $('[data-step="2"]').addEventListener('click', function(e){
@@ -2622,6 +2826,7 @@
       if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
       else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
       else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
+      else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' + esc(b.v) + '</p>';
     });
     html += '<span class="stamp">프로토타입 미리보기</span>';
     paper.innerHTML = html;
@@ -2733,12 +2938,15 @@
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
       whyChips:[], whyMemo:'', recOn:true, visitOn:false,
+      regret:'',
       view:'calm', flow:0
     });
     $('#complexName').value = '';
     $('#memoCards').innerHTML = '';
     const wta = $('#whyMemo');
     if(wta){ wta.value = ''; wta.style.height = ''; }
+    const rta = $('#regretMemo');
+    if(rta){ rta.value = ''; rta.style.height = ''; }
     syncWhyCount(); syncSwitches();
     lastReact = null;
     hideReactToast();
@@ -2768,6 +2976,7 @@
     charge:function(){ return chargeStats(); },
     rank:function(n){ return rankOf(n); },
     why:function(){ return {chips:whyChips(), memo:whyMemoText(), recOn:state.recOn !== false, visitOn:!!state.visitOn, taH:(document.getElementById('whyMemo')||{}).clientHeight}; },
+    regret:function(){ return {text:regretText(), taH:(document.getElementById('regretMemo')||{}).clientHeight}; },
     reason:function(p){ return reasonBlocks(p); },
     placeholders:function(){
       return cmpMemoRows().map(function(r){ return {id:r.id, full:r.full, ph:memoPlaceholder(r)}; });
