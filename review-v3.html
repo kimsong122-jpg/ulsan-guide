@@ -419,43 +419,155 @@
   .btag:active{transform:scale(.985)}
   .basketEmpty{margin:2px 0 0;font-size:11.8px;line-height:1.6;color:var(--ink-3)}
 
-  /* ── STEP 4 · 비교 상세 메모 ─────────── */
-  .cheer{
-    position:relative;margin:2px 0 20px;padding:17px 16px 16px;border-radius:16px;
-    background:var(--deep);color:var(--deep-ink);box-shadow:var(--shadow);
+  /* ── STEP 4 · 발품 성적표 + 비교 상세 메모 ─────────── */
+  .harvest{
+    position:relative;margin:2px 0 22px;padding:15px 16px 16px;border-radius:18px;
+    background:
+      radial-gradient(120% 92% at 50% -12%, rgba(213,191,147,.36), rgba(213,191,147,0) 64%),
+      var(--card);
+    border:1px solid #d5bf93;
+    box-shadow:0 2px 0 rgba(213,191,147,.26) inset, var(--card-sh);
+    overflow:hidden;
   }
-  .cheer .ceyebrow{
-    margin:0 0 8px;font-size:11.6px;font-weight:700;letter-spacing:0;
-    color:var(--deep-ink);opacity:.68;
+  .harvest::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,rgba(213,191,147,0),#d5bf93 20%,#f0ddb6 50%,#d5bf93 80%,rgba(213,191,147,0));
   }
-  .cheer .cnames{
-    margin:0;font-size:14.8px;font-weight:800;line-height:1.58;letter-spacing:-0.02em;
-    color:var(--deep-ink);
+  .hv-top{display:flex;align-items:center;gap:8px;margin:3px 0 9px}
+  .hv-badge{
+    display:inline-flex;align-items:baseline;gap:3px;flex:0 0 auto;
+    padding:3px 9px 2px;border-radius:999px;
+    background:linear-gradient(180deg,#ecdcb8,#d3b47c);
+    color:#3b2d11;font-size:11.2px;font-weight:800;letter-spacing:.01em;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 2px 6px -3px rgba(102,76,27,.5);
   }
-  .cheer .cline{
-    margin:12px 0 0;padding-top:11px;font-size:13.6px;font-weight:700;line-height:1.6;
-    letter-spacing:-0.015em;border-top:1px solid rgba(255,255,255,.14);
+  .hv-badge b{font-size:13px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .hv-eyebrow{
+    font-size:10.4px;font-weight:800;letter-spacing:.16em;color:#8a6f38;
+    text-transform:uppercase;
   }
+  .hv-title{
+    margin:0;font-size:23px;line-height:1.3;font-weight:800;letter-spacing:-.038em;
+    color:#8a6a2f;
+  }
+  .hv-sub{margin:5px 0 0;font-size:13.2px;line-height:1.55;font-weight:600;letter-spacing:-.015em;color:var(--ink-2)}
+  .hv-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .hv-pill{
+    display:inline-flex;align-items:center;max-width:100%;
+    padding:5px 10px 4px;border-radius:999px;
+    background:rgba(213,191,147,.17);border:1px solid #d5bf93;
+    font-size:11.5px;font-weight:700;letter-spacing:-.012em;color:#7a5f2c;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .hv-meter{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(213,191,147,.9)}
+  .hv-meterhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .hv-meterhead span{font-size:11.8px;font-weight:800;letter-spacing:.01em;color:#7a5f2c}
+  .hv-meterhead b{font-size:16.5px;font-weight:800;color:#8a6a2f;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .hv-track{
+    margin-top:7px;height:9px;border-radius:999px;overflow:hidden;
+    background:rgba(155,123,63,.15);box-shadow:inset 0 1px 2px rgba(66,52,26,.14);
+  }
+  .hv-fill{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#d9c6a0,#bd9a5c 55%,#8a6b36);
+    box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;
+    transition:width .45s cubic-bezier(.22,.7,.3,1);
+  }
+  .hv-note{margin:7px 0 0;font-size:11.4px;line-height:1.55;letter-spacing:-.01em;color:var(--ink-3)}
+  .hv-note.full{color:#8a6a2f;font-weight:800}
 
-  .memocard{
-    margin-top:12px;padding:15px 14px 14px;border-radius:15px;
+  .storecard{
+    margin-top:12px;padding:14px 14px 13px;border-radius:16px;
     background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
+    transition:border-color .22s ease, box-shadow .22s ease;
   }
-  .memocard .mcname{
-    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-    margin:0 0 10px;font-size:13.8px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
+  .storecard.open{border-color:#d5bf93;box-shadow:0 2px 0 rgba(213,191,147,.22) inset, var(--card-sh)}
+  .sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+  .mcname{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;
+    font-size:13.8px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
   }
-  .memocard .mcname::before{
+  .mcname::before{
     content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--brass);
   }
-  .memocard textarea{
+  .sc-fill{
+    flex:0 0 auto;font-size:10.2px;font-weight:800;letter-spacing:0;
+    color:#7a5f2c;background:rgba(213,191,147,.2);border:1px solid #d5bf93;
+    border-radius:999px;padding:2px 7px 1px;font-variant-numeric:tabular-nums;
+  }
+  .priceRow{display:flex;align-items:center;gap:8px}
+  .priceRow .plabel{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t)}
+  .priceRow input{
+    flex:1 1 auto;min-width:0;width:100%;padding:10px 12px;border-radius:11px;
+    font:inherit;font-size:13.2px;line-height:1.4;color:var(--ink);background:var(--sheet);
+    border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
+  }
+  .priceRow input::placeholder{color:var(--ink-3);opacity:.72}
+  .priceRow input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .sc-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+    margin:10px 0 0;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;
+    background:var(--btn-bg);border:1px dashed var(--btn-line);
+    font-size:12.4px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t);
+  }
+  .sc-toggle .arr{font-size:11px;line-height:1;transition:transform .26s ease}
+  .storecard.open .sc-toggle .arr{transform:rotate(180deg)}
+  .sc-panel{
+    max-height:0;opacity:0;visibility:hidden;overflow:hidden;
+    transition:max-height .32s cubic-bezier(.22,.7,.3,1),opacity .2s ease,visibility .32s;
+  }
+  .storecard.open .sc-panel{max-height:560px;opacity:1;visibility:visible}
+  .sc-inner{padding-top:12px}
+  .moodrow{display:flex;flex-wrap:wrap;gap:6px}
+  .mood{
+    display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:7px 11px;
+    border-radius:999px;cursor:pointer;font-size:12.4px;font-weight:700;letter-spacing:-.015em;
+    background:var(--sheet);border:1px solid var(--line);color:var(--ink-2);
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .1s ease;
+  }
+  .mood:active{transform:scale(.97)}
+  .mood[aria-pressed="true"]{
+    background:linear-gradient(180deg,rgba(213,191,147,.38),rgba(213,191,147,.22));
+    border-color:#d5bf93;color:#6b5220;font-weight:800;
+  }
+  .memotop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px}
+  .memotop .ml{font-size:11.4px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t)}
+  .memotop .ml em{font-style:normal;font-weight:700;font-size:10.2px;color:var(--ink-3)}
+  .reroll{
+    display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;padding:5px 9px 4px;
+    border-radius:999px;cursor:pointer;white-space:nowrap;
+    background:var(--card);border:1px solid var(--btn-line);
+    font-size:10.8px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t);
+  }
+  .reroll:active{transform:scale(.97)}
+  .storecard textarea{
     display:block;width:100%;min-height:88px;padding:12px 13px;border-radius:12px;
     font:inherit;font-size:13.4px;line-height:1.66;color:var(--ink);
     background:var(--sheet);border:1px solid var(--line);resize:none;
     box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
   }
-  .memocard textarea::placeholder{color:var(--ink-3);opacity:.72}
-  .memocard textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .storecard textarea::placeholder{color:var(--ink-3);opacity:.72}
+  .storecard textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .storecard textarea.rerolled{animation:memofade .3s ease}
+  @keyframes memofade{from{opacity:.25;transform:translateY(-2px)}to{opacity:1;transform:none}}
+  @media (prefers-color-scheme: dark){
+    .harvest{
+      border-color:#8a7448;
+      background:radial-gradient(120% 92% at 50% -12%, rgba(203,171,109,.22), rgba(203,171,109,0) 64%), var(--card);
+      box-shadow:0 2px 0 rgba(203,171,109,.16) inset, var(--card-sh);
+    }
+    .hv-badge{background:linear-gradient(180deg,#d9c496,#b99c63);color:#241c0d}
+    .hv-eyebrow{color:#cbb27c}
+    .hv-title{color:#e7d09d}
+    .hv-pill{background:rgba(203,171,109,.15);border-color:#8a7448;color:#e0c894}
+    .hv-meter{border-top-color:rgba(203,171,109,.42)}
+    .hv-meterhead span{color:#d9c290}
+    .hv-meterhead b{color:#eed9ab}
+    .hv-note.full{color:#e7d09d}
+    .sc-fill{color:#e0c894;background:rgba(203,171,109,.16);border-color:#8a7448}
+    .mood[aria-pressed="true"]{border-color:#8a7448;color:#f0dcae;background:rgba(203,171,109,.24)}
+    .storecard.open{border-color:#8a7448;box-shadow:0 2px 0 rgba(203,171,109,.14) inset, var(--card-sh)}
+  }
   .memoFoot{
     margin:16px 0 0;font-size:11.8px;line-height:1.68;color:var(--ink-3);
   }
@@ -465,10 +577,15 @@
     .step h1{font-size:22.5px}
     .cmpcard{padding:13px 12px 14px}
     .cmpcard .chip,.btag{font-size:12px;padding:7px 10px}
-    .cheer{padding:15px 13px 14px}
-    .cheer .cnames{font-size:13.6px}
-    .cheer .cline{font-size:12.8px}
-    .memocard{padding:13px 12px 12px}
+    .harvest{padding:14px 13px 14px}
+    .hv-title{font-size:20px}
+    .hv-sub{font-size:12.6px}
+    .hv-pill{font-size:11px;padding:4px 9px 3px}
+    .hv-meterhead b{font-size:15.5px}
+    .storecard{padding:13px 12px 12px}
+    .priceRow{gap:6px}
+    .priceRow .plabel{font-size:10.8px}
+    .storecard textarea{font-size:13px}
   }
 </style>
 </head>
@@ -614,14 +731,25 @@
 
   <!-- ───────── Step 3 (화면상 STEP 4/7) · 비교 상세 메모 ───────── -->
   <section class="step" data-step="3" hidden>
-    <div class="cheer" id="cmpCheer">
-      <p class="ceyebrow" id="cheerEyebrow"></p>
-      <p class="cnames" id="cheerNames"></p>
-      <p class="cline" id="cheerLine"></p>
+    <div class="harvest" id="cmpHarvest" hidden>
+      <div class="hv-top">
+        <span class="hv-badge"><b id="hvCount">1</b>곳 비교</span>
+        <span class="hv-eyebrow">발품 성적표</span>
+      </div>
+      <p class="hv-title" id="hvTitle"></p>
+      <p class="hv-sub" id="hvSub"></p>
+      <div class="hv-pills" id="hvPills"></div>
+      <div class="hv-meter">
+        <div class="hv-meterhead"><span>후기 재료 충전도</span><b id="hvPct">0%</b></div>
+        <div class="hv-track" id="hvTrack" role="progressbar" aria-label="후기 재료 충전도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i class="hv-fill" id="hvFill"></i>
+        </div>
+        <p class="hv-note" id="hvNote">체감가나 속마음 적을수록 글이 생생해져요!</p>
+      </div>
     </div>
 
     <h1>각 곳에서 <span class="gold">견적이 어땠나요?</span></h1>
-    <p class="sub">고르신 곳마다 한두 줄이면 충분합니다. 예시를 보고 그대로 고쳐 쓰셔도 되고, 비워 두셔도 다음으로 넘어갈 수 있어요.</p>
+    <p class="sub">고르신 곳마다 <b>대략 체감가</b>만 적어 두시면 됩니다. 기억나는 금액만 적으셔도 되고, 이야기를 더 풀고 싶은 곳은 펼쳐서 감정과 속마음을 남겨 보세요.</p>
 
     <div id="memoCards"></div>
 
@@ -808,12 +936,27 @@
     direct:'곳마다 적어 둔 견적입니다.'
   };
 
-  /* STEP 4 채널 성격별 메모 예시(placeholder) */
-  const MEMO_EX = {
-    mart:'예: 가격은 저렴해 보였는데 보급형 모델이었고 상조·제휴카드 조건이 거슬렸어요',
-    direct:'예: 설명은 무난했는데 견적서를 바로 안 주거나 조건이 복잡했어요',
-    dept:'예: 상품권·카드 혜택 조건이 아쉬웠거나 상담 대기가 길었어요',
-    online:'예: 단품 가격은 쌌는데 묶음 할인이나 설치·사은품 챙기기가 애매했어요'
+  /* STEP 4 — 감정 뱃지 4종 (단일 선택·토글) */
+  const MOOD = {
+    dapdap:{emoji:'😤', label:'답답', calm:'답답했던 기억', funParen:'답답했음', funVerb:'답답했어요', adj:'답답한'},
+    aswium:{emoji:'😕', label:'아쉬움', calm:'아쉬움이 남던 기억', funParen:'아쉬웠음', funVerb:'아쉬웠어요', adj:'아쉬운'},
+    munan:{emoji:'😐', label:'무난', calm:'무난했던 기억', funParen:'무난했음', funVerb:'무난했어요', adj:'무난한'},
+    chinjeol:{emoji:'👍', label:'친절', calm:'친절했던 기억', funParen:'친절했음', funVerb:'친절했어요', adj:'친절한'}
+  };
+  const MOOD_ORDER = ['dapdap','aswium','munan','chinjeol'];
+
+  /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 */
+  const MEMO_POOL = {
+    offline:[
+      '예: 진짜 친절했는데 막상 견적서 달라니까 안 보여줘서 속으로...',
+      '예: 상조 가입 싫다고 했는데도 계속 권유해서 솔직히...',
+      '예: 가격은 저렴해 보였는데 보급형 모델이라 마음이...',
+      '예: 상담 대기가 너무 길어서 지쳤는데 설명은...'
+    ],
+    online:[
+      '예: 단품 가격은 쌌는데 묶음 할인이나 설치 챙기기가...',
+      '예: 카드 할인은 좋은데 사후 AS나 날짜 맞추기가...'
+    ]
   };
 
   /* 김수용 대리 추천은 항상 포함 */
@@ -827,7 +970,8 @@
   const state = {
     step:0, persona:null, purpose:null,
     items:[], region:null, housing:null, complex:'', size:null, route:[],
-    cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpMemo:{},
+    cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
+    cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, memoIdx:{},
     view:'calm'
   };
 
@@ -940,14 +1084,126 @@
       };
     });
   }
-  /* 채널 성격별 메모 예시 */
-  function memoExample(row){
-    if(row.channel === '하이마트' || row.channel === '전자랜드' || /전자랜드/.test(row.full)) return MEMO_EX.mart;
-    if(row.channel === '백화점') return MEMO_EX.dept;
-    if(row.region === '그외·온라인') return MEMO_EX.online;
-    return MEMO_EX.direct;
+  /* 채널 성격별 예시 — 온라인은 쿠팡·삼성전자 공식몰만, 타지역 매장은 오프라인 풀 */
+  function memoKind(row){
+    if(row.region !== '그외·온라인') return 'offline';
+    return (row.full === '쿠팡' || /공식몰/.test(row.full)) ? 'online' : 'offline';
+  }
+  function memoPool(row){ return MEMO_POOL[memoKind(row)]; }
+  function memoStart(row){
+    if(memoKind(row) === 'online') return 0;
+    if(row.channel === '하이마트' || row.channel === '전자랜드') return 2;
+    if(row.channel === '백화점') return 1;
+    return 0;
+  }
+  function memoPlaceholder(row){
+    const pool = memoPool(row);
+    const cur = state.memoIdx ? state.memoIdx[row.id] : undefined;
+    const i = (typeof cur === 'number' ? cur : memoStart(row)) % pool.length;
+    return pool[i];
+  }
+  function priceOf(id){ return String((state.cmpPrice || {})[id] || '').trim(); }
+  function moodOf(id){ const k = (state.cmpMood || {})[id]; return (k && MOOD[k]) ? k : ''; }
+  function subjOf(t){
+    const s = String(t);
+    if(/[)\]]$/.test(s)) return s + ' 쪽은';
+    const c = s.charCodeAt(s.length - 1);
+    if(c >= 0xAC00 && c <= 0xD7A3) return s + (((c - 0xAC00) % 28) ? '은' : '는');
+    return s + '은';
+  }
+  function rankOf(n){
+    if(n <= 1) return {title:'👍 핵심만 콕!', sub:'딱 보고 싶은 곳만 추리셨네요'};
+    if(n === 2) return {title:'👀 발품 스카우터', sub:'벌써 2군데나 직접 돌고 오셨군요!'};
+    if(n <= 4) return {title:'🔥 꼼꼼함 상위 1%', sub:'여기저기 ' + n + '곳이나 비교한 실력파!'};
+    return {title:'👑 진정한 발품왕', sub:'이 정도면 가전 박사님 인정!'};
+  }
+  /* 후기 재료 충전도 — 매장마다 체감가·감정·메모 3칸 */
+  function chargeStats(){
+    const rows = cmpMemoRows();
+    let filled = 0;
+    rows.forEach(function(r){
+      if(priceOf(r.id)) filled++;
+      if(moodOf(r.id)) filled++;
+      if(String(r.memo || '').trim()) filled++;
+    });
+    const total = rows.length * 3;
+    return {filled:filled, total:total, pct: total ? Math.round(filled / total * 100) : 0};
   }
   function withDot(t){ return /[.!?…]$/.test(t) ? t : t + '.'; }
+
+  /* STEP 4 재료(체감가·감정·메모) → 비교 문단 문장 (적은 곳만 반영) */
+  function cmpStoreLines(persona){
+    const out = [];
+    const rows = cmpMemoRows();
+    let idx = 0;
+    rows.forEach(function(r, i){
+      const p = priceOf(r.id), mo = moodOf(r.id), memo = String(r.memo || '').trim();
+      if(!p && !mo && !memo) return;
+      idx++;
+      const k = i % 4;
+      if(persona === 'calm'){
+        if(p && mo) out.push(blockP(r.prose + ' 체감가는 ' + p + '. (' + MOOD[mo].calm + ')'));
+        else if(p) out.push(blockP([
+          r.prose + ' 체감가는 ' + p + '. (기억나는 대로 적어 둠)',
+          r.prose + ' — ' + p + ' 정도.',
+          r.prose + '에서 적어 둔 금액은 ' + p + '.',
+          r.prose + ' 기억은 ' + p + ' 수준.'
+        ][k]));
+        else if(mo) out.push(blockP(r.prose + ' — ' + MOOD[mo].calm + '.'));
+        if(memo){
+          out.push(blockP([
+            '여기는 이렇게 적어 둠.',
+            '여기 메모는 이랬음.',
+            '여기서 남긴 말.',
+            '여기 기억 한 줄.'
+          ][k]));
+          out.push(blockQ(r.prose + ' — ' + withDot(memo)));
+        }
+      } else if(persona === 'fun'){
+        if(p && mo) out.push(blockP([
+          subjOf(r.prose) + ' ' + p + ' 정도였고, 솔직히 ' + MOOD[mo].funVerb + '.',
+          subjOf(r.prose) + ' ' + p + ' 정도 됐고, 솔직히 ' + MOOD[mo].adj + ' 느낌이었죠.',
+          subjOf(r.prose) + ' ' + p + ' 정도였는데, 솔직히 ' + MOOD[mo].adj + ' 편이었어요.',
+          subjOf(r.prose) + ' ' + p + ' 정도였고, 솔직히 ' + MOOD[mo].adj + ' 곳이었네요.'
+        ][k]));
+        else if(p) out.push(blockP([
+          subjOf(r.prose) + ' ' + p + ' 정도였던 걸로 기억해요.',
+          subjOf(r.prose) + ' ' + p + ' 정도였거든요.',
+          subjOf(r.prose) + ' ' + p + ' 정도 되더라고요.',
+          subjOf(r.prose) + ' ' + p + ' 정도였죠.'
+        ][k]));
+        else if(mo) out.push(blockP([
+          subjOf(r.prose) + ' 솔직히 ' + MOOD[mo].funVerb + '.',
+          r.prose + ' 기억은 ' + MOOD[mo].funParen + '.',
+          subjOf(r.prose) + ' ' + MOOD[mo].adj + ' 느낌이었죠.',
+          subjOf(r.prose) + ' ' + MOOD[mo].adj + ' 편이었네요.'
+        ][k]));
+        if(memo){
+          out.push(blockP([
+            '여기 메모가 있는데요.',
+            '여기서 들은 얘기가 있는데요.',
+            '여기 적어 둔 말이 더라구요.',
+            '여기 기억나는 게 있는데요.'
+          ][k]));
+          out.push(blockQ(r.prose + ' — ' + withDot(memo)));
+        }
+      } else {
+        if(p && mo) out.push(blockP(idx + ') ' + r.prose + ' → 체감가 ' + p + ' · ' + MOOD[mo].label + '.'));
+        else if(p) out.push(blockP(idx + ') ' + r.prose + ' → 체감가 ' + p + '.'));
+        else if(mo) out.push(blockP(idx + ') ' + r.prose + ' → ' + MOOD[mo].label + '.'));
+        if(memo){
+          out.push(blockP([
+            '여기 → 적어 둔 메모.',
+            '여기 → 남겨 둔 말.',
+            '여기 → 기억 한 줄.',
+            '여기 → 솔직한 한마디.'
+          ][k]));
+          out.push(blockQ(r.prose + ' — ' + withDot(memo)));
+        }
+      }
+    });
+    return out;
+  }
   /* 비교 경험 → 원고 블록 (고른 것만) */
   function cmpBlocks(persona){
     const out = [];
@@ -958,10 +1214,10 @@
     if(!state.cmpStores.length) return out;
     out.push(blockH(CMP_HEAD[persona]));
     out.push(blockP(CMP_INTRO[persona](cmpProseList())));
-    const rows = cmpMemoRows().filter(function(r){ return !!r.memo; });
-    if(rows.length){
+    const lines = cmpStoreLines(persona);
+    if(lines.length){
       out.push(blockP(CMP_MEMO_LEAD[persona]));
-      rows.forEach(function(r){ out.push(blockQ(r.prose + ' — ' + withDot(r.memo))); });
+      lines.forEach(function(b){ out.push(b); });
     }
     out.push(blockP(CMP_CLOSE[persona]));
     return out;
@@ -1193,42 +1449,124 @@
     });
   }
 
-  /* ── STEP 4/7 비교 상세 메모 ── */
-  function cheerEyebrow(n){
-    if(n <= 1) return '여기 한 곳, 비교해 보셨군요?';
-    if(n === 2) return '여기, 여기 — 두 곳 비교해 보셨군요?';
-    return '여기, 여기, 여기… ' + n + '곳이나 비교해 보셨군요?';
+  /* ── STEP 4/7 발품 성적표 + 매장 카드 ── */
+  function findCard(id){
+    return $$('#memoCards .storecard').filter(function(c){ return c.dataset.card === id; })[0] || null;
   }
-  function cheerLine(n){
-    if(n <= 1) return '한 군데 더 비교해 보셨군요! 딱 핵심만 보셨네요 👍';
-    if(n === 2) return '2군데 비교 완료! 벌써 발품 좀 파셨는데요? 👀';
-    if(n <= 4) return '헉, ' + n + '군데나?! 꼼꼼함 상위 1% 인정합니다 🔥';
-    return '헐… 당신은 진정한 발품왕 👑 이 정도면 가전 박사님!';
+  function moodChipsHTML(r){
+    const cur = moodOf(r.id);
+    return MOOD_ORDER.map(function(k){
+      const on = (cur === k);
+      return '<button class="mood" type="button" data-mood="' + k + '" data-store="' + escAttr(r.id) + '" aria-pressed="' + (on?'true':'false') + '">' +
+        '<span aria-hidden="true">' + MOOD[k].emoji + '</span>' + esc(MOOD[k].label) + '</button>';
+    }).join('');
+  }
+  function storeCardHTML(r, i){
+    const open = !!((state.cmpOpen || {})[r.id]) || !!moodOf(r.id) || !!String((state.cmpMemo || {})[r.id] || '').trim();
+    const price = String((state.cmpPrice || {})[r.id] || '');
+    return '<article class="storecard' + (open ? ' open' : '') + '" data-card="' + escAttr(r.id) + '">' +
+      '<div class="sc-head">' +
+        '<p class="mcname">' + esc(r.full) + '</p>' +
+        '<span class="sc-fill" data-fill="' + escAttr(r.id) + '" hidden></span>' +
+      '</div>' +
+      '<div class="priceRow">' +
+        '<label class="plabel" for="pr' + i + '">대략 체감가</label>' +
+        '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
+          'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대 (기억나는 금액만)" value="' + escAttr(price) + '">' +
+      '</div>' +
+      '<button class="sc-toggle" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '">' +
+        '<span data-tglabel>' + (open ? '접기' : '💬 기억나요! 이 매장 이야기 더 풀기') + '</span>' +
+        '<span class="arr" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="sc-panel">' +
+        '<div class="sc-inner">' +
+          '<div class="moodrow" role="group" aria-label="' + escAttr(r.full) + ' 기억 감정">' + moodChipsHTML(r) + '</div>' +
+          '<div class="memotop">' +
+            '<span class="ml">속마음 메모 <em>선택</em></span>' +
+            '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '">다른 기억 떠올리기 ↻</button>' +
+          '</div>' +
+          '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 속마음 메모" ' +
+            'placeholder="' + escAttr(memoPlaceholder(r)) + '">' + esc(String((state.cmpMemo || {})[r.id] || '')) + '</textarea>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function paintCharge(){
+    const s = chargeStats();
+    const pct = $('#hvPct'), fill = $('#hvFill'), track = $('#hvTrack'), note = $('#hvNote');
+    if(pct) pct.textContent = s.pct + '%';
+    if(fill) fill.style.width = s.pct + '%';
+    if(track) track.setAttribute('aria-valuenow', String(s.pct));
+    if(note){
+      if(s.pct >= 100){ note.textContent = '재료가 가득 찼어요. 이제 후기를 만들면 글이 훨씬 살아납니다 🎉'; note.classList.add('full'); }
+      else { note.textContent = '체감가나 속마음 적을수록 글이 생생해져요!'; note.classList.remove('full'); }
+    }
+    $$('#memoCards [data-fill]').forEach(function(el){
+      const id = el.dataset.fill;
+      let c = 0;
+      if(priceOf(id)) c++;
+      if(moodOf(id)) c++;
+      if(String((state.cmpMemo || {})[id] || '').trim()) c++;
+      el.textContent = c ? ('재료 ' + c + '/3') : '';
+      el.hidden = (c === 0);
+    });
   }
   function renderMemoStep(){
     const rows = cmpMemoRows();
     const n = rows.length;
-    const cheer = $('#cmpCheer');
-    if(cheer) cheer.hidden = (n === 0);
-    if(n === 0){
-      $('#cheerEyebrow').textContent = '';
-      $('#cheerNames').textContent = '';
-      $('#cheerLine').textContent = '';
-    } else {
-      $('#cheerEyebrow').textContent = cheerEyebrow(n);
-      $('#cheerNames').textContent = rows.map(function(r){ return r.full; }).join('  ·  ');
-      $('#cheerLine').textContent = cheerLine(n);
+    const hv = $('#cmpHarvest');
+    if(hv) hv.hidden = (n === 0);
+    if(n > 0){
+      const rk = rankOf(n);
+      $('#hvCount').textContent = String(n);
+      $('#hvTitle').textContent = rk.title;
+      $('#hvSub').textContent = rk.sub;
+      $('#hvPills').innerHTML = rows.map(function(r){ return '<span class="hv-pill">' + esc(r.prose) + '</span>'; }).join('');
     }
-    $('#memoCards').innerHTML = rows.map(function(r){
-      return '<div class="memocard">' +
-        '<p class="mcname">' + esc(r.full) + '</p>' +
-        '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" ' +
-          'aria-label="' + escAttr(r.full) + ' 견적 메모" ' +
-          'placeholder="' + escAttr(memoExample(r)) + '">' + esc(String((state.cmpMemo||{})[r.id]||'')) + '</textarea>' +
-      '</div>';
-    }).join('');
+    $('#memoCards').innerHTML = rows.map(storeCardHTML).join('');
     const foot = $('#memoFoot');
     if(foot) foot.hidden = (n === 0);
+    paintCharge();
+  }
+  function toggleCard(id){
+    const card = findCard(id);
+    if(!card) return;
+    const open = !card.classList.contains('open');
+    card.classList.toggle('open', open);
+    if(!state.cmpOpen) state.cmpOpen = {};
+    state.cmpOpen[id] = open;
+    const btn = card.querySelector('[data-toggle]');
+    if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const lb = card.querySelector('[data-tglabel]');
+    if(lb) lb.textContent = open ? '접기' : '💬 기억나요! 이 매장 이야기 더 풀기';
+  }
+  function setMood(id, key){
+    if(!state.cmpMood) state.cmpMood = {};
+    state.cmpMood[id] = (state.cmpMood[id] === key) ? '' : key;
+    const card = findCard(id);
+    if(card){
+      $$('[data-mood]', card).forEach(function(b){
+        b.setAttribute('aria-pressed', (b.dataset.mood === state.cmpMood[id]) ? 'true' : 'false');
+      });
+    }
+    paintCharge();
+  }
+  function rerollMemo(id){
+    const row = cmpMemoRows().filter(function(r){ return r.id === id; })[0];
+    if(!row) return;
+    const pool = memoPool(row);
+    const cur = (state.memoIdx && typeof state.memoIdx[id] === 'number') ? state.memoIdx[id] : memoStart(row);
+    if(!state.memoIdx) state.memoIdx = {};
+    state.memoIdx[id] = (cur + 1) % pool.length;
+    const card = findCard(id);
+    if(!card) return;
+    const ta = card.querySelector('[data-memo]');
+    if(ta){
+      ta.placeholder = pool[state.memoIdx[id]];
+      ta.classList.remove('rerolled');
+      void ta.offsetWidth;
+      ta.classList.add('rerolled');
+    }
   }
 
   function syncPersonaHint(){
@@ -1315,12 +1653,25 @@
     $('#btnNext').disabled = !valid(state.step);
   });
 
-  /* STEP 4/7 — 매장별 메모 입력 */
+  /* STEP 4/7 — 카드 안 조작(체감가·감정·메모·펼치기·예시 순환) */
   $('#memoCards').addEventListener('input', function(e){
-    const t = e.target.closest('[data-memo]');
-    if(!t) return;
-    state.cmpMemo[t.dataset.memo] = t.value;
-    $('#btnNext').disabled = !valid(state.step);
+    const p = e.target.closest('[data-price]');
+    if(p){ if(!state.cmpPrice) state.cmpPrice = {}; state.cmpPrice[p.dataset.price] = p.value; paintCharge(); return; }
+    const m = e.target.closest('[data-memo]');
+    if(m){
+      if(!state.cmpMemo) state.cmpMemo = {};
+      state.cmpMemo[m.dataset.memo] = m.value;
+      paintCharge();
+      $('#btnNext').disabled = !valid(state.step);
+    }
+  });
+  $('#memoCards').addEventListener('click', function(e){
+    const tg = e.target.closest('[data-toggle]');
+    if(tg){ toggleCard(tg.dataset.toggle); return; }
+    const mo = e.target.closest('[data-mood]');
+    if(mo){ setMood(mo.dataset.store, mo.dataset.mood); return; }
+    const rr = e.target.closest('[data-reroll]');
+    if(rr){ rerollMemo(rr.dataset.reroll); }
   });
 
   /* 이전 / 다음 */
@@ -1396,6 +1747,10 @@
       '소제목 <b>' + r.blocks.filter(function(b){return b.t==='h';}).length + '</b>'
     ];
     if(memoN) stats.push('매장 메모 <b>' + memoN + '</b>곳 반영');
+    const priceN = cmpMemoRows().filter(function(r){ return !!priceOf(r.id); }).length;
+    const moodN = cmpMemoRows().filter(function(r){ return !!moodOf(r.id); }).length;
+    if(priceN) stats.push('체감가 <b>' + priceN + '</b>곳');
+    if(moodN) stats.push('감정 <b>' + moodN + '</b>곳');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
@@ -1476,7 +1831,8 @@
     Object.assign(state, {
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[],
-      cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[], cmpMemo:{},
+      cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
+      cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, memoIdx:{},
       view:'calm'
     });
     $('#complexName').value = '';
@@ -1497,7 +1853,12 @@
     },
     go:function(n){ state.step = n; paint(); if(n===6){ state.view = state.persona||'calm'; render(); } },
     gen:function(p){ return gen(p); },
-    runs:function(t){ return sameEndingRuns(t); }
+    runs:function(t){ return sameEndingRuns(t); },
+    charge:function(){ return chargeStats(); },
+    rank:function(n){ return rankOf(n); },
+    placeholders:function(){
+      return cmpMemoRows().map(function(r){ return {id:r.id, full:r.full, ph:memoPlaceholder(r)}; });
+    }
   };
 })();
 </script>
