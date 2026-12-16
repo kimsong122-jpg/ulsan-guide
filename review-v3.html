@@ -528,28 +528,88 @@
     color:#7a5f2c;background:rgba(213,191,147,.2);border:1px solid #d5bf93;
     border-radius:999px;padding:2px 7px 1px;font-variant-numeric:tabular-nums;
   }
-  .priceRow{display:flex;align-items:center;gap:8px}
-  .priceRow .plabel{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t)}
-  .priceRow input{
-    flex:1 1 auto;min-width:0;width:100%;padding:10px 12px;border-radius:11px;
+  .sc-hright{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .sc-close{
+    display:none;align-items:center;gap:2px;padding:3px 1px;cursor:pointer;
+    background:none;border:0;font:inherit;font-size:10.8px;font-weight:800;
+    letter-spacing:-.01em;color:var(--ink-3);white-space:nowrap;
+  }
+  .storecard.open .sc-close{display:inline-flex}
+  /* ①②③ 세로 줄맞춤 */
+  .srow{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}
+  .srow + .srow{margin-top:14px}
+  .snum{
+    display:flex;align-items:center;justify-content:center;
+    width:18px;height:18px;margin-top:1px;border-radius:50%;
+    background:linear-gradient(180deg,#ecdcb8,#d3b47c);color:#3b2d11;
+    font-size:11px;font-weight:800;line-height:1;font-style:normal;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .sbody{min-width:0}
+  .slab{display:block;margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t)}
+  .slab em{font-style:normal;font-size:10.2px;font-weight:700;color:var(--ink-3);margin-left:3px}
+  .sbody input[type="text"]{
+    display:block;width:100%;min-width:0;padding:10px 12px;border-radius:11px;
     font:inherit;font-size:13.2px;line-height:1.4;color:var(--ink);background:var(--sheet);
     border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
   }
-  .priceRow input::placeholder{color:var(--ink-3);opacity:.72}
-  .priceRow input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .sbody input[type="text"]::placeholder{color:var(--ink-3);opacity:.72}
+  .sbody input[type="text"]:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .sbody .memotop{margin:0 0 7px}
+  .reassure{
+    display:inline-flex;align-items:center;margin:8px 0 0;padding:5px 9px 4px;
+    border-radius:999px;background:rgba(213,191,147,.14);border:1px solid rgba(213,191,147,.6);
+    font-size:10.8px;font-weight:700;letter-spacing:-.01em;color:#7a5f2c;
+  }
+  .donebtn{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    margin:15px 0 0;padding:12px 14px;border-radius:13px;cursor:pointer;
+    background:linear-gradient(180deg,#f4e9cd,#e2cd9b);border:1px solid #bda067;
+    font:inherit;font-size:13.2px;font-weight:800;letter-spacing:-.02em;color:#4a3714;
+    box-shadow:0 1px 0 rgba(255,255,255,.72) inset, 0 3px 10px -6px rgba(102,76,27,.55);
+  }
+  .donebtn:active{transform:scale(.99)}
   .sc-toggle{
     display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
-    margin:10px 0 0;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;
+    margin:12px 0 0;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;
     background:var(--btn-bg);border:1px dashed var(--btn-line);
     font-size:12.4px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t);
   }
   .sc-toggle .arr{font-size:11px;line-height:1;transition:transform .26s ease}
-  .storecard.open .sc-toggle .arr{transform:rotate(180deg)}
+  .storecard.open .sc-toggle{display:none}
+  /* 정리 완료한 매장 — 1줄 슬림 바 */
+  .donewrap{margin:18px 0 0;padding-top:14px;border-top:1px dashed rgba(155,123,63,.45)}
+  .donehead{display:flex;align-items:baseline;gap:5px;margin:0 0 8px;font-size:11.2px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3)}
+  .donehead b{color:#8a6a2f;font-size:11.8px;font-weight:800}
+  .donebar{
+    display:flex;align-items:center;gap:7px;width:100%;min-height:46px;
+    margin:0 0 7px;padding:9px 11px;border-radius:12px;cursor:pointer;text-align:left;
+    background:var(--sheet);border:1px solid var(--line);
+    font:inherit;font-size:12.6px;color:var(--ink-2);
+    animation:barin .26s cubic-bezier(.22,.7,.3,1);
+  }
+  .donebar:last-child{margin-bottom:0}
+  .donebar .dcheck{flex:0 0 auto;font-size:12px;line-height:1}
+  .donebar .dtxt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.015em}
+  .donebar .dtxt b{font-weight:800;color:var(--ink)}
+  .donebar .dsep{color:var(--ink-3);margin:0 2px}
+  .donebar .dedit{
+    flex:0 0 auto;padding:4px 9px 3px;border-radius:999px;
+    background:var(--card);border:1px solid var(--btn-line);
+    font-size:10.8px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t);
+  }
+  .donebar:active{transform:scale(.995)}
+  @keyframes barin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .allclear{
+    margin:14px 0 0;padding:12px 13px;border-radius:12px;text-align:center;
+    background:rgba(213,191,147,.16);border:1px solid #d5bf93;
+    font-size:12.2px;font-weight:800;letter-spacing:-.015em;color:#7a5f2c;
+  }
   .sc-panel{
     max-height:0;opacity:0;visibility:hidden;overflow:hidden;
     transition:max-height .32s cubic-bezier(.22,.7,.3,1),opacity .2s ease,visibility .32s;
   }
-  .storecard.open .sc-panel{max-height:560px;opacity:1;visibility:visible}
+  .storecard.open .sc-panel{max-height:1200px;opacity:1;visibility:visible}
   .sc-inner{padding-top:12px}
   .moodrow{display:flex;flex-wrap:wrap;gap:6px}
   .mood{
@@ -600,6 +660,13 @@
     .sc-fill{color:#e0c894;background:rgba(203,171,109,.16);border-color:#8a7448}
     .mood[aria-pressed="true"]{border-color:#8a7448;color:#f0dcae;background:rgba(203,171,109,.24)}
     .storecard.open{border-color:#8a7448;box-shadow:0 2px 0 rgba(203,171,109,.14) inset, var(--card-sh)}
+    .snum{background:linear-gradient(180deg,#d9c496,#b99c63);color:#241c0d;box-shadow:none}
+    .reassure{background:rgba(203,171,109,.13);border-color:rgba(203,171,109,.42);color:#e0c894}
+    .donebtn{background:linear-gradient(180deg,#d9c496,#b99c63);border-color:#8a7448;color:#241c0d;box-shadow:none}
+    .donebar{background:rgba(203,171,109,.08);border-color:#6b5c3b}
+    .donebar .dedit{background:var(--card);border-color:#8a7448;color:#e0c894}
+    .donehead b{color:#e7d09d}
+    .allclear{background:rgba(203,171,109,.14);border-color:#8a7448;color:#e7d09d}
   }
   .memoFoot{
     margin:16px 0 0;font-size:11.8px;line-height:1.68;color:var(--ink-3);
@@ -617,8 +684,11 @@
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
     .bub{font-size:11.9px;padding:8px 11px 7px}
-    .priceRow{gap:6px}
-    .priceRow .plabel{font-size:10.8px}
+    .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
+    .snum{width:16px;height:16px;font-size:10px}
+    .slab{font-size:10.9px;margin-bottom:5px}
+    .reassure{font-size:10.2px;padding:4px 8px 3px}
+    .donebar{font-size:11.9px;padding:9px 10px}
     .storecard textarea{font-size:13px}
   }
 </style>
@@ -785,16 +855,16 @@
         <div class="hv-track" id="hvTrack" role="progressbar" aria-label="후기 재료 충전도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <i class="hv-fill" id="hvFill"></i>
         </div>
-        <p class="hv-note" id="hvNote">체감가나 속마음 적을수록 글이 생생해져요!</p>
+        <p class="hv-note" id="hvNote">체감가·분위기·메모 적을수록 글이 생생해져요!</p>
       </div>
     </div>
 
     <h1>각 곳에서 <span class="gold">견적이 어땠나요?</span></h1>
-    <p class="sub">고르신 곳마다 <b>대략 체감가</b>만 적어 두시면 됩니다. 기억나는 금액만 적으셔도 되고, 이야기를 더 풀고 싶은 곳은 펼쳐서 감정과 속마음을 남겨 보세요.</p>
+    <p class="sub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
 
     <div id="memoCards"></div>
 
-    <p class="memoFoot" id="memoFoot">비워 두셔도 다음으로 넘어갈 수 있어요. 적어 주신 곳만 후기에 그대로 넣습니다.</p>
+    <p class="memoFoot" id="memoFoot">비워 두셔도 다음으로 넘어갈 수 있어요. <b>정리 끝</b>을 누르지 않아도 적어 주신 내용은 후기에 그대로 들어갑니다.</p>
   </section>
 
   <!-- ───────── Step 4 (화면상 STEP 5/7) · 설계 예정 ───────── -->
@@ -1035,17 +1105,17 @@
   };
   const MOOD_ORDER = ['dapdap','aswium','munan','chinjeol'];
 
-  /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 */
+  /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 (객관적 기록·관찰 톤) */
   const MEMO_POOL = {
     offline:[
-      '예: 진짜 친절했는데 막상 견적서 달라니까 안 보여줘서 속으로...',
-      '예: 상조 가입 싫다고 했는데도 계속 권유해서 솔직히...',
-      '예: 가격은 저렴해 보였는데 보급형 모델이라 마음이...',
-      '예: 상담 대기가 너무 길어서 지쳤는데 설명은...'
+      '예: 설명은 친절했는데 견적서는 안 줘서 아쉬웠던 기억...',
+      '예: 상조 가입 거절했는데도 계속 권유해서 부담스러웠던...',
+      '예: 가격은 저렴해 보였는데 보급형 모델이라 아쉬웠던...',
+      '예: 상담 대기가 길었는데 설명은 꼼꼼했던 기억...'
     ],
     online:[
-      '예: 단품 가격은 쌌는데 묶음 할인이나 설치 챙기기가...',
-      '예: 카드 할인은 좋은데 사후 AS나 날짜 맞추기가...'
+      '예: 단품 가격은 쌌는데 묶음 할인·설치 조건이 애매했던...',
+      '예: 카드 할인은 좋았는데 AS·배송일 지정이 아쉬웠던...'
     ]
   };
 
@@ -1061,7 +1131,7 @@
     step:0, persona:null, purpose:null,
     items:[], region:null, housing:null, complex:'', size:null, route:[],
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
-    cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, memoIdx:{},
+    cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
     view:'calm'
   };
 
@@ -1592,29 +1662,63 @@
     return '<article class="storecard' + (open ? ' open' : '') + '" data-card="' + escAttr(r.id) + '">' +
       '<div class="sc-head">' +
         '<p class="mcname">' + esc(r.full) + '</p>' +
-        '<span class="sc-fill" data-fill="' + escAttr(r.id) + '" hidden></span>' +
+        '<div class="sc-hright">' +
+          '<span class="sc-fill" data-fill="' + escAttr(r.id) + '">재료 0/3</span>' +
+          '<button class="sc-close" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '" aria-label="' + escAttr(r.full) + ' 카드 접기">접기 ▴</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="priceRow">' +
-        '<label class="plabel" for="pr' + i + '">대략 체감가</label>' +
-        '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
-          'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대 (기억나는 금액만)" value="' + escAttr(price) + '">' +
+      '<div class="srow">' +
+        '<span class="snum" aria-hidden="true">①</span>' +
+        '<div class="sbody">' +
+          '<label class="slab" for="pr' + i + '">대략 체감가</label>' +
+          '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
+            'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대 (기억나는 금액만)" value="' + escAttr(price) + '">' +
+        '</div>' +
       '</div>' +
       '<button class="sc-toggle" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '">' +
-        '<span data-tglabel>' + (open ? '접기' : '💬 기억나요! 이 매장 이야기 더 풀기') + '</span>' +
+        '<span data-tglabel>💬 기억나요! 이 매장 이야기 더 풀기</span>' +
         '<span class="arr" aria-hidden="true">▾</span>' +
       '</button>' +
       '<div class="sc-panel">' +
         '<div class="sc-inner">' +
-          '<div class="moodrow" role="group" aria-label="' + escAttr(r.full) + ' 기억 감정">' + moodChipsHTML(r) + '</div>' +
-          '<div class="memotop">' +
-            '<span class="ml">속마음 메모 <em>선택</em></span>' +
-            '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '">다른 기억 떠올리기 ↻</button>' +
+          '<div class="srow">' +
+            '<span class="snum" aria-hidden="true">②</span>' +
+            '<div class="sbody">' +
+              '<span class="slab">그때 분위기 <em>하나만</em></span>' +
+              '<div class="moodrow" role="group" aria-label="' + escAttr(r.full) + ' 그때 분위기">' + moodChipsHTML(r) + '</div>' +
+            '</div>' +
           '</div>' +
-          '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 속마음 메모" ' +
-            'placeholder="' + escAttr(memoPlaceholder(r)) + '">' + esc(String((state.cmpMemo || {})[r.id] || '')) + '</textarea>' +
+          '<div class="srow">' +
+            '<span class="snum" aria-hidden="true">③</span>' +
+            '<div class="sbody">' +
+              '<div class="memotop">' +
+                '<span class="ml">있었던 일 메모 <em>선택</em></span>' +
+                '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '">다른 기억 떠올리기 ↻</button>' +
+              '</div>' +
+              '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 있었던 일 메모" ' +
+                'placeholder="' + escAttr(memoPlaceholder(r)) + '">' + esc(String((state.cmpMemo || {})[r.id] || '')) + '</textarea>' +
+              '<p class="reassure">거칠게 적어도 후기엔 부드럽게 다듬어져요</p>' +
+            '</div>' +
+          '</div>' +
+          '<button class="donebtn" type="button" data-done="' + escAttr(r.id) + '">✓ 이 매장 정리 끝</button>' +
         '</div>' +
       '</div>' +
     '</article>';
+  }
+  /* 정리 완료 — 1줄 슬림 바 */
+  function isDone(id){ return !!((state.cmpDone || {})[id]); }
+  function doneBarHTML(r){
+    const bits = [];
+    const p = priceOf(r.id), mo = moodOf(r.id);
+    const hasMemo = !!String((state.cmpMemo || {})[r.id] || '').trim();
+    if(p) bits.push(esc(p));
+    if(mo) bits.push(esc(MOOD[mo].label));
+    if(!bits.length) bits.push(hasMemo ? '메모만 남김' : '기록 없이 넘김');
+    return '<button class="donebar" type="button" data-edit="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 다시 수정">' +
+      '<span class="dcheck" aria-hidden="true">✅</span>' +
+      '<span class="dtxt"><b>' + esc(r.full) + '</b><span class="dsep" aria-hidden="true">·</span>' + bits.join('<span class="dsep" aria-hidden="true">·</span>') + '</span>' +
+      '<span class="dedit">수정</span>' +
+    '</button>';
   }
   function paintCharge(){
     const s = chargeStats();
@@ -1624,7 +1728,7 @@
     if(track) track.setAttribute('aria-valuenow', String(s.pct));
     if(note){
       if(s.pct >= 100){ note.textContent = '재료가 가득 찼어요. 이제 후기를 만들면 글이 훨씬 살아납니다 🎉'; note.classList.add('full'); }
-      else { note.textContent = '체감가나 속마음 적을수록 글이 생생해져요!'; note.classList.remove('full'); }
+      else { note.textContent = '체감가·분위기·메모 적을수록 글이 생생해져요!'; note.classList.remove('full'); }
     }
     $$('#memoCards [data-fill]').forEach(function(el){
       const id = el.dataset.fill;
@@ -1632,8 +1736,7 @@
       if(priceOf(id)) c++;
       if(moodOf(id)) c++;
       if(String((state.cmpMemo || {})[id] || '').trim()) c++;
-      el.textContent = c ? ('재료 ' + c + '/3') : '';
-      el.hidden = (c === 0);
+      el.textContent = '재료 ' + c + '/3';
     });
   }
   function renderMemoStep(){
@@ -1648,7 +1751,19 @@
       $('#hvSub').textContent = rk.sub;
       $('#hvPills').innerHTML = rows.map(function(r){ return '<span class="hv-pill">' + esc(r.prose) + '</span>'; }).join('');
     }
-    $('#memoCards').innerHTML = rows.map(storeCardHTML).join('');
+    const pending = [], done = [];
+    rows.forEach(function(r, i){ (isDone(r.id) ? done : pending).push(i); });
+    let cards = pending.map(function(i){ return storeCardHTML(rows[i], i); }).join('');
+    if(done.length){
+      cards += '<div class="donewrap">' +
+        '<div class="donehead"><span>정리 완료한 매장</span><b>' + done.length + '곳</b></div>' +
+        done.map(function(i){ return doneBarHTML(rows[i]); }).join('') +
+      '</div>';
+    }
+    if(n > 0 && !pending.length){
+      cards += '<p class="allclear">모든 매장 정리 끝! 다음을 누르면 이 내용 그대로 후기가 완성돼요 ✓</p>';
+    }
+    $('#memoCards').innerHTML = cards;
     const foot = $('#memoFoot');
     if(foot) foot.hidden = (n === 0);
     paintCharge();
@@ -1660,10 +1775,32 @@
     card.classList.toggle('open', open);
     if(!state.cmpOpen) state.cmpOpen = {};
     state.cmpOpen[id] = open;
-    const btn = card.querySelector('[data-toggle]');
-    if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $$('[data-toggle]', card).forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     const lb = card.querySelector('[data-tglabel]');
-    if(lb) lb.textContent = open ? '접기' : '💬 기억나요! 이 매장 이야기 더 풀기';
+    if(lb) lb.textContent = '💬 기억나요! 이 매장 이야기 더 풀기';
+  }
+  /* ✓ 이 매장 정리 끝 → 1줄 슬림 바로 접힘 */
+  function markDone(id){
+    if(!state.cmpDone) state.cmpDone = {};
+    state.cmpDone[id] = true;
+    if(!state.cmpOpen) state.cmpOpen = {};
+    state.cmpOpen[id] = false;
+    renderMemoStep();
+    const row = cmpMemoRows().filter(function(r){ return r.id === id; })[0];
+    const left = cmpMemoRows().filter(function(r){ return !isDone(r.id); }).length;
+    toast((row ? row.full : '매장') + ' 정리 끝 · ' + (left ? '남은 매장 ' + left + '곳' : '모두 완료'));
+  }
+  /* [수정] → 편집 카드로 복원(입력값 유지) */
+  function editDone(id){
+    if(!state.cmpDone) state.cmpDone = {};
+    state.cmpDone[id] = false;
+    if(!state.cmpOpen) state.cmpOpen = {};
+    state.cmpOpen[id] = true;
+    renderMemoStep();
+    const card = findCard(id);
+    if(card && card.scrollIntoView){
+      card.scrollIntoView({block:'center', behavior:'smooth'});
+    }
   }
   function setMood(id, key){
     if(!state.cmpMood) state.cmpMood = {};
@@ -1801,6 +1938,10 @@
     }
   });
   $('#memoCards').addEventListener('click', function(e){
+    const dn = e.target.closest('[data-done]');
+    if(dn){ markDone(dn.dataset.done); return; }
+    const ed = e.target.closest('[data-edit]');
+    if(ed){ editDone(ed.dataset.edit); return; }
     const tg = e.target.closest('[data-toggle]');
     if(tg){ toggleCard(tg.dataset.toggle); return; }
     const mo = e.target.closest('[data-mood]');
@@ -1967,10 +2108,11 @@
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[],
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
-      cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, memoIdx:{},
+      cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
       view:'calm'
     });
     $('#complexName').value = '';
+    $('#memoCards').innerHTML = '';
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
