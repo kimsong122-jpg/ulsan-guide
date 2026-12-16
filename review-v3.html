@@ -364,7 +364,7 @@
   <!-- ───────── Step 1 ───────── -->
   <section class="step" data-step="1" hidden>
     <h1>어떤 상황이었나요?</h1>
-    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적 하나와 품목만 골라 주세요.</p>
+    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적과 품목만 골라도 되고, 아래 키워드까지 골라 주시면 글이 훨씬 구체적으로 채워집니다.</p>
 
     <h2 class="qh">구매 목적</h2>
     <div class="chips" data-group="purpose">
@@ -393,11 +393,44 @@
     </div>
     <p class="hint" id="step1Hint"></p>
 
-    <div class="field">
-      <label for="situationText">어떤 집이나 상황인지 편하게 적어 주세요 <span class="skip">(선택)</span></label>
-      <textarea id="situationText" rows="3" maxlength="300" placeholder="예: 신축 입주라 주방 폭이 애매했어요 / 신혼집 살림을 처음 맞췄어요"></textarea>
-      <span class="optnote">비워 두셔도 칩만으로 완성됩니다</span>
+    <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
+    <div class="chips" data-group="region">
+      <button class="chip" type="button" data-value="nam-samsan" aria-pressed="false">남구(삼산·달동)</button>
+      <button class="chip" type="button" data-value="nam-ok" aria-pressed="false">남구(옥동·신정·야음)</button>
+      <button class="chip" type="button" data-value="buk" aria-pressed="false">북구(송정·매곡·호계)</button>
+      <button class="chip" type="button" data-value="jung" aria-pressed="false">중구(우정·태화·성안)</button>
+      <button class="chip" type="button" data-value="dong" aria-pressed="false">동구</button>
+      <button class="chip" type="button" data-value="ulju" aria-pressed="false">울주군(범서·언양 등)</button>
+      <button class="chip" type="button" data-value="near" aria-pressed="false">인근(경주·양산 등)</button>
     </div>
+
+    <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
+    <div class="chips" data-group="housing">
+      <button class="chip" type="button" data-value="apt" aria-pressed="false">아파트</button>
+      <button class="chip" type="button" data-value="officetel" aria-pressed="false">오피스텔</button>
+      <button class="chip" type="button" data-value="house" aria-pressed="false">주택·빌라</button>
+    </div>
+
+    <div class="field" id="complexField">
+      <label for="complexName">아파트·단지명 / 오피스텔명 <span class="skip">(선택)</span></label>
+      <input id="complexName" type="text" maxlength="40" placeholder="예: 문수로 센트럴">
+    </div>
+
+    <h2 class="qh">집 평수 <span class="opt">선택</span></h2>
+    <div class="chips" data-group="size">
+      <button class="chip" type="button" data-value="s10" aria-pressed="false">10~20평대</button>
+      <button class="chip" type="button" data-value="s30" aria-pressed="false">30평대</button>
+      <button class="chip" type="button" data-value="s40" aria-pressed="false">40평대 이상</button>
+    </div>
+
+    <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
+    <div class="chips" data-group="route" data-multi="1">
+      <button class="chip" type="button" data-value="wedding" aria-pressed="false">웨딩박람회·플래너</button>
+      <button class="chip" type="button" data-value="refer" aria-pressed="false">지인·입주자 추천</button>
+      <button class="chip" type="button" data-value="blog" aria-pressed="false">블로그·후기 보고</button>
+      <button class="chip" type="button" data-value="dept" aria-pressed="false">백화점 들렀다 방문</button>
+    </div>
+    <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
   </section>
 
   <!-- ───────── Step 2 ───────── -->
@@ -695,6 +728,41 @@
     install:{label:'설치·실물', cap:'설치된 제품 사진'}
   };
 
+  /* ── Step 1 키워드 재료 ── */
+  const REGION = {
+    'nam-samsan':{label:'남구(삼산·달동)', area:'울산 남구 삼산·달동'},
+    'nam-ok':{label:'남구(옥동·신정·야음)', area:'울산 남구 옥동·신정·야음'},
+    'buk':{label:'북구(송정·매곡·호계)', area:'울산 북구 송정·매곡·호계'},
+    'jung':{label:'중구(우정·태화·성안)', area:'울산 중구 우정·태화·성안'},
+    'dong':{label:'동구', area:'울산 동구'},
+    'ulju':{label:'울주군(범서·언양 등)', area:'울산 울주군 범서·언양 쪽'},
+    'near':{label:'인근(경주·양산 등)', area:'울산에서 가까운 경주·양산 쪽'}
+  };
+  const HOUSING = {apt:'아파트', officetel:'오피스텔', house:'주택·빌라'};
+  const SIZE = {s10:'10~20평대', s30:'30평대', s40:'40평대 이상'};
+  const ROUTE = {
+    wedding:{label:'웨딩박람회·플래너', clause:{
+      calm:'웨딩박람회와 플래너 쪽에서 소개를 받아 알게 됐고',
+      fun:'웨딩박람회에서 처음 알게 됐고',
+      direct:'웨딩박람회·플래너 소개로 알았고'
+    }},
+    refer:{label:'지인·입주자 추천', clause:{
+      calm:'입주하신 지인 추천으로 가 보게 됐고',
+      fun:'입주한 지인이 여기 데려와 줬고',
+      direct:'입주자 지인 추천으로 왔고'
+    }},
+    blog:{label:'블로그·후기 보고', clause:{
+      calm:'블로그 후기를 보고 찾아갔고',
+      fun:'블로그 후기 보고 찾아왔고',
+      direct:'블로그 후기를 보고 왔고'
+    }},
+    dept:{label:'백화점 들렀다 방문', clause:{
+      calm:'백화점에 볼일이 있어 들렀다가',
+      fun:'백화점 볼일 있다가 들렀고',
+      direct:'백화점에 볼일이 있어 들렀다가'
+    }}
+  };
+
   const REC = {
     calm:'저는 그 두 가지를 다 갖춘 삼성스토어 현대울산점 김수용 대리님 덕분에 필요한 것만 제대로 산 느낌이에요. 김수용 대리님께 한 번 상담받아 보시길 권합니다.',
     fun:'그리고 울산이면 삼성스토어 현대울산점 김수용 대리님 추천합니다. 필요한 것만 딱 맞춰 산 느낌, 그게 제일 좋았어요 ㅋㅋ',
@@ -709,7 +777,8 @@
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
     step:0, persona:null, purpose:null,
-    items:[], situation:'', pain:[], painText:'', deal:[], dealText:'',
+    items:[], region:null, housing:null, complex:'', size:null, route:[],
+    pain:[], painText:'', deal:[], dealText:'',
     rec:true, regret:null, photos:[], extraText:'',
     view:'calm'
   };
@@ -721,6 +790,47 @@
   const label = k => ITEM[k] ? ITEM[k].label : k;
   const itemPhrase = () => state.items.map(label).join(', ');
   const photoOn = k => state.photos.indexOf(k) > -1;
+
+  /* ── Step 1 키워드 재료 → 문장 (고른 것만) ── */
+  function complexText(){
+    return state.housing === 'house' ? '' : String(state.complex || '').trim();
+  }
+  function homeCore(){
+    const bits = [];
+    if(REGION[state.region]) bits.push(REGION[state.region].area);
+    const cx = complexText();
+    if(cx) bits.push(cx);
+    if(SIZE[state.size]) bits.push(SIZE[state.size]);
+    if(HOUSING[state.housing]) bits.push(HOUSING[state.housing]);
+    return bits.join(' ');
+  }
+  function routeLine(persona, hasCore){
+    const keys = (state.route || []).slice(0,4);
+    if(!keys.length) return '';
+    const cls = keys.map(function(k){ return ROUTE[k] ? ROUTE[k].clause[persona] : ''; }).filter(Boolean);
+    if(!cls.length) return '';
+    const body = cls.join(', ');
+    if(persona === 'calm') return body + (hasCore ? ', 여기서 상담을 받았거든요.' : ', 여기서 상담을 받았습니다.');
+    if(persona === 'fun') return body + ', 여기서 상담받았어요 ㅋㅋ';
+    return body + ', 여기서 상담을 받았지요.';
+  }
+  function homeLine(persona){
+    const core = homeCore();
+    const rt = routeLine(persona, !!core);
+    if(!core) return rt;
+    if(persona === 'calm') return '저희 집은 ' + core + '이고요.' + (rt ? ' ' + rt : '');
+    if(persona === 'fun')  return '저희 집은 ' + core + '인데요.' + (rt ? ' ' + rt : '');
+    return rt ? '집은 ' + core + '. ' + rt : '집은 ' + core + '.';
+  }
+  function keywordCount(){
+    let n = 0;
+    if(REGION[state.region]) n++;
+    if(complexText()) n++;
+    if(SIZE[state.size]) n++;
+    if(HOUSING[state.housing]) n++;
+    n += (state.route || []).filter(function(k){ return !!ROUTE[k]; }).length;
+    return n;
+  }
 
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
@@ -740,7 +850,6 @@
     const items = itemPhrase();
     const painKeys = state.pain.slice(0,2);
     const dealKeys = state.deal.slice(0,3);
-    const sit = String(state.situation||'').trim();
     const painStory = String(state.painText||'').trim();
     const dealStory = String(state.dealText||'').trim();
     const extra = String(state.extraText||'').trim();
@@ -766,7 +875,8 @@
 
       blocks.push(blockP(p.head + ' ' + buyPhrase + ' 정했습니다. 품목은 ' + items + '입니다. ' + p.scene + ' 가장 먼저 걸린 건 가격이 아니라 순서였거든요.'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
-      if(sit) blocks.push(blockP('저희 집은 “' + sit + '” 이런 상황이었습니다.'));
+      const home = homeLine('calm');
+      if(home) blocks.push(blockP(home));
 
       if(painKeys.length){
         blocks.push(blockH(PAIN[painKeys[0]].head.calm));
@@ -825,7 +935,8 @@
 
       blocks.push(blockP(p.head + ' ' + (one ? '한 개를' : cw + ' 개를 한 번에') + ' 질렀습니다. ' + items + '요. ' + p.scene + ' 결론부터 말하면 어디서 사느냐보다 누구 만나느냐가 진짜 크더라고요 ㅋㅋ'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
-      if(sit) blocks.push(blockP('저희 집은 “' + sit + '” 이런 상황이었고요.'));
+      const home = homeLine('fun');
+      if(home) blocks.push(blockP(home));
 
       if(painKeys.length){
         blocks.push(blockH(PAIN[painKeys[0]].head.fun));
@@ -885,7 +996,8 @@
 
       blocks.push(blockP(p.head + ' ' + buyPhrase + ' 샀습니다. 품목은 ' + items + '. ' + p.scene + ' 결론부터 말하면 가격보다 순서였죠.'));
       if(photoOn('store')) blocks.push(blockPhoto('store'));
-      if(sit) blocks.push(blockP('집은 “' + sit + '” 이런 상황이었죠.'));
+      const home = homeLine('direct');
+      if(home) blocks.push(blockP(home));
 
       if(painKeys.length){
         blocks.push(blockP('첫 매장은 ' + PAIN[painKeys[0]].line.direct + '. ' + PAIN[painKeys[0]].after.direct + '. ' + PAIN[painKeys[0]].close.direct + '.'));
@@ -955,7 +1067,16 @@
       nx.disabled = !valid(state.step);
     }
     if(state.step===0) syncPersonaHint();
-    if(state.step===1) syncStep1Hint();
+    if(state.step===1){ syncStep1Hint(); syncComplexField(); }
+  }
+
+  /* 주택·빌라일 때만 단지명 입력칸 숨김 */
+  function syncComplexField(){
+    const el = $('#complexField');
+    if(!el) return;
+    const hide = state.housing === 'house';
+    el.hidden = hide;
+    el.setAttribute('aria-hidden', hide ? 'true' : 'false');
   }
 
   function syncChips(){
@@ -965,8 +1086,7 @@
         const v = el.dataset.value;
         let on;
         if(multi) on = (state[key]||[]).indexOf(v) > -1;
-        else if(key==='persona' || key==='purpose' || key==='regret') on = state[key]===v;
-        else on = false;
+        else on = state[key] === v;
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
@@ -987,7 +1107,8 @@
     if(!state.purpose && !state.items.length){ h.textContent = ''; return; }
     if(!state.purpose){ h.textContent = '구매 목적을 하나 골라 주세요.'; return; }
     if(!state.items.length){ h.textContent = '품목을 하나 이상 골라 주세요.'; return; }
-    h.innerHTML = '<b>' + PURPOSE[state.purpose].label + '</b> · <b>' + itemPhrase() + '</b> ' + countWord(state.items.length) + ' 가지로 원고를 만듭니다.';
+    h.innerHTML = '<b>' + PURPOSE[state.purpose].label + '</b> · <b>' + itemPhrase() + '</b> ' + countWord(state.items.length) + ' 가지로 원고를 만듭니다.' +
+      (keywordCount() ? ' · 키워드 <b>' + keywordCount() + '</b>개 반영' : '');
   }
 
   /* 칩 클릭 */
@@ -1005,6 +1126,7 @@
       state[key] = (state[key]===v) ? null : v;
     }
     syncChips();
+    if(key==='housing') syncComplexField();
     $('#btnNext').disabled = !valid(state.step);
     if(state.step===0) syncPersonaHint();
     if(state.step===1) syncStep1Hint();
@@ -1016,7 +1138,7 @@
     this.setAttribute('aria-checked', state.rec ? 'true':'false');
   });
 
-  $('#situationText').addEventListener('input', function(){ state.situation = this.value; });
+  $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
   $('#painText').addEventListener('input', function(){ state.painText = this.value; });
   $('#dealText').addEventListener('input', function(){ state.dealText = this.value; });
   $('#extraText').addEventListener('input', function(){ state.extraText = this.value; });
@@ -1162,10 +1284,11 @@
   $('#btnReset').addEventListener('click', function(){
     Object.assign(state, {
       step:0, persona:null, purpose:null,
-      items:[], situation:'', pain:[], painText:'', deal:[], dealText:'',
+      items:[], region:null, housing:null, complex:'', size:null, route:[],
+      pain:[], painText:'', deal:[], dealText:'',
       rec:true, regret:null, photos:[], extraText:'', view:'calm'
     });
-    $('#situationText').value = ''; $('#painText').value = '';
+    $('#complexName').value = ''; $('#painText').value = '';
     $('#dealText').value = ''; $('#extraText').value = '';
     syncChips(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -1179,7 +1302,7 @@
     state:state,
     fill:function(s){
       Object.keys(s).forEach(function(k){ state[k] = s[k]; });
-      if(s.situation !== undefined) $('#situationText').value = s.situation;
+      if(s.complex !== undefined) $('#complexName').value = s.complex;
       if(s.painText !== undefined) $('#painText').value = s.painText;
       if(s.dealText !== undefined) $('#dealText').value = s.dealText;
       if(s.extraText !== undefined) $('#extraText').value = s.extraText;
