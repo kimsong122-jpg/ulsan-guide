@@ -190,46 +190,52 @@
   }
   .mininote b{color:var(--brass-t);font-weight:700}
 
-  /* STEP 2 리액션 토스트 — 헤더에서 떼어 내 화면 32% 높이에 둥실 뜨는 플로팅 카드
-     (헤더 높이를 건드리지 않으므로 본문이 밀리지 않는다) */
+  /* STEP 2 리액션 토스트 — 상단 고정 헤더의 'STEP n / 7 · 단계명' 소제목 바로 아래에 붙는 슬림 스트립
+     (헤더 흐름에서 떼어 낸 fixed 레이어 — 헤더 높이를 건드리지 않으므로 본문이 밀리지 않는다.
+      위치(top)는 JS가 헤더 하단을 재서 --rt-top에 넣는다 → 스크롤·관리자 점프 바·회전에 모두 따라간다) */
   .rt{
-    position:fixed;top:32vh;left:50%;transform:translateX(-50%);
+    position:fixed;left:50%;top:var(--rt-top, 108px);transform:translateX(-50%);
     width:min(352px, calc(100vw - 32px));z-index:45;
     display:flex;justify-content:center;
     pointer-events:none;
     opacity:0;visibility:hidden;
-    transition:opacity .25s ease, visibility .25s;
+    transition:opacity .22s ease, visibility .22s, top .18s ease;
   }
   .rt.on{opacity:1;visibility:visible}
   .rt-card{
-    display:flex;align-items:flex-start;gap:11px;width:100%;max-width:100%;
-    padding:14px 18px;border-radius:16px;
+    display:flex;align-items:center;gap:7px;width:100%;max-width:100%;
+    padding:6px 12px 6px 10px;border-radius:11px;
     background:rgba(76, 57, 43, 0.86);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(255, 246, 232, 0.24);
-    box-shadow:0 12px 28px rgba(45, 32, 22, 0.22);
+    border:1px solid rgba(255, 246, 232, 0.22);
+    box-shadow:0 8px 18px rgba(45, 32, 22, 0.18);
     color:#fffaf1;
   }
-  .rt-card.pop{animation:rtPop .34s cubic-bezier(.2,.8,.3,1)}
+  .rt-card.pop{animation:rtPop .3s cubic-bezier(.2,.8,.3,1)}
   @keyframes rtPop{
-    0%{opacity:.5;transform:translateY(4px) scale(.955)}
-    60%{opacity:1;transform:translateY(-2px) scale(1.014)}
+    0%{opacity:.55;transform:translateY(-3px) scale(.985)}
+    60%{opacity:1;transform:translateY(1px) scale(1.006)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
   .rt-badge{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:32px;height:32px;border-radius:10px;font-size:15px;line-height:1;
+    width:21px;height:21px;border-radius:7px;font-size:11.5px;line-height:1;
     background:rgba(255,246,232,.14);
-    border:1px solid rgba(255,246,232,.26);
+    border:1px solid rgba(255,246,232,.24);
   }
-  .rt-body{flex:1 1 auto;min-width:0}
+  .rt-body{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:5px}
   .rt-label{
-    display:block;font-size:12px;font-weight:800;line-height:1.3;
-    letter-spacing:.02em;color:rgba(255, 236, 205, .84);
+    flex:0 0 auto;white-space:nowrap;
+    font-size:10.8px;font-weight:800;line-height:1.3;
+    letter-spacing:.01em;color:rgba(255, 236, 205, .82);
+  }
+  .rt-label::after{
+    content:"·";margin-left:5px;font-weight:700;color:rgba(255,236,205,.5);
   }
   .rt-text{
-    margin:3px 0 0;font-size:15px;line-height:1.45;font-weight:600;
-    letter-spacing:-.011em;color:#fffaf1;
+    flex:1 1 auto;min-width:0;margin:0;font-size:12.2px;line-height:1.36;font-weight:600;
+    letter-spacing:-.008em;color:#fffaf1;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
   @media (prefers-reduced-motion:reduce){
     .rt{transition:none}
@@ -1049,8 +1055,10 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .rt-card{padding:13px 16px;gap:9px;border-radius:15px}
-    .rt-badge{width:30px;height:30px;border-radius:9px;font-size:14px}
+    .rt-card{padding:5px 10px 5px 9px;gap:6px;border-radius:10px}
+    .rt-badge{width:19px;height:19px;border-radius:6px;font-size:10.5px}
+    .rt-label{font-size:10.2px}
+    .rt-text{font-size:11.6px;line-height:1.34}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -1065,7 +1073,7 @@
 </head>
 <body>
 
-<!-- STEP 2 리액션 토스트 — 화면 위 32% 높이에 뜨는 플로팅 카드 -->
+<!-- STEP 2 리액션 토스트 — 상단 고정 헤더의 STEP 소제목 바로 아래에 붙는 슬림 스트립 -->
 <div class="rt" id="reactToast" role="status" aria-live="polite" aria-atomic="true">
   <div class="rt-card" id="reactToastCard">
     <span class="rt-badge" aria-hidden="true">💬</span>
@@ -2308,6 +2316,7 @@
     document.body.classList.toggle('step2', state.step === 1);
     syncNavH();
     syncAdminBar();
+    syncReactToastTop();
     /* STEP 2에 다시 들어오면 지난 멘트는 띄우지 않는다(칩을 누를 때만 뜬다) */
     if(state.step === 1){
       hideReactToast();
@@ -2377,6 +2386,7 @@
       if(c0) c0.classList.remove('pop');
       return;
     }
+    syncReactToastTop();
     $('#reactToastLabel').textContent = msg.label;
     $('#reactToastText').textContent = msg.text;
     el.dataset.sig = msg.label + '|' + msg.text;
@@ -2396,6 +2406,16 @@
       el.classList.remove('on');
     }, RT_HOLD_MS);
   }
+  /* 리액션 토스트를 헤더 하단(= 'STEP n / 7 · 단계명' 소제목 바로 아래)에 고정한다.
+     헤더는 sticky라 스크롤해도 같은 자리이고, 관리자 점프 바가 열리면 --admh만큼 내려온다 → 매번 실측 */
+  function syncReactToastTop(){
+    const el = $('#reactToast'), tb = $('#topbar');
+    if(!el || !tb) return;
+    const r = tb.getBoundingClientRect();
+    const top = Math.max(Math.round(r.bottom) + 2, 0);
+    el.style.setProperty('--rt-top', top + 'px');
+  }
+
   /* 스크롤하면 상단 헤더에 얇은 경계선을 준다 */
   function syncTopbarStuck(){
     const tb = $('#topbar');
@@ -2403,6 +2423,8 @@
     tb.classList.toggle('stuck', window.scrollY > 2);
   }
   window.addEventListener('scroll', syncTopbarStuck, {passive:true});
+  window.addEventListener('resize', function(){ syncReactToastTop(); syncNavH(); });
+  window.addEventListener('orientationchange', syncReactToastTop);
   function syncNavH(){
     const nav = document.querySelector('.nav');
     if(nav) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
@@ -3103,6 +3125,7 @@
     } else {
       document.documentElement.style.setProperty('--admh', '0px');
     }
+    syncReactToastTop();
   }
 
   /* 현재 STEP 버튼만 금색으로- 현재 위치 표시 */
