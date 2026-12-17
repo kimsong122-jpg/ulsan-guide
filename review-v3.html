@@ -1481,7 +1481,7 @@
   <!-- ───────── Step 6 (화면상 STEP 6/6) · 완성 ───────── -->
   <section class="step" data-step="6" hidden>
     <div class="flowbar">
-      <button class="flowbtn" type="button" id="btnFlow">🔀 다른 전개로 다시 쓰기</button>
+      <button class="flowbtn" type="button" id="btnFlow">🔀 다른 구성으로 다시 쓰기</button>
       <button class="flowbtn" type="button" id="btnRetone">🎭 다른 말투로 다시 쓰기</button>
       <span class="flowtag" id="flowTag">흐름 1/4 · <b>비교 고생담 → 결정</b></span>
       <span class="flowtag" id="personaTag">말투 · 서버가 골라 줍니다</span>
@@ -3911,9 +3911,14 @@
   const flowBtn = $('#btnFlow');
   if(flowBtn){
     flowBtn.addEventListener('click', function(){
-      state.flow = ((state.flow || 0) + 1) % 4;
-      if(state.step === 6) render();
-      else syncFlowTag();
+      if(state.step !== 6){
+        state.flow = ((state.flow || 0) + 1) % 4;
+        syncFlowTag();
+        return;
+      }
+      /* 서버가 이번 편과 다른 뼈대·시드로 새로 쓴다 */
+      paintLoading();
+      requestAI({retry:true});
     });
   }
 
@@ -3945,7 +3950,7 @@
       const hit = aiCache.get(key);
       const fl = ((state.flow % 4) + 4) % 4;
       setAiStatus(null);
-      paintResult({title:titlePattern(fl), blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel}, 'ai');
+      paintResult({title:titlePattern(fl), blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, shape:hit.shape}, 'ai');
       setCopyState(true);
       return;
     }
@@ -3987,6 +3992,12 @@
     lastResult = r;
     const ptag = $('#personaTag');
     if(ptag) ptag.innerHTML = '말투 · <b>' + esc(r.personaLabel || '서버가 골라 줌') + '</b>';
+    const ftag = $('#flowTag');
+    if(ftag && r.shape){
+      const sh = r.shape;
+      ftag.innerHTML = '구성 · ' + (sh.subheads ? '소제목 <b>' + sh.subheads + '</b>' : '줄글') +
+        ' · □ <b>' + sh.photoSlots + '</b>곳' + (sh.regret === 'omit' ? '' : ' · 아쉬움 <b>' + ({'early':'초반','mid':'중간','late':'말미'}[sh.regret] || sh.regret) + '</b>');
+    }
     const paper = $('#resPaper');
     let html = '<h2>' + esc(r.title) + '</h2>';
     r.blocks.forEach(function(b){
@@ -4030,7 +4041,7 @@
     if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceText()) + '</b>');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
-    }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
+    }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 5연속 <b>' + runs + '</b>건</span>' +
       (source === 'ai'
         ? '<span class="' + (strayAmounts(body).length ? 'warn' : 'ok') + '">입력 밖 금액 <b>' + strayAmounts(body).length + '</b>건</span>'
         : '<span class="ok">입력 밖 사실 <b>0</b>건</span>');
@@ -4140,7 +4151,7 @@
     if(!retry && aiCache.has(key)){
       const hit = aiCache.get(key);
       setAiStatus(null);
-      paintResult({title:title, blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel}, 'ai');
+      paintResult({title:title, blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, shape:hit.shape}, 'ai');
       setCopyState(true);
       return;
     }
@@ -4183,10 +4194,11 @@
       if(!blocks.length) throw new Error('empty');
       const model = d.model || '';
       const personaLabel = d.personaLabel || '';
-      if(!retry) aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel});
+      const shape = d.shape || null;
+      if(!retry) aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, shape:shape});
       settle();
       setAiStatus(null);
-      paintResult({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel}, 'ai');
+      paintResult({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, shape:shape}, 'ai');
       setCopyState(true);
     }).catch(function(err){
       if(seq !== aiSeq) return;
@@ -4214,7 +4226,7 @@
       let f = null;
       for(let i=0;i<fams.length;i++){ if(fams[i][0].test(s)){ f=fams[i][1]; break; } }
       if(f===null) f='other'+(uid++);
-      if(f===prev){ run++; if(run===3) cnt++; }
+      if(f===prev){ run++; if(run===5) cnt++; }
       else { prev=f; run=1; }
     });
     return cnt;
@@ -4358,7 +4370,7 @@
       try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
       admModalClose();
       admBarOpen(true);
-      toast('관리자 모드 켜짐 · 1~7로 바로 이동하세요');
+      toast('관리자 모드 켜짐 · 1~6으로 바로 이동하세요');
       return;
     }
     admModalError(v ? '비밀번호가 맞지 않아요. 다시 한 번 확인해 주세요.' : '네 자리 비밀번호를 입력해 주세요.');
@@ -4417,7 +4429,7 @@
     syncChips();
     renderCmp(); syncCmpNone();
     admGo(3);
-    toast('샘플 채웠어요 · 1~7로 확인하세요');
+    toast('샘플 채웠어요 · 1~6으로 확인하세요');
   }
 
   const admTrig = $('#admTrig');
