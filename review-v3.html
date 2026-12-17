@@ -190,56 +190,52 @@
   }
   .mininote b{color:var(--brass-t);font-weight:700}
 
-  /* STEP 2 리액션 토스트 — 상단 고정 헤더의 'STEP n / 7 · 단계명' 소제목 바로 아래에 붙는 슬림 스트립
-     (헤더 흐름에서 떼어 낸 fixed 레이어 — 헤더 높이를 건드리지 않으므로 본문이 밀리지 않는다.
-      위치(top)는 JS가 헤더 하단을 재서 --rt-top에 넣는다 → 스크롤·관리자 점프 바·회전에 모두 따라간다) */
-  .rt{
-    position:fixed;left:50%;top:var(--rt-top, 108px);transform:translateX(-50%);
-    width:min(352px, calc(100vw - 32px));z-index:45;
-    display:flex;justify-content:center;
-    pointer-events:none;
-    opacity:0;visibility:hidden;
-    transition:opacity .22s ease, visibility .22s, top .18s ease;
+  /* STEP 2 리액션 — 각 소제목 바로 아래에 미리 비워 둔 인라인 슬롯(42px) 안에서만 톡 튀어나온다.
+     슬롯 높이가 이미 잡혀 있어 칩이 덜컥 밀리지 않고, 소제목·칩을 하나도 가리지 않는다 */
+  .rtslot{
+    height:42px;margin:-4px 0 2px;
+    display:flex;align-items:center;
   }
-  .rt.on{opacity:1;visibility:visible}
-  .rt-card{
-    display:flex;align-items:center;gap:7px;width:100%;max-width:100%;
+  .rtbar{
+    display:flex;align-items:center;gap:7px;width:100%;min-height:38px;
     padding:4px 12px 4px 9px;border-radius:11px;
-    background:rgba(76, 57, 43, 0.86);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(255, 246, 232, 0.22);
-    box-shadow:0 8px 18px rgba(45, 32, 22, 0.18);
+    background:rgba(76,57,43,.92);
+    border:1px solid rgba(255,246,232,.22);
+    box-shadow:0 6px 14px -8px rgba(45,32,22,.5);
     color:#fffaf1;
+    opacity:0;visibility:hidden;transform:translateY(-4px) scale(.985);
+    transition:opacity .2s ease, transform .2s cubic-bezier(.2,.8,.3,1), visibility .2s;
   }
-  .rt-card.pop{animation:rtPop .3s cubic-bezier(.2,.8,.3,1)}
+  .rtbar.on{opacity:1;visibility:visible;transform:none}
+  .rtbar.pop{animation:rtPop .32s cubic-bezier(.2,.8,.3,1)}
   @keyframes rtPop{
-    0%{opacity:.55;transform:translateY(-3px) scale(.985)}
-    60%{opacity:1;transform:translateY(1px) scale(1.006)}
+    0%{opacity:.6;transform:translateY(-5px) scale(.97)}
+    60%{opacity:1;transform:translateY(1px) scale(1.012)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
   .rt-badge{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:20px;height:20px;border-radius:7px;font-size:11px;line-height:1;
+    width:22px;height:22px;border-radius:7px;font-size:11.5px;line-height:1;
     background:rgba(255,246,232,.14);
     border:1px solid rgba(255,246,232,.24);
   }
   .rt-body{flex:1 1 auto;min-width:0}
   .rt-text{
-    margin:0;font-size:12px;line-height:1.3;font-weight:600;
+    margin:0;font-size:12px;line-height:1.28;font-weight:600;
     letter-spacing:-.008em;color:#fffaf1;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
   /* 라벨은 본문 안에 붙여 쓰는 굵은 머리말 — 두 줄로 넘어가도 본문 왼쪽 선에 맞춰 접힌다 */
   .rt-label{
     font-size:10.9px;font-weight:800;letter-spacing:.01em;
-    color:rgba(255, 236, 205, .86);
+    color:rgba(255, 236, 205, .88);
   }
   .rt-label::after{
     content:"·";margin:0 5px 0 4px;font-weight:700;color:rgba(255,236,205,.5);
   }
   @media (prefers-reduced-motion:reduce){
-    .rt{transition:none}
-    .rt-card.pop{animation:none}
+    .rtbar{transition:none}
+    .rtbar.pop{animation:none}
   }
 
   /* 말투 카드 (STEP 1) */
@@ -1083,10 +1079,9 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .rt-card{padding:4px 10px 4px 9px;gap:6px;border-radius:10px}
-    .rt-badge{width:19px;height:19px;border-radius:6px;font-size:10.5px}
-    .rt-label{font-size:10.3px}
-    .rt-text{font-size:11.6px;line-height:1.3}
+    .rtslot{height:44px}
+    .rt-text{font-size:11.6px}
+    .rt-badge{width:20px;height:20px;border-radius:6px;font-size:10.5px}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -1100,16 +1095,6 @@
 </style>
 </head>
 <body>
-
-<!-- STEP 2 리액션 토스트 — 상단 고정 헤더의 STEP 소제목 바로 아래에 붙는 슬림 스트립 -->
-<div class="rt" id="reactToast" role="status" aria-live="polite" aria-atomic="true">
-  <div class="rt-card" id="reactToastCard">
-    <span class="rt-badge" aria-hidden="true">💬</span>
-    <div class="rt-body">
-      <p class="rt-text"><span class="rt-label" id="reactToastLabel"></span><span id="reactToastText"></span></p>
-    </div>
-  </div>
-</div>
 
 <div class="app">
   <div class="topbar" id="topbar">
@@ -1161,6 +1146,9 @@
     <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적과 품목만 골라도 되고, 아래 키워드까지 골라 주시면 글이 훨씬 구체적으로 채워집니다.</p>
 
     <h2 class="qh">구매 목적</h2>
+    <div class="rtslot" data-slot="purpose" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="purpose"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="purpose">
       <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">신혼가전</button>
       <button class="chip" type="button" data-value="newhome" aria-pressed="false">신축입주</button>
@@ -1169,6 +1157,9 @@
     </div>
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
+    <div class="rtslot" data-slot="items" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="items"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="items" data-multi="1">
       <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고·키친핏</button>
       <button class="chip" type="button" data-value="kimchi" aria-pressed="false">김치냉장고</button>
@@ -1189,6 +1180,9 @@
     <p class="hint" id="step1Hint"></p>
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
+    <div class="rtslot" data-slot="region" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="region"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="region">
       <button class="chip" type="button" data-value="nam-samsan" aria-pressed="false">남구(삼산·달동)</button>
       <button class="chip" type="button" data-value="nam-ok" aria-pressed="false">남구(옥동·신정·야음)</button>
@@ -1200,6 +1194,9 @@
     </div>
 
     <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
+    <div class="rtslot" data-slot="housing" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="housing"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="housing">
       <button class="chip" type="button" data-value="apt" aria-pressed="false">아파트</button>
       <button class="chip" type="button" data-value="officetel" aria-pressed="false">오피스텔</button>
@@ -1212,6 +1209,9 @@
     </div>
 
     <h2 class="qh">집 평수 <span class="opt">선택</span></h2>
+    <div class="rtslot" data-slot="size" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="size"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="size">
       <button class="chip" type="button" data-value="s10" aria-pressed="false">10~20평대</button>
       <button class="chip" type="button" data-value="s30" aria-pressed="false">30평대</button>
@@ -1219,6 +1219,9 @@
     </div>
 
     <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
+    <div class="rtslot" data-slot="route" role="status" aria-live="polite" aria-atomic="true">
+      <div class="rtbar" data-rtbar="route"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+    </div>
     <div class="chips" data-group="route" data-multi="1">
       <button class="chip" type="button" data-value="wedding" aria-pressed="false">웨딩박람회·플래너</button>
       <button class="chip" type="button" data-value="refer" aria-pressed="false">지인·입주자 추천</button>
@@ -2343,12 +2346,10 @@
     document.body.classList.toggle('step2', state.step === 1);
     syncNavH();
     syncAdminBar();
-    syncReactToastTop();
     /* STEP 2에 다시 들어오면 지난 멘트는 띄우지 않는다(칩을 누를 때만 뜬다) */
     if(state.step === 1){
       hideReactToast();
-      const c1 = $('#reactToastCard');
-      if(c1) c1.classList.remove('pop');
+      document.querySelectorAll('.rtbar.pop').forEach(function(b){ b.classList.remove('pop'); });
     } else {
       syncReactToast(false);
     }
@@ -2397,50 +2398,43 @@
   }
   let rtTimer = null;
   const RT_HOLD_MS = 1200; /* 멘트가 떠 있는 시간 — 1.2초 뒤 스스로 사라진다 */
+  function rtBarEl(key){
+    const slot = document.querySelector('.rtslot[data-slot="' + key + '"]');
+    return slot ? slot.querySelector('.rtbar') : null;
+  }
   function hideReactToast(){
     if(rtTimer){ clearTimeout(rtTimer); rtTimer = null; }
-    const el = $('#reactToast');
-    if(el) el.classList.remove('on');
+    document.querySelectorAll('.rtbar.on').forEach(function(b){ b.classList.remove('on'); });
   }
   function syncReactToast(animate){
-    const el = $('#reactToast');
-    if(!el) return;
     const msg = (state.step === 1) ? reactMessage() : null;
+    const key = msg ? lastReact.key : null;
+    /* 이번 멘트가 달린 소제목의 슬롯 한 곳만 켜고, 다른 슬롯은 끈다 */
+    document.querySelectorAll('.rtbar').forEach(function(b){
+      if(!msg || b.dataset.rtbar !== key) b.classList.remove('on');
+    });
     if(!msg){
-      el.dataset.sig = '';
       hideReactToast();
-      const c0 = $('#reactToastCard');
-      if(c0) c0.classList.remove('pop');
+      document.querySelectorAll('.rtbar.pop').forEach(function(b){ b.classList.remove('pop'); });
       return;
     }
-    syncReactToastTop();
-    $('#reactToastLabel').textContent = msg.label;
-    $('#reactToastText').textContent = msg.text;
-    el.dataset.sig = msg.label + '|' + msg.text;
+    const bar = rtBarEl(key);
+    if(!bar) return;
+    bar.querySelector('.rt-label').textContent = msg.label;
+    bar.querySelector('.rt-msg').textContent = msg.text;
+    bar.dataset.sig = msg.label + '|' + msg.text;
     /* 연속 클릭 — 이전 타이머를 즉시 지우고 새 멘트로 바로 교체한 뒤 새 1.2초를 다시 시작한다 */
     if(rtTimer){ clearTimeout(rtTimer); rtTimer = null; }
-    el.classList.add('on');
+    bar.classList.add('on');
     if(animate){
-      const card = $('#reactToastCard');
-      if(card){
-        card.classList.remove('pop');
-        void card.offsetWidth;
-        card.classList.add('pop');
-      }
+      bar.classList.remove('pop');
+      void bar.offsetWidth;
+      bar.classList.add('pop');
     }
     rtTimer = setTimeout(function(){
       rtTimer = null;
-      el.classList.remove('on');
+      bar.classList.remove('on');
     }, RT_HOLD_MS);
-  }
-  /* 리액션 토스트를 헤더 하단(= 'STEP n / 7 · 단계명' 소제목 바로 아래)에 고정한다.
-     헤더는 sticky라 스크롤해도 같은 자리이고, 관리자 점프 바가 열리면 --admh만큼 내려온다 → 매번 실측 */
-  function syncReactToastTop(){
-    const el = $('#reactToast'), tb = $('#topbar');
-    if(!el || !tb) return;
-    const r = tb.getBoundingClientRect();
-    const top = Math.max(Math.round(r.bottom) + 2, 0);
-    el.style.setProperty('--rt-top', top + 'px');
   }
 
   /* 스크롤하면 상단 헤더에 얇은 경계선을 준다 */
@@ -2450,8 +2444,7 @@
     tb.classList.toggle('stuck', window.scrollY > 2);
   }
   window.addEventListener('scroll', syncTopbarStuck, {passive:true});
-  window.addEventListener('resize', function(){ syncReactToastTop(); syncNavH(); });
-  window.addEventListener('orientationchange', syncReactToastTop);
+  window.addEventListener('resize', syncNavH);
   function syncNavH(){
     const nav = document.querySelector('.nav');
     if(nav) document.documentElement.style.setProperty('--navh', nav.getBoundingClientRect().height + 'px');
@@ -3152,7 +3145,6 @@
     } else {
       document.documentElement.style.setProperty('--admh', '0px');
     }
-    syncReactToastTop();
   }
 
   /* 현재 STEP 버튼만 금색으로- 현재 위치 표시 */
