@@ -204,7 +204,7 @@
   .rt.on{opacity:1;visibility:visible}
   .rt-card{
     display:flex;align-items:center;gap:7px;width:100%;max-width:100%;
-    padding:6px 12px 6px 10px;border-radius:11px;
+    padding:5px 12px 5px 10px;border-radius:11px;
     background:rgba(76, 57, 43, 0.86);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid rgba(255, 246, 232, 0.22);
@@ -223,19 +223,19 @@
     background:rgba(255,246,232,.14);
     border:1px solid rgba(255,246,232,.24);
   }
-  .rt-body{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:5px}
-  .rt-label{
-    flex:0 0 auto;white-space:nowrap;
-    font-size:10.8px;font-weight:800;line-height:1.3;
-    letter-spacing:.01em;color:rgba(255, 236, 205, .82);
-  }
-  .rt-label::after{
-    content:"·";margin-left:5px;font-weight:700;color:rgba(255,236,205,.5);
-  }
+  .rt-body{flex:1 1 auto;min-width:0}
   .rt-text{
-    flex:1 1 auto;min-width:0;margin:0;font-size:12.2px;line-height:1.36;font-weight:600;
+    margin:0;font-size:12.1px;line-height:1.32;font-weight:600;
     letter-spacing:-.008em;color:#fffaf1;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  }
+  /* 라벨은 본문 안에 붙여 쓰는 굵은 머리말 — 두 줄로 넘어가도 본문 왼쪽 선에 맞춰 접힌다 */
+  .rt-label{
+    font-size:10.9px;font-weight:800;letter-spacing:.01em;
+    color:rgba(255, 236, 205, .86);
+  }
+  .rt-label::after{
+    content:"·";margin:0 5px 0 4px;font-weight:700;color:rgba(255,236,205,.5);
   }
   @media (prefers-reduced-motion:reduce){
     .rt{transition:none}
@@ -1055,10 +1055,10 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .rt-card{padding:5px 10px 5px 9px;gap:6px;border-radius:10px}
+    .rt-card{padding:4px 10px 4px 9px;gap:6px;border-radius:10px}
     .rt-badge{width:19px;height:19px;border-radius:6px;font-size:10.5px}
-    .rt-label{font-size:10.2px}
-    .rt-text{font-size:11.6px;line-height:1.34}
+    .rt-label{font-size:10.3px}
+    .rt-text{font-size:11.6px;line-height:1.3}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -1078,8 +1078,7 @@
   <div class="rt-card" id="reactToastCard">
     <span class="rt-badge" aria-hidden="true">💬</span>
     <div class="rt-body">
-      <span class="rt-label" id="reactToastLabel"></span>
-      <p class="rt-text" id="reactToastText"></p>
+      <p class="rt-text"><span class="rt-label" id="reactToastLabel"></span><span id="reactToastText"></span></p>
     </div>
   </div>
 </div>
