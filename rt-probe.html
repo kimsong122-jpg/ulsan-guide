@@ -15,16 +15,19 @@
 <body>
 <div class="wrap">
   <div class="col"><span>390 × 844</span>
-    <iframe id="f390" src="review-v3.html?cb=785bbda" width="390" height="844"></iframe>
+    <iframe id="f390" data-src="review-v3.html" width="390" height="844"></iframe>
   </div>
   <div class="col"><span>320 × 844</span>
-    <iframe id="f320" src="review-v3.html?cb=785bbda" width="320" height="844"></iframe>
+    <iframe id="f320" data-src="review-v3.html" width="320" height="844"></iframe>
   </div>
 </div>
 <script>
-/* 촬영용 임시 장치 — 리액션 토스트의 1.2초 자동 사라짐만 60초로 늘려 화면을 잡는다.
-   (제품 파일은 건드리지 않음. 500~3000ms 구간의 타이머에만 적용) */
+/* 촬영용 임시 페이지 — ?cb=<커밋해시>를 붙여 항상 새 빌드를 불러온다.
+   1) iframe src = review-v3.html?cb=...
+   2) 리액션 토스트의 1.2초 자동 사라짐만 60초로 늘려 화면을 잡는다(제품 파일은 건드리지 않음). */
+var CB = new URLSearchParams(location.search).get('cb') || String(Date.now());
 var HOLD = 60000;
+
 document.querySelectorAll('iframe').forEach(function(f){
   f.addEventListener('load', function(){
     var w = f.contentWindow;
@@ -37,6 +40,7 @@ document.querySelectorAll('iframe').forEach(function(f){
       return orig.call(w, function(){ if(typeof fn === 'function') fn.apply(null, extra); }, d);
     };
   });
+  f.src = f.dataset.src + '?cb=' + encodeURIComponent(CB);
 });
 </script>
 </body>
