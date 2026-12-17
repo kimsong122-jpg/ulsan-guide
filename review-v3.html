@@ -3710,7 +3710,7 @@
   function paintLoading(){
     lastResult = null;
     setCopyState(false);
-    setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 약 20~30초 걸립니다.');
+    setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 약 30초 안밖 걸립니다.');
     const paper = $('#resPaper');
     paper.classList.remove('swap');
     paper.innerHTML = '<div class="skl" aria-hidden="true">' +
@@ -3868,7 +3868,7 @@
   }
 
   /* STEP 7 · 전개 바꾸기 · 성향 탭 전환 때마다 중계 서버에 원고를 맡긴다 */
-  const AI_TIMEOUT_MS = 35000;
+  const AI_TIMEOUT_MS = 60000;
 
   function requestAI(){
     if(state.step !== 6) return;
