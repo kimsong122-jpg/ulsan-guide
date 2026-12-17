@@ -2340,10 +2340,12 @@
       }
       return true;
     }
-    function scoreOf(s, prevYo){
+    function scoreOf(s, prevYo, prevFam){
       if(!okYo(s, prevYo)) return -1000;
       const last = pieces31(s).pop();
       const f = V31.fam(last), c = fams[f] || 0;
+      /* 해라체는 한 번만 — '~했다'가 두세 문장 이어지면 옛 기록투로 읽힌다 */
+      if(f === 'da' && prevFam === 'da') return -1000;
       const y = V31.isYo(last);
       /* 드문 어미(체언·해라체)는 자리가 있을 때 먼저 써서 죠·습니다에 몰리지 않게 한다 */
       let sc = y ? 10 : ((f === 'noun' || f === 'da') ? 30 - c : -c);
@@ -2355,16 +2357,18 @@
       return sc - pen;
     }
     /* 1차 선택 */
-    let prevYo = false;
+    let prevYo = false, prevFam = null;
     slots.forEach(function(sl, i){
-      if(sl.fixed !== undefined){ pick[i] = 0; prevYo = V31.isYo(pieces31(sl.fixed).pop()); return; }
+      if(sl.fixed !== undefined){ pick[i] = 0; prevYo = V31.isYo(pieces31(sl.fixed).pop()); prevFam = V31.fam(pieces31(sl.fixed).pop()); return; }
       let best = 0, bs = -1e9;
       sl.cands.forEach(function(s, k){
-        const sc = scoreOf(s, prevYo);
+        const sc = scoreOf(s, prevYo, prevFam);
         if(sc > bs){ bs = sc; best = k; }
       });
       pick[i] = best;
-      prevYo = V31.isYo(pieces31(sl.cands[best]).pop());
+      const lastS = pieces31(sl.cands[best]).pop();
+      prevYo = V31.isYo(lastS);
+      prevFam = V31.fam(lastS);
     });
     /* 2차 — 넘친 어미를 덜 쓴 어미로 바꾼다(앞뒤 '요' 조건은 그대로 지킨다) */
     for(let guard = 0; guard < 200; guard++){
@@ -2385,6 +2389,7 @@
           if(k === pick[i]) continue;
           const cand = sl.cands[k], lf = V31.fam(pieces31(cand).pop());
           if(lf !== 'yo' && (!V31_CAP[lf] || (fams[lf] || 0) >= V31_CAP[lf])) continue;
+          if(lf === 'da' && i > 0 && V31.fam(pieces31(textAt(i - 1)).pop()) === 'da') continue;
           if(!okYo(cand, before)) continue;
           if(after && V31.isYo(pieces31(cand).pop())) continue;
           pick[i] = k;
