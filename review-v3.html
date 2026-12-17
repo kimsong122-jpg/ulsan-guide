@@ -407,6 +407,23 @@
   .stats span{display:inline-flex;align-items:center;gap:4px}
   .stats b{font-weight:700;color:var(--ink-2)}
   .stats .ok::before{content:"✓";color:var(--brass);font-weight:800}
+  .stats .warn{color:#b45309}
+  .stats .warn::before{content:"!";color:#b45309;font-weight:800}
+
+  /* AI 중계 서버 상태 — 생성 중 / 폴백 안내 */
+  .aistatus{
+    display:flex;align-items:center;gap:9px;margin:0 2px 12px;
+    font-size:12.6px;line-height:1.5;font-weight:700;color:var(--brass-t);
+    letter-spacing:-.01em;
+  }
+  .aistatus[hidden]{display:none}
+  .aistatus.warn{color:#b45309}
+  .aistatus .spin{
+    width:14px;height:14px;flex:0 0 14px;border-radius:50%;
+    border:2px solid rgba(120,95,50,.25);border-top-color:var(--brass-t);
+    animation:aispin .8s linear infinite;
+  }
+  @keyframes aispin{to{transform:rotate(360deg)}}
 
   /* 복사에는 들어가지 않는 안내 팁 — 네이버 '장소 추가' 1곳 */
   .placetip{
@@ -1388,6 +1405,7 @@
       <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">실속·비교형<em>비교 · 팩트</em></button>
     </div>
 
+    <p class="aistatus" id="aiStatus" hidden></p>
     <article class="paper" id="resPaper" aria-live="polite"></article>
 
     <div class="stats" id="resStats"></div>
@@ -1395,7 +1413,7 @@
     <p class="placetip">📍 네이버 블로그 올리실 때 '장소 추가'에서 '삼성스토어 현대울산점' 1곳만 꼭 찍어 주세요!</p>
     <p class="phototip">💡 복사된 본문의 □ 표시를 지우고 그 자리에 사진을 넣어 주세요!</p>
 
-    <p class="badge"><i aria-hidden="true">🛈</i><span>프로토타입입니다. 지금은 고르신 재료를 조합해 원고를 만듭니다. 이대로 AI API를 연동하면 훨씬 풍성하고 자연스러운 문장으로 생성됩니다.</span></p>
+    <p class="badge"><i aria-hidden="true">🛈</i><span>AI가 고르신 재료로 후기를 정리합니다. 연결이 잠시 안 되면 기본 엔진이 대신 씁니다. 복사해서 네이버에 붙여넣고, 사진 자리 □만 채워 주세요.</span></p>
   </section>
 </div>
 
@@ -3605,8 +3623,14 @@
       t.setAttribute('aria-selected', t.dataset.view === state.view ? 'true':'false');
     });
     const r = gen(state.view, state.flow);
-    lastResult = r;
+    paintResult(r, 'local');
     syncFlowTag();
+    requestAI();
+  }
+
+  /* 원고를 종이에 그리고 통계를 다시 계산한다 (기본 엔진 · AI 공통) */
+  function paintResult(r, source){
+    lastResult = r;
     const paper = $('#resPaper');
     let html = '<h2>' + esc(r.title) + '</h2>';
     r.blocks.forEach(function(b){
@@ -3615,12 +3639,15 @@
       else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
       else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' + esc(b.v) + '</p>';
     });
-    html += '<span class="stamp">프로토타입 미리보기</span>';
+    html += '<span class="stamp">' + (source === 'ai' ? 'AI 원고 · gpt-4o-mini' : '기본 엔진 미리보기') + '</span>';
     paper.innerHTML = html;
     paper.classList.remove('swap');
     void paper.offsetWidth;
     paper.classList.add('swap');
+    paintStats(r, source);
+  }
 
+  function paintStats(r, source){
     const body = r.blocks.filter(function(b){ return b.t==='p'; })
                         .map(function(b){ return b.v; }).join(' ');
     const full = r.blocks.filter(function(b){ return b.t==='p' || b.t==='q'; })
@@ -3645,7 +3672,131 @@
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
-      '<span class="ok">입력 밖 사실 <b>0</b>건</span>';
+      (source === 'ai'
+        ? '<span class="' + (strayAmounts(body).length ? 'warn' : 'ok') + '">입력 밖 금액 <b>' + strayAmounts(body).length + '</b>건</span>'
+        : '<span class="ok">입력 밖 사실 <b>0</b>건</span>');
+  }
+
+  /* ═══════════════ AI 중계 서버 (review-api) ═══════════════ */
+  const REVIEW_API = 'https://review-api.kimsong122.workers.dev';
+  const aiCache = new Map();
+  let aiSeq = 0, aiCtl = null;
+
+  /* 입력 밖 금액 점검 — AI 본문의 금액이 입력(prices · compared price)에 있는지 */
+  function allowedAmounts(){
+    const set = {};
+    cmpMemoRows().forEach(function(r){
+      const p = priceOf(r.id);
+      (String(p).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
+    });
+    return set;
+  }
+  function strayAmounts(text){
+    const okSet = allowedAmounts();
+    const out = [];
+    (String(text).match(/\d[\d,]*\s*(?:만원|원)/g) || []).forEach(function(m){
+      const n = (m.match(/\d[\d,]*/) || [''])[0].replace(/,/g,'');
+      if(n && !okSet[n] && out.indexOf(n) < 0) out.push(n);
+    });
+    return out;
+  }
+
+  function apiPayload(){
+    const rows = cmpMemoRows();
+    const fl = ((state.flow % 4) + 4) % 4;
+    return {
+      persona: state.view,
+      flow: fl,
+      flowName: FLOW[fl],
+      purpose: PURPOSE[state.purpose] ? PURPOSE[state.purpose].label : '',
+      scene: PURPOSE[state.purpose] ? PURPOSE[state.purpose].scene : '',
+      items: state.items.map(label),
+      points: state.items.map(function(k){ return label(k) + ': ' + tipCore(k); }),
+      home: homeCore(),
+      route: routeLabels() ? [routeLabels()] : [],
+      compared: rows.map(function(r){
+        const mk = moodOf(r.id);
+        return { name: r.prose, memo: r.memo, price: priceOf(r.id), mood: mk ? MOOD[mk].label : '' };
+      }),
+      prices: rows.filter(function(r){ return !!priceOf(r.id); })
+                  .map(function(r){ return r.prose + ' ' + priceOf(r.id); }),
+      moods: rows.filter(function(r){ return !!moodOf(r.id); })
+                 .map(function(r){ return r.prose + ': ' + MOOD[moodOf(r.id)].label; }),
+      reasons: whyChips().map(function(k){ return WHY[k].say; }),
+      reasonMemo: whyMemoText(),
+      regret: regretText(),
+      store: '현대백화점 울산점 삼성스토어 · 김수용 매니저',
+      includeStore: state.recOn !== false || !!state.visitOn,
+      includeRec: state.recOn !== false,
+      includeVisit: !!state.visitOn
+    };
+  }
+
+  /* AI 본문 → 블록. '## '는 소제목, '□' 한 줄은 사진 자리, 나머지는 문단 */
+  function parseAiText(text){
+    const blocks = [];
+    let para = [];
+    function flush(){ if(para.length){ blocks.push({t:'p', v: para.join(' ')}); para = []; } }
+    String(text).split('\n').forEach(function(raw){
+      const s = raw.trim();
+      if(!s){ flush(); return; }
+      if(s.indexOf('## ') === 0){ flush(); blocks.push({t:'h', v: s.slice(3).trim()}); return; }
+      if(/^[□▢]$/.test(s)){ flush(); blocks.push({t:'ph', v:'□'}); return; }
+      para.push(s);
+    });
+    flush();
+    return blocks;
+  }
+
+  function setAiStatus(kind, msg){
+    const el = $('#aiStatus');
+    if(!el) return;
+    if(!kind){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.className = 'aistatus' + (kind === 'warn' ? ' warn' : '');
+    el.innerHTML = (kind === 'loading' ? '<span class="spin" aria-hidden="true"></span>' : '') + esc(msg);
+  }
+
+  /* STEP 7 · 전개 바꾸기 · 성향 탭 전환 때마다 중계 서버에 원고를 맡긴다 */
+  function requestAI(){
+    if(state.step !== 6) return;
+    const payload = apiPayload();
+    const key = JSON.stringify(payload);
+    const fl = ((state.flow % 4) + 4) % 4;
+    const title = titlePattern(fl);
+    const seq = ++aiSeq;
+
+    if(aiCache.has(key)){
+      setAiStatus(null);
+      paintResult({title:title, blocks: aiCache.get(key), flow: fl}, 'ai');
+      return;
+    }
+
+    if(aiCtl){ try{ aiCtl.abort(); }catch(e){} }
+    aiCtl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    setAiStatus('loading', 'AI가 후기 정리하는 중...');
+
+    fetch(REVIEW_API + '/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: aiCtl ? aiCtl.signal : undefined
+    }).then(function(res){
+      if(!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function(d){
+      if(seq !== aiSeq) return;
+      if(!d || !d.ok || !d.text) throw new Error('bad response');
+      const blocks = parseAiText(d.text);
+      if(!blocks.length) throw new Error('empty');
+      aiCache.set(key, blocks);
+      setAiStatus(null);
+      paintResult({title:title, blocks: blocks, flow: fl}, 'ai');
+    }).catch(function(err){
+      if(seq !== aiSeq) return;
+      if(err && err.name === 'AbortError') return;
+      setAiStatus('warn', 'AI 연결이 잠시 안 돼 기본 엔진으로 만들었어요. 전개를 바꾸면 다시 시도합니다.');
+    });
   }
 
   function sameEndingRuns(text){
