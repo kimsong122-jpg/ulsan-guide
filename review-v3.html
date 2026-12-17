@@ -896,6 +896,25 @@
   .whyfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 2px 0}
   .whyfoot .wn{font-size:11.3px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-3)}
   .whyfoot .wc{font-size:10.8px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* 최종 구매 체감가 — 한 줄 입력칸(선택) */
+  .fpone{margin-top:2px}
+  .whyin{
+    display:block;width:100%;height:52px;padding:0 14px;border-radius:14px;
+    font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+    background:var(--sheet);border:1px solid var(--line);
+    box-shadow:inset 0 1px 2px rgba(66,52,26,.05);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .whyin::placeholder{color:var(--ink-3);opacity:.76;font-weight:500;font-size:13.4px}
+  .whyin:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .fphint{margin:-2px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
+  /* STEP 6 요약 — 넣은 최종 체감가 확인 한 줄 */
+  .fpecho{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 18px;padding:10px 13px;
+    border-radius:12px;background:var(--btn-bg);border:1px solid var(--line);
+    font-size:12.6px;line-height:1.55;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .fpecho b{color:var(--brass-t);font-variant-numeric:tabular-nums}
   .togglegroup{display:grid;gap:8px;margin-top:22px}
   .togglegroup .toggleRow{margin-top:0}
   @media (prefers-color-scheme: dark){
@@ -1342,6 +1361,13 @@
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
     </div>
 
+    <h2 class="qh">최종 구매 체감가 <span class="opt">선택</span></h2>
+    <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
+    <div class="whyfield fpone">
+      <input id="finalPrice" class="whyin" type="text" inputmode="text" maxlength="30" autocomplete="off"
+        aria-label="최종 구매 체감가" placeholder="예: 1,750만원 (선택 · 비워두셔도 돼요)">
+    </div>
+
     <div class="togglegroup">
       <div class="toggleRow">
         <span class="tl">💬 후기에 '삼성스토어 현대울산점 김수용 매니저' 추천 한 줄 넣기
@@ -1362,6 +1388,7 @@
   <section class="step" data-step="5" hidden>
     <h1>마무리 · <span class="gold">사진</span></h1>
     <p class="sub">거의 다 오셨어요! 마지막으로 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
+    <p class="fpecho" id="fpEcho" hidden></p>
 
     <h2 class="qh" id="regretLabel">혹시 살짝 아쉬웠던 점이 있었나요? <span class="opt">(선택)</span></h2>
     <p class="reghint">없으시면 비워 두고 넘어가셔도 됩니다.</p>
@@ -1525,15 +1552,17 @@
     }
   };
 
-  /* ── Step 2 키워드 재료 ── */
+  /* ── Step 2 키워드 재료 ──
+     label은 고객이 자기 동네를 찾는 선택 버튼용(여러 동네 OK),
+     area1은 제목·본문에 들어가는 대표 동네 1개다 — 한 문장에 동네를 나열하지 않는다. */
   const REGION = {
-    'nam-samsan':{label:'남구(삼산·달동)', area:'울산 남구 삼산·달동'},
-    'nam-ok':{label:'남구(옥동·신정·야음)', area:'울산 남구 옥동·신정·야음'},
-    'buk':{label:'북구(송정·매곡·호계)', area:'울산 북구 송정·매곡·호계'},
-    'jung':{label:'중구(우정·태화·성안)', area:'울산 중구 우정·태화·성안'},
-    'dong':{label:'동구', area:'울산 동구'},
-    'ulju':{label:'울주군(범서·언양 등)', area:'울산 울주군 범서·언양 쪽'},
-    'near':{label:'인근(경주·양산 등)', area:'울산에서 가까운 경주·양산 쪽'}
+    'nam-samsan':{label:'남구(삼산·달동)', area:'울산 남구 삼산·달동', area1:'울산 남구 삼산동'},
+    'nam-ok':{label:'남구(옥동·신정·야음)', area:'울산 남구 옥동·신정·야음', area1:'울산 남구 옥동'},
+    'buk':{label:'북구(송정·매곡·호계)', area:'울산 북구 송정·매곡·호계', area1:'울산 북구 송정동'},
+    'jung':{label:'중구(우정·태화·성안)', area:'울산 중구 우정·태화·성안', area1:'울산 중구 태화동'},
+    'dong':{label:'동구', area:'울산 동구', area1:'울산 동구'},
+    'ulju':{label:'울주군(범서·언양 등)', area:'울산 울주군 범서·언양 쪽', area1:'울산 울주군 범서읍'},
+    'near':{label:'인근(경주·양산 등)', area:'울산에서 가까운 경주·양산 쪽', area1:'울산 인근'}
   };
   const HOUSING = {apt:'아파트', officetel:'오피스텔', house:'주택·빌라'};
   const SIZE = {s10:'10~20평대', s30:'30평대', s40:'40평대 이상'};
@@ -1713,7 +1742,7 @@
     items:[], region:null, housing:null, complex:'', size:null, route:[],
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:[], whyMemo:'', recOn:true, visitOn:false,
+    whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false,
     regret:'',
     view:'calm', flow:0
   };
@@ -1738,7 +1767,8 @@
   }
   function homeCore(){
     const bits = [];
-    if(REGION[state.region]) bits.push(REGION[state.region].area);
+    /* 동네는 대표 1개만 — '삼산·달동'처럼 묶어 보내면 본문에 동네가 나열된다 */
+    if(REGION[state.region]) bits.push(REGION[state.region].area1 || REGION[state.region].area);
     const cx = complexText();
     if(cx) bits.push(cx);
     if(SIZE[state.size]) bits.push(SIZE[state.size]);
@@ -2144,6 +2174,7 @@
     return WHY_ORDER.filter(function(k){ return picked.indexOf(k) > -1; });
   }
   function whyMemoText(){ return String(state.whyMemo || '').trim(); }
+  function finalPriceText(){ return String(state.finalPrice || '').trim(); }
   function reasonBlocks(persona){
     const ks = whyChips();
     const memo = whyMemoText();
@@ -2222,7 +2253,8 @@
     const n = (state.cmpStores || []).length;
     const items = itemTitle();
     const cx = complexText();
-    const rn = REGION[state.region] ? String(REGION[state.region].area || '').replace(/^울산\s*/, '') : '';
+    const rg = REGION[state.region] ? String(REGION[state.region].area1 || REGION[state.region].area || '') : '';
+    const rn = rg.replace(/^울산\s*/, '');
     const place = cx || rn;
     const leadC = place || items; /* 단지명·동네가 없으면 품목으로 시작해 제목 중복을 막는다 */
     const aTitle = n
@@ -3409,6 +3441,11 @@
       if(ta.value !== val) ta.value = val;
       autoGrow(ta);
     }
+    const fp = $('#finalPrice');
+    if(fp){
+      const v = String(state.finalPrice || '');
+      if(fp.value !== v) fp.value = v;
+    }
     syncWhyCount();
     syncSwitches();
   }
@@ -3421,6 +3458,15 @@
       const val = String(state.regret || '');
       if(ta.value !== val) ta.value = val;
       autoGrow(ta, REGRET_MIN_H);
+    }
+    /* STEP 5에서 적은 최종 체감가를 여기서 한 줄로 되짚어 준다 */
+    const fp = $('#fpEcho');
+    if(fp){
+      const v = String(state.finalPrice || '').trim();
+      fp.hidden = !v;
+      fp.innerHTML = v
+        ? '💳 최종 구매 체감가 <b>' + esc(v) + '</b> — 이 금액이 결정 문단에 그대로 들어갑니다'
+        : '';
     }
   }
 
@@ -3488,6 +3534,11 @@
       autoGrow(this);
       syncWhyCount();
     });
+  }
+  /* STEP 5 — 최종 구매 체감가 한 줄 입력(선택) */
+  const finalPriceIn = $('#finalPrice');
+  if(finalPriceIn){
+    finalPriceIn.addEventListener('input', function(){ state.finalPrice = this.value; });
   }
   /* STEP 5 — 마무리 추천 토글 2개 (추천 ON 기본 · 방문 안내 OFF 기본) */
   $$('[data-sw]').forEach(function(btn){
@@ -3724,6 +3775,7 @@
     const whyN = whyChips().length;
     if(whyN) stats.push('결정 이유 <b>' + whyN + '</b>개');
     if(whyMemoText()) stats.push('이유 메모 반영');
+    if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceText()) + '</b>');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
@@ -3740,6 +3792,8 @@
   /* 입력 밖 금액 점검 — AI 본문의 금액이 입력(prices · compared price)에 있는지 */
   function allowedAmounts(){
     const set = {};
+    /* 최종 체감가도 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
+    (String(finalPriceText()).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
     cmpMemoRows().forEach(function(r){
       const p = priceOf(r.id);
       (String(p).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
@@ -3779,6 +3833,7 @@
                  .map(function(r){ return r.prose + ': ' + MOOD[moodOf(r.id)].label; }),
       reasons: whyChips().map(function(k){ return WHY[k].say; }),
       reasonMemo: whyMemoText(),
+      finalPrice: finalPriceText(),
       regret: regretText(),
       store: '현대백화점 울산점 삼성스토어 · 김수용 매니저',
       includeStore: state.recOn !== false || !!state.visitOn,
@@ -3957,7 +4012,7 @@
       items:[], region:null, housing:null, complex:'', size:null, route:[],
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      whyChips:[], whyMemo:'', recOn:true, visitOn:false,
+      whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false,
       regret:'',
       view:'calm', flow:0
     });
@@ -3965,6 +4020,8 @@
     $('#memoCards').innerHTML = '';
     const wta = $('#whyMemo');
     if(wta){ wta.value = ''; wta.style.height = ''; }
+    const fpi = $('#finalPrice');
+    if(fpi) fpi.value = '';
     const rta = $('#regretMemo');
     if(rta){ rta.value = ''; rta.style.height = ''; }
     syncWhyCount(); syncSwitches();
@@ -4067,6 +4124,7 @@
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
     whyChips:['design','price','care'],
     whyMemo:'다른 매장은 계약하고 나서 견적서를 준다고 했는데, 여기는 그 자리에서 항목별로 비교해서 보여 주셨어요. 주방 폭을 다시 재 가면서 키친핏 사이즈를 맞춰 주신 것도 컸고요.',
+    finalPrice:'1,750만원',
     recOn:true, visitOn:true,
     regret:'주말 오후라 상담 10분쯤 기다렸어요.',
     view:'fun', flow:0
@@ -4088,6 +4146,8 @@
     $('#complexName').value = state.complex;
     const wta = $('#whyMemo');
     if(wta){ wta.value = state.whyMemo; autoGrow(wta); }
+    const fpi = $('#finalPrice');
+    if(fpi){ fpi.value = String(state.finalPrice || ''); }
     const rta = $('#regretMemo');
     if(rta){ rta.value = state.regret; autoGrow(rta, REGRET_MIN_H); }
     syncWhyCount();
