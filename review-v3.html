@@ -2688,9 +2688,9 @@
       const tailN = ks.length === 1 ? iGa31(last) + ' 제일 컸' : ', 이 ' + cw + ' 가지가 다 컸';
       const lead = '결정적인 이유는 ' + cw + ' 가지인데, ';
       if(persona === 'calm'){
-        out.push(PG([lead + joined + tailN + '어요.', lead + joined + tailN + '습니다.', lead + joined + tailN + '어요(둘 다 그 자리에서 확인했죠).', '결정적인 이유는 ' + joined + ', 결국 ' + cw + ' 가지.']));
+        out.push(PG([lead + joined + tailN + '어요.', lead + joined + tailN + '습니다.', lead + joined + tailN + '어요(둘 다 그 자리에서 확인했죠).', '결정적인 이유는 ' + joined + ', 이 ' + cw + ' 가지.']));
       } else {
-        out.push(PG([lead + joined + tailN + '습니다.', lead + joined + tailN + '죠.', '결정적인 이유는 ' + joined + ', 결국 ' + cw + ' 가지.']));
+        out.push(PG([lead + joined + tailN + '습니다.', lead + joined + tailN + '죠.', '결정적인 이유는 ' + joined + ', 이 ' + cw + ' 가지.']));
       }
     }
     if(memo) out.push(blockQ(withDot(memo)));
