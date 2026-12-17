@@ -780,35 +780,54 @@
   }
   .memoFoot b{color:var(--brass-t);font-weight:700}
 
-  /* ── STEP 5 · 감사 인사 카드 + 결정적 이유(하트 칩·자동 확장 입력칸·토글) ── */
-  .thanks{
-    position:relative;margin:4px 0 22px;padding:19px 17px 18px;border-radius:18px;
+  /* ── STEP 5 · 감사 편지 카드(인사·메인 질문·안내 통합) + 하트 칩·자동 확장 입력칸·토글 ── */
+  .letter{
+    position:relative;margin:14px 0 12px;padding:24px 19px 19px;border-radius:20px;
     background:
-      radial-gradient(132% 100% at 50% -22%, rgba(232,209,166,.58), rgba(232,209,166,0) 72%),
-      linear-gradient(180deg,#fdf8ec,#f8efdb);
-    border:1px solid #d5bf93;
-    box-shadow:0 2px 0 rgba(213,191,147,.3) inset, var(--card-sh);
-    overflow:hidden;
+      radial-gradient(126% 92% at 8% -20%, rgba(233,211,168,.5), rgba(233,211,168,0) 64%),
+      linear-gradient(180deg,#fffefa 0%,#fdf8ed 100%);
+    border:1px solid #d9c299;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.92) inset,
+      0 0 0 4px rgba(255,253,247,.72),
+      0 14px 28px -20px rgba(94,69,26,.6),
+      0 2px 6px -4px rgba(66,52,26,.22);
   }
-  .thanks::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:3px;
-    background:linear-gradient(90deg,rgba(213,191,147,0),#d5bf93 20%,#f0ddb6 50%,#d5bf93 80%,rgba(213,191,147,0));
+  /* 편지지 안쪽 점선 프레임 */
+  .letter::after{
+    content:"";position:absolute;inset:6px;border-radius:15px;pointer-events:none;
+    border:1px dashed rgba(190,156,92,.34);
   }
-  .thanks-heart{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:33px;height:33px;margin:2px 0 10px;border-radius:50%;
-    background:linear-gradient(180deg,#fae7c8,#eed3a6);color:#c94f5c;
-    font-size:15px;line-height:1;
-    box-shadow:0 1px 0 rgba(255,255,255,.72) inset, 0 4px 10px -6px rgba(120,90,35,.55);
+  /* 봉투 씰 — 카드 위쪽 모서리에 살짝 걸쳐 편지 느낌을 준다 */
+  .letter-seal{
+    position:absolute;left:15px;top:-15px;z-index:1;
+    display:flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(180deg,#fffdf6,#f7ead0);
+    border:1px solid #d3b478;
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 6px 12px -7px rgba(120,88,32,.7);
+    font-size:16px;line-height:1;
   }
-  .thanks-text{
-    margin:0;font-size:13.3px;line-height:1.74;font-weight:600;
-    letter-spacing:-.015em;color:#57472a;
+  .letter-hi{
+    margin:2px 0 0;font-size:13.1px;line-height:1.74;font-weight:600;
+    letter-spacing:-.015em;color:#5c4c2e;
   }
-  .thanks-ask{
-    margin:10px 0 0;font-size:14.4px;line-height:1.6;font-weight:800;
-    letter-spacing:-.024em;color:#7a5a1d;
+  .letter .letter-q{
+    margin:8px 0 0;font-size:23.5px;line-height:1.4;font-weight:800;
+    letter-spacing:-.036em;color:#241d13;
   }
+  .letter .letter-q .gold{color:#8a6318;white-space:nowrap}
+  /* 질문과 안내 사이 짧은 금빛 괘선 */
+  .letter-rule{
+    display:block;width:42px;height:2px;margin:14px 0 0;border-radius:2px;
+    background:linear-gradient(90deg,#c9a55f,#ead6ab);
+  }
+  .letter-guide{
+    margin:12px 0 0;font-size:13px;line-height:1.78;font-weight:500;
+    letter-spacing:-.012em;color:#5f5237;
+  }
+  /* 편지 카드 바로 아래 — 칩·입력칸이 편지의 답장처럼 자연스럽게 이어진다 */
+  .letter + .qh{margin-top:14px}
   /* 하트 칩 — 누르면 선명한 ♥ 가 붙으며 가볍게 팝 */
   .chip.hchip{
     transition:border-color .15s,background .15s,color .15s,transform .12s;
@@ -851,16 +870,23 @@
   .togglegroup{display:grid;gap:8px;margin-top:22px}
   .togglegroup .toggleRow{margin-top:0}
   @media (prefers-color-scheme: dark){
-    .thanks{
+    .letter{
       background:
-        radial-gradient(132% 100% at 50% -22%, rgba(203,171,109,.26), rgba(203,171,109,0) 72%),
-        linear-gradient(180deg,#2b2419,#231e16);
+        radial-gradient(126% 92% at 8% -20%, rgba(203,171,109,.2), rgba(203,171,109,0) 64%),
+        linear-gradient(180deg,#2c2519 0%,#231e16 100%);
       border-color:#8a7448;
-      box-shadow:0 2px 0 rgba(203,171,109,.16) inset, var(--card-sh);
+      box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 0 0 4px rgba(0,0,0,.26), 0 16px 30px -20px #000;
     }
-    .thanks-heart{background:linear-gradient(180deg,#4a3a22,#392c19);color:#ff9aa2;box-shadow:none}
-    .thanks-text{color:#e6dac2}
-    .thanks-ask{color:#f2dfae}
+    .letter::after{border-color:rgba(203,171,109,.3)}
+    .letter-seal{
+      background:linear-gradient(180deg,#4a3a22,#392c19);border-color:#8a7448;color:#ff9aa2;
+      box-shadow:0 1px 0 rgba(255,255,255,.06) inset;
+    }
+    .letter-hi{color:#e6dac2}
+    .letter .letter-q{color:#f7eed9}
+    .letter .letter-q .gold{color:#e8cf95}
+    .letter-rule{background:linear-gradient(90deg,#8a7448,#c8b188)}
+    .letter-guide{color:#d9cdb6}
     .chip.hchip[aria-pressed="true"]{border-color:#c5a059;color:#f6e6bd;background:linear-gradient(180deg,rgba(203,171,109,.3),rgba(203,171,109,.14));box-shadow:none}
     .chip.hchip[aria-pressed="true"]::before{color:#ff8c96}
   }
@@ -1042,9 +1068,11 @@
     .pg-lead{font-size:12px}
     .pg-name{font-size:13px}
     .pg-sms{font-size:13.8px;min-height:50px;padding:13px 10px}
-    .thanks{padding:17px 14px 16px}
-    .thanks-text{font-size:12.8px}
-    .thanks-ask{font-size:13.6px}
+    .letter{margin-top:12px;padding:22px 15px 17px;border-radius:18px}
+    .letter-seal{left:13px;width:32px;height:32px;font-size:14.5px;top:-13px}
+    .letter-hi{font-size:12.6px}
+    .letter .letter-q{font-size:21px;letter-spacing:-.034em}
+    .letter-guide{font-size:12.5px}
     .chip.hchip{font-size:12.4px;padding:9px 12px}
     .whyta{font-size:13.4px;padding:12px 12px}
     .cmpcard{padding:13px 12px 14px}
@@ -1253,16 +1281,16 @@
 
   <!-- ───────── Step 4 (화면상 STEP 5/7) · 결정적 이유 ───────── -->
   <section class="step" data-step="4" hidden>
-    <div class="thanks">
-      <span class="thanks-heart" aria-hidden="true">♥</span>
-      <p class="thanks-text">여기까지 오시느라 고생 많으셨죠? 고객님께서 이렇게 소중한 후기까지 써 주시니 너무 감사하고 고맙습니다.</p>
-      <p class="thanks-ask">마지막으로 김수용 매니저에게 구입한 결정적인 이유를 편하게 풀어주실 수 있을까요?</p>
+    <!-- 감사 편지 카드 — 인사·메인 질문·안내를 편지지 한 장으로 통합 -->
+    <div class="letter">
+      <span class="letter-seal" aria-hidden="true">💌</span>
+      <p class="letter-hi">여기까지 오시느라 고생 많으셨죠? 소중한 후기 남겨주셔서 정말 감사합니다.</p>
+      <h1 class="letter-q">여기서 구매하신 <span class="gold">결정적 이유</span>가 뭐였나요?</h1>
+      <span class="letter-rule" aria-hidden="true"></span>
+      <p class="letter-guide">생각나는 칩을 편하게 눌러 주시고(여러 개 선택 가능), 아래 칸에 그날 이야기를 들려주시면 후기에 그대로 담깁니다.</p>
     </div>
 
-    <h1>여기서 <span class="gold">정하신 이유</span>가 뭐였나요?</h1>
-    <p class="sub">생각나는 칩을 편하게 눌러 주세요. 여러 개를 함께 고르셔도 되고, 아래 칸에 그날 이야기를 풀어 주시면 후기에 그대로 담깁니다. 다 비워 두고 넘어가셔도 괜찮아요.</p>
-
-    <h2 class="qh">결정적인 이유 <span class="opt">여러 개 선택</span></h2>
+    <h2 class="qh">결정적인 이유</h2>
     <div class="chips" data-group="whyChips" data-multi="1">
       <button class="chip hchip" type="button" data-value="renew" aria-pressed="false">🔄 기존 매장과 달랐던 점</button>
       <button class="chip hchip" type="button" data-value="design" aria-pressed="false">📐 집·예산 맞춤 설계</button>
