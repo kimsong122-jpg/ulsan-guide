@@ -21,5 +21,23 @@
     <iframe id="f320" src="review-v3.html" width="320" height="844"></iframe>
   </div>
 </div>
+<script>
+/* 촬영용 임시 장치 — 리액션 토스트의 1.2초 자동 사라짐만 60초로 늘려 화면을 잡는다.
+   (제품 파일은 건드리지 않음. 500~3000ms 구간의 타이머에만 적용) */
+var HOLD = 60000;
+document.querySelectorAll('iframe').forEach(function(f){
+  f.addEventListener('load', function(){
+    var w = f.contentWindow;
+    if(!w || w.__dilated) return;
+    w.__dilated = true;
+    var orig = w.setTimeout;
+    w.setTimeout = function(fn, ms){
+      var extra = Array.prototype.slice.call(arguments, 2);
+      var d = (typeof ms === 'number' && ms > 500 && ms < 3000) ? HOLD : ms;
+      return orig.call(w, function(){ if(typeof fn === 'function') fn.apply(null, extra); }, d);
+    };
+  });
+});
+</script>
 </body>
 </html>
