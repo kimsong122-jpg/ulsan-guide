@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f0e6">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>후기 OS v3.0 · 편한 인터뷰 가전 후기</title>
-<meta property="og:title" content="후기 OS v3.0 · 편한 인터뷰 가전 후기">
+<title>후기 OS v3.1 · 편한 인터뷰 가전 후기</title>
+<meta property="og:title" content="후기 OS v3.1 · 편한 인터뷰 가전 후기">
 <meta property="og:description" content="질문 몇 개에 톡 치고 넘어가면 네이버 블로그에 그대로 올릴 수 있는 후기가 완성됩니다.">
 <style>
   :root{
@@ -1099,7 +1099,7 @@
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
-      <span class="brand">후기 OS <b>v3.0</b> <span class="proto">프로토타입</span></span>
+      <span class="brand">후기 OS <b>v3.1</b> <span class="proto">프로토타입</span></span>
       <button class="ab-reset" id="btnReset" type="button">처음부터</button>
     </div>
 
@@ -1120,9 +1120,9 @@
     <h2 class="qh">말투 성향</h2>
     <div class="pcards" data-group="persona">
       <button class="pcard" type="button" data-value="calm" aria-pressed="false">
-        <span class="pname">담백 일기형</span>
-        <span class="ptags"><span>~했다 · ~이었다</span><span>AI 티 0%</span></span>
-        <span class="pdesc">15~30자 짧은 문장 + (여기서 1차 안심) 같은 괄호 사족. 진짜 구매 일기 느낌</span>
+        <span class="pname">차분·스토리형</span>
+        <span class="ptags"><span>~더라고요 · ~거든요</span><span>생활 디테일</span></span>
+        <span class="pdesc">처음 겪은 일을 차분한 구어체로 풀어 가는 톤. 집 구조·동선처럼 생활 디테일을 곁들여 들려줍니다</span>
       </button>
       <button class="pcard" type="button" data-value="fun" aria-pressed="false">
         <span class="pname">수다 반전형</span>
@@ -1130,9 +1130,9 @@
         <span class="pdesc">다정한 해요체에 (솔직히 이때 감동함 ㅋㅋ) 괄호 독백과 ㅎㅎ·ㅜㅜ가 섞인 말투</span>
       </button>
       <button class="pcard" type="button" data-value="direct" aria-pressed="false">
-        <span class="pname">깐깐 팩트형</span>
-        <span class="ptags"><span>1) 2) · ✔️ · → 정리</span><span>스펙·조건표</span></span>
-        <span class="pdesc">체크리스트·번호·화살표로 매장 비교와 할인 조건을 한눈에 정리하는 리포트형</span>
+        <span class="pname">실속·비교형</span>
+        <span class="ptags"><span>비교 · 팩트</span><span>보통 구어체</span></span>
+        <span class="pdesc">타 매장·조건·체감가 차이를 조목조목 비교하는 톤. 표지 기호 없이 보통 사람 말투로 정리합니다</span>
       </button>
     </div>
     <p class="hint" id="personaHint">세 가지 중 하나를 고르시면 그 말투로 써 드립니다. 나중에 결과 화면에서 바꿔 볼 수 있어요.</p>
@@ -1383,9 +1383,9 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="말투 버전">
-      <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">담백 일기형<em>~했다 · ~이었다</em></button>
+      <button class="tab" type="button" role="tab" data-view="calm" aria-selected="true">차분·스토리형<em>~더라고요 · 생활 디테일</em></button>
       <button class="tab" type="button" role="tab" data-view="fun" aria-selected="false">수다 반전형<em>~했거든요 · 속마음</em></button>
-      <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">깐깐 팩트형<em>1) 2) · → 정리</em></button>
+      <button class="tab" type="button" role="tab" data-view="direct" aria-selected="false">실속·비교형<em>비교 · 팩트</em></button>
     </div>
 
     <article class="paper" id="resPaper" aria-live="polite"></article>
@@ -1964,7 +1964,7 @@
   }
 
   /* ═══════════════ 원고 생성 — Step 1·2 재료만 사용 ═══════════════ */
-  /* 말투 3종 — 담백 일기형(calm) · 수다 반전형(fun) · 깐깐 팩트형(direct) */
+  /* 말투 3종 — 차분·스토리형(calm) · 수다·반전형(fun) · 실속·비교형(direct) */
   /* 글 뼈대(전개 순서) 4종 — STEP 7 🔀 버튼이 0→1→2→3→0 순환 */
   const FLOW = ['비교 고생담 → 결정', '결론부터 쾅', '체크리스트 중심', '질문·고민 → 해결'];
 
@@ -2210,8 +2210,639 @@
     return aTitle;
   }
 
+  /* ═══════════════ 말투 엔진 v3.1 — 1번 차분·스토리형 · 3번 실속·비교형 ═══════════════
+     2번 수다·반전형(fun)은 v3.0의 말투와 개성을 그대로 두고, 1·3번만 '일반 사람이 네이버
+     블로그에 흔히 쓰는 자연스러운 구어체' 안에서 다시 쓴다. 문장을 고를 때마다 두 가지를 지킨다.
+       ① 마지막 음절이 '요'인 문장이 두 번 연속 나오지 않는다.
+       ② 같은 어미(거든요·더라고요·죠·네요·습니다·체언·괄호·의문)는 한 글에서 3회를 넘지 않는다.
+     ✔️·→·1) 같은 표지는 쓰지 않고, 앞 문장을 이어받는 말로만 문단을 넘긴다. */
+  const V31_CAP = {geodeun:3, deora:3, neyo:3, jyo:3, bnida:3, noun:3, q:3, da:3};
+  const V31 = (function(){
+    let cnt = {}, prevYo = false, turn = 0;
+    function reset(){ cnt = {}; prevYo = false; }
+    function tail(s){
+      return String(s).replace(/[\s.!?…'"’”)\]】]+$/, '').replace(/\s*(ㅋㅋ+|ㅎㅎ+|ㅜㅜ+|ㅠㅠ+)+$/, '').trim();
+    }
+    function fam(s){
+      const c = tail(s);
+      if(/거든요$/.test(c)) return 'geodeun';
+      if(/(더라고요|더라구요)$/.test(c)) return 'deora';
+      if(/네요$/.test(c)) return 'neyo';
+      if(/요$/.test(c)) return 'yo';
+      if(/죠$/.test(c)) return 'jyo';
+      if(/니다$/.test(c)) return 'bnida';
+      if(/까$/.test(c)) return 'q';
+      if(/(정도|느낌|셈|편|쪽|때|날|것|거|듯|기억|생각|마음|부분|줄|중|쯤|만|자리|조건|아파트|매장|가지|스토어)$/.test(c)) return 'noun';
+      if(/다$/.test(c)) return 'da';
+      return 'etc';
+    }
+    function isYo(s){ return /요$/.test(tail(s)); }
+    /* 같은 문장을 안전하게 다른 어미로 바꿔 후보를 늘린다 (뜻·사실은 그대로) */
+    function alt(s){
+      const t = String(s), out = [t];
+      if(/입니다\.$/.test(t)) out.push(t.replace(/입니다\.$/, '이죠.'));
+      else if(/(았|었|였)어요\.$/.test(t)){
+        out.push(t.replace(/(았|었|였)어요\.$/, '$1습니다.'));
+        out.push(t.replace(/(았|었|였)어요\.$/, '$1죠.'));
+      }
+      else if(/했습니다\.$/.test(t)) out.push(t.replace(/했습니다\.$/, '했죠.'));
+      else if(/습니다\.$/.test(t)) out.push(t.replace(/습니다\.$/, '죠.'));
+      else if(/죠\.$/.test(t)) out.push(t.replace(/죠\.$/, '습니다.'));
+      else if(/해요\.$/.test(t)) out.push(t.replace(/해요\.$/, '합니다.'));
+      else if(/이에요\.$/.test(t)) out.push(t.replace(/이에요\.$/, '입니다.'));
+      else if(/예요\.$/.test(t)) out.push(t.replace(/예요\.$/, '입니다.'));
+      return out;
+    }
+    /* 후보 중 ①'요' 2연속 ②같은 어미 3회 초과를 피하고, 남은 후보 중 덜 쓴 어미를 고른다 */
+    function take(list){
+      const raw = (list instanceof Array) ? list : [list];
+      const arr = [];
+      raw.forEach(function(s){ alt(s).forEach(function(x){ if(arr.indexOf(x) < 0) arr.push(x); }); });
+      let pickS = arr[0], best = -1e9, bf = null, by = false;
+      const rot = (turn = (turn + 1) % 7);
+      for(let i = 0; i < arr.length; i++){
+        const s = arr[i], f = fam(s), y = isYo(s), c = cnt[f] || 0;
+        /* 기본은 '요'. 체언·해라체처럼 후보가 드문 어미는 자리가 있을 때 먼저 쓴다
+           — 그래야 죠·습니다에 몰리지 않고 '요' 두 문장 연속도 피할 수 있다. */
+        const scarce = (f === 'noun' || f === 'da');
+        let score = (y && prevYo) ? -1000 : (y ? 10 : (scarce ? 30 - c : -c));
+        if(V31_CAP[f] && c >= V31_CAP[f]) score -= 100;
+        const tie = ((i + rot) % arr.length) * 0.001;
+        if(score + tie > best){ best = score + tie; pickS = s; bf = f; by = y; }
+      }
+      if(V31_CAP[bf]) cnt[bf] = (cnt[bf] || 0) + 1;
+      prevYo = by;
+      return pickS;
+    }
+    /* 인용(고객이 쓴 문장)은 손대지 않고, 다음 문장이 '요'를 피하도록 상태만 넘긴다 */
+    function see(text){
+      const sents = String(text).split(/(?<=[.!?])\s+/).filter(function(x){ return x.trim(); });
+      if(sents.length) prevYo = isYo(sents[sents.length - 1]);
+    }
+    return {reset:reset, take:take, see:see, fam:fam, isYo:isYo, alt:alt};
+  })();
+
+  /* 문단 하나 = 문장 후보 묶음들. 후보 고르기는 원고 순서대로(문단 조립 뒤) 한 번에 한다. */
+  function PG(){
+    return {t:'p', g:Array.prototype.slice.call(arguments)};
+  }
+  function expand31(g){
+    const raw = (g instanceof Array) ? g : [g];
+    const arr = [];
+    raw.forEach(function(s){ V31.alt(s).forEach(function(x){ if(arr.indexOf(x) < 0) arr.push(x); }); });
+    return arr;
+  }
+  /* ① 문장마다 후보를 고른다('요' 2연속 금지 우선) ② 3회를 넘은 어미는 다른 후보로 바꿔 균형을 맞춘다 */
+  function pieces31(s){
+    return String(s).split(/(?<=[.!?])\s+/).filter(function(x){ return x.trim().length; });
+  }
+  function materialize31(blocks){
+    const slots = [];                 /* {cands:[...]} | {fixed:'...'} */
+    const map = blocks.map(function(b){
+      if(b.t === 'p'){
+        return b.g.map(function(g){
+          slots.push({cands:expand31(g)});
+          return slots.length - 1;
+        });
+      }
+      if(b.t === 'q'){
+        slots.push({fixed:b.v});
+        return [slots.length - 1];
+      }
+      return [];
+    });
+
+    const pick = [];
+    let fams = {};
+    function eachFam(str, fn){
+      pieces31(str).forEach(function(pc){ const f = V31.fam(pc); if(V31_CAP[f]) fn(f); });
+    }
+    function recount(){
+      fams = {};
+      slots.forEach(function(sl, i){
+        if(sl.fixed !== undefined) return;
+        eachFam(sl.cands[pick[i]], function(f){ fams[f] = (fams[f] || 0) + 1; });
+      });
+    }
+    function textAt(i){
+      const sl = slots[i];
+      return sl.fixed !== undefined ? sl.fixed : sl.cands[pick[i]];
+    }
+    function yoAt(i){ return V31.isYo(pieces31(textAt(i)).pop()); }
+    /* 후보 하나가 앞 문장·자기 안에서 '요'를 두 번 연속 만들지 않는지 */
+    function okYo(s, prevYo){
+      let py = prevYo;
+      const ps = pieces31(s);
+      for(let k = 0; k < ps.length; k++){
+        const y = V31.isYo(ps[k]);
+        if(y && py) return false;
+        py = y;
+      }
+      return true;
+    }
+    function scoreOf(s, prevYo){
+      if(!okYo(s, prevYo)) return -1000;
+      const last = pieces31(s).pop();
+      const f = V31.fam(last), c = fams[f] || 0;
+      const y = V31.isYo(last);
+      /* 드문 어미(체언·해라체)는 자리가 있을 때 먼저 써서 죠·습니다에 몰리지 않게 한다 */
+      let sc = y ? 10 : ((f === 'noun' || f === 'da') ? 30 - c : -c);
+      let pen = 0;
+      pieces31(s).forEach(function(pc){
+        const ff = V31.fam(pc);
+        if(V31_CAP[ff] && (fams[ff] || 0) >= V31_CAP[ff]) pen += 20;
+      });
+      return sc - pen;
+    }
+    /* 1차 선택 */
+    let prevYo = false;
+    slots.forEach(function(sl, i){
+      if(sl.fixed !== undefined){ pick[i] = 0; prevYo = V31.isYo(pieces31(sl.fixed).pop()); return; }
+      let best = 0, bs = -1e9;
+      sl.cands.forEach(function(s, k){
+        const sc = scoreOf(s, prevYo);
+        if(sc > bs){ bs = sc; best = k; }
+      });
+      pick[i] = best;
+      prevYo = V31.isYo(pieces31(sl.cands[best]).pop());
+    });
+    /* 2차 — 넘친 어미를 덜 쓴 어미로 바꾼다(앞뒤 '요' 조건은 그대로 지킨다) */
+    for(let guard = 0; guard < 200; guard++){
+      recount();
+      let over = null, overN = 0;
+      Object.keys(fams).forEach(function(f){
+        if(V31_CAP[f] && fams[f] > V31_CAP[f] && fams[f] - V31_CAP[f] > overN){ over = f; overN = fams[f] - V31_CAP[f]; }
+      });
+      if(!over) break;
+      let swapped = false;
+      for(let i = 0; i < slots.length && !swapped; i++){
+        const sl = slots[i];
+        if(sl.fixed !== undefined) continue;
+        if(V31.fam(pieces31(sl.cands[pick[i]]).pop()) !== over) continue;
+        const before = (i > 0) ? yoAt(i - 1) : false;
+        const after = (i + 1 < slots.length) ? yoAt(i + 1) : false;
+        for(let k = 0; k < sl.cands.length; k++){
+          if(k === pick[i]) continue;
+          const cand = sl.cands[k], lf = V31.fam(pieces31(cand).pop());
+          if(lf !== 'yo' && (!V31_CAP[lf] || (fams[lf] || 0) >= V31_CAP[lf])) continue;
+          if(!okYo(cand, before)) continue;
+          if(after && V31.isYo(pieces31(cand).pop())) continue;
+          pick[i] = k;
+          swapped = true;
+          break;
+        }
+      }
+      /* 자리 맞바꾸기 — 앞 문장을 비'요'로, 이 문장을 '요'로 (위상만 이동) */
+      if(!swapped){
+        for(let j = 1; j < slots.length && !swapped; j++){
+          if(slots[j].fixed !== undefined || slots[j - 1].fixed !== undefined) continue;
+          if(V31.fam(pieces31(slots[j].cands[pick[j]]).pop()) !== over) continue;
+          const yj = slots[j].cands.map(function(c){ return V31.isYo(pieces31(c).pop()); }).indexOf(true);
+          if(yj < 0) continue;
+          if(!yoAt(j - 1)) continue;
+          if(j + 1 < slots.length && yoAt(j + 1)) continue;
+          for(let k = 0; k < slots[j - 1].cands.length; k++){
+            const cand = slots[j - 1].cands[k], lf = V31.fam(pieces31(cand).pop());
+            if(V31.isYo(pieces31(cand).pop())) continue;
+            if(!V31_CAP[lf] || (fams[lf] || 0) >= V31_CAP[lf]) continue;
+            if(!okYo(cand, (j > 1) ? yoAt(j - 2) : false)) continue;
+            const jc = slots[j].cands[yj];
+            if(!okYo(jc, false)) continue;
+            if(j + 1 < slots.length && V31.isYo(pieces31(jc).pop()) && yoAt(j + 1)) continue;
+            pick[j - 1] = k;
+            pick[j] = yj;
+            swapped = true;
+            break;
+          }
+        }
+      }
+      if(!swapped) break;
+    }
+
+    const out = [];
+    blocks.forEach(function(b, bi){
+      if(b.t === 'p'){
+        out.push({t:'p', v:map[bi].map(textAt).join(' ')});
+      } else out.push(b);
+    });
+    return out;
+  }
+
+  function iEyo(t){ return t + (hasJong(t) ? '이에요' : '예요'); }
+  function ro31(t){ return t + (hasJong(t) ? '으로' : '로'); }
+  function joinKor31(arr){
+    if(arr.length === 1) return arr[0];
+    const last = arr[arr.length - 1];
+    return arr.slice(0, -1).join(', ') + (hasJong(last) ? '과 ' : '와 ') + last;
+  }
+  function iGa31(t){ return hasJong(t) ? '이' : '가'; }
+
+  /* 1번 차분·스토리형 · 3번 실속·비교형 — 흐름마다 다른 도입·전환·맺음 */
+  const WARE31 = {
+    calm:[
+      {intro:['가전은 제품보다 견적이 더 어렵다는 말을 이번에 실감했어요.', '가전은 제품보다 견적이 더 어렵다는 말을 이번에 실감했습니다.'],
+       turn:['그래서 다른 곳도 직접 가 봤어요.', '그래서 다른 곳도 직접 가 봤죠.', '그래서 다른 곳도 직접 가 봤습니다.'],
+       emp:['이 후기가 비슷한 상황인 분들께 작은 참고가 되면 좋겠어요(저도 그랬으니까요).', '이 후기가 비슷한 상황인 분들께 작은 참고가 되면 좋겠습니다.', '비슷한 상황이라면 이 후기가 작은 참고가 되면 좋겠다.']},
+      {intro:['처음 사는 가전이라 고르는 일이 계속 이어졌거든요.', '처음 사는 가전이라 고르는 일이 계속 이어졌습니다.'],
+       turn:['그래서 기준을 잡으려고 몇 곳을 더 돌아봤어요.', '그래서 기준을 잡으려고 몇 곳을 더 돌아봤죠.'],
+       emp:['처음 준비하는 분들이라면 이 순서가 조금 덜 막막하게 느껴지면 좋겠어요(저도 그랬고요).', '처음 준비하는 분들이라면 이 순서가 조금 덜 막막하게 느껴지면 좋겠습니다.']},
+      {intro:['같은 제품인데도 견적과 혜택 차이가 꽤 난다는 걸 알았어요.', '같은 제품인데도 견적과 혜택 차이가 꽤 난다는 걸 알았습니다.'],
+       turn:['그래서 매장마다 견적을 직접 적어 봤어요.', '그래서 매장마다 견적을 직접 적어 봤죠.', '그래서 매장마다 견적을 직접 적어 봤습니다.'],
+       emp:['같은 고민 중이라면 이 후기가 작은 지도가 되면 좋겠어요(그 마음 아니까요).', '같은 고민 중이라면 이 후기가 작은 지도가 되면 좋겠습니다.']},
+      {intro:['한 번 사면 오래 쓰는 물건이라 발품을 아끼지 않았어요.', '한 번 사면 오래 쓰는 물건이라 발품을 아끼지 않았습니다.'],
+       turn:['발품을 팔아 보니 차이가 눈에 보이더라고요.', '발품을 팔아 보니 차이가 눈에 보였습니다.'],
+       emp:['발품 앞두고 망설이는 분들께 이 후기가 도움이 되면 좋겠어요(한 번에 끝내시길요).', '발품 앞두고 망설이는 분들께 이 후기가 도움이 되면 좋겠습니다.']},
+      {intro:['준비하면서 제일 손이 많이 간 항목이 이 가전이었어요.', '준비하면서 제일 손이 많이 간 항목이 이 가전이었습니다.'],
+       turn:['그래서 한 곳만 믿지 않고 돌아봤어요.', '그래서 한 곳만 믿지 않고 돌아봤죠.', '그래서 한 곳만 믿지 않고 돌아봤습니다.'],
+       emp:['한 번 사면 오래 쓰는 물건이니 이 후기가 참고가 되면 좋겠어요(시간 아끼시라고요).', '한 번 사면 오래 쓰는 물건이니 이 후기가 참고가 되면 좋겠습니다.']}
+    ],
+    direct:[
+      {intro:['가전은 제품 정보보다 견적 조건이 더 어렵더라고요.', '가전은 제품 정보보다 견적 조건이 더 어렵습니다.'],
+       turn:['그래서 다른 곳 견적도 같이 받아 봤어요.', '그래서 다른 곳 견적도 같이 받아 봤습니다.'],
+       emp:['비슷한 상황에서 품목을 고르는 분들께 참고가 되면 좋겠습니다.', '비슷한 상황에서 품목을 고르는 분들께 참고가 되면 좋겠어요.']},
+      {intro:['처음 사는 가전이라 기준이 없었습니다.', '처음 사는 가전이라 기준이 없었어요.'],
+       turn:['기준을 잡으려고 비교 견적을 받아 봤어요.', '기준을 잡으려고 비교 견적을 받아 봤죠.', '기준을 잡으려고 비교 견적을 받아 봤습니다.'],
+       emp:['처음 준비하는 분들은 이 순서대로 확인하시면 됩니다.', '처음 준비하는 분들은 이 순서대로 확인해 보세요.']},
+      {intro:['같은 제품이라도 매장별 견적과 혜택 차이가 꽤 납니다.', '같은 제품이라도 매장별 견적과 혜택 차이가 꽤 나요.'],
+       turn:['그래서 매장별 견적을 직접 기록했어요.', '그래서 매장별 견적을 직접 기록했죠.', '그래서 매장별 견적을 직접 기록했습니다.'],
+       emp:['같은 고민이라면 이 기록을 비교 기준으로 보시면 됩니다.', '같은 고민이라면 이 기록을 비교 기준으로 보세요.']},
+      {intro:['장기 사용 품목이라 비교에 시간을 먼저 썼습니다.', '장기 사용 품목이라 비교에 시간을 먼저 썼어요.'],
+       turn:['비교해 보니 차이가 숫자로 보이더라고요.', '비교해 보니 차이가 숫자로 보였습니다.'],
+       emp:['발품 전에 확인할 항목부터 정리해 두면 편합니다.', '발품 전에 확인할 항목부터 정리해 두면 편해요.']},
+      {intro:['준비 항목 중 의사결정이 제일 오래 걸린 게 가전이었습니다.', '준비 항목 중 의사결정이 제일 오래 걸린 게 가전이었어요.'],
+       turn:['그래서 한 곳에 의존하지 않고 비교했어요.', '그래서 한 곳에 의존하지 않고 비교했죠.', '그래서 한 곳에 의존하지 않고 비교했습니다.'],
+       emp:['장기 사용 품목이니 이 기준을 참고하시면 됩니다.', '장기 사용 품목이니 이 기준을 참고해 보세요.']}
+    ]
+  };
+
+  const H31 = {
+    calm:{
+      check:['먼저 챙긴 것', '품목마다 따져 본 기준', '고르기 전 체크 포인트', '품목별 정리'],
+      cmp:['다른 곳도 돌아본 이야기', '타매장에서 들은 말', '매장마다 달랐던 것', '기준이 잡힌 과정'],
+      why:'마지막으로 고른 이유'
+    },
+    direct:{
+      check:['품목별 확인 조건', '비교 기준 두 가지', '구매 전 체크리스트', '품목별 비교 정리'],
+      cmp:['다른 매장과 비교한 결과', '타매장 조건 메모', '비교에서 갈린 지점', '기준이 잡힌 과정'],
+      why:'결정한 이유'
+    }
+  };
+
+  /* 매장 분위기 — '체감가는 …였고, 응대는 …' 꼴로 붙여 한 문장 안에 넣는다 */
+  const MOOD31 = {dapdap:'조금 답답했', aswium:'살짝 아쉬웠', munan:'무난했', chinjeol:'친절했'};
+
+  const ADVICE31 = {
+    honeymoon:{
+      calm:['신혼 가전은 품목이 한 묶음이라 하나만 정하면 나머지도 따라오니까, 첫 견적을 어디서 받는지가 오래 남더라고요.',
+            '신혼 가전은 품목이 한 묶음이라 하나만 정하면 나머지도 따라와요.',
+            '신혼 가전은 결국 한 묶음이라, 첫 견적이 제일 중요하죠.'],
+      direct:['신혼 가전은 품목이 한 묶음이라 하나만 정하면 나머지도 따라와요.',
+              '신혼 가전은 품목이 한 묶음이라, 첫 견적에서 갈리는 경우가 많습니다.',
+              '신혼 가전은 결국 한 묶음이라 첫 견적이 제일 중요하죠.']
+    },
+    newhome:{
+      calm:['입주 날짜가 있으면 배송 일정까지 같이 봐야 하는데, 제품이 늦으면 집 정리가 통째로 밀리거든요.',
+            '입주 날짜가 있으면 배송 일정까지 같이 봐야 해요.',
+            '입주 날짜가 있으면 배송 일정부터 확인해야 합니다. 제품이 늦으면 집 정리가 밀리니까요.'],
+      direct:['입주 날짜가 있으면 배송 일정을 같이 봐야 해요.',
+              '입주 날짜가 있으면 배송 일정부터 확인해야 합니다. 제품이 늦으면 집 정리가 밀리니까요.',
+              '입주 날짜가 있으면 배송 일정이 먼저입니다.']
+    },
+    move:{
+      calm:['이사 날짜에 설치일을 맞추는 게 은근 제일 까다로운데, 순서를 미리 정해 두면 그게 편하죠.',
+            '이사 날짜에 설치일을 맞추는 게 은근 제일 까다로워요.',
+            '이사 날짜에 설치일을 맞추는 게 은근 제일 까다롭습니다. 순서를 미리 정해 두면 그게 편하고요.'],
+      direct:['이사는 설치일 맞추는 게 제일 까다로워요.',
+              '이사는 설치일 맞추는 게 제일 까다롭습니다. 순서를 먼저 정해 두면 그만큼 덜 헤매고요.',
+              '이사는 결국 설치일 순서 싸움입니다.']
+    },
+    replace:{
+      calm:['오래 쓴 가전은 어느 게 먼저 맛이 가는지 알고 바꾸면 편한데, 한 번에 다 바꾸지 않아도 되고요.',
+            '오래 쓴 가전은 어느 게 먼저 맛이 가는지 알고 바꾸면 편해요.',
+            '오래 쓴 가전은 어느 게 먼저 맛이 가는지부터 정하면 편합니다.'],
+      direct:['노후 가전은 한 번에 다 바꿀 필요 없어요.',
+              '노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 맛이 가는 것부터 바꾸면 되고요.',
+              '노후 가전은 결국 순서 문제입니다.']
+    }
+  };
+  const LONGEV31 = {
+    calm:['가전은 한 번 사면 몇 년을 쓰는 물건이라, 처음 며칠에 잡은 기준이 그만큼 오래 가죠.',
+          '가전은 한 번 사면 몇 년을 쓰는 물건입니다. 처음 며칠에 잡은 기준이 그만큼 오래 가고요.'],
+    direct:['가전은 한 번 사면 몇 년을 쓰는 물건이라, 처음 잡은 기준이 그만큼 오래 갑니다.',
+            '가전은 한 번 사면 몇 년을 쓰는 물건이에요. 처음 잡은 기준이 그만큼 오래 가죠.']
+  };
+
+  const REC31 = {
+    calm:['혹시 가전을 알아보고 계시다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보시길 권해요.',
+          '혹시 가전을 알아보고 계시다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보시길 권합니다.'],
+    direct:['가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보시길 권합니다.',
+            '가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보세요.']
+  };
+
+  /* STEP 2 재료 — 품목 tip을 '품목은 조건' 꼴로 (5개까지 이름, 그 이상은 등) */
+  function tipPairs31(limit){
+    const max = limit || 5;
+    const ks = state.items.slice(0, max);
+    const s = ks.map(function(k){ return subjOf(label(k)) + ' ' + tipCore(k); }).join(', ');
+    return state.items.length > ks.length ? s + ' 등' : s;
+  }
+  /* 방문 계기 → '…소개로 알게 됐고, …추천으로 왔고' 꼬리 (집 문장에 이어 붙인다) */
+  function routeTail31(persona){
+    const keys = (state.route || []).slice(0, 3);
+    if(!keys.length) return '';
+    const cls = keys.map(function(k){ return ROUTE[k] ? ROUTE[k].clause[persona] : ''; }).filter(Boolean);
+    if(!cls.length) return '';
+    return cls.join(', ');
+  }
+
+  function intro31(persona, fl){
+    const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
+    const n = state.items.length, one = n === 1, cw = countWord(n);
+    const items = itemPhrase();
+    const calm = persona === 'calm';
+    const many2 = one ? '한 가지' : cw + ' 가지';
+    const ask = fl === 3 ? (calm ? '뭐부터 봐야 하지, 그게 첫 고민이었는데, ' : '뭐부터 봐야 하지, 그게 첫 고민이었는데, ') : '';
+    const mid = fl === 3 ? '' : (calm ? '뭘 먼저 볼지부터 막막했는데, ' : '뭘 먼저 봐야 할지부터 막막했는데, ');
+    const head = ask + p.scene + ' 품목은 ' + items + ' ' + many2 + '로 정하고, ' + mid;
+    const out = [];
+    if(calm){
+      out.push(PG([head + WARE31.calm[fl].intro[0], head + WARE31.calm[fl].intro[1]]));
+    } else {
+      out.push(PG([head + WARE31.direct[fl].intro[0], head + WARE31.direct[fl].intro[1]]));
+    }
+    const core = homeCore();
+    const rt = routeTail31(persona);
+    if(core && rt){
+      out.push(PG(['집은 ' + core + '인데, ' + rt + ', 여기서 상담을 받았어요.',
+                   '집은 ' + core + '입니다. ' + rt + ', 여기서 상담을 받았죠.']));
+    } else if(core){
+      out.push(PG(['집은 ' + iEyo(core) + '.', '집은 ' + core + '입니다.', '집은 ' + core + '.']));
+    } else if(rt){
+      out.push(PG([rt + ', 여기서 상담을 받았어요.', rt + ', 여기서 상담을 받았습니다.']));
+    }
+    return out;
+  }
+
+  function check31(persona, fl){
+    const out = [blockH(H31[persona].check[fl])];
+    const pairs = tipPairs31(5);
+    if(persona === 'calm'){
+      if(fl === 2){
+        out.push(PG(['품목마다 볼 게 조금씩 달랐는데, ' + pairs + ', 이렇게 하나씩 짚었죠.',
+                     '품목마다 볼 게 조금씩 달랐습니다. ' + pairs + ', 이렇게 하나씩 짚었고요.']));
+      } else if(fl === 1){
+        out.push(PG(['제가 본 기준은 단순했는데, ' + pairs + ', 이 정도만 챙기면 됐죠.',
+                     '제가 본 기준은 단순한 편. ' + pairs + ', 이 정도만 챙기면 됩니다.']));
+      } else if(fl === 3){
+        out.push(PG(['품목이 많아도 결국 보는 자리는 비슷해서, ' + pairs + ', 이 순서로 하나씩 봤죠.',
+                     '품목이 많아도 결국 보는 자리는 비슷했습니다. ' + pairs + ', 이 순서로 하나씩 봤고요.']));
+      } else {
+        out.push(PG(['먼저 챙긴 건 설치 자리였는데, 품목마다 걸리는 조건이 달라서 ' + pairs + '까지 미리 적어 둔 셈.',
+                     '먼저 챙긴 건 설치 자리였습니다. 품목마다 걸리는 조건이 달라서 ' + pairs + '까지 미리 적어 두었고요.',
+                     '먼저 챙긴 건 설치 자리였는데, 품목마다 걸리는 조건이 달라서 ' + pairs + '까지 미리 적어 두었죠.',
+                     '먼저 챙긴 건 설치 자리였는데, 품목마다 걸리는 조건이 달라서 ' + pairs + '까지 미리 적어 두었죠(그게 제일 도움이 됐어요).']));
+      }
+    } else {
+      if(fl === 2){
+        out.push(PG(['품목마다 기준이 다른데, ' + pairs + ', 이 정도를 먼저 확인했죠.',
+                     '품목마다 기준이 다릅니다. ' + pairs + ', 이 정도를 먼저 확인했고요.']));
+      } else if(fl === 1){
+        out.push(PG(['제가 세운 기준은 두 가지였습니다.', '제가 세운 기준은 두 가지였어요.', '제가 세운 기준은 결국 두 가지.']));
+        out.push(PG(['설치 자리와 결제 조건, ' + pairs + ', 이걸 먼저 봤죠.',
+                     '설치 자리와 결제 조건, ' + pairs + ', 이걸 먼저 봤습니다.']));
+      } else if(fl === 3){
+        out.push(PG(['품목이 달라도 확인하는 자리는 비슷해서, ' + pairs + ', 이 순서대로 비교했죠.',
+                     '품목이 달라도 확인하는 자리는 비슷합니다. ' + pairs + ', 이 순서대로 비교했고요.']));
+      } else {
+        out.push(PG([pairs + '. 품목마다 걸리는 조건이 이렇게 다른데, 이걸 먼저 확인했죠.',
+                     pairs + '. 품목마다 걸리는 조건이 이렇게 다릅니다. 이걸 먼저 확인했고요.',
+                     pairs + '. 품목마다 걸리는 조건이 이렇게 다르다. 이걸 먼저 확인했고요.']));
+      }
+    }
+    return out;
+  }
+
+  function cmp31(persona, fl){
+    const out = [];
+    const calm = persona === 'calm';
+    if(state.cmpNone){
+      out.push(PG(calm
+        ? ['다른 곳은 따로 돌아보지 않았어요.', '다른 곳은 따로 돌아보지 않았습니다.']
+        : ['다른 매장은 따로 돌아보지 않았습니다.', '다른 매장은 따로 돌아보지 않았어요.']));
+      out.push(PG(calm
+        ? ['처음부터 여기만 보기로 했거든요.', '처음부터 여기만 보기로 했죠.']
+        : ['처음부터 여기만 보기로 했죠.', '처음부터 여기만 보기로 했습니다.']));
+      return out;
+    }
+    if(!state.cmpStores.length) return out;
+    out.push(blockH(H31[persona].cmp[fl]));
+    const names = cmpProseList();
+    if(calm){
+      out.push(PG(['그래서 다른 곳도 직접 가 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 매장마다 설명이 달라서 들은 말을 그때그때 적어 두었죠.',
+                   '그래서 다른 곳도 직접 가 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 매장마다 설명이 달랐고요.',
+                   '그래서 다른 곳도 직접 가 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 매장마다 설명이 달라서 들은 말을 그때그때 적어 둔 셈.']));
+    } else {
+      out.push(PG(['그래서 다른 곳 견적도 같이 받아 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 견적 조건과 설명이 달랐죠.',
+                   '그래서 다른 곳 견적도 같이 받아 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 견적 조건과 설명이 달랐고요.',
+                   '그래서 다른 곳 견적도 같이 받아 봤는데, 여기 오기 전에 들른 ' + names + '도 같은 품목인데 견적 조건과 설명이 달라서 적어 둔 셈.']));
+    }
+    cmpMemoRows().forEach(function(r){
+      const pr = priceOf(r.id), mo = moodOf(r.id), memo = String(r.memo || '').trim();
+      if(!pr && !mo && !memo) return;
+      if(pr && mo){
+        out.push(PG([r.prose + ' 체감가는 ' + pr + ' 정도였고, 응대는 ' + MOOD31[mo] + '습니다.',
+                     r.prose + ' 체감가는 ' + pr + ' 정도였고, 응대는 ' + MOOD31[mo] + '어요.']));
+      } else if(pr){
+        out.push(PG([r.prose + ' 체감가는 ' + pr + ' 정도로 봤어요.', r.prose + ' 체감가는 ' + pr + ' 정도로 봤습니다.']));
+      } else if(mo){
+        out.push(PG([subjOf(r.prose) + ' 응대는 ' + MOOD31[mo] + '습니다.', subjOf(r.prose) + ' 응대는 ' + MOOD31[mo] + '어요.']));
+      }
+      if(memo) out.push(blockQ(r.prose + ' — ' + withDot(memo)));
+    });
+    out.push(PG(calm
+      ? ['결국 이곳에서 조건과 설명을 같이 놓고 정리했어요.', '결국 이곳에서 조건과 설명을 같이 놓고 정리했습니다.', '결국 이곳에서 조건과 설명을 같이 놓고 정리한 셈.']
+      : ['결국 이곳에서 결제 금액과 조건을 같이 놓고 정리했죠.', '결국 이곳에서 결제 금액과 조건을 같이 놓고 정리했습니다.', '결국 이곳에서 결제 금액과 조건을 같이 놓고 정리한 셈.', '결국 이곳에서 결제 금액과 조건을 같이 놓고 정리했다.']));
+    return out;
+  }
+
+  function why31(persona){
+    const adv = ADVICE31[state.purpose] || ADVICE31.honeymoon;
+    return [PG(adv[persona])];
+  }
+
+  function reason31(persona){
+    const ks = whyChips();
+    const memo = whyMemoText();
+    if(!ks.length && !memo) return [];
+    const out = [blockH(H31[persona].why)];
+    if(ks.length){
+      const list = ks.map(function(k){ return WHY[k].say; });
+      const joined = joinKor31(list);
+      const cw = countWord(ks.length);
+      const last = list[list.length - 1];
+      const tailN = ks.length === 1 ? iGa31(last) + ' 제일 컸' : ', 이 ' + cw + ' 가지가 다 컸';
+      const lead = '결정적인 이유는 ' + cw + ' 가지인데, ';
+      if(persona === 'calm'){
+        out.push(PG([lead + joined + tailN + '어요.', lead + joined + tailN + '습니다.', lead + joined + tailN + '어요(둘 다 그 자리에서 확인했죠).', '결정적인 이유는 ' + joined + ', 결국 ' + cw + ' 가지.']));
+      } else {
+        out.push(PG([lead + joined + tailN + '습니다.', lead + joined + tailN + '죠.', '결정적인 이유는 ' + joined + ', 결국 ' + cw + ' 가지.']));
+      }
+    }
+    if(memo) out.push(blockQ(withDot(memo)));
+    return out;
+  }
+
+  function closing31(persona, fl){
+    const n = state.items.length, one = n === 1, cw = countWord(n);
+    if(persona === 'calm'){
+      if(one) return [PG(['한 품목이라도 배송 날짜와 설치 일정은 따로 챙겨야 해요.', '한 품목이라도 배송 날짜와 설치 일정은 따로 챙겨야 합니다.', '한 품목이라도 배송 날짜와 설치 일정은 따로 챙길 일.'])];
+      return [PG(['품목이 여러 개면 배송 날짜도 제각각이고 조건 맞추기도 어려워서, ' + cw + ' 가지를 한 번에 정리해 두니 그게 제일 편했어요.',
+                  '품목이 여러 개면 배송 날짜도 제각각이고 조건 맞추기도 어려워서, ' + cw + ' 가지를 한 번에 정리해 두는 게 제일 편했죠.',
+                  '배송 날짜도 제각각이고 조건 맞추기도 어려워서, 결국 ' + cw + ' 가지를 한 번에 정리한 게 제일 편했다.'])];
+    }
+    if(one) return [PG(['한 품목이라도 배송 날짜와 설치 일정은 따로 챙겨야 해요.', '한 품목이라도 배송 날짜와 설치 일정은 따로 챙겨야 하죠.', '한 품목이라도 배송 날짜와 설치 일정은 따로 챙길 일.'])];
+    return [PG(['품목이 여러 개면 배송 날짜와 조건을 맞추는 시간까지 드니까, ' + cw + ' 가지를 한 번에 정리하는 편이 훨씬 나아요.',
+                '품목이 여러 개면 배송 날짜와 조건을 맞추는 시간까지 드니까, ' + cw + ' 가지를 한 번에 정리하는 편이 훨씬 낫죠.',
+                '배송 날짜와 조건 맞추는 시간까지 생각하면, ' + cw + ' 가지를 한 번에 정리하는 게 결국 제일 편했다.'])];
+  }
+
+  function close31(persona, fl){
+    return [PG(WARE31[persona][fl].emp)];
+  }
+
+  function verdict31(persona, fl){
+    const rows = cmpMemoRows().filter(function(r){ return !!priceOf(r.id); });
+    const priceTxt = rows.map(function(r){ return r.prose + ' ' + priceOf(r.id); }).join(', ');
+    if(persona === 'calm'){
+      return [PG(priceTxt
+        ? ['결론부터 적으면 이곳에서 정했는데, 체감가는 ' + priceTxt + ' 정도로 봤어요.',
+           '체감가는 ' + priceTxt + ' 정도였고, 결론은 이곳에서 정했습니다.']
+        : ['결론부터 적으면 이곳에서 정했는데, 여러 곳을 돌아본 뒤 조건과 설명을 같이 놓고 고른 결과죠.',
+           '여러 곳을 돌아본 뒤 조건과 설명을 같이 놓고 고른 결과, 결론은 이곳이었습니다.'])];
+    }
+    return [PG(priceTxt
+        ? ['결론부터 적으면 이곳에서 정했는데, 체감가는 ' + priceTxt + ' 정도였습니다.',
+           '체감가는 ' + priceTxt + ' 정도였고, 결론은 이곳에서 정했죠.',
+           '체감가는 ' + priceTxt + ' 정도. 결론은 이곳이었다.']
+        : ['결론부터 적으면 이곳에서 정했는데, 여러 곳을 비교한 뒤 조건이 가장 맞는 곳으로 정했죠.',
+           '여러 곳을 비교한 뒤 조건이 가장 맞는 곳, 결론은 이곳이었습니다.'])];
+  }
+
+  function regret31(persona){
+    const m = regretText();
+    if(!m) return null;
+    const q = '\u2018' + m.replace(/[.!?…]+$/, '') + '\u2019';
+    return PG(['살짝 아쉬웠던 건 ' + q + ' 정도였어요.', '살짝 아쉬웠던 건 ' + q + ' 정도였습니다.', '살짝 아쉬웠던 건 ' + q + ' 정도였다.', '살짝 아쉬웠던 건 ' + q + ' 정도.']);
+  }
+
+  function visit31(persona){
+    if(persona === 'calm'){
+      return [
+        PG(['매장은 현대백화점 울산점 12층 삼성스토어예요.', '매장은 현대백화점 울산점 12층 삼성스토어입니다.', '매장은 현대백화점 울산점 12층 삼성스토어.']),
+        PG(['방문 전에 네이버 예약 요청사항에 김수용 매니저라고 남겨 두시면 상담이 한결 수월하더라고요.',
+            '방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 빠릅니다.'])
+      ];
+    }
+    return [
+      PG(['매장은 현대백화점 울산점 12층 삼성스토어입니다.', '매장은 현대백화점 울산점 12층 삼성스토어예요.', '매장은 현대백화점 울산점 12층 삼성스토어.']),
+      PG(['방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 빠릅니다.',
+          '방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 수월하죠.'])
+    ];
+  }
+
+  function genV31(persona, fl){
+    V31.reset();
+    const title = titlePattern(fl);
+    const intro = intro31(persona, fl);
+    const checks = check31(persona, fl);
+    const cmp = cmp31(persona, fl);
+    const why = why31(persona);
+    const reason = reason31(persona);
+    const closing = closing31(persona, fl);
+    const close = close31(persona, fl);
+    const rec = [];
+    if(state.recOn !== false) rec.push(PG(REC31[persona]));
+    if(state.visitOn) pushAll(rec, visit31(persona));
+
+    /* 사진 자리 □ 4곳 — 말투와 상관없이 같은 위치(도입 뒤·비교 뒤·결정 이유 뒤·마무리 뒤) */
+    const blocks = [];
+    if(fl === 0){
+      pushAll(blocks, intro);
+      blocks.push(blockPh());
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      blocks.push(blockPh());
+      pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
+      pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      blocks.push(blockPh());
+    } else if(fl === 1){
+      pushAll(blocks, intro);
+      blocks.push(blockPh());
+      pushAll(blocks, verdict31(persona, fl));
+      blocks.push(blockH(H31[persona].why));
+      pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      blocks.push(blockPh());
+      pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      blocks.push(blockPh());
+    } else if(fl === 2){
+      pushAll(blocks, intro);
+      blocks.push(blockPh());
+      pushAll(blocks, checks);
+      pushAll(blocks, cmp);
+      blocks.push(blockPh());
+      pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
+      pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
+      pushAll(blocks, closing);
+      pushAll(blocks, close);
+      blocks.push(blockPh());
+    } else {
+      pushAll(blocks, intro);
+      blocks.push(blockPh());
+      pushAll(blocks, cmp);
+      if(cmp.length) blocks.push(blockPh());
+      pushAll(blocks, checks);
+      if(!cmp.length) blocks.push(blockPh());
+      pushAll(blocks, closing);
+      pushAll(blocks, why);
+      if(!reason.length) blocks.push(blockPh());
+      pushAll(blocks, reason);
+      if(reason.length) blocks.push(blockPh());
+      pushAll(blocks, close);
+      blocks.push(blockPh());
+    }
+
+    const reg = regret31(persona);
+    if(reg){
+      if(rec.length){
+        const at = (blocks.length && blocks[blocks.length - 1].t === 'ph') ? blocks.length - 1 : blocks.length;
+        blocks.splice(at, 0, reg);
+      } else {
+        let lastP = blocks.length - 1;
+        while(lastP >= 0 && blocks[lastP].t !== 'p') lastP--;
+        if(lastP >= 0) blocks.splice(lastP, 0, reg); else blocks.push(reg);
+      }
+    }
+    pushAll(blocks, rec);
+
+    return {title:title, blocks:materialize31(blocks), flow:fl};
+  }
+
   function gen(persona, flowIdx){
     const fl = (((typeof flowIdx === 'number' ? flowIdx : state.flow) % 4) + 4) % 4;
+    /* 2번 수다·반전형(fun)만 v3.0 말투 그대로, 1·3번은 v3.1 엔진 */
+    if(persona === 'calm' || persona === 'direct') return genV31(persona, fl);
     const p = PURPOSE[state.purpose] || PURPOSE.honeymoon;
     const one = state.items.length === 1;
     const items = itemTitle();
