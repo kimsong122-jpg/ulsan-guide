@@ -392,12 +392,19 @@
     font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--brass-t);
     background:var(--btn-bg);border:1px solid var(--btn-line);
   }
-  /* STEP 7 사진 넣을 자리 — 복사 텍스트에는 □ 한 글자만 들어간다 */
+  /* STEP 7 사진 넣을 자리 — 복사 텍스트에는 '□ (ㅇㅇㅇ 사진)' 한 줄이 들어간다 */
   .paper p.phmark{
-    margin:15px 0;padding:16px 10px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+    margin:15px 0;padding:13px 10px;border-radius:11px;
     border:1px dashed var(--btn-line);background:var(--tint);
-    text-align:center;font-size:19px;line-height:1;font-weight:800;
-    letter-spacing:.08em;color:var(--brass-t);
+    text-align:center;line-height:1.2;color:var(--brass-t);
+  }
+  .paper p.phmark .phsq{
+    font-size:18px;line-height:1;font-weight:800;letter-spacing:.08em;
+  }
+  .paper p.phmark .phhint{
+    font-size:12.4px;line-height:1.35;font-weight:700;letter-spacing:-.01em;
+    color:var(--ink-2);word-break:keep-all;
   }
 
   .stats{
@@ -883,6 +890,41 @@
   }
   /* 자유 서술칸 — 10줄 넘게 적어도 내부 스크롤 없이 세로로 자란다 */
   .whyfield{margin-top:2px}
+  /* 장면 칩을 고르면 입력칸 바로 위에 뜨는 원클릭 문장 스타터 */
+  .starters{margin:0 0 9px;padding:11px 12px 12px;border-radius:14px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+  }
+  .starters[hidden]{display:none}
+  .starters .st-h{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px;
+    font-size:11.6px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t);
+  }
+  .starters .st-h em{font-style:normal;font-weight:600;color:var(--ink-3);font-size:11.2px}
+  .starters .st-btn{
+    display:block;width:100%;margin:0 0 6px;padding:10px 12px;border-radius:11px;cursor:pointer;
+    text-align:left;font:inherit;font-size:12.7px;line-height:1.6;font-weight:600;letter-spacing:-.012em;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--card-line);
+    box-shadow:var(--card-sh);transition:border-color .15s,background .15s,transform .1s;
+  }
+  .starters .st-btn:last-child{margin-bottom:0}
+  .starters .st-btn::before{content:"＋ ";font-weight:800;color:var(--brass)}
+  .starters .st-btn:active{transform:scale(.995);border-color:var(--brass);background:var(--tint)}
+  /* 매니저님께 고마웠던 포인트 — 추천 토글이 켜져 있을 때만 */
+  .praiseblock{margin:14px 0 0;padding:13px 13px 12px;border-radius:15px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+  }
+  .praiseblock[hidden]{display:none}
+  .praiseh{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px;
+    font-size:12.4px;font-weight:800;letter-spacing:-.015em;color:var(--ink);
+  }
+  .praiseh .opt{
+    font-size:10.5px;font-weight:700;color:var(--pill-ink);
+    background:var(--card);border:1px solid var(--btn-line);
+    border-radius:999px;padding:2px 8px 1px;letter-spacing:0;
+  }
+  /* STEP 6 가벼운 아쉬움 칩 — 입력칸 바로 위 */
+  .regchips{margin:0 0 9px}
   .whyta{
     display:block;width:100%;min-height:140px;padding:13px 14px;border-radius:14px;
     font:inherit;font-size:14px;line-height:1.72;color:var(--ink);
@@ -1151,7 +1193,7 @@
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
-      <span class="brand">후기 OS <b>v3.1</b> <span class="proto">프로토타입</span></span>
+      <span class="brand">후기 OS <b>v3.4</b> <span class="proto">프로토타입</span></span>
       <button class="ab-reset" id="btnReset" type="button">처음부터</button>
     </div>
 
@@ -1339,25 +1381,29 @@
     <!-- 감사 편지 카드 — 인사·메인 질문·안내를 편지지 한 장으로 통합 -->
     <div class="letter">
       <span class="letter-seal" aria-hidden="true">💌</span>
-      <p class="letter-hi">여기까지 오시느라 고생 많으셨죠? 소중한 후기 남겨주셔서 정말 감사합니다.</p>
+      <p class="letter-hi">이제 딱 한 가지만 들려주시면 후기가 완성돼요!</p>
       <h1 class="letter-q">여기서 구매하신 <span class="gold">결정적 이유</span>가 뭐였나요?</h1>
       <span class="letter-rule" aria-hidden="true"></span>
-      <p class="letter-guide">생각나는 칩을 편하게 눌러 주시고(여러 개 선택 가능), 아래 칸에 그날 이야기를 들려주시면 후기에 그대로 담깁니다.</p>
+      <p class="letter-guide">다른 매장과 달리 “여기가 진짜 다르다” 싶었던 순간을 아래에서 골라 주세요. 고른 장면만으로도 글이 훨씬 생생해집니다.</p>
     </div>
 
     <h2 class="qh">결정적인 이유</h2>
     <div class="chips" data-group="whyChips" data-multi="1">
-      <button class="chip hchip" type="button" data-value="renew" aria-pressed="false">🔄 기존 매장과 달랐던 점</button>
-      <button class="chip hchip" type="button" data-value="design" aria-pressed="false">📐 집·예산 맞춤 설계</button>
-      <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 가격·할인 혜택</button>
-      <button class="chip hchip" type="button" data-value="care" aria-pressed="false">🗣️ 친절·편안한 상담</button>
-      <button class="chip hchip" type="button" data-value="after" aria-pressed="false">🚚 사후 케어·신뢰</button>
+      <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 도면·평수 보고 딱 맞게 추천</button>
+      <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·고가 모델은 솔직히 제외</button>
+      <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
+      <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
+      <button class="chip hchip" type="button" data-value="check" aria-pressed="false">🔍 타 매장 견적의 빠진 부분까지 짚어줌</button>
+      <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
+      <button class="chip hchip" type="button" data-value="gift" aria-pressed="false">🎁 생각 못 한 사은품·추가 혜택 챙겨줌</button>
+      <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
     </div>
 
     <h2 class="qh">하고 싶은 이야기 <span class="opt">선택</span></h2>
     <div class="whyfield">
+      <div class="starters" id="whyStarters" hidden></div>
       <textarea id="whyMemo" class="whyta" maxlength="1200" aria-label="김수용 매니저에게 구입한 결정적인 이유"
-        placeholder="마지막입니다! 마지막 힘 부탁드립니다 😊 기존 매장과 달랐던 점, 제품설계·친절·가격 등등 구매한 결정적인 이유들을 적어주세요."></textarea>
+        placeholder="고르신 장면에서 딱 한 가지만 더 적어주시면, 비슷한 조건의 분들께 큰 도움이 됩니다. (예: 냉장고장 실측을 먼저 봐주셔서 안심됐어요)"></textarea>
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
     </div>
 
@@ -1382,6 +1428,16 @@
         <button class="switch" type="button" role="switch" id="swVisit" data-sw="visit" aria-checked="false" aria-label="매장 위치·상담 안내 함께 넣기"></button>
       </div>
     </div>
+
+    <!-- 매니저 추천 토글이 켜져 있을 때만 — 고마웠던 포인트 3종 -->
+    <div class="praiseblock" id="praiseBlock">
+      <p class="praiseh">매니저님께 고마웠던 포인트 <span class="opt">선택</span></p>
+      <div class="chips" data-group="praiseChips" data-multi="1">
+        <button class="chip hchip" type="button" data-value="easy" aria-pressed="false">🙂 설명이 쉬웠어요</button>
+        <button class="chip hchip" type="button" data-value="honest" aria-pressed="false">🤝 솔직해서 믿음이 갔어요</button>
+        <button class="chip hchip" type="button" data-value="care" aria-pressed="false">🫶 끝까지 신경 써주셨어요</button>
+      </div>
+    </div>
   </section>
 
   <!-- ───────── Step 5 (화면상 STEP 6/7) · 마무리 · 사진 ───────── -->
@@ -1391,47 +1447,60 @@
     <p class="fpecho" id="fpEcho" hidden></p>
 
     <h2 class="qh" id="regretLabel">혹시 살짝 아쉬웠던 점이 있었나요? <span class="opt">(선택)</span></h2>
-    <p class="reghint">없으시면 비워 두고 넘어가셔도 됩니다.</p>
+    <p class="reghint">없으시면 비워 두고 넘어가셔도 됩니다. 아래에서 고르셔도 되고, 직접 적으셔도 돼요.</p>
+    <div class="chips regchips" id="regretChips">
+      <button class="chip" type="button" data-regret="wait" aria-pressed="false">🕒 주말이라 상담 대기가 살짝 있었음</button>
+      <button class="chip" type="button" data-regret="park" aria-pressed="false">🅿️ 백화점 주차가 조금 붐볐음</button>
+      <button class="chip" type="button" data-regret="ship" aria-pressed="false">📦 인기 모델 배송이 조금 걸림</button>
+      <button class="chip" type="button" data-regret="none" aria-pressed="false">🙆 아쉬운 점 없이 만족!</button>
+    </div>
     <div class="whyfield">
       <textarea id="regretMemo" class="whyta regta" maxlength="300" aria-labelledby="regretLabel"
         placeholder="예: 주말 오후라 상담 대기가 조금 있었어요 (없으면 비워 두세요)"></textarea>
     </div>
 
     <div class="photoguide" id="photoGuide">
-      <h2 class="pg-title">📷 블로그 사진, 이렇게 4장만 넣으시면 완벽해요!</h2>
-      <p class="pg-lead">다음 단계에서 글을 복사하면 사진 넣을 자리에 <b class="pg-sq">□</b> 네모가 들어가 있어요. 블로그에 붙여넣고 <b class="pg-sq">□</b> 를 지운 뒤 아래 사진을 순서대로 1장씩 넣어 주세요!</p>
+      <h2 class="pg-title">📷 블로그 사진, 이렇게 5장만 넣으시면 완벽해요!</h2>
+      <p class="pg-lead">다음 단계에서 글을 복사하면 사진 넣을 자리에 <b class="pg-sq">□ (ㅇㅇㅇ 사진)</b> 처럼 <b>어떤 사진을 넣을지</b> 적혀 있어요. 블로그에 붙여넣고 그 표시를 지운 뒤, 아래 사진을 순서대로 1장씩 넣어 주세요!</p>
       <ol class="pg-list">
         <li class="pg-item">
           <span class="pg-num" aria-hidden="true">1</span>
           <span class="pg-body">
-            <b class="pg-name">구매 제품 모델명 사진</b>
+            <b class="pg-name">매장 입구 · 전경 사진</b>
             <span class="pg-desc">요청하면 매니저가 보내드려요</span>
           </span>
         </li>
         <li class="pg-item">
           <span class="pg-num" aria-hidden="true">2</span>
           <span class="pg-body">
-            <b class="pg-name">매장 전경 · 전시장 사진</b>
-            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
+            <b class="pg-name">전시 가전 실물 사진</b>
+            <span class="pg-desc">매장에서 직접 보신 제품 · 요청하면 보내드려요</span>
           </span>
         </li>
         <li class="pg-item">
           <span class="pg-num" aria-hidden="true">3</span>
           <span class="pg-body">
-            <b class="pg-name">설치받은 제품 직접 촬영</b>
-            <span class="pg-desc">고객님 폰으로 찍은 사진</span>
+            <b class="pg-name">상담 테이블 · 견적 비교 사진</b>
+            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
           </span>
         </li>
         <li class="pg-item">
           <span class="pg-num" aria-hidden="true">4</span>
           <span class="pg-body">
-            <b class="pg-name">김수용 매니저 현장 상담 사진</b>
-            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
+            <b class="pg-name">사은품 · 혜택 인증 사진</b>
+            <span class="pg-desc">고객님 폰으로 찍은 사진</span>
+          </span>
+        </li>
+        <li class="pg-item">
+          <span class="pg-num" aria-hidden="true">5</span>
+          <span class="pg-body">
+            <b class="pg-name">매니저 명함 · 설치 사진</b>
+            <span class="pg-desc">고객님 폰으로 찍은 사진 · 없으면 매니저가 보내드려요</span>
           </span>
         </li>
       </ol>
       <p class="pg-caution">🔒 계약서·견적서 사진은 개인정보가 담길 수 있어 절대 올리지 마세요!</p>
-      <a class="pg-sms" id="btnSmsPhoto" href="sms:01027059715?body=%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%20%ED%9B%84%EA%B8%B0%20%EC%82%AC%EC%A7%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A0%A4%EC%9A%94!%20%EB%A7%A4%EC%9E%A5%20%EC%82%AC%EC%A7%84%203%EC%9E%A5%2C%20%EA%B5%AC%EB%A7%A4%20%EC%A0%9C%ED%92%88%20%EB%AA%A8%EB%8D%B8%EB%AA%85%20%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%A7%84%201%EC%9E%A5%2C%20%EC%83%81%EB%8B%B4%ED%95%98%EC%8B%9C%EB%8A%94%20%EC%82%AC%EC%A7%84%201%EC%9E%A5%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94%20%3A)">📩 김수용 매니저에게 사진 요청하기</a>
+      <a class="pg-sms" id="btnSmsPhoto" href="sms:01027059715?body=%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%20%ED%9B%84%EA%B8%B0%20%EC%82%AC%EC%A7%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A0%A4%EC%9A%94%21%20%EB%A7%A4%EC%9E%A5%20%EC%9E%85%EA%B5%AC%C2%B7%EC%A0%84%EA%B2%BD%2C%20%EC%A0%84%EC%8B%9C%20%EA%B0%80%EC%A0%84%20%EC%8B%A4%EB%AC%BC%2C%20%EC%83%81%EB%8B%B4%20%ED%85%8C%EC%9D%B4%EB%B8%94%C2%B7%EA%B2%AC%EC%A0%81%20%EB%B9%84%EA%B5%90%2C%20%EB%A7%A4%EB%8B%88%EC%A0%80%20%EB%AA%85%ED%95%A8%20%EC%82%AC%EC%A7%84%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94%20%3A)">📩 김수용 매니저에게 사진 요청하기</a>
     </div>
   </section>
 
@@ -1454,7 +1523,7 @@
     <div class="stats" id="resStats"></div>
 
     <p class="placetip">📍 네이버 블로그 올리실 때 '장소 추가'에서 '삼성스토어 현대울산점' 1곳만 꼭 찍어 주세요!</p>
-    <p class="phototip">💡 복사된 본문의 □ 표시를 지우고 그 자리에 사진을 넣어 주세요!</p>
+    <p class="phototip">💡 복사된 본문의 □ (ㅇㅇㅇ 사진) 표시를 지우고, 그 자리에 그 사진을 넣어 주세요!</p>
 
     <p class="badge"><i aria-hidden="true">🛈</i><span>AI가 고르신 재료로 후기를 정리합니다. 연결이 잠시 안 되면 기본 엔진이 대신 씁니다. 복사해서 네이버에 붙여넣고, 사진 자리 □만 채워 주세요.</span></p>
   </section>
@@ -1726,15 +1795,80 @@
     direct:'✔️ 방문 안내 → 현대백화점 울산점 12층 삼성스토어 · 네이버 예약 요청사항에 김수용 매니저 기재.'
   };
 
-  /* STEP 5 — 구입 결정적 이유 칩 5종 (다중 선택, ♥ 하트 연출) */
+  /* STEP 5 — 구입 결정적 이유: 구체적 장면 8종 (다중 선택, ♥ 하트 연출)
+     label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미(고정 문장 복붙 방지) */
   const WHY = {
-    renew:{label:'기존 매장과 달랐던 점', say:'기존 매장과 달랐던 점'},
-    design:{label:'집·예산 맞춤 설계', say:'집·예산에 맞춘 설계'},
-    price:{label:'가격·할인 혜택', say:'가격·할인 혜택'},
-    care:{label:'친절·편안한 상담', say:'친절하고 편안한 상담'},
-    after:{label:'사후 케어·신뢰', say:'사후 케어와 신뢰'}
+    fit:{label:'우리 집 도면·평수 보고 딱 맞게 추천', say:'도면·동선에 맞춘 모델 추천'},
+    trim:{label:'필요 없는 옵션·고가 모델은 솔직히 제외', say:'불필요한 고가 옵션 제외'},
+    price:{label:'카드·상품권·페이백 체감가 한눈에 정리', say:'카드·상품권·페이백 체감가 정리'},
+    time:{label:'계약 재촉 없이 편하게 고민할 시간', say:'재촉 없는 고민할 시간'},
+    check:{label:'타 매장 견적의 빠진 부분까지 짚어줌', say:'타 매장 견적 누락까지 점검'},
+    ship:{label:'배송일·설치 주의사항 미리 체크', say:'배송일·설치 주의사항 사전 체크'},
+    gift:{label:'생각 못 한 사은품·추가 혜택 챙겨줌', say:'사은품·추가 혜택 챙김'},
+    mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'}
   };
-  const WHY_ORDER = ['renew','design','price','care','after'];
+  const WHY_ORDER = ['fit','trim','price','time','check','ship','gift','mood'];
+
+  /* STEP 5 — 장면 칩을 고르면 나타나는 원클릭 문장 스타터(2~3개). 누르면 빈칸 ○○를 둔 뼈대 문장이 입력칸에 붙는다 */
+  const STARTERS = {
+    fit:[
+      '우리 집 도면이랑 평수를 먼저 보시고 ○○에 딱 맞는 모델로 추천해 주셨어요.',
+      '다른 곳은 평수만 듣고 대충 알려줬는데, 여기선 실측까지 해서 ○○을 맞춰 주셨어요.',
+      '냉장고장 폭을 다시 재 주셔서 ○○로 정했어요.'
+    ],
+    trim:[
+      '다른 곳에선 무조건 큰 모델만 권했는데, 여기선 우리 집 구조 보고 ○○로 추천해 주셨어요.',
+      '안 쓸 기능이 붙은 비싼 모델 대신 ○○만 있으면 된다고 솔직히 말해 주셨어요.',
+      '예산보다 비싼 모델은 권하지 않고 ○○ 쪽으로 정리해 주셔서 부담이 없었어요.'
+    ],
+    price:[
+      '카드 할인·상품권·페이백까지 다 합친 금액으로 ○○만원이라고 한눈에 정리해 주셨어요.',
+      '다른 곳은 할인을 하나씩만 말했는데, 여기선 실제로 내는 ○○을 기준으로 비교해 주셨어요.',
+      '결국 최종 체감가가 ○○만원이라 바로 정했어요.'
+    ],
+    time:[
+      '계약을 재촉하지 않으시고 ○○할 시간을 넉넉히 주셨어요.',
+      '바로 정하라고 하지 않고 다른 곳도 보고 오라고 편하게 말해 주셔서 좋았어요.',
+      '고민되는 부분을 ○○번까지 같이 짚어 주시면서 기다려 주셨어요.'
+    ],
+    check:[
+      '다른 매장 견적서에서 빠진 ○○까지 짚어 주셔서 비교가 쉬웠어요.',
+      '타 매장 견적을 보여 드렸더니 ○○이 빠졌다고 알려 주셨어요.',
+      '같은 조건인 줄 알았는데 ○○에서 차이가 난다는 걸 알려 주셨어요.'
+    ],
+    ship:[
+      '배송일이랑 설치할 때 주의할 점을 미리 ○○까지 체크해 주셨어요.',
+      '설치 전에 ○○를 준비해야 한다고 미리 알려 주셔서 당황하지 않았어요.',
+      '이사 일정에 맞춰 배송일을 ○○로 잡아 주셨어요.'
+    ],
+    gift:[
+      '생각도 못 한 ○○을 사은품으로 챙겨 주셨어요.',
+      '다른 곳은 말하지 않은 ○○까지 추가로 챙겨 주셨어요.',
+      '결제하고 나서도 쓸 수 있는 ○○ 혜택을 다시 알려 주셨어요.'
+    ],
+    mood:[
+      '상담 내내 분위기가 편해서 ○○ 같은 것도 편하게 물어봤어요.',
+      '질문이 많았는데도 하나씩 웃으면서 설명해 주셨어요.',
+      '처음이라 뭘 모르는지도 몰랐는데, 편하게 물어보라고 해 주셔서 좋았어요.'
+    ]
+  };
+
+  /* STEP 5 — 매니저님께 고마웠던 포인트 3종(추천 토글이 켜져 있을 때만)
+     say = reasons로 넘기는 명사구, clause = 로컬 엔진이 문장으로 묶을 때 쓰는 말조각 */
+  const PRAISE = {
+    easy:{label:'설명이 쉬웠어요', say:'설명이 이해하기 쉬웠다는 점', clause:'설명을 이해될 때까지 해 주신 것'},
+    honest:{label:'솔직해서 믿음이 갔어요', say:'과장 없이 솔직하게 안내해 준 점', clause:'과장 없이 솔직하게 말해 주신 것'},
+    care:{label:'끝까지 신경 써주셨어요', say:'마무리까지 신경 써 준 점', clause:'마무리까지 신경 써 주신 것'}
+  };
+  const PRAISE_ORDER = ['easy','honest','care'];
+
+  /* STEP 6 — 가벼운 아쉬움 칩 4종 (문장을 그대로 넣고, '만족'을 고르면 비운다) */
+  const REGRET_CHIP = {
+    wait:'주말이라 상담 대기가 살짝 있었어요.',
+    park:'백화점 주차가 조금 붐볐어요.',
+    ship:'인기 모델 배송이 조금 걸렸어요.',
+    none:''
+  };
 
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
@@ -1742,8 +1876,8 @@
     items:[], region:null, housing:null, complex:'', size:null, route:[],
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false,
-    regret:'',
+    whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false, praiseChips:[],
+    regret:'', regretChip:null,
     view:'calm', flow:0
   };
 
@@ -2006,7 +2140,58 @@
   function blockP(v){ return {t:'p', v:v}; }
   function blockH(v){ return {t:'h', v:v}; }
   function blockQ(v){ return {t:'q', v:v}; }
-  function blockPh(){ return {t:'ph', v:'□'}; }
+
+  /* 사진 넣을 자리 — 본문·복사본 모두 '□ (ㅇㅇㅇ 사진)'으로 어디에 무슨 사진을 넣을지 바로 보이게
+     (STEP 6 사진 가이드 5가지와 순서를 같게 둔다) */
+  const PHOTO_HINTS = [
+    '매장 입구·전경 사진',
+    '전시 가전 실물 사진',
+    '상담 테이블·견적 비교 사진',
+    '사은품·혜택 인증 사진',
+    '매니저 명함·설치 사진'
+  ];
+  function blockPh(hint){ return {t:'ph', v: hint ? '□ (' + hint + ')' : '□', hint: hint || ''}; }
+  function phIndexes(blocks){
+    const out = [];
+    blocks.forEach(function(b, i){ if(b.t === 'ph') out.push(i); });
+    return out;
+  }
+  /* 사진 자리를 항상 5곳으로 맞춘다 — 모자라면 가장 벌어진 문단 경계에 한 곳씩 더 넣고,
+     넘치면 뒤쪽 여분을 덜어 낸 뒤(마지막 자리는 남김) 순서대로 힌트를 붙인다.
+     review-api가 □ 3개를 내려줘도 여기서 5곳·힌트로 늘어나서 Worker 재배포 없이 동작한다. */
+  function ensurePhotoSlots(blocks){
+    let idx = phIndexes(blocks);
+    while(idx.length > PHOTO_HINTS.length && idx.length > 1){
+      blocks.splice(idx[idx.length - 2], 1);
+      idx = phIndexes(blocks);
+    }
+    while(idx.length < PHOTO_HINTS.length){
+      let best = -1, bestGap = -1;
+      for(let i = 1; i < blocks.length; i++){
+        if(blocks[i].t === 'ph' || blocks[i-1].t === 'ph') continue; /* 두 자리가 붙지 않게 */
+        if(blocks[i].t !== 'p' && blocks[i].t !== 'q') continue;    /* 소제목 앞에는 넣지 않는다 */
+        if(blocks[i-1].t !== 'p' && blocks[i-1].t !== 'q') continue;
+        const prev = idx.filter(function(x){ return x < i; }).pop();
+        const next = idx.filter(function(x){ return x > i; })[0];
+        const a = (typeof prev === 'number') ? i - prev : i + 1;
+        const b = (typeof next === 'number') ? next - i : blocks.length - i;
+        const gap = Math.min(a, b);
+        if(gap > bestGap){ bestGap = gap; best = i; }
+      }
+      if(best < 0) break;
+      blocks.splice(best, 0, blockPh(''));
+      idx = phIndexes(blocks);
+    }
+    let n = 0;
+    blocks.forEach(function(b){
+      if(b.t !== 'ph') return;
+      const hint = b.hint || PHOTO_HINTS[Math.min(n, PHOTO_HINTS.length - 1)];
+      b.hint = hint;
+      b.v = '□ (' + hint + ')';
+      n++;
+    });
+    return blocks;
+  }
 
   /* STEP 6 — 살짝 아쉬웠던 점(선택) → STEP 7 마지막 문단 앞 1줄(비우면 미포함).
      고객님 문장은 그대로 따옴표 안에 넣고, 앞뒤 문장과 같은 어미가 3연속되지 않게 맺는다. */
@@ -2173,15 +2358,25 @@
     const picked = state.whyChips || [];
     return WHY_ORDER.filter(function(k){ return picked.indexOf(k) > -1; });
   }
+  /* 고마웠던 포인트 — 추천 토글이 꺼져 있으면 후기에 넣지 않는다 */
+  function praiseChips(){
+    if(state.recOn === false) return [];
+    const picked = state.praiseChips || [];
+    return PRAISE_ORDER.filter(function(k){ return picked.indexOf(k) > -1; });
+  }
+  function praiseSays(){ return praiseChips().map(function(k){ return PRAISE[k].say; }); }
   function whyMemoText(){ return String(state.whyMemo || '').trim(); }
   function finalPriceText(){ return String(state.finalPrice || '').trim(); }
-  function reasonBlocks(persona){
+  function reasonBlocks(persona, noHead){
     const ks = whyChips();
     const memo = whyMemoText();
-    if(!ks.length && !memo) return [];
+    const pr = praiseChips();
+    if(!ks.length && !memo && !pr.length) return [];
     const out = [];
-    const head = {calm:'마지막으로 고른 이유', fun:'여기로 정한 이유', direct:'✔️ 결정 이유'}[persona];
-    out.push(blockH(head));
+    if(!noHead){
+      const head = {calm:'마지막으로 고른 이유', fun:'여기로 정한 이유', direct:'✔️ 결정 이유'}[persona];
+      out.push(blockH(head));
+    }
     if(ks.length){
       const list = ks.map(function(k){ return WHY[k].say; }).join(', ');
       if(persona === 'calm'){
@@ -2193,6 +2388,10 @@
       } else {
         out.push(blockP('→ ' + ks.map(function(k, i){ return (i+1) + ') ' + WHY[k].say; }).join(' ') + '.'));
       }
+    }
+    if(pr.length){
+      const clauses = joinKor31(pr.map(function(k){ return PRAISE[k].clause; }));
+      out.push(blockP('상담할 때 ' + clauses + '도 좋았어요 ㅎㅎ'));
     }
     if(memo){
       out.push(blockP({calm:'그날 느낀 걸 그대로 적어 둠.',
@@ -2741,11 +2940,12 @@
     return [PG(adv[persona])];
   }
 
-  function reason31(persona){
+  function reason31(persona, noHead){
     const ks = whyChips();
     const memo = whyMemoText();
-    if(!ks.length && !memo) return [];
-    const out = [blockH(H31[persona].why)];
+    const pr = praiseChips();
+    if(!ks.length && !memo && !pr.length) return [];
+    const out = noHead ? [] : [blockH(H31[persona].why)];
     if(ks.length){
       const list = ks.map(function(k){ return WHY[k].say; });
       const joined = joinKor31(list);
@@ -2758,6 +2958,12 @@
       } else {
         out.push(PG([lead + joined + tailN + '습니다.', lead + joined + tailN + '죠.', '결정적인 이유는 ' + joined + ', 이 ' + cw + ' 가지.']));
       }
+    }
+    if(pr.length){
+      const clauses = joinKor31(pr.map(function(k){ return PRAISE[k].clause; }));
+      out.push(persona === 'calm'
+        ? PG(['상담에서 ' + clauses + '도 좋았어요.', '상담에서 ' + clauses + '도 좋았습니다.'])
+        : PG(['상담에서 ' + clauses + '도 만족스러웠습니다.', '상담에서 ' + clauses + '도 만족스러웠죠.', '상담에서 ' + clauses + '도 좋았어요.']));
     }
     if(memo) out.push(blockQ(withDot(memo)));
     return out;
@@ -2828,14 +3034,14 @@
     const checks = check31(persona, fl);
     const cmp = cmp31(persona, fl);
     const why = why31(persona);
-    const reason = reason31(persona);
+    const reason = reason31(persona, fl === 1);
     const closing = closing31(persona, fl);
     const close = close31(persona, fl);
     const rec = [];
     if(state.recOn !== false) rec.push(PG(REC31[persona]));
     if(state.visitOn) pushAll(rec, visit31(persona));
 
-    /* 사진 자리 □ 4곳 — 말투와 상관없이 같은 위치(도입 뒤·비교 뒤·결정 이유 뒤·마무리 뒤) */
+    /* 사진 자리 □ 5곳 — 말투와 상관없이 같은 위치(도입 뒤·품목 뒤·비교 뒤·결정 이유 뒤·마무리 뒤) */
     const blocks = [];
     if(fl === 0){
       pushAll(blocks, intro);
@@ -2907,7 +3113,7 @@
     }
     pushAll(blocks, rec);
 
-    return {title:title, blocks:materialize31(blocks), flow:fl};
+    return {title:title, blocks:ensurePhotoSlots(materialize31(blocks)), flow:fl};
   }
 
   function gen(persona, flowIdx){
@@ -2925,15 +3131,15 @@
     const cmpLead = state.cmpStores.length ? WARE[fl].turn[persona] : '';
     const cmp = cmpBlocks(persona, cmpHead, cmpLead);
     const why = whyBlocks(persona);
-    const reason = reasonBlocks(persona);
+    const reason = reasonBlocks(persona, fl === 1);
     const closing = closingBlocks(persona);
     const close = closeBlocks(persona, fl);
     const rec = [];
     if(state.recOn !== false) rec.push(blockP(REC[persona]));
     if(state.visitOn) rec.push(blockP(VISIT[persona]));
 
-    /* 사진 넣을 자리 □ 4곳 — 도입 뒤 · 비교/상담 뒤 · 결정 이유 뒤 · 마무리 뒤.
-       어느 흐름에서나 정확히 4곳이고, 두 자리가 붙어 나오지 않게 빈 섹션을 피해 넣는다. */
+    /* 사진 넣을 자리 □ 5곳 — 도입 뒤 · 비교/상담 뒤 · 결정 이유 뒤 · 마무리 뒤.
+       자리 수·힌트는 ensurePhotoSlots가 맞춘다. */
     const blocks = [];
     if(fl === 0){
       /* 흐름 1 · 비교 고생담 → 결정: 도입 → 먼저 챙긴 것 → 비교 → 결정 이유 → 마무리 추천 */
@@ -3011,7 +3217,7 @@
     }
     pushAll(blocks, rec);
 
-    return {title:title, blocks:blocks, flow:fl};
+    return {title:title, blocks:ensurePhotoSlots(blocks), flow:fl};
   }
 
   /* ═══════════════ 화면 ═══════════════ */
@@ -3433,6 +3639,52 @@
     const r = $('#swRec'), v = $('#swVisit');
     if(r) r.setAttribute('aria-checked', state.recOn === false ? 'false' : 'true');
     if(v) v.setAttribute('aria-checked', state.visitOn ? 'true' : 'false');
+    syncPraise();
+  }
+  /* 고마웠던 포인트 — 추천 토글이 켜져 있을 때만 보인다 */
+  function syncPraise(){
+    const box = $('#praiseBlock');
+    if(!box) return;
+    box.hidden = state.recOn === false;
+  }
+  /* 장면 칩을 고르면 입력칸 바로 위에 원클릭 문장 스타터 2~3개가 둔다 */
+  function starterList(){
+    const ks = whyChips();
+    const out = [];
+    for(let round = 0; round < 3 && out.length < 3; round++){
+      for(let i = 0; i < ks.length && out.length < 3; i++){
+        const row = STARTERS[ks[i]];
+        const v = row && row[round];
+        if(v && out.indexOf(v) < 0) out.push(v);
+      }
+    }
+    return out;
+  }
+  function syncStarters(){
+    const box = $('#whyStarters');
+    if(!box) return;
+    const list = starterList();
+    if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<p class="st-h"><span>＋ 누르면 문장 틀을 만들어 드려요</span><em>○○만 채우시면 돼요</em></p>' +
+      list.map(function(v){
+        return '<button class="st-btn" type="button" data-starter="' + escAttr(v) + '">' + esc(v) + '</button>';
+      }).join('');
+  }
+  /* 스타터 문장을 입력칸 끝에 붙이고, 첫 ○○를 바로 고를 수 있게 잡아 준다 */
+  function addStarter(text){
+    const cur = String(state.whyMemo || '');
+    if(cur.indexOf(text) > -1){ toast('이미 넣은 문장이에요'); return; }
+    const next = cur.trim() ? cur.replace(/\s+$/, '') + ' ' + text : text;
+    state.whyMemo = next;
+    syncWhyStep();
+    const ta = $('#whyMemo');
+    if(ta){
+      ta.focus();
+      const at = next.indexOf('○○');
+      if(at > -1){ try{ ta.setSelectionRange(at, at + 2); }catch(e){} }
+      else { try{ ta.setSelectionRange(next.length, next.length); }catch(e){} }
+    }
   }
   function syncWhyStep(){
     const ta = $('#whyMemo');
@@ -3448,6 +3700,8 @@
     }
     syncWhyCount();
     syncSwitches();
+    syncStarters();
+    syncChips();
   }
 
   /* ── STEP 6 — 살짝 아쉬웠던 점 입력칸(선택 · min-height 84px 자동 확장) ── */
@@ -3459,6 +3713,9 @@
       if(ta.value !== val) ta.value = val;
       autoGrow(ta, REGRET_MIN_H);
     }
+    $$('#regretChips [data-regret]').forEach(function(el){
+      el.setAttribute('aria-pressed', state.regretChip === el.dataset.regret ? 'true' : 'false');
+    });
     /* STEP 5에서 적은 최종 체감가를 여기서 한 줄로 되짚어 준다 */
     const fp = $('#fpEcho');
     if(fp){
@@ -3521,8 +3778,31 @@
     if(state.step===1 && REACT_KEYS.indexOf(key) > -1){
       syncReactBars(key);
     }
+    if(key==='whyChips') syncStarters();
     if(key==='persona') state.view = state.persona || state.view;
   });
+
+  /* STEP 5 — 문장 스타터 클릭 */
+  document.addEventListener('click', function(e){
+    const st = e.target.closest('[data-starter]');
+    if(st) addStarter(st.dataset.starter);
+  });
+
+  /* STEP 6 — 가벼운 아쉬움 칩: 누르면 입력칸에 그 문장이 들어가고, '만족!'은 비운다.
+     같은 칩을 다시 누르면 해제되고, 직접 타이핑하면 칩 선택은 풀린다. */
+  const regretChipsBox = $('#regretChips');
+  if(regretChipsBox){
+    regretChipsBox.addEventListener('click', function(e){
+      const b = e.target.closest('[data-regret]');
+      if(!b) return;
+      const k = b.dataset.regret;
+      const same = state.regretChip === k;
+      state.regretChip = same ? null : k;
+      if(same || k === 'none') state.regret = '';
+      else state.regret = REGRET_CHIP[k] || '';
+      syncRegretStep();
+    });
+  }
 
   $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
 
@@ -3554,6 +3834,7 @@
   if(regretTa){
     regretTa.addEventListener('input', function(){
       state.regret = this.value;
+      if(state.regretChip){ state.regretChip = null; syncRegretStep(); }
       autoGrow(this, REGRET_MIN_H);
     });
   }
@@ -3743,7 +4024,9 @@
       if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
       else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
       else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
-      else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' + esc(b.v) + '</p>';
+      else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' +
+        '<span class="phsq" aria-hidden="true">□</span>' +
+        (b.hint ? '<span class="phhint">(' + esc(b.hint) + ')</span>' : '') + '</p>';
     });
     html += '<span class="stamp">' + (source === 'ai' ? 'AI 원고 · ' + esc(r.model || 'AI') : '기본 엔진 미리보기') + '</span>';
     paper.innerHTML = html;
@@ -3831,7 +4114,7 @@
                   .map(function(r){ return r.prose + ' ' + priceOf(r.id); }),
       moods: rows.filter(function(r){ return !!moodOf(r.id); })
                  .map(function(r){ return r.prose + ': ' + MOOD[moodOf(r.id)].label; }),
-      reasons: whyChips().map(function(k){ return WHY[k].say; }),
+      reasons: whyChips().map(function(k){ return WHY[k].say; }).concat(praiseSays()),
       reasonMemo: whyMemoText(),
       finalPrice: finalPriceText(),
       regret: regretText(),
@@ -3842,7 +4125,9 @@
     };
   }
 
-  /* AI 본문 → 블록. '## '는 소제목, '□' 한 줄은 사진 자리, 나머지는 문단 */
+  /* AI 본문 → 블록. '## '는 소제목, '□' 한 줄은 사진 자리, 나머지는 문단.
+     서버가 □를 3개만 내려줘도 ensurePhotoSlots가 본문 문단 사이 5곳으로 늘리고
+     '□ (ㅇㅇㅇ 사진)' 힌트를 붙여서 Worker 재배포 없이 똑같이 동작한다. */
   function parseAiText(text){
     const blocks = [];
     let para = [];
@@ -3851,11 +4136,11 @@
       const s = raw.trim();
       if(!s){ flush(); return; }
       if(s.indexOf('## ') === 0){ flush(); blocks.push({t:'h', v: s.slice(3).trim()}); return; }
-      if(/^[□▢]$/.test(s)){ flush(); blocks.push({t:'ph', v:'□'}); return; }
+      if(/^[□▢](\s*\([^)]*\))?$/.test(s)){ flush(); blocks.push(blockPh('')); return; }
       para.push(s);
     });
     flush();
-    return blocks;
+    return ensurePhotoSlots(blocks);
   }
 
   function setAiStatus(kind, msg){
@@ -4012,8 +4297,8 @@
       items:[], region:null, housing:null, complex:'', size:null, route:[],
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false,
-      regret:'',
+      whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false, praiseChips:[],
+      regret:'', regretChip:null,
       view:'calm', flow:0
     });
     $('#complexName').value = '';
@@ -4122,7 +4407,8 @@
     cmpNone:false, cmpRegions:['울산'], cmpChannels:{ '울산':['백화점','하이마트'] },
     cmpStores:[ADM_S1, ADM_S2],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:['design','price','care'],
+    whyChips:['fit','trim','price'],
+    praiseChips:['easy','honest'],
     whyMemo:'다른 매장은 계약하고 나서 견적서를 준다고 했는데, 여기는 그 자리에서 항목별로 비교해서 보여 주셨어요. 주방 폭을 다시 재 가면서 키친핏 사이즈를 맞춰 주신 것도 컸고요.',
     finalPrice:'1,750만원',
     recOn:true, visitOn:true,
@@ -4138,6 +4424,7 @@
     state.cmpMemo[ADM_S2] = '가격은 조금 쌌는데 설치 조건 설명이 짧았음.';
     state.cmpOpen = {}; state.cmpDone = {};
     state.whyChips = ADM_SAMPLE.whyChips.slice();
+    state.praiseChips = ADM_SAMPLE.praiseChips.slice();
     state.route = ADM_SAMPLE.route.slice();
     state.items = ADM_SAMPLE.items.slice();
     state.cmpRegions = ADM_SAMPLE.cmpRegions.slice();
