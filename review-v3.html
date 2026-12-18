@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f0e6">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>후기 OS v3.11 · 편한 인터뷰 가전 후기</title>
-<meta property="og:title" content="후기 OS v3.11 · 편한 인터뷰 가전 후기">
+<title>후기 OS v3.12 · 편한 인터뷰 가전 후기</title>
+<meta property="og:title" content="후기 OS v3.12 · 편한 인터뷰 가전 후기">
 <meta property="og:description" content="질문 몇 개에 톡 치고 넘어가면 네이버 블로그에 그대로 올릴 수 있는 후기가 완성됩니다.">
 <style>
   :root{
@@ -1193,7 +1193,7 @@
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
-      <span class="brand">후기 OS <b>v3.11</b> <span class="proto">프로토타입</span></span>
+      <span class="brand">후기 OS <b>v3.12</b> <span class="proto">프로토타입</span></span>
       <button class="ab-reset" id="btnReset" type="button">처음부터</button>
     </div>
 
@@ -1244,6 +1244,13 @@
     </div>
     <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 13개</p>
     <p class="hint" id="step1Hint"></p>
+
+    <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 가장 고민했던 품목과 고른 이유 -->
+    <h2 class="qh" id="itemStoryLabel">가장 고민했던 품목과 고른 이유 <span class="opt">(선택)</span></h2>
+    <div class="whyfield">
+      <textarea id="itemStory" class="whyta" maxlength="400" aria-labelledby="itemStoryLabel"
+        placeholder="예: 냉장고 냉툭튀랑 키친핏 고민하다가 장 시공비 설명 듣고 키친핏으로 정했어요"></textarea>
+    </div>
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="region" role="status" aria-live="polite" aria-atomic="true">
@@ -1343,7 +1350,7 @@
     </div>
 
     <h1>각 곳에서 <span class="gold">견적이 어땠나요?</span></h1>
-    <p class="sub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
+    <p class="sub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일·아쉬웠던 이유</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
 
     <div id="memoCards"></div>
 
@@ -1373,11 +1380,12 @@
       <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
     </div>
 
-    <h2 class="qh">하고 싶은 이야기 <span class="opt">선택</span></h2>
+    <!-- v3.12 공식 5 — 매니저의 실생활 조언 1장면 -->
+    <h2 class="qh" id="whyMemoLabel">매니저님 조언 중 기억에 남는 한 마디 <span class="opt">(선택)</span></h2>
     <div class="whyfield">
       <div class="starters" id="whyStarters" hidden></div>
-      <textarea id="whyMemo" class="whyta" maxlength="1200" aria-label="김수용 매니저에게 구입한 결정적인 이유"
-        placeholder="고르신 장면에서 딱 한 가지만 더 적어주시면, 비슷한 조건의 분들께 큰 도움이 됩니다. (예: 냉장고장 실측을 먼저 봐주셔서 안심됐어요)"></textarea>
+      <textarea id="whyMemo" class="whyta" maxlength="1200" aria-labelledby="whyMemoLabel"
+        placeholder="예: 냉장고장 실측을 먼저 봐주셔서 안심됐고, 필요 없는 고가 옵션은 먼저 빼주셨어요"></textarea>
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
     </div>
 
@@ -1386,6 +1394,13 @@
     <div class="whyfield fpone">
       <input id="finalPrice" class="whyin" type="text" inputmode="text" maxlength="30" autocomplete="off"
         aria-label="최종 구매 체감가" placeholder="예: 1,750만원 (선택 · 비워두셔도 돼요)">
+    </div>
+
+    <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 -->
+    <h2 class="qh" id="benefitMemoLabel">실속 있었던 혜택·조합 포인트 <span class="opt">(선택)</span></h2>
+    <div class="whyfield">
+      <textarea id="benefitMemo" class="whyta" maxlength="400" aria-labelledby="benefitMemoLabel"
+        placeholder="예: 불필요한 사은품 빼고 단가 할인으로 맞춰주셨고, 복잡한 카드 실적 조건이 없어서 좋았어요"></textarea>
     </div>
 
     <div class="togglegroup">
@@ -1417,11 +1432,11 @@
   <!-- ───────── Step 5 (화면상 STEP 5/6) · 마무리 · 사진 ───────── -->
   <section class="step" data-step="5" hidden>
     <h1>마무리 · <span class="gold">사진</span></h1>
-    <p class="sub">거의 다 오셨어요! 마지막으로 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
+    <p class="sub">거의 다 오셨어요! 마지막으로 계약 후 안심됐던 점이나 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
     <p class="fpecho" id="fpEcho" hidden></p>
 
-    <h2 class="qh" id="regretLabel">혹시 살짝 아쉬웠던 점이 있었나요? <span class="opt">(선택)</span></h2>
-    <p class="reghint">없으시면 비워 두고 넘어가셔도 됩니다. 아래에서 고르셔도 되고, 직접 적으셔도 돼요.</p>
+    <h2 class="qh" id="regretLabel">계약 후 안심된 점이나 살짝 아쉬웠던 점 <span class="opt">(선택)</span></h2>
+    <p class="reghint">안심된 점도, 아쉬웠던 점도 함께 적어 주셔도 좋아요. 없으시면 비워 두고 넘어가셔도 됩니다. 아래에서 고르셔도 되고, 직접 적으셔도 돼요.</p>
     <div class="chips regchips" id="regretChips">
       <button class="chip" type="button" data-regret="wait" aria-pressed="false">🕒 주말이라 상담 대기가 살짝 있었음</button>
       <button class="chip" type="button" data-regret="park" aria-pressed="false">🅿️ 백화점 주차가 조금 붐볐음</button>
@@ -1430,7 +1445,7 @@
     </div>
     <div class="whyfield">
       <textarea id="regretMemo" class="whyta regta" maxlength="300" aria-labelledby="regretLabel"
-        placeholder="예: 주말 오후라 상담 대기가 조금 있었어요 (없으면 비워 두세요)"></textarea>
+        placeholder="예: 주말 대기는 살짝 있었지만 배송·혜택 일정을 미리 챙겨주셔서 안심됐어요"></textarea>
     </div>
 
     <div class="photoguide" id="photoGuide">
@@ -1740,14 +1755,14 @@
   /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 (객관적 기록·관찰 톤) */
   const MEMO_POOL = {
     offline:[
-      '예: 설명은 친절했는데 견적서는 안 줘서 아쉬웠던 기억...',
-      '예: 상조 가입 거절했는데도 계속 권유해서 부담스러웠던...',
-      '예: 가격은 저렴해 보였는데 보급형 모델이라 아쉬웠던...',
-      '예: 상담 대기가 길었는데 설명은 꼼꼼했던 기억...'
+      '예: 견적서를 안 주셔서 패스했어요 / 상조 결합을 권유해서 부담됐어요',
+      '예: 설명은 친절했는데 계약을 자꾸 재촉해서 부담스러웠어요',
+      '예: 가격은 저렴해 보였는데 보급형 모델만 권해서 아쉬웠어요',
+      '예: 상담 대기가 길었고 견적 비교가 어려웠어요'
     ],
     online:[
-      '예: 단품 가격은 쌌는데 묶음 할인·설치 조건이 애매했던...',
-      '예: 카드 할인은 좋았는데 AS·배송일 지정이 아쉬웠던...'
+      '예: 단품 가격은 쌌는데 묶음 할인·설치 조건이 애매했어요',
+      '예: 카드 할인은 좋았는데 AS·배송일 지정이 아쉬웠어요'
     ]
   };
 
@@ -1842,10 +1857,10 @@
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
     step:1, persona:null, purpose:null,
-    items:[], region:null, housing:null, complex:'', size:null, route:[],
+    items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false, praiseChips:[],
+    whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
     regret:'', regretChip:null,
     view:'calm', flow:0
   };
@@ -3452,10 +3467,10 @@
             '<span class="snum" aria-hidden="true">③</span>' +
             '<div class="sbody">' +
               '<div class="memotop">' +
-                '<span class="ml">있었던 일 메모 <em>선택</em></span>' +
+                '<span class="ml">있었던 일 · 아쉬웠던 이유 <em>선택</em></span>' +
                 '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '">다른 기억 떠올리기 ↻</button>' +
               '</div>' +
-              '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 있었던 일 메모" ' +
+              '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 있었던 일·아쉬웠던 이유 메모" ' +
                 'placeholder="' + escAttr(memoPlaceholder(r)) + '">' + esc(String((state.cmpMemo || {})[r.id] || '')) + '</textarea>' +
               '<p class="reassure">거칠게 적어도 후기엔 부드럽게 다듬어져요</p>' +
             '</div>' +
@@ -3666,6 +3681,12 @@
       const v = String(state.finalPrice || '');
       if(fp.value !== v) fp.value = v;
     }
+    const bm = $('#benefitMemo');
+    if(bm){
+      const bv = String(state.benefitMemo || '');
+      if(bm.value !== bv) bm.value = bv;
+      autoGrow(bm);
+    }
     syncWhyCount();
     syncSwitches();
     syncStarters();
@@ -3787,6 +3808,22 @@
   const finalPriceIn = $('#finalPrice');
   if(finalPriceIn){
     finalPriceIn.addEventListener('input', function(){ state.finalPrice = this.value; });
+  }
+  /* STEP 1 — 가장 고민했던 품목과 고른 이유(선택, 자동 세로 확장) */
+  const itemStoryTa = $('#itemStory');
+  if(itemStoryTa){
+    itemStoryTa.addEventListener('input', function(){
+      state.itemStory = this.value;
+      autoGrow(this);
+    });
+  }
+  /* STEP 4 — 실속 있었던 혜택·조합 포인트(선택, 자동 세로 확장) */
+  const benefitMemoTa = $('#benefitMemo');
+  if(benefitMemoTa){
+    benefitMemoTa.addEventListener('input', function(){
+      state.benefitMemo = this.value;
+      autoGrow(this);
+    });
   }
   /* STEP 5 — 마무리 추천 토글 2개 (추천 ON 기본 · 방문 안내 OFF 기본) */
   $$('[data-sw]').forEach(function(btn){
@@ -4059,6 +4096,10 @@
     const set = {};
     /* 최종 체감가도 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
     (String(finalPriceText()).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
+    /* v3.12 — 품목 고민·혜택 메모에 고객이 적은 금액도 입력 금액이다 */
+    [String(state.itemStory || ''), String(state.benefitMemo || '')].forEach(function(s){
+      (s.match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
+    });
     cmpMemoRows().forEach(function(r){
       const p = priceOf(r.id);
       (String(p).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
@@ -4099,6 +4140,8 @@
       reasons: whyChips().map(function(k){ return WHY[k].say; }).concat(praiseSays()),
       reasonMemo: whyMemoText(),
       finalPrice: finalPriceText(),
+      itemStory: String(state.itemStory || '').trim(),
+      benefitMemo: String(state.benefitMemo || '').trim(),
       regret: regretText(),
       store: '현대백화점 울산점 삼성스토어 · 김수용 매니저',
       includeStore: state.recOn !== false || !!state.visitOn,
@@ -4292,19 +4335,23 @@
   $('#btnReset').addEventListener('click', function(){
     Object.assign(state, {
       step:0, persona:null, purpose:null,
-      items:[], region:null, housing:null, complex:'', size:null, route:[],
+      items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      whyChips:[], whyMemo:'', finalPrice:'', recOn:true, visitOn:false, praiseChips:[],
+      whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
       regret:'', regretChip:null,
       view:'calm', flow:0
     });
     $('#complexName').value = '';
     $('#memoCards').innerHTML = '';
+    const ista = $('#itemStory');
+    if(ista){ ista.value = ''; ista.style.height = ''; }
     const wta = $('#whyMemo');
     if(wta){ wta.value = ''; wta.style.height = ''; }
     const fpi = $('#finalPrice');
     if(fpi) fpi.value = '';
+    const bta = $('#benefitMemo');
+    if(bta){ bta.value = ''; bta.style.height = ''; }
     const rta = $('#regretMemo');
     if(rta){ rta.value = ''; rta.style.height = ''; }
     syncWhyCount(); syncSwitches();
@@ -4409,6 +4456,8 @@
     praiseChips:['easy','honest'],
     whyMemo:'다른 매장은 계약하고 나서 견적서를 준다고 했는데, 여기는 그 자리에서 항목별로 비교해서 보여 주셨어요. 주방 폭을 다시 재 가면서 키친핏 사이즈를 맞춰 주신 것도 컸고요.',
     finalPrice:'1,750만원',
+    itemStory:'냉장고 냉툭튀랑 키친핏 사이에서 고민하다가, 주방 폭을 다시 재보고 장 시공비 설명을 듣고 키친핏으로 정했어요.',
+    benefitMemo:'불필요한 사은품 빼고 단가 할인으로 맞춰주셨고, 복잡한 카드 실적 조건이 없어서 좋았어요.',
     recOn:true, visitOn:true,
     regret:'주말 오후라 상담 10분쯤 기다렸어요.',
     view:'fun', flow:0
@@ -4429,10 +4478,14 @@
     state.cmpChannels = { '울산':['백화점','하이마트'] };
     state.cmpStores = [ADM_S1, ADM_S2];
     $('#complexName').value = state.complex;
+    const ista = $('#itemStory');
+    if(ista){ ista.value = state.itemStory || ''; autoGrow(ista); }
     const wta = $('#whyMemo');
     if(wta){ wta.value = state.whyMemo; autoGrow(wta); }
     const fpi = $('#finalPrice');
     if(fpi){ fpi.value = String(state.finalPrice || ''); }
+    const bta = $('#benefitMemo');
+    if(bta){ bta.value = state.benefitMemo || ''; autoGrow(bta); }
     const rta = $('#regretMemo');
     if(rta){ rta.value = state.regret; autoGrow(rta, REGRET_MIN_H); }
     syncWhyCount();
@@ -4511,7 +4564,10 @@
     reason:function(p){ return reasonBlocks(p); },
     placeholders:function(){
       return cmpMemoRows().map(function(r){ return {id:r.id, full:r.full, ph:memoPlaceholder(r)}; });
-    }
+    },
+    /* v3.12 — 서버로 나갈 payload를 전송 없이 그대로 확인하는 용도(무과금 점검) */
+    payload:function(retry){ return apiPayload(retry); },
+    extra:function(){ return {itemStory:String(state.itemStory || '').trim(), benefitMemo:String(state.benefitMemo || '').trim()}; }
   };
 })();
 </script>
