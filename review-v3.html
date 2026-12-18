@@ -1491,12 +1491,6 @@
         </span>
         <button class="switch" type="button" role="switch" id="swRec" data-sw="rec" aria-checked="true" aria-label="후기에 김수용 매니저 추천 한 줄 넣기"></button>
       </div>
-      <div class="toggleRow">
-        <span class="tl">📞 매장 위치·상담 안내 함께 넣기
-          <span class="ts">현대백화점 울산점 12층·예약 안내 한 줄이 붙습니다</span>
-        </span>
-        <button class="switch" type="button" role="switch" id="swVisit" data-sw="visit" aria-checked="false" aria-label="매장 위치·상담 안내 함께 넣기"></button>
-      </div>
     </div>
 
     <!-- 매니저 추천 토글이 켜져 있을 때만 — 고마웠던 포인트 3종 -->
@@ -1915,12 +1909,6 @@
     fun:'울산에서 가전 알아보고 계시다면 삼성스토어 현대울산점 김수용 매니저님 추천드려요',
     direct:'✔️ 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보시길 권합니다.'
   };
-  /* STEP 5 토글 2번 — 매장 위치·상담 안내 한 줄 */
-  const VISIT = {
-    calm:'매장은 현대백화점 울산점 12층 삼성스토어. 방문 전에 네이버 예약에 김수용 매니저 이름을 남겨 두면 상담이 수월함.',
-    fun:'매장은 현대백화점 울산점 12층 삼성스토어예요. 방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 한결 수월하더라고요.',
-    direct:'✔️ 방문 안내 → 현대백화점 울산점 12층 삼성스토어 · 네이버 예약 요청사항에 김수용 매니저 기재.'
-  };
 
   /* STEP 4 — 상담 경험: 구체적 장면 9종 (다중 선택, ♥ 하트 연출)
      label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미(고정 문장 복붙 방지) */
@@ -2008,7 +1996,7 @@
     items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
+    whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, praiseChips:[],
     regret:'', fieldIdx:{},
     view:'calm', flow:0
   };
@@ -3354,21 +3342,6 @@
     return PG(['살짝 아쉬웠던 건 ' + q + ' 정도였어요.', '살짝 아쉬웠던 건 ' + q + ' 정도였습니다.', '살짝 아쉬웠던 건 ' + q + ' 정도였다.', '살짝 아쉬웠던 건 ' + q + ' 정도.']);
   }
 
-  function visit31(persona){
-    if(persona === 'calm'){
-      return [
-        PG(['매장은 현대백화점 울산점 12층 삼성스토어예요.', '매장은 현대백화점 울산점 12층 삼성스토어입니다.', '매장은 현대백화점 울산점 12층 삼성스토어.']),
-        PG(['방문 전에 네이버 예약 요청사항에 김수용 매니저라고 남겨 두시면 상담이 한결 수월하더라고요.',
-            '방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 빠릅니다.'])
-      ];
-    }
-    return [
-      PG(['매장은 현대백화점 울산점 12층 삼성스토어입니다.', '매장은 현대백화점 울산점 12층 삼성스토어예요.', '매장은 현대백화점 울산점 12층 삼성스토어.']),
-      PG(['방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 빠릅니다.',
-          '방문 전에 네이버 예약 요청사항에 김수용 매니저라고 적어 두시면 상담이 수월하죠.'])
-    ];
-  }
-
   function genV31(persona, fl){
     V31.reset();
     const title = titlePattern(fl);
@@ -3381,7 +3354,6 @@
     const close = close31(persona, fl);
     const rec = [];
     if(state.recOn !== false) rec.push(PG(REC31[persona]));
-    if(state.visitOn) pushAll(rec, visit31(persona));
 
     /* 사진 자리 □ 5곳 — 말투와 상관없이 같은 위치(도입 뒤·품목 뒤·비교 뒤·결정 이유 뒤·마무리 뒤) */
     const blocks = [];
@@ -3478,7 +3450,6 @@
     const close = closeBlocks(persona, fl);
     const rec = [];
     if(state.recOn !== false) rec.push(blockP(REC[persona]));
-    if(state.visitOn) rec.push(blockP(VISIT[persona]));
 
     /* 사진 넣을 자리 □ 5곳 — 도입 뒤 · 비교/상담 뒤 · 결정 이유 뒤 · 마무리 뒤.
        자리 수·힌트는 ensurePhotoSlots가 맞춘다. */
@@ -4014,9 +3985,8 @@
     if(el) el.textContent = String(state.whyMemo || '').length + '자';
   }
   function syncSwitches(){
-    const r = $('#swRec'), v = $('#swVisit');
+    const r = $('#swRec');
     if(r) r.setAttribute('aria-checked', state.recOn === false ? 'false' : 'true');
-    if(v) v.setAttribute('aria-checked', state.visitOn ? 'true' : 'false');
     syncPraise();
   }
   /* 고마웠던 포인트 — 추천 토글이 켜져 있을 때만 보인다 */
@@ -4302,11 +4272,10 @@
       autoGrow(this);
     });
   }
-  /* STEP 5 — 마무리 추천 토글 2개 (추천 ON 기본 · 방문 안내 OFF 기본) */
+  /* STEP 5 — 마무리 추천 토글 (추천 ON 기본). v3.26 — 방문 안내 토글(#swVisit) 제거 */
   $$('[data-sw]').forEach(function(btn){
     btn.addEventListener('click', function(){
       if(btn.dataset.sw === 'rec') state.recOn = (state.recOn === false);
-      else state.visitOn = !state.visitOn;
       syncSwitches();
     });
   });
@@ -4616,9 +4585,9 @@
       benefitMemo: String(state.benefitMemo || '').trim(),
       regret: regretText(),
       store: '현대백화점 울산점 삼성스토어 · 김수용 매니저',
-      includeStore: state.recOn !== false || !!state.visitOn,
+      includeStore: state.recOn !== false,
       includeRec: state.recOn !== false,
-      includeVisit: !!state.visitOn
+      includeVisit: false /* v3.26 — 방문 안내 토글 제거: 서버 스키마 유지용 항상 false */
     };
     /* 다시 쓰기는 서버가 직전과 다른 말투를 고르게 한다 */
     if(retry) body.retry = true;
@@ -4802,7 +4771,7 @@
       items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
+      whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, praiseChips:[],
       regret:'', fieldIdx:{},
       view:'calm', flow:0
     });
@@ -4940,7 +4909,7 @@
     originPrice:'2,200', finalPrice:'1,750', subMonthly:'59,000',
     itemStory:'냉장고 냉툭튀랑 키친핏 사이에서 고민하다가, 주방 폭을 다시 재보고 장 시공비 설명을 듣고 키친핏으로 정했어요.',
     benefitMemo:'불필요한 사은품 빼고 단가 할인으로 맞춰주셨고, 복잡한 카드 실적 조건이 없어서 좋았어요.',
-    recOn:true, visitOn:true,
+    recOn:true,
     regret:'주말 오후라 상담 10분쯤 기다렸어요.',
     view:'fun', flow:0
   };
@@ -5540,7 +5509,7 @@
     runs:function(t){ return sameEndingRuns(t); },
     charge:function(){ return chargeStats(); },
     rank:function(n){ return rankOf(n); },
-    why:function(){ return {chips:whyChips(), memo:whyMemoText(), recOn:state.recOn !== false, visitOn:!!state.visitOn, taH:(document.getElementById('whyMemo')||{}).clientHeight}; },
+    why:function(){ return {chips:whyChips(), memo:whyMemoText(), recOn:state.recOn !== false, taH:(document.getElementById('whyMemo')||{}).clientHeight}; },
     regret:function(){ return {text:regretText(), taH:(document.getElementById('regretMemo')||{}).clientHeight}; },
     reason:function(p){ return reasonBlocks(p); },
     placeholders:function(){
