@@ -961,8 +961,23 @@
   .fphint{margin:-2px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
   /* STEP 4 금액 영역 — 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 */
   .pricebox{
-    margin:14px 0 0;padding:14px 13px 13px;border-radius:16px;
-    background:var(--btn-bg);border:1px solid var(--btn-line);
+    margin:14px 0 0;padding:0 13px 13px;border-radius:16px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);overflow:hidden;
+  }
+  /* v3.22 — STEP 4 우리 매장 견적 헤더: STEP 3 비교 매장 견적과 한눈에 구분되는 짙은 브라운·골드 배지 바 */
+  .pricebox-head{
+    display:flex;align-items:center;gap:8px;
+    margin:0 -13px 14px;padding:12px 14px 11px;
+    background:linear-gradient(150deg,#3d2f1c,#241c12 62%,#4a3720);
+    color:#f6e8c8;font-size:13.2px;line-height:1.35;font-weight:800;letter-spacing:-.015em;
+    border-bottom:1px solid rgba(203,171,109,.45);
+    box-shadow:0 1px 0 rgba(255,244,220,.06) inset;
+  }
+  .pricebox-head .pvh-ic{font-size:14px;line-height:1;flex:0 0 auto}
+  .pricebox-head b{color:#f2d99b;font-weight:800}
+  @media (prefers-color-scheme: dark){
+    .pricebox-head{background:linear-gradient(150deg,#c9ae80,#a88b58 65%,#d8c190);color:#1c150c;border-bottom-color:rgba(40,30,15,.45)}
+    .pricebox-head b{color:#2a1f10}
   }
   .pricebox .pfield + .pfield{margin-top:15px}
   .pricebox .qh{margin:0 0 7px;font-size:12.8px}
@@ -1203,22 +1218,21 @@
     font-size:12.4px;font-weight:800;letter-spacing:-.01em;
   }
   .adm-fill{flex:1 1 0;color:#231a10;background:linear-gradient(180deg,#e3cfa4,#c9ae80);border:1px solid #efdfba}
+  .adm-lock{flex:1 1 0;height:31px;padding:0 8px;border-radius:9px;cursor:pointer;font-size:12.2px;font-weight:800;letter-spacing:-.01em;color:#f0e0bc;background:rgba(255,244,224,.08);border:1px solid rgba(200,177,136,.3)}
   .adm-out{flex:0 0 auto;color:#e7d6b6;background:rgba(255,244,224,.08);border:1px solid rgba(200,177,136,.3)}
   body.adm-on{padding-top:var(--admh,0px)}
   body.adm-on .topbar{top:var(--admh,0px)}
 
   /* ── v3.20 · 내 완성본 후기 확인 + 사람 냄새 극대화 업그레이드 ── */
-  .lkbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
-  .lkbtn{
-    display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 13px;border-radius:999px;
-    font-size:12.6px;font-weight:800;letter-spacing:-.02em;color:var(--brass-t);
-    background:var(--tint);border:1px solid var(--brass);cursor:pointer;
+  /* v3.22 — 첫 화면 큰 조회 버튼 제거 · 맨 아래 작은 텍스트 링크(다른 브라우저·기기 고객용) */
+  .lkfoot{margin:14px 0 0;text-align:center}
+  .lktext{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;
+    background:none;border:0;cursor:pointer;font-size:11.8px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;
+    text-decoration-color:var(--line);opacity:.9;
   }
-  .lkbtn:active{transform:scale(.985)}
-  .lkbadge{
-    display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;
-    font-size:11px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
-  }
+  .lktext:active{color:var(--brass-t);opacity:1}
   .lk-mask{
     position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
     padding:16px;background:rgba(20,16,12,.5);
@@ -1276,6 +1290,23 @@
     .lk-copybtn{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
   }
   .lk-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;font-weight:600;color:var(--ink-3)}
+  /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
+  .lk-mask.lock-mode{
+    align-items:flex-start;
+    padding:clamp(18px,5vw,38px) clamp(14px,4.5vw,20px) calc(24px + env(safe-area-inset-bottom));
+    background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .lk-mask.lock-mode .lk-card{
+    margin:auto;max-height:none;border-radius:22px;box-shadow:var(--shadow);padding:26px 20px 20px;
+  }
+  .lock-eta{
+    margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--tint);border:1px solid var(--btn-line);
+    font-size:12px;line-height:1.55;font-weight:700;color:var(--brass-t);
+  }
+  .lock-notice{margin:16px 0 0;padding-top:13px;border-top:1px dashed var(--line);text-align:center}
+  .lock-notice p{margin:0;font-size:12px;line-height:1.6;font-weight:600;color:var(--ink-3)}
+  .lock-notice b{font-weight:800;color:var(--ink-2)}
+  .lock-notice span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--ink-3);opacity:.85}
 
   /* STEP 6 · 사람 냄새 극대화 업그레이드 단일 메인 CTA */
   .upgcard{
@@ -1315,7 +1346,7 @@
     .adm-card{padding:21px 16px 16px}
     .adm-title{font-size:16.6px}
     .adm-j{font-size:12px;height:30px}
-    .adm-fill,.adm-out{font-size:11.9px;padding:0 9px;height:30px}
+    .adm-fill,.adm-out,.adm-lock{font-size:11.9px;padding:0 7px;height:30px}
     .photoguide{padding:17px 14px 16px}
     .pg-title{font-size:15.4px}
     .pg-lead{font-size:12px}
@@ -1369,11 +1400,6 @@
 
   <!-- ───────── Step 1 · 상황 · 품목 (화면상 STEP 1/6) ───────── -->
   <section class="step" data-step="1">
-    <!-- v3.20 · 내 완성본 후기 확인하기 (STEP 1 상단 상시 노출) -->
-    <div class="lkbar" id="lkBar">
-      <button class="lkbtn" id="btnLookup" type="button">🔍 내 완성본 후기 확인하기</button>
-      <span class="lkbadge" id="lookupBadge" hidden></span>
-    </div>
     <h1>어떤 가전을 사셨나요?</h1>
     <p class="sub">사신 가전이랑 집 정보만 콕콕 눌러주세요!</p>
 
@@ -1415,7 +1441,7 @@
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
-    <p class="mininote">냉장고(일반·1도어)와 에어컨(일반·시스템)은 <b>각각 1개씩만</b> 선택됩니다 · 최대 17개</p>
+    <p class="mininote">냉장고(일반·1도어)와 에어컨(일반·시스템)은 <b>각각 1개씩만</b> 선택됩니다 · 1도어 3개엔 김치냉장고 포함 · 최대 17개</p>
     <p class="hint" id="step1Hint"></p>
 
     <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 옵션 고민 · 빼거나 추가 구매한 가전 -->
@@ -1479,7 +1505,9 @@
     </div>
     <p class="hint">모두 선택 사항입니다. 고른 항목만 원고에 반영하고, 고르지 않은 것은 쓰지 않습니다.</p>
 
-    <p class="fine">현대백화점 울산점 삼성스토어 · 김수용 매니저<button class="adm-trig" id="admTrig" type="button" aria-label="관리자 모드 열기" title="">⚙</button><br>입력하신 내용은 화면 밖으로 저장되지 않고, 사진은 직접 올리지 않습니다.</p>
+    <p class="fine">현대백화점 울산점 삼성스토어 · 김수용 매니저<button class="adm-trig" id="admTrig" type="button" aria-label="관리자 모드 열기" title="">⚙</button><br>입력하신 내용은 3일간 보관된 뒤 자동 삭제되고, 사진은 직접 올리지 않습니다.</p>
+    <!-- v3.22 — 큰 조회 버튼 대신 맨 아래 작고 은은한 텍스트 링크(카톡 → 크롬/사파리 다른 브라우저 고객용) -->
+    <p class="lkfoot"><button class="lktext" id="btnLookup" type="button">이미 신청하셨나요? 비번으로 찾기</button></p>
   </section>
 
   <!-- ───────── Step 2 (화면상 STEP 2/6) · 비교 경험 ───────── -->
@@ -1553,6 +1581,10 @@
 
     <!-- STEP 4 맨 위 — 금액 영역(선택): 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 -->
     <div class="pricebox" id="priceBox">
+      <div class="pricebox-head" id="priceboxHead">
+        <span class="pvh-ic" aria-hidden="true">🏷️</span>
+        <span>현대백화점 울산점 삼성스토어 <b>견적</b></span>
+      </div>
       <div class="pfield">
         <h2 class="qh">원 판매금액 <span class="opt">선택</span></h2>
         <div class="amtrow">
@@ -1755,12 +1787,14 @@
   </section>
 </div>
 
-<!-- v3.21 · 내 완성본 후기 확인 모달 (4자리 비번 전용 → /upgrade/lookup) -->
+<!-- v3.21 · 내 완성본 후기 확인 모달 (4자리 비번 전용 → /upgrade/lookup)
+     v3.22 — 3일 잠금 고객에게는 lock-mode(전체 화면 카드, 닫기·돌아가기 없음, "3일 뒤 다시 작성할 수 있어요")로 바로 열린다 -->
 <div class="lk-mask" id="lkModal" hidden>
   <div class="lk-card" id="lkCard" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
     <div class="lk-eyebrow">MY UPGRADE</div>
     <h2 class="lk-title" id="lkTitle">🔍 내 완성본 후기 확인하기</h2>
     <p class="lk-sub">신청할 때 정한 4자리 비번을 입력해 주세요. 완성본은 3일간 보관되고 3일 뒤 자동 삭제돼요.</p>
+    <p class="lock-eta" id="lkEta" hidden></p>
     <div class="lk-fields">
       <div class="lk-field">
         <label for="lkPin">숫자 4자리 비밀번호</label>
@@ -1773,6 +1807,9 @@
       <button class="lk-btn" id="lkClose" type="button">닫기</button>
     </div>
     <div class="lk-result" id="lkResult" hidden></div>
+    <div class="lock-notice" id="lkLockNote" hidden>
+      <p>⏳ <b>3일 뒤 다시 작성할 수 있어요</b><span id="lkUntil"></span></p>
+    </div>
   </div>
 </div>
 
@@ -1805,6 +1842,7 @@
     </div>
     <div class="adm-row">
       <button class="adm-fill" id="admFillSample" type="button">🧪 샘플 채우기</button>
+      <button class="adm-lock" id="admClearLock" type="button">🔓 잠금 초기화</button>
       <button class="adm-out" id="admClose" type="button">✕ 닫기</button>
     </div>
   </div>
@@ -2220,15 +2258,18 @@
      선택 자체와 API 전송(items)에는 그대로 포함된다. */
   const ITEM_COUNT = { onedoor3:3, onedoor2:2, hujent:0, rice:0, food:0 };
   const MAX_ITEMS = 17;
-  const ITEM_EXCL_GROUPS = [['fridge','onedoor3','onedoor2'], ['ac','sac']];
+  const ITEM_EXCL_GROUPS = [['fridge','onedoor3','onedoor2'], ['onedoor3','kimchi'], ['ac','sac']];
   function effectiveItemCount(){
     return state.items.reduce(function(sum, k){
       return sum + (Object.prototype.hasOwnProperty.call(ITEM_COUNT, k) ? ITEM_COUNT[k] : 1);
     }, 0);
   }
   function itemExclusivePeers(v){
-    const g = ITEM_EXCL_GROUPS.find(function(grp){ return grp.indexOf(v) > -1; });
-    return g ? g.filter(function(x){ return x !== v; }) : [];
+    const out = [];
+    ITEM_EXCL_GROUPS.forEach(function(grp){
+      if(grp.indexOf(v) > -1) grp.forEach(function(x){ if(x !== v && out.indexOf(x) < 0) out.push(x); });
+    });
+    return out;
   }
   function itemTitle(){
     const ls = state.items.map(label);
@@ -3760,6 +3801,25 @@
   const STEP_NAME = ['상황 · 품목','비교 경험','비교 상세 메모','상담 경험','마무리 · 사진','완성'];
   const TOTAL_STEPS = 6;
 
+  /* v3.22 — 3일 잠금 상태 UI: STEP 1~5로 돌아가는 버튼(처음부터·입력 고치기·다시 쓰기)과 빈 하단바를 숨긴다.
+     관리자 모드(admAuthed)에서는 이 함수가 아무것도 숨기지 않아 STEP 1~6을 자유롭게 이동할 수 있다. */
+  function syncLockUi(){
+    const locked = lockBlocksUi();
+    const rb = $('#btnReset'); if(rb) rb.hidden = locked;
+    const nav = document.querySelector('.nav');
+    const pv = $('#btnPrev');
+    if(locked && state.step === 6){
+      if(pv) pv.style.display = 'none';
+      if(nav) nav.hidden = true;
+    } else {
+      if(nav) nav.hidden = false;
+      if(pv && state.step !== 1) pv.style.display = '';
+    }
+    const fb = document.querySelector('.flowbar');
+    if(fb) fb.hidden = (locked && state.step === 6);
+    document.body.classList.toggle('rv-locked', locked);
+  }
+
   function paint(){
     $$('.step').forEach(function(sec){
       sec.hidden = (Number(sec.dataset.step) !== state.step);
@@ -3786,6 +3846,7 @@
     if(state.step===4){ whyFoldOpen = whyFoldHiddenPicked(); syncWhyStep(); }
     if(state.step===5) syncRegretStep();
     document.body.classList.toggle('step2', state.step === 1);
+    syncLockUi();
     syncNavH();
     syncAdminBar();
     /* STEP 2 인라인 리액션 — 선택이 남아 있는 섹션은 그 자리에 그대로 고정 표시한다 */
@@ -4388,7 +4449,7 @@
       const arr = state[key];
       const i = arr.indexOf(v);
       if(i < 0){
-        /* 냉장고·1도어냉장고3개·1도어냉장고2개는 셋 중 1택 · 에어컨 ↔ 시스템에어컨은 둘 중 1택 */
+        /* 냉장고·1도어냉장고3개·1도어냉장고2개는 셋 중 1택 · 1도어냉장고 3개 ↔ 김치냉장고 1택 · 에어컨 ↔ 시스템에어컨은 둘 중 1택 */
         if(key === 'items'){
           const peers = itemExclusivePeers(v).filter(function(p){ return arr.indexOf(p) > -1; });
           if(arr.length - peers.length >= MAX_ITEMS) return;
@@ -4581,6 +4642,7 @@
   /* 이전 / 다음 */
   $('#btnPrev').addEventListener('click', function(){
     if(state.step===1) return;
+    if(!admAuthed && state.step===6 && (lockActive() || generating)) return; /* v3.22 — 3일 잠금 중 STEP 1~5로 돌아가기 차단 */
     /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/7(코드상 1)로 돌아갑니다 */
     if(state.step===6) state.step = 1;
     /* '비교 없이 바로 왔어요'이거나 비교한 다른 매장이 0곳이라 STEP 3을 건너뛴 경우,
@@ -4686,6 +4748,8 @@
   function paintLoading(){
     lastResult = null;
     lastResultSource = null;
+    generating = true;
+    syncLockUi();
     setCopyState(false);
     setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 20~30초 안팎 걸립니다.');
     const paper = $('#resPaper');
@@ -4722,6 +4786,7 @@
   function paintResult(r, source){
     lastResult = r;
     lastResultSource = source || null;
+    generating = false;
     const ptag = $('#personaTag');
     if(ptag) ptag.innerHTML = '말투 · <b>' + esc(r.personaLabel || '서버가 골라 줌') + '</b>';
     const ftag = $('#flowTag');
@@ -4746,6 +4811,8 @@
     void paper.offsetWidth;
     paper.classList.add('swap');
     paintStats(r, source);
+    if(state.step === 6) saveLockDraft(r, source); /* v3.22 — 생성 성공 시 72시간 잠금 + 초안 저장 */
+    syncLockUi();
   }
 
   function paintStats(r, source){
@@ -4788,6 +4855,7 @@
   const REVIEW_API = 'https://review-api.kimsong122.workers.dev';
   const aiCache = new Map();
   let aiSeq = 0, aiCtl = null, aiTimer = null;
+  let generating = false; /* v3.22 — 후기 만들기 생성 중(성공 전)에도 STEP 1~5 돌아가기를 막는다 */
 
   /* 입력 밖 금액 점검 — AI 본문의 금액이 입력(prices · compared price)에 있는지 */
   function allowedAmounts(){
@@ -5017,8 +5085,23 @@
     toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
   }
 
-  /* 처음부터 */
+  /* 처음부터 — 관리자 숨김 제스처(2.5초 안에 5번 연속 탭)로도 관리자 모드 진입 (v3.22) */
+  let resetTapN = 0, resetTapT = null;
   $('#btnReset').addEventListener('click', function(){
+    if(!admAuthed){
+      resetTapN++;
+      clearTimeout(resetTapT);
+      resetTapT = setTimeout(function(){ resetTapN = 0; }, 2500);
+      if(resetTapN >= 5){
+        resetTapN = 0;
+        admAuthed = true;
+        try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
+        admBarOpen(true);
+        toast('관리자 모드 켜짐 · 1~6으로 바로 이동하세요');
+        return;
+      }
+    }
+    if(!admAuthed && (lockActive() || (state.step === 6 && generating))) return; /* v3.22 — 3일 잠금 중에는 처음부터 차단 */
     Object.assign(state, {
       step:0, persona:null, purpose:null,
       items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
@@ -5059,6 +5142,13 @@
   const ADM_PW = '9709';
   let admAuthed = false;
   try{ admAuthed = sessionStorage.getItem(ADM_KEY) === '1'; }catch(e){ admAuthed = false; }
+  /* v3.22 — ?admin=1 로 열면 관리자 모드 즉시 켜짐(3일 잠금 우회) */
+  try{
+    if(new URLSearchParams(location.search).get('admin') === '1'){
+      admAuthed = true;
+      try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
+    }
+  }catch(e){}
 
   function admBarOpen(on){
     const bar = $('#admBar');
@@ -5228,6 +5318,15 @@
   }
   const admFillBtn = $('#admFillSample');
   if(admFillBtn) admFillBtn.addEventListener('click', admFillSample);
+  /* v3.22 — 관리자 바 1-클릭 잠금 초기화 */
+  const admClearBtn = $('#admClearLock');
+  if(admClearBtn) admClearBtn.addEventListener('click', function(){
+    clearLock();
+    hideLockScreen();
+    syncLookupBadge();
+    paint();
+    toast('3일 잠금을 초기화했어요 · STEP 1부터 다시 테스트할 수 있어요');
+  });
   const admCloseBtn = $('#admClose');
   if(admCloseBtn) admCloseBtn.addEventListener('click', function(){
     admBarOpen(false);
@@ -5236,6 +5335,161 @@
 
   /* ═══════════════ v3.21 · 10분 뒤 사람 냄새 극대화 업그레이드 신청·조회 (4자리 비번 전용) ═══════════════ */
   const UPGRADE_TICKET_KEY = 'review_upgrade_ticket';
+
+  /* ═══════════════ v3.22 · 후기 만들기 3일(72시간) 잠금 & 완성본 확인 전용 화면 ═══════════════ */
+  const REVIEW_LOCK_KEY = 'review_lock_v1';
+  const LOCK_TTL_MS = 72 * 60 * 60 * 1000;
+
+  function clearLock(){
+    try{ localStorage.removeItem(REVIEW_LOCK_KEY); }catch(e){}
+    try{ localStorage.removeItem(UPGRADE_TICKET_KEY); }catch(e){}
+  }
+  /* 만료(72시간 경과)된 잠금은 읽는 순간 자동 삭제·초기화한다 */
+  function readLock(){
+    try{
+      const raw = localStorage.getItem(REVIEW_LOCK_KEY);
+      if(!raw) return null;
+      const lk = JSON.parse(raw);
+      if(!lk || typeof lk !== 'object' || !Number(lk.expiresAt)){ clearLock(); return null; }
+      if(Date.now() >= Number(lk.expiresAt)){ clearLock(); return null; }
+      if(!lk.pin && !lk.draft){ clearLock(); return null; }
+      return lk;
+    }catch(e){ return null; }
+  }
+  function writeLock(lk){
+    try{ localStorage.setItem(REVIEW_LOCK_KEY, JSON.stringify(lk)); }catch(e){}
+  }
+  function lockActive(){ return !!readLock(); }
+  /* 일반 고객이 3일 잠금 중인지(관리자 모드는 우회) */
+  function lockBlocksUi(){
+    return !admAuthed && (lockActive() || (state.step === 6 && generating));
+  }
+  function snapshotState(){
+    try{ return JSON.parse(JSON.stringify(state)); }catch(e){ return null; }
+  }
+  /* 후기 만들기 성공(paintResult) 시점에 72시간 잠금 + 초안·입력 저장. 이미 잠금이 있으면 남은 만료 시각 유지 */
+  function saveLockDraft(r, source){
+    if(admAuthed) return;               /* 관리자 테스트는 잠금을 만들지 않고 우회한다 */
+    if(state.step !== 6) return;
+    try{
+      let lk = readLock();
+      const now = Date.now();
+      if(!lk) lk = { v:1, createdAt:now, expiresAt:now + LOCK_TTL_MS, pin:null, etaAt:null, draft:null, inputs:null };
+      lk.draft = {
+        title: r.title || '',
+        blocks: (r.blocks || []).map(function(b){ return {t:b.t, v:b.v, hint:(b.hint || '')}; }),
+        flow: ((state.flow % 4) + 4) % 4,
+        view: state.view || 'calm',
+        model: r.model || '',
+        personaLabel: r.personaLabel || '',
+        shape: r.shape || null,
+        source: source || null
+      };
+      lk.inputs = snapshotState();
+      writeLock(lk);
+    }catch(e){}
+  }
+  /* 업그레이드 신청 완료(pin 저장) → 잠금 상태에 비번·완료 예정 시각 기록 */
+  function attachPinToLock(pin, etaAt){
+    try{
+      let lk = readLock();
+      const now = Date.now();
+      if(!lk) lk = { v:1, createdAt:now, expiresAt:now + LOCK_TTL_MS, pin:null, etaAt:null, draft:null, inputs:snapshotState() };
+      lk.pin = String(pin);
+      lk.etaAt = Number(etaAt) || null;
+      if(!lk.expiresAt || now >= Number(lk.expiresAt)) lk.expiresAt = now + LOCK_TTL_MS;
+      writeLock(lk);
+    }catch(e){}
+  }
+  /* 이전 버전(review_upgrade_ticket만 있던 고객)을 잠금 상태로 이어 받는다 — 신청 시각을 etaAt-10분으로 추정 */
+  function migrateLegacyTicket(){
+    try{
+      if(localStorage.getItem(REVIEW_LOCK_KEY)) return;
+      const raw = localStorage.getItem(UPGRADE_TICKET_KEY);
+      if(!raw) return;
+      const t = JSON.parse(raw);
+      if(!t || !/^\d{4}$/.test(String(t.pin || ''))) return;
+      const etaAt = Number(t.etaAt) || 0;
+      const base = etaAt ? (etaAt - 10 * 60 * 1000) : Date.now();
+      const expiresAt = base + LOCK_TTL_MS;
+      if(Date.now() >= expiresAt){ try{ localStorage.removeItem(UPGRADE_TICKET_KEY); }catch(e){} return; }
+      writeLock({ v:1, createdAt:base, expiresAt:expiresAt, pin:String(t.pin), etaAt:etaAt || null, draft:null, inputs:null });
+    }catch(e){}
+  }
+  function restoreInputs(snap){
+    if(!snap || typeof snap !== 'object') return;
+    Object.keys(state).forEach(function(k){
+      if(Object.prototype.hasOwnProperty.call(snap, k)) state[k] = snap[k];
+    });
+    const cx = $('#complexName'); if(cx) cx.value = state.complex || '';
+    const ista = $('#itemStory'); if(ista){ ista.value = state.itemStory || ''; autoGrow(ista); }
+    const wta = $('#whyMemo'); if(wta){ wta.value = state.whyMemo || ''; autoGrow(wta); }
+    ['originPrice','finalPrice','subMonthly'].forEach(function(id){
+      const el = document.getElementById(id);
+      if(el) el.value = amtInputVal(state[id] || '');
+    });
+    syncAmountUI();
+    const bta = $('#benefitMemo'); if(bta){ bta.value = state.benefitMemo || ''; autoGrow(bta); }
+    const rta = $('#regretMemo'); if(rta){ rta.value = state.regret || ''; autoGrow(rta, REGRET_MIN_H); }
+    syncWhyCount(); syncSwitches(); syncChips(); renderCmp(); syncCmpNone();
+  }
+  /* 잠금 상태로 재접속(초안만 있고 신청 전) — STEP 1로 돌아가지 않고 STEP 6 초안·업그레이드 신청 화면만 복원 */
+  function restoreLockDraft(lk){
+    try{
+      if(lk.inputs) restoreInputs(lk.inputs);
+      const d = lk.draft || {};
+      state.step = 6;
+      state.flow = Number.isFinite(Number(d.flow)) ? Number(d.flow) : 0;
+      state.view = d.view || state.persona || 'calm';
+      paint();
+      if(d.blocks && d.blocks.length){
+        paintResult({title:d.title || '', blocks:d.blocks, flow:state.flow, model:d.model || '', personaLabel:d.personaLabel || '', shape:d.shape || null}, d.source || 'ai');
+        setCopyState(true);
+      } else {
+        previewStep6();
+      }
+    }catch(e){}
+  }
+  /* 완성본 확인 전용 전체 화면 — 기존 조회 모달(#lkModal)을 lock-mode로 열어 쓰고, 돌아가기·닫기 버튼은 숨긴다 */
+  function lkOpenLocked(){
+    if(!lkModal) return;
+    const lk = readLock();
+    lkModal.classList.add('lock-mode');
+    lkResultReset();
+    const p = $('#lkPin');
+    if(p) p.value = (lk && lk.pin) ? String(lk.pin) : '';
+    const app = document.querySelector('.app'); if(app) app.hidden = true;
+    const nav = document.querySelector('.nav'); if(nav) nav.hidden = true;
+    const bar = $('#admBar'); if(bar) bar.hidden = true;
+    const closeBtn = $('#lkClose'); if(closeBtn) closeBtn.hidden = true;
+    const note = $('#lkLockNote'); if(note) note.hidden = false;
+    const eta = $('#lkEta');
+    if(eta){
+      const etaAt = lk && Number(lk.etaAt) || 0;
+      let txt = '';
+      if(etaAt && Date.now() < etaAt) txt = '⏱ 완료 예정 시각 ' + fmtKSTClock(etaAt, false) + ' · 조금 뒤 [확인하기]를 눌러 주세요';
+      else if(etaAt) txt = '✨ 완성본이 준비됐어요! [확인하기]를 눌러 주세요';
+      else if(lk && lk.pin) txt = '✨ 4자리 비번이 채워져 있어요. [확인하기]만 눌러 주세요';
+      eta.textContent = txt; eta.hidden = !txt;
+    }
+    const until = $('#lkUntil');
+    if(until) until.textContent = (lk && lk.expiresAt) ? '(' + fmtKSTClock(lk.expiresAt, true) + ' 이후)' : '';
+    lkModal.hidden = false;
+    void lkModal.offsetWidth;
+    lkModal.classList.add('on');
+    document.body.classList.add('rv-lock-screen');
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function hideLockScreen(){
+    if(lkModal){
+      lkModal.classList.remove('on'); lkModal.classList.remove('lock-mode'); lkModal.hidden = true;
+    }
+    const app = document.querySelector('.app'); if(app) app.hidden = false;
+    const closeBtn = $('#lkClose'); if(closeBtn) closeBtn.hidden = false;
+    const note = $('#lkLockNote'); if(note) note.hidden = true;
+    const eta = $('#lkEta'); if(eta){ eta.hidden = true; eta.textContent = ''; }
+    document.body.classList.remove('rv-lock-screen');
+  }
 
   function readUpgradeTicket(){
     try{
@@ -5247,7 +5501,10 @@
     }catch(e){ return null; }
   }
   function saveUpgradeTicket(t){
-    try{ localStorage.setItem(UPGRADE_TICKET_KEY, JSON.stringify(t)); }catch(e){}
+    const pin = String((t && t.pin) || '');
+    const etaAt = Number(t && t.etaAt) || null;
+    attachPinToLock(pin, etaAt);   /* v3.22 — 3일 잠금 상태에 신청 비번 기록 → 재접속 시 완성본 확인 전용 화면 */
+    try{ localStorage.setItem(UPGRADE_TICKET_KEY, JSON.stringify({pin:pin, etaAt:etaAt})); }catch(e){}
   }
   function fmtKSTClock(ts, withDate){
     if(!ts) return '';
@@ -5291,10 +5548,15 @@
   }
   function lkOpen(){
     if(!lkModal) return;
+    lkModal.classList.remove('lock-mode');
+    const closeBtn = $('#lkClose'); if(closeBtn) closeBtn.hidden = false;
+    const note = $('#lkLockNote'); if(note) note.hidden = true;
+    const eta = $('#lkEta'); if(eta){ eta.hidden = true; eta.textContent = ''; }
     lkResultReset();
     const t = readUpgradeTicket();
+    const lk = readLock();
     const p = $('#lkPin');
-    if(p) p.value = (t && t.pin) ? String(t.pin) : '';
+    if(p) p.value = (t && t.pin) ? String(t.pin) : ((lk && lk.pin) ? String(lk.pin) : '');
     lkModal.hidden = false;
     void lkModal.offsetWidth;
     lkModal.classList.add('on');
@@ -5304,6 +5566,7 @@
   }
   function lkCloseModal(){
     if(!lkModal) return;
+    if(lkModal.classList.contains('lock-mode')) return; /* 완성본 확인 전용 화면은 닫기·돌아가기 없음 */
     lkModal.classList.remove('on');
     lkModal.hidden = true;
   }
@@ -5374,7 +5637,7 @@
   if($('#lkGo')) $('#lkGo').addEventListener('click', lkSubmit);
   if($('#lkClose')) $('#lkClose').addEventListener('click', lkCloseModal);
   if(lkModal){
-    lkModal.addEventListener('click', function(e){ if(e.target === lkModal) lkCloseModal(); });
+    lkModal.addEventListener('click', function(e){ if(e.target === lkModal && !lkModal.classList.contains('lock-mode')) lkCloseModal(); });
   }
   if($('#lkPin')) $('#lkPin').addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); lkSubmit(); }
@@ -5393,7 +5656,7 @@
     done.hidden = false;
     done.innerHTML = '';
     const p1 = document.createElement('span');
-    p1.innerHTML = '신청이 완료됐어요! 약 10분 뒤 후기 메인 페이지 상단 <b>[내 완성본 확인하기]</b>에서 4자리 비번으로 3일간 확인할 수 있어요.';
+    p1.innerHTML = '신청이 완료됐어요! 약 10분 뒤 <b>[내 완성본 후기 확인하기]</b> 화면에서 4자리 비번으로 3일간 확인할 수 있어요.';
     done.appendChild(p1);
     const sm = document.createElement('small');
     sm.textContent = '완료 예정 시각 ' + (fmtKSTClock(etaAt, false) || '약 10분 뒤') + ' · 3일 뒤 자동 삭제';
@@ -5437,12 +5700,14 @@
       if(b){
         b.dataset.sent = '1';
         b.disabled = true;
-        b.textContent = '✅ 업그레이드 신청 완료 · 메인에서 확인하세요';
+        b.textContent = '✅ 업그레이드 신청 완료 · 완성본 확인 화면에서 확인하세요';
         b.setAttribute('aria-expanded', 'false');
       }
       upgShowDone(d.etaAt);
       syncLookupBadge();
-      toast('업그레이드 신청 완료! 약 10분 뒤 메인에서 확인하세요');
+      toast('업그레이드 신청 완료! 약 10분 뒤 완성본을 확인하세요');
+      /* v3.22 — 신청 완료(비번 저장)는 완성본 확인 전용 화면으로 바로 전환(관리자 모드는 예외) */
+      if(!admAuthed) lkOpenLocked();
     }).catch(function(err){
       upgErrShow('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     }).then(function(){
@@ -5479,7 +5744,19 @@
   syncNavH();
   syncTopbarStuck();
   paintFieldPlaceholders();
-  syncChips(); paint();
+  syncChips();
+  /* v3.22 — 재접속 분기: 72시간 잠금 중이면(관리자 모드 제외) STEP 1 대신 완성본 확인 전용 화면 또는 STEP 6 초안만 연다.
+     만료된 잠금은 readLock()이 그 자리에서 자동 삭제하므로 일반 STEP 1이 정상으로 열린다. */
+  migrateLegacyTicket();
+  const bootLock = readLock();
+  if(bootLock && !admAuthed && bootLock.pin){
+    paint();
+    lkOpenLocked();
+  } else if(bootLock && !admAuthed){
+    restoreLockDraft(bootLock);
+  } else {
+    paint();
+  }
   syncLookupBadge();
   if(admAuthed) admBarOpen(true);
 
