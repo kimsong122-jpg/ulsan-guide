@@ -472,6 +472,59 @@
   }
   .gsec .price + .plain{margin-top:10px}
 
+  /* ---- Guide 01 : 1번 카드 TV 벽걸이 설치 비교 ---- */
+  #p1 .gsec > .plain + .price{margin-top:8px}
+  #p1 .price .ksub{display:block;margin-top:1px;font-size:12.6px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-3)}
+  #p1 .price .knw{white-space:nowrap}
+  #p1 .tvask{
+    margin:14px 0 0;padding:13px 12px 12px;
+    background:var(--paper);border:1px solid var(--line);border-radius:13px;
+  }
+  #p1 .tvask-t{
+    margin:0 0 10px;font-size:14px;font-weight:800;
+    letter-spacing:-.025em;line-height:1.45;color:var(--ink);
+  }
+  #p1 .tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+  #p1 .tvbox{
+    min-width:0;display:flex;flex-direction:column;
+    padding:11px 10px 12px;background:var(--card);
+    border:1px solid var(--card-line);border-radius:11px;box-shadow:var(--card-sh);
+  }
+  #p1 .tvbox-t{
+    margin:0 0 8px;font-size:13.4px;font-weight:800;
+    letter-spacing:-.025em;line-height:1.42;color:var(--ink);
+  }
+  #p1 .tvbox-sub{
+    display:inline-block;margin-top:1px;font-size:11.8px;font-weight:700;
+    letter-spacing:-.015em;color:var(--brass-t);
+  }
+  #p1 .tvlist{list-style:none;margin:0;padding:0}
+  #p1 .tvlist li{
+    position:relative;padding:0 0 0 9px;
+    font-size:12.4px;line-height:1.62;letter-spacing:-.012em;color:var(--ink-2);
+  }
+  #p1 .tvlist li + li{margin-top:5px}
+  #p1 .tvlist li::before{
+    content:"";position:absolute;left:0;top:.66em;width:3px;height:3px;
+    border-radius:50%;background:var(--brass);
+  }
+  #p1 .tvlist b{font-weight:700;color:var(--ink)}
+  #p1 .tvnote{display:block;font-size:11.6px;line-height:1.55;letter-spacing:-.012em;color:var(--ink-2)}
+  #p1 .tvwarn{
+    margin:9px 0 0;padding:7px 8px;border-radius:8px;
+    background:var(--tint);border:1px solid var(--btn-line);
+    font-size:11.9px;font-weight:700;line-height:1.55;letter-spacing:-.015em;color:var(--ink);
+  }
+  @media (max-width:359px){
+    #p1 .tvask{padding:11px 8px 9px}
+    #p1 .tvgrid{gap:6px}
+    #p1 .tvbox{padding:9px 7px 10px}
+    #p1 .tvbox-t{font-size:12.6px}
+    #p1 .tvlist li{font-size:11.6px}
+    #p1 .tvnote{font-size:11px}
+    #p1 .tvwarn{padding:6px 6px;font-size:11.2px}
+  }
+
   /* ---- 공통 : 강조 박스 ---- */
   .key{
     margin:0 0 6px;padding:15px 15px;
@@ -1162,10 +1215,33 @@
 
     <section class="gsec">
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">깜빡하기 쉬운 설치비</h3></div>
+      <p class="plain">일반가전 기본 설치비는 <b>무료</b>예요. 아래처럼 부자재나 특수 설치가 들어가는 품목만 별도 비용이 나와요.</p>
       <ul class="price">
-        <li><span class="k">휴젠트</span><span class="ld" aria-hidden="true"></span><span class="v">70,000원</span></li>
+        <li><span class="k">휴젠트 (욕실 환풍기)</span><span class="ld" aria-hidden="true"></span><span class="v">70,000원</span></li>
+        <li><span class="k">키친핏 냉장고 <span class="knw">(설치키트+설치비)</span></span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
+        <li><span class="k">TV 벽걸이 브라켓 <span class="ksub">(77인치 이하 · 삼성 타공)</span></span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
+        <li><span class="k">TV 벽걸이 브라켓 <span class="ksub">(85인치 이상 · 삼성 타공)</span></span><span class="ld" aria-hidden="true"></span><span class="v">200,000원</span></li>
       </ul>
-      <p class="plain">욕실 환풍기(휴젠트)처럼 일반 가전이 아닌 품목은 따로 설치비가 붙어요. 견적에 안 넣고 넘기기 쉬운 항목이에요.</p>
+      <div class="tvask">
+        <p class="tvask-t">📺 TV 벽걸이 어디에 맡길까요?</p>
+        <div class="tvgrid">
+          <div class="tvbox">
+            <p class="tvbox-t">🏢 삼성 공식 설치</p>
+            <ul class="tvlist">
+              <li><b>타공(구멍 뚫기)만 가능</b> · 브라켓 별도 구매</li>
+              <li><b>선정리 불가</b> <span class="tvnote">(필요하면 시공업체 다시 불러야 해요)</span></li>
+            </ul>
+            <p class="tvwarn">⚠️ 원하시면 설치 전 매니저에게 꼭 미리 요청해 주세요!</p>
+          </div>
+          <div class="tvbox">
+            <p class="tvbox-t">🛠️ 전문 시공업체 <span class="tvbox-sub">(원스탑 해결)</span></p>
+            <ul class="tvlist">
+              <li><b>타공 · 무타공</b> 모두 가능</li>
+              <li>지저분한 <b>셋탑 숨기기 + 선정리 + 사운드바</b>까지 한 번에 끝!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="gsec">
@@ -1201,17 +1277,7 @@
     </section>
 
     <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">5</span><h3 class="gsec-t">별도 부자재 추가 비용</h3></div>
-      <p class="plain">일반가전 기본 설치비는 <b>무료</b>예요. 매장에서 구매하지 않은 부자재만 따로 나가요.</p>
-      <ul class="price">
-        <li><span class="k">키친핏 냉장고 (설치키트+설치비)</span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
-        <li><span class="k">TV 벽걸이 브라켓 75인치 이하</span><span class="ld" aria-hidden="true"></span><span class="v">100,000원</span></li>
-        <li><span class="k">TV 벽걸이 브라켓 85인치 이상</span><span class="ld" aria-hidden="true"></span><span class="v">200,000원</span></li>
-      </ul>
-    </section>
-
-    <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">6</span><h3 class="gsec-t">에어컨 추가 설치비</h3></div>
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">5</span><h3 class="gsec-t">에어컨 추가 설치비</h3></div>
       <p class="plain">보통 배관 연장비와 앵글 설치비로 나뉘어요. 배관은 기본(스탠드 8m · 벽걸이 4.5m)을 넘어 추가될 때만 들고, 추가 비용이 전혀 안 드는 집부터 평균 15~20만 원 정도 들어요.</p>
       <ul class="price">
         <li><span class="k">배관 연장 (기본 초과 시)</span><span class="ld" aria-hidden="true"></span><span class="v">추가 시 발생</span></li>
@@ -1221,7 +1287,7 @@
     </section>
 
     <section class="gsec">
-      <div class="gsec-h"><span class="gbadge" aria-hidden="true">7</span><h3 class="gsec-t">시스템에어컨</h3></div>
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">6</span><h3 class="gsec-t">시스템에어컨</h3></div>
       <ul class="price">
         <li><span class="k">배관 먼저 선시공 (실내기 1대당)</span><span class="ld" aria-hidden="true"></span><span class="v">약 100,000원</span></li>
         <li><span class="k">도배 후 판넬 덮기 (실내기 1대당)</span><span class="ld" aria-hidden="true"></span><span class="v">약 50,000원</span></li>
