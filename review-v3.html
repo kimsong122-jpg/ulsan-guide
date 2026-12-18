@@ -960,6 +960,57 @@
   .whyin::placeholder{color:var(--ink-3);opacity:.76;font-weight:500;font-size:13.4px}
   .whyin:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
   .fphint{margin:-2px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
+  /* STEP 4 금액 영역 — 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 */
+  .pricebox{
+    margin:14px 0 0;padding:14px 13px 13px;border-radius:16px;
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+  }
+  .pricebox .pfield + .pfield{margin-top:15px}
+  .pricebox .qh{margin:0 0 7px;font-size:12.8px}
+  .pricebox .qnote{margin-left:auto;font-size:10.8px;font-weight:600;letter-spacing:-.01em;color:var(--ink-3)}
+  .amtrow{display:flex;align-items:center;gap:8px}
+  .amtrow .amtunit,.amtrow .amtpre{
+    flex:0 0 auto;font-size:13px;font-weight:800;letter-spacing:-.02em;
+    color:var(--brass-t);white-space:nowrap;
+  }
+  .amtrow .whyin{
+    flex:1 1 auto;width:auto;min-width:0;height:46px;padding:0 13px;border-radius:12px;
+    font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .amtrow .whyin::placeholder{font-weight:500;font-size:13.2px}
+  /* 자동 할인율 배지 — 원 판매금액 > 체감가 > 0 일 때만 */
+  .discbadge{
+    display:inline-block;max-width:100%;margin:9px 0 0;
+    padding:8px 12px;border-radius:11px;
+    font-size:12.5px;line-height:1.4;font-weight:700;letter-spacing:-.012em;
+    color:#6b4f1c;background:linear-gradient(180deg,rgba(213,191,147,.44),rgba(213,191,147,.22));
+    border:1px solid #c5a059;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 4px 12px -8px rgba(120,90,35,.5);
+    font-variant-numeric:tabular-nums;
+  }
+  .discbadge b{font-weight:800}
+  .discbadge.pop{animation:discPop .26s cubic-bezier(.2,.8,.3,1.15)}
+  @keyframes discPop{from{opacity:0;transform:translateY(-3px) scale(.97)}to{opacity:1;transform:none}}
+  .pricebox .fphint{margin:11px 2px 0}
+  /* 상담 경험 칩 접기 — 처음엔 위 2개 칩만 선명하게, 3번째 칩부터 페이드 */
+  .whyfold{position:relative}
+  .whyfold-body{position:relative;overflow:hidden;transition:max-height .28s cubic-bezier(.22,.7,.3,1)}
+  .whyfold-body.folded{
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 var(--fold-clear,110px),rgba(0,0,0,.5) var(--fold-clear,110px),rgba(0,0,0,0) 100%);
+            mask-image:linear-gradient(180deg,#000 0,#000 var(--fold-clear,110px),rgba(0,0,0,.5) var(--fold-clear,110px),rgba(0,0,0,0) 100%);
+  }
+  .foldbtn{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    width:100%;min-height:40px;margin:9px 0 0;padding:9px 12px;border-radius:12px;cursor:pointer;
+    background:var(--btn-bg);border:1px solid var(--btn-line);
+    font:inherit;font-size:12.6px;font-weight:800;letter-spacing:-.015em;color:var(--brass-t);
+    transition:background .15s,border-color .15s,transform .1s;
+  }
+  .foldbtn:active{transform:scale(.995)}
+  .foldbtn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--tint)}
+  @media (prefers-color-scheme: dark){
+    .discbadge{color:#f6e6bd;background:linear-gradient(180deg,rgba(203,171,109,.28),rgba(203,171,109,.14));border-color:#c5a059;box-shadow:none}
+  }
   /* STEP 6 요약 — 넣은 최종 체감가 확인 한 줄 */
   .fpecho{
     display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 18px;padding:10px 13px;
@@ -1382,27 +1433,68 @@
       <p class="letter-guide">다른 매장과 달리 “여기가 진짜 다르다” 싶었던 순간을 아래에서 골라 주세요. 고른 장면만으로도 글이 훨씬 생생해집니다.</p>
     </div>
 
-    <!-- STEP 4 맨 위 — 현대울산 최종 금액 체감가(선택) -->
-    <h2 class="qh">현대울산 최종 금액 체감가 <span class="opt">선택</span></h2>
-    <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
-    <div class="whyfield fpone">
-      <input id="finalPrice" class="whyin" type="text" inputmode="text" maxlength="30" autocomplete="off"
-        aria-label="현대울산 최종 금액 체감가" placeholder="예: 1,750만원 (선택 · 비워두셔도 돼요)">
+    <!-- STEP 4 맨 위 — 금액 영역(선택): 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 -->
+    <div class="pricebox" id="priceBox">
+      <div class="pfield">
+        <h2 class="qh">원 판매금액 <span class="opt">선택</span></h2>
+        <div class="amtrow">
+          <input id="originPrice" class="whyin amtin" type="text" inputmode="numeric" maxlength="12" autocomplete="off"
+            aria-label="원 판매금액 (만원)" placeholder="예: 2,200">
+          <span class="amtunit" aria-hidden="true">만원</span>
+        </div>
+      </div>
+
+      <div class="pfield">
+        <h2 class="qh">현대울산 최종 금액 체감가 <span class="opt">선택</span></h2>
+        <div class="amtrow">
+          <input id="finalPrice" class="whyin amtin" type="text" inputmode="numeric" maxlength="12" autocomplete="off"
+            aria-label="현대울산 최종 금액 체감가 (만원)" placeholder="예: 1,750">
+          <span class="amtunit" aria-hidden="true">만원</span>
+        </div>
+        <p class="discbadge" id="discountBadge" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="pfield">
+        <h2 class="qh">월 구독료 <span class="opt">선택</span> <span class="qnote">구독 상품이 있을 때만</span></h2>
+        <div class="amtrow">
+          <span class="amtpre" aria-hidden="true">월</span>
+          <input id="subMonthly" class="whyin amtin" type="text" inputmode="numeric" maxlength="12" autocomplete="off"
+            aria-label="월 구독료 (원)" placeholder="예: 59,000">
+          <span class="amtunit" aria-hidden="true">원</span>
+        </div>
+      </div>
+      <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
     </div>
 
     <h2 class="qh">상담 경험</h2>
-    <div class="chips" data-group="whyChips" data-multi="1">
-      <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
-      <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·고가 모델은 솔직히 제외</button>
-      <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 모델과 비슷한 금액으로 고급 모델 업그레이드</button>
-      <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
-      <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
-      <button class="chip hchip" type="button" data-value="check" aria-pressed="false">🔍 타 매장 견적의 빠진 부분까지 짚어줌</button>
-      <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
-      <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
+    <div class="whyfold" id="whyFold" data-open="0">
+      <div class="whyfold-body" id="whyFoldBody">
+        <div class="chips" data-group="whyChips" data-multi="1">
+          <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
+          <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·제품은 솔직히 제외</button>
+          <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 모델과 비슷한 금액으로 고급 모델 업그레이드</button>
+          <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
+          <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
+          <button class="chip hchip" type="button" data-value="ask" aria-pressed="false">💬 많은 질문을 해도 친절하게 다 해결해 줌</button>
+          <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
+          <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
+          <button class="chip hchip" type="button" data-value="solve" aria-pressed="false">🛠️ 예상치 못한 상황도 끝까지 해결해 줌</button>
+        </div>
+      </div>
+      <button class="foldbtn" type="button" id="whyFoldBtn" aria-expanded="false" aria-controls="whyFoldBody">더 보기 ▾</button>
     </div>
 
-    <!-- v3.12 공식 5 — 매니저 상담 중 기억에 남는 조언들 1장면 -->
+    <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 (상담 경험 바로 아래) -->
+    <div class="fieldhead">
+      <h2 class="qh" id="benefitMemoLabel">실속 있었던 혜택·조합 포인트 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="benefitMemo" aria-label="실속 있었던 혜택·조합 포인트 다른 예시 보기">다른 예시 보기 ↻</button>
+    </div>
+    <div class="whyfield">
+      <textarea id="benefitMemo" class="whyta" maxlength="400" aria-labelledby="benefitMemoLabel"
+        placeholder="예: 불필요한 사은품 빼고 단가 할인받으니 체감가가 확 내려갔음"></textarea>
+    </div>
+
+    <!-- v3.12 공식 5 — 매니저 상담 중 기억에 남는 조언들 1장면 (조합 포인트 아래) -->
     <div class="fieldhead">
       <h2 class="qh" id="whyMemoLabel">매니저 상담 중 기억에 남는 조언들 <span class="opt">(선택)</span></h2>
       <button class="reroll" type="button" data-example="whyMemo" aria-label="매니저 상담 중 기억에 남는 조언들 다른 예시 보기">다른 예시 보기 ↻</button>
@@ -1412,16 +1504,6 @@
       <textarea id="whyMemo" class="whyta" maxlength="1200" aria-labelledby="whyMemoLabel"
         placeholder="예: 힘 줄 가전이랑 뺄 가전 나눠주고 필요 없는 고가 옵션은 빼줬음"></textarea>
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
-    </div>
-
-    <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 -->
-    <div class="fieldhead">
-      <h2 class="qh" id="benefitMemoLabel">실속 있었던 혜택·조합 포인트 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="benefitMemo" aria-label="실속 있었던 혜택·조합 포인트 다른 예시 보기">다른 예시 보기 ↻</button>
-    </div>
-    <div class="whyfield">
-      <textarea id="benefitMemo" class="whyta" maxlength="400" aria-labelledby="benefitMemoLabel"
-        placeholder="예: 불필요한 사은품 빼고 단가 할인받으니 체감가가 확 내려갔음"></textarea>
     </div>
 
     <div class="togglegroup">
@@ -1862,19 +1944,20 @@
     direct:'✔️ 방문 안내 → 현대백화점 울산점 12층 삼성스토어 · 네이버 예약 요청사항에 김수용 매니저 기재.'
   };
 
-  /* STEP 4 — 상담 경험: 구체적 장면 8종 (다중 선택, ♥ 하트 연출)
+  /* STEP 4 — 상담 경험: 구체적 장면 9종 (다중 선택, ♥ 하트 연출)
      label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미(고정 문장 복붙 방지) */
   const WHY = {
     fit:{label:'우리 집 구조·평수에 딱 맞게 추천', say:'우리 집 구조·평수에 맞춘 모델 추천'},
-    trim:{label:'필요 없는 옵션·고가 모델은 솔직히 제외', say:'불필요한 고가 옵션 제외'},
+    trim:{label:'필요 없는 옵션·제품은 솔직히 제외', say:'불필요한 옵션·제품 제외'},
     upgrade:{label:'보급 모델과 비슷한 금액으로 고급 모델 업그레이드', say:'보급형과 비슷한 금액으로 상위 모델 업그레이드'},
     price:{label:'카드·상품권·페이백 체감가 한눈에 정리', say:'카드·상품권·페이백 체감가 정리'},
     time:{label:'계약 재촉 없이 편하게 고민할 시간', say:'재촉 없는 고민할 시간'},
-    check:{label:'타 매장 견적의 빠진 부분까지 짚어줌', say:'타 매장 견적 누락까지 점검'},
+    ask:{label:'많은 질문을 해도 친절하게 다 해결해 줌', say:'많은 질문에도 친절하게 해결'},
     ship:{label:'배송일·설치 주의사항 미리 체크', say:'배송일·설치 주의사항 사전 체크'},
-    mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'}
+    mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'},
+    solve:{label:'예상치 못한 상황도 끝까지 해결해 줌', say:'예상치 못한 상황까지 끝까지 해결'}
   };
-  const WHY_ORDER = ['fit','trim','upgrade','price','time','check','ship','mood'];
+  const WHY_ORDER = ['fit','trim','upgrade','price','time','ask','ship','mood','solve'];
 
   /* STEP 5 — 장면 칩을 고르면 나타나는 원클릭 문장 스타터(2~3개). 누르면 빈칸 ○○를 둔 뼈대 문장이 입력칸에 붙는다 */
   const STARTERS = {
@@ -1903,10 +1986,10 @@
       '바로 정하라고 하지 않고 다른 곳도 보고 오라고 편하게 말해 주셔서 좋았어요.',
       '고민되는 부분을 ○○번까지 같이 짚어 주시면서 기다려 주셨어요.'
     ],
-    check:[
-      '다른 매장 견적서에서 빠진 ○○까지 짚어 주셔서 비교가 쉬웠어요.',
-      '타 매장 견적을 보여 드렸더니 ○○이 빠졌다고 알려 주셨어요.',
-      '같은 조건인 줄 알았는데 ○○에서 차이가 난다는 걸 알려 주셨어요.'
+    ask:[
+      '궁금한 걸 메모해 간 ○○까지 다 물어봤는데, 하나도 귀찮은 기색 없이 친절하게 답해 주셨어요.',
+      '계약한 뒤에도 ○○이 궁금해서 여러 번 물어봤는데 매번 친절하게 해결해 주셨어요.',
+      '질문이 많아도 하나하나 다 정리해 주셔서 ○○까지 확실하게 해결됐어요.'
     ],
     ship:[
       '배송일이랑 설치할 때 주의할 점을 미리 ○○까지 체크해 주셨어요.',
@@ -1917,6 +2000,11 @@
       '상담 내내 분위기가 편해서 ○○ 같은 것도 편하게 물어봤어요.',
       '질문이 많았는데도 하나씩 웃으면서 설명해 주셨어요.',
       '처음이라 뭘 모르는지도 몰랐는데, 편하게 물어보라고 해 주셔서 좋았어요.'
+    ],
+    solve:[
+      '예상하지 못한 ○○ 문제가 생겼을 때도 끝까지 챙겨서 해결해 주셨어요.',
+      '중간에 ○○ 때문에 일이 꼬였는데 매니저님이 직접 나서서 끝까지 해결해 주셔서 믿음이 갔어요.',
+      '○○ 같은 돌발 상황이 생겼는데도 끝까지 책임지고 해결해 주셨어요.'
     ]
   };
 
@@ -1943,7 +2031,7 @@
     items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-    whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
+    whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
     regret:'', regretChip:null, fieldIdx:{},
     view:'calm', flow:0
   };
@@ -2504,7 +2592,109 @@
   }
   function praiseSays(){ return praiseChips().map(function(k){ return PRAISE[k].say; }); }
   function whyMemoText(){ return String(state.whyMemo || '').trim(); }
-  function finalPriceText(){ return String(state.finalPrice || '').trim(); }
+  /* ── STEP 4 금액 — 원 판매금액 · 현대울산 최종 금액 체감가 · 자동 할인율 · 월 구독료 ── */
+  function amountNum(v){
+    const s = String(v == null ? '' : v).replace(/\s/g, '');
+    const m = s.match(/\d[\d,]*(?:\.\d+)?/);
+    if(!m) return null;
+    const n = Number(m[0].replace(/,/g, ''));
+    return (isFinite(n) && n > 0) ? n : null;
+  }
+  function fmtAmtNum(n){
+    const r = Math.round(Number(n) * 10) / 10;
+    return r.toLocaleString('ko-KR', {maximumFractionDigits:1});
+  }
+  /* 입력칸 뒤 '만원'·'원' 장식이 이미 있으므로 단위를 벗겨 숫자만 남긴다 (기존 '1,750만원' 문자열도 받아 준다) */
+  function amtInputVal(raw){
+    const s = String(raw == null ? '' : raw).trim();
+    if(!s) return '';
+    return s.replace(/\s*(?:만\s*원|원)\s*$/, '').trim();
+  }
+  function originNum(){ return amountNum(state.originPrice); }
+  function finalNum(){ return amountNum(state.finalPrice); }
+  function subNum(){ return amountNum(state.subMonthly); }
+  /* 원 판매금액 > 체감가 > 0 일 때만 할인율·절감액을 계산한다 */
+  function discountInfo(){
+    const o = originNum(), f = finalNum();
+    if(o === null || f === null || !(o > f && f > 0)) return null;
+    const pct = Math.round(((o - f) / o * 100) * 10) / 10;
+    const saved = Math.round((o - f) * 10) / 10;
+    return {pct:pct, pctText:String(pct), saved:saved, savedText:fmtAmtNum(saved)};
+  }
+  function originPriceText(){
+    const n = originNum();
+    return n === null ? String(state.originPrice || '').trim() : fmtAmtNum(n) + '만원';
+  }
+  function finalPriceText(){ return String(state.finalPrice || '').trim(); } /* 기존 문자열 그대로 (호환용) */
+  function finalPriceDisplay(){
+    const raw = finalPriceText();
+    if(!raw) return '';
+    const n = finalNum();
+    if(n === null) return raw;
+    if(/만\s*원|원/.test(raw)) return raw.replace(/\s*만\s*원\s*$/, '만원');
+    return fmtAmtNum(n) + '만원';
+  }
+  function subMonthlyText(){
+    const n = subNum();
+    return n === null ? String(state.subMonthly || '').trim() : fmtAmtNum(n) + '원';
+  }
+  function discountPctValue(){ const d = discountInfo(); return d ? d.pct : null; }
+  /* STEP 4 금액 → 원고 문단 (v3.1 차분·실속형) */
+  function amountBlocks31(persona){
+    const o = originNum(), f = finalNum(), sub = subNum(), d = discountInfo();
+    if(o === null && f === null && sub === null) return [];
+    const out = [];
+    const oT = o !== null ? fmtAmtNum(o) + '만원' : '';
+    const fT = f !== null ? fmtAmtNum(f) + '만원' : '';
+    const subT = sub !== null ? fmtAmtNum(sub) + '원' : '';
+    if(d){
+      const dT = '약 ' + d.pctText + '%';
+      const sT = d.savedText + '만원';
+      if(persona === 'calm'){
+        out.push(PG([
+          '원 판매금액 ' + oT + '이던 것이 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
+          '원 판매금액 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 정리돼 ' + dT + ' 할인으로 ' + sT + '을 아낀 셈이에요.'
+        ]));
+      } else {
+        out.push(PG([
+          '원 판매금액 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
+          '원 판매금액 ' + oT + '이던 금액이 ' + dT + ' 할인돼 최종 ' + fT + '으로 정리됐고 ' + sT + '을 아낀 셈이에요.'
+        ]));
+      }
+    } else if(f !== null){
+      out.push(PG([
+        '현대울산 최종 금액 체감가는 ' + fT + '이었어요.',
+        '현대울산에서 마지막으로 느낀 금액은 ' + fT + '이었습니다.'
+      ]));
+    } else if(o !== null){
+      out.push(PG(['원 판매금액은 ' + oT + '이었어요.', '원 판매금액은 ' + oT + '.']));
+    }
+    if(sub !== null){
+      out.push(PG([
+        '월 구독료는 ' + subT + '이었어요.',
+        '월 구독료 ' + subT + '이 따로 붙는 조건이었습니다.'
+      ]));
+    }
+    return out;
+  }
+  /* STEP 4 금액 → 원고 문단 (v3.0 수다·반전형) */
+  function amountBlocksFun(){
+    const o = originNum(), f = finalNum(), sub = subNum(), d = discountInfo();
+    if(o === null && f === null && sub === null) return [];
+    const out = [];
+    const oT = o !== null ? fmtAmtNum(o) + '만원' : '';
+    const fT = f !== null ? fmtAmtNum(f) + '만원' : '';
+    const subT = sub !== null ? fmtAmtNum(sub) + '원' : '';
+    if(d){
+      out.push(blockP('원 판매금액이 ' + oT + '이었는데, 현대울산 최종 금액은 ' + fT + '이었어요. 약 ' + d.pctText + '% 할인이라 ' + d.savedText + '만원을 아낀 거예요 ㅎㅎ'));
+    } else if(f !== null){
+      out.push(blockP('현대울산 최종 금액 체감가는 ' + fT + '이었어요.'));
+    } else if(o !== null){
+      out.push(blockP('원 판매금액은 ' + oT + '이었어요.'));
+    }
+    if(sub !== null) out.push(blockP('월 구독료는 ' + subT + '이었어요.'));
+    return out;
+  }
   function reasonBlocks(persona, noHead){
     const ks = whyChips();
     const memo = whyMemoText();
@@ -3172,7 +3362,7 @@
     const checks = check31(persona, fl);
     const cmp = cmp31(persona, fl);
     const why = why31(persona);
-    const reason = reason31(persona, fl === 1);
+    const reason = reason31(persona, fl === 1).concat(amountBlocks31(persona));
     const closing = closing31(persona, fl);
     const close = close31(persona, fl);
     const rec = [];
@@ -3269,7 +3459,7 @@
     const cmpLead = state.cmpStores.length ? WARE[fl].turn[persona] : '';
     const cmp = cmpBlocks(persona, cmpHead, cmpLead);
     const why = whyBlocks(persona);
-    const reason = reasonBlocks(persona, fl === 1);
+    const reason = reasonBlocks(persona, fl === 1).concat(amountBlocksFun());
     const closing = closingBlocks(persona);
     const close = closeBlocks(persona, fl);
     const rec = [];
@@ -3386,7 +3576,8 @@
     if(state.step===1){ syncStep1Hint(); syncComplexField(); }
     if(state.step===2) renderCmp();
     if(state.step===3) renderMemoStep();
-    if(state.step===4) syncWhyStep();
+    /* STEP 4에 들어오면 3번째 이후 칩이 이미 선택된 경우 자동으로 펼쳐 둔다 */
+    if(state.step===4){ whyFoldOpen = whyFoldHiddenPicked(); syncWhyStep(); }
     if(state.step===5) syncRegretStep();
     document.body.classList.toggle('step2', state.step === 1);
     syncNavH();
@@ -3826,6 +4017,73 @@
       else { try{ ta.setSelectionRange(next.length, next.length); }catch(e){} }
     }
   }
+  /* ── STEP 4 금액 입력칸 — 할인율 배지 실시간 계산 ── */
+  function syncAmountUI(){
+    const d = discountInfo();
+    state.discountPct = d ? d.pct : null;
+    const el = $('#discountBadge');
+    if(!el) return;
+    if(!d){ el.hidden = true; el.innerHTML = ''; el.dataset.sig = ''; return; }
+    const html = '✨ 약 <b>' + esc(d.pctText + '% 할인') + '</b> · ' + esc(d.savedText + '만원 아꼈어요');
+    if(el.dataset.sig !== html){
+      el.dataset.sig = html;
+      el.innerHTML = html;
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+    el.hidden = false;
+  }
+  /* ── STEP 4 상담 경험 칩 — 위 2개 칩만 선명하게, 3번째 칩부터 페이드 후 '더 보기' ── */
+  const WHY_FOLD_FIRST = 2;
+  let whyFoldOpen = false, whyFoldTimer = null;
+  function whyFoldHiddenPicked(){
+    const picked = state.whyChips || [];
+    if(!picked.length) return false;
+    return $$('#whyFoldBody button.chip').slice(WHY_FOLD_FIRST).some(function(b){
+      return picked.indexOf(b.dataset.value) > -1;
+    });
+  }
+  function applyWhyFold(){
+    const fold = $('#whyFold'), body = $('#whyFoldBody'), btn = $('#whyFoldBtn');
+    if(!fold || !body) return;
+    const sec = document.querySelector('section.step[data-step="4"]');
+    if(sec && sec.hidden) return; /* 숨겨진 화면에서는 높이를 잴 수 없다 */
+    const chips = $$('#whyFoldBody button.chip');
+    fold.dataset.open = whyFoldOpen ? '1' : '0';
+    if(btn){
+      btn.textContent = whyFoldOpen ? '접기 ▴' : '더 보기 ▾';
+      btn.setAttribute('aria-expanded', whyFoldOpen ? 'true' : 'false');
+    }
+    clearTimeout(whyFoldTimer);
+    if(whyFoldOpen){
+      body.classList.remove('folded');
+      const h = body.scrollHeight;
+      body.style.maxHeight = h + 'px';
+      whyFoldTimer = setTimeout(function(){
+        if(whyFoldOpen && $('#whyFoldBody')) $('#whyFoldBody').style.maxHeight = 'none';
+      }, 320);
+      if(btn) btn.hidden = false;
+      return;
+    }
+    /* 접힘 — 먼저 전체 높이를 잰 뒤 위 2개 칩 아래로 페이드를 건다 */
+    body.classList.remove('folded');
+    body.style.maxHeight = 'none';
+    const baseTop = body.getBoundingClientRect().top;
+    const clearChip = chips[Math.min(WHY_FOLD_FIRST, chips.length) - 1];
+    if(!clearChip) return;
+    const clearH = Math.round(clearChip.getBoundingClientRect().bottom - baseTop);
+    const third = chips[WHY_FOLD_FIRST];
+    const peek = third ? Math.min(Math.max(Math.round(third.getBoundingClientRect().height * 0.66), 26), 40) : 0;
+    const total = Math.round(body.scrollHeight);
+    const maxH = Math.min(total, clearH + peek);
+    const canFold = total > clearH + 8;
+    if(btn) btn.hidden = !canFold;
+    if(!canFold){ body.style.maxHeight = 'none'; return; }
+    body.style.setProperty('--fold-clear', clearH + 'px');
+    body.classList.add('folded');
+    body.style.maxHeight = maxH + 'px';
+  }
   function syncWhyStep(){
     const ta = $('#whyMemo');
     if(ta){
@@ -3833,11 +4091,13 @@
       if(ta.value !== val) ta.value = val;
       autoGrow(ta);
     }
-    const fp = $('#finalPrice');
-    if(fp){
-      const v = String(state.finalPrice || '');
-      if(fp.value !== v) fp.value = v;
-    }
+    /* STEP 4 금액 입력칸 3개(원 판매금액·체감가·월 구독료) — 기존 '1,750만원' 문자열도 숫자만 남겨 보여 준다 */
+    ['originPrice','finalPrice','subMonthly'].forEach(function(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const v = amtInputVal(state[id] || '');
+      if(el.value !== v) el.value = v;
+    });
     const bm = $('#benefitMemo');
     if(bm){
       const bv = String(state.benefitMemo || '');
@@ -3848,6 +4108,8 @@
     syncSwitches();
     syncStarters();
     syncChips();
+    syncAmountUI();
+    applyWhyFold();
   }
 
   /* ── STEP 6 — 살짝 아쉬웠던 점 입력칸(선택 · min-height 84px 자동 확장) ── */
@@ -3862,13 +4124,16 @@
     $$('#regretChips [data-regret]').forEach(function(el){
       el.setAttribute('aria-pressed', state.regretChip === el.dataset.regret ? 'true' : 'false');
     });
-    /* STEP 5에서 적은 최종 체감가를 여기서 한 줄로 되짚어 준다 */
+    /* STEP 5에서 적은 최종 체감가·할인율을 여기서 한 줄로 되짚어 준다 */
     const fp = $('#fpEcho');
     if(fp){
-      const v = String(state.finalPrice || '').trim();
+      const v = finalPriceDisplay();
+      const d = discountInfo();
       fp.hidden = !v;
       fp.innerHTML = v
-        ? '💳 현대울산 최종 금액 체감가 <b>' + esc(v) + '</b> — 이 금액이 결정 문단에 그대로 들어갑니다'
+        ? '💳 현대울산 최종 금액 체감가 <b>' + esc(v) + '</b>' +
+          (d ? ' <span>(원 판매금액 ' + esc(originPriceText()) + ' 대비 약 ' + esc(d.pctText) + '% 할인)</span>' : '') +
+          ' — 이 금액이 결정 문단에 그대로 들어갑니다'
         : '';
     }
   }
@@ -3924,7 +4189,15 @@
     if(state.step===1 && REACT_KEYS.indexOf(key) > -1){
       syncReactBars(key);
     }
-    if(key==='whyChips') syncStarters();
+    if(key==='whyChips'){
+      syncStarters();
+      /* 접힌 상태에서 3번째 이후 칩을 눌렀다면 선택이 가리지 않게 펼친다 */
+      if(!whyFoldOpen){
+        const chipsDom = $$('#whyFoldBody button.chip');
+        if(chipsDom.indexOf(el) >= WHY_FOLD_FIRST) whyFoldOpen = true;
+      }
+      applyWhyFold();
+    }
     if(key==='persona') state.view = state.persona || state.view;
   });
 
@@ -3961,11 +4234,30 @@
       syncWhyCount();
     });
   }
-  /* STEP 4 — 현대울산 최종 금액 체감가 한 줄 입력(선택) */
-  const finalPriceIn = $('#finalPrice');
-  if(finalPriceIn){
-    finalPriceIn.addEventListener('input', function(){ state.finalPrice = this.value; });
+  /* STEP 4 — 금액 입력칸 3개(원 판매금액·체감가·월 구독료): 입력 즉시 할인율 배지·state 갱신, 마치면 쉼표 정리 */
+  [['originPrice','originPrice'], ['finalPrice','finalPrice'], ['subMonthly','subMonthly']].forEach(function(pair){
+    const el = document.getElementById(pair[0]);
+    if(!el) return;
+    el.addEventListener('input', function(){
+      state[pair[1]] = this.value;
+      syncAmountUI();
+    });
+    el.addEventListener('change', function(){
+      const v = fmtPriceNum(amtInputVal(this.value));
+      this.value = v;
+      state[pair[1]] = v;
+      syncAmountUI();
+    });
+  });
+  /* STEP 4 — 상담 경험 칩 더 보기 ▾ / 접기 ▴ */
+  const whyFoldBtn = $('#whyFoldBtn');
+  if(whyFoldBtn){
+    whyFoldBtn.addEventListener('click', function(){
+      whyFoldOpen = !whyFoldOpen;
+      applyWhyFold();
+    });
   }
+  window.addEventListener('resize', function(){ if(state.step === 4) applyWhyFold(); });
   /* STEP 1 — 옵션 고민하거나 추가 구매한 가전 & 이유(선택, 자동 세로 확장) */
   const itemStoryTa = $('#itemStory');
   if(itemStoryTa){
@@ -4268,7 +4560,10 @@
     const whyN = whyChips().length;
     if(whyN) stats.push('상담 경험 <b>' + whyN + '</b>개');
     if(whyMemoText()) stats.push('이유 메모 반영');
-    if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceText()) + '</b>');
+    if(originNum() !== null) stats.push('원 판매금액 <b>' + esc(originPriceText()) + '</b>');
+    if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceDisplay()) + '</b>');
+    if(discountInfo()) stats.push('할인율 <b>약 ' + esc(discountInfo().pctText) + '%</b>');
+    if(subMonthlyText()) stats.push('월 구독료 <b>' + esc(subMonthlyText()) + '</b>');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
@@ -4285,12 +4580,17 @@
   /* 입력 밖 금액 점검 — AI 본문의 금액이 입력(prices · compared price)에 있는지 */
   function allowedAmounts(){
     const set = {};
-    /* 최종 체감가도 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
-    (String(finalPriceText()).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
-    /* v3.12 — 품목 고민·혜택 메모에 고객이 적은 금액도 입력 금액이다 */
-    [String(state.itemStory || ''), String(state.benefitMemo || '')].forEach(function(s){
+    /* 원 판매금액·최종 체감가·월 구독료는 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
+    [String(state.originPrice || ''), String(state.finalPrice || ''), String(state.subMonthly || ''),
+     String(state.itemStory || ''), String(state.benefitMemo || '')].forEach(function(s){
       (s.match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
     });
+    /* 자동 계산된 할인 절감액도 입력한 두 금액에서 바로 나온 숫자다 */
+    const d = discountInfo();
+    if(d){
+      set[String(Math.round(d.saved))] = 1;
+      if(Math.round(d.saved) !== d.saved) set[String(d.saved)] = 1;
+    }
     cmpMemoRows().forEach(function(r){
       const p = priceOf(r.id);
       (String(p).match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
@@ -4330,7 +4630,11 @@
                  .map(function(r){ return r.prose + ': ' + MOOD[moodOf(r.id)].label; }),
       reasons: whyChips().map(function(k){ return WHY[k].say; }).concat(praiseSays()),
       reasonMemo: whyMemoText(),
-      finalPrice: finalPriceText(),
+      finalPrice: finalPriceDisplay(),
+      originPrice: originPriceText(),
+      discountPct: discountPctValue(),
+      discountAmount: discountInfo() ? discountInfo().savedText + '만원' : '',
+      subMonthly: subMonthlyText(),
       itemStory: String(state.itemStory || '').trim(),
       benefitMemo: String(state.benefitMemo || '').trim(),
       regret: regretText(),
@@ -4529,7 +4833,7 @@
       items:[], region:null, housing:null, complex:'', size:null, route:[], itemStory:'',
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
-      whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
+      whyChips:[], whyMemo:'', originPrice:'', finalPrice:'', discountPct:null, subMonthly:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
       regret:'', regretChip:null, fieldIdx:{},
       view:'calm', flow:0
     });
@@ -4539,8 +4843,12 @@
     if(ista){ ista.value = ''; ista.style.height = ''; }
     const wta = $('#whyMemo');
     if(wta){ wta.value = ''; wta.style.height = ''; }
-    const fpi = $('#finalPrice');
-    if(fpi) fpi.value = '';
+    ['originPrice','finalPrice','subMonthly'].forEach(function(id){
+      const el = document.getElementById(id);
+      if(el) el.value = '';
+    });
+    whyFoldOpen = false;
+    syncAmountUI();
     const bta = $('#benefitMemo');
     if(bta){ bta.value = ''; bta.style.height = ''; }
     const rta = $('#regretMemo');
@@ -4651,7 +4959,7 @@
     whyChips:['fit','trim','price'],
     praiseChips:['easy','honest'],
     whyMemo:'다른 매장은 계약하고 나서 견적서를 준다고 했는데, 여기는 그 자리에서 항목별로 비교해서 보여 주셨어요. 주방 폭을 다시 재 가면서 키친핏 사이즈를 맞춰 주신 것도 컸고요.',
-    finalPrice:'1,750만원',
+    originPrice:'2,200', finalPrice:'1,750', subMonthly:'59,000',
     itemStory:'냉장고 냉툭튀랑 키친핏 사이에서 고민하다가, 주방 폭을 다시 재보고 장 시공비 설명을 듣고 키친핏으로 정했어요.',
     benefitMemo:'불필요한 사은품 빼고 단가 할인으로 맞춰주셨고, 복잡한 카드 실적 조건이 없어서 좋았어요.',
     recOn:true, visitOn:true,
@@ -4678,8 +4986,11 @@
     if(ista){ ista.value = state.itemStory || ''; autoGrow(ista); }
     const wta = $('#whyMemo');
     if(wta){ wta.value = state.whyMemo; autoGrow(wta); }
-    const fpi = $('#finalPrice');
-    if(fpi){ fpi.value = String(state.finalPrice || ''); }
+    ['originPrice','finalPrice','subMonthly'].forEach(function(id){
+      const el = document.getElementById(id);
+      if(el) el.value = amtInputVal(state[id] || '');
+    });
+    syncAmountUI();
     const bta = $('#benefitMemo');
     if(bta){ bta.value = state.benefitMemo || ''; autoGrow(bta); }
     const rta = $('#regretMemo');
@@ -4771,7 +5082,24 @@
       Object.keys(FIELD_POOL).forEach(function(k){ out[k] = {ph:fieldPlaceholder(k), idx:state.fieldIdx[k], n:FIELD_POOL[k].length}; });
       return out;
     },
-    reroll:function(k){ rerollField(k); return fieldPlaceholder(k); }
+    reroll:function(k){ rerollField(k); return fieldPlaceholder(k); },
+    /* v3.12 Step 47 — STEP 4 금액·할인율·구독료 상태 확인(무과금 점검) */
+    amount:function(){
+      const d = discountInfo();
+      return {originNum:originNum(), finalNum:finalNum(), subNum:subNum(),
+              discountPct:d?d.pct:null, saved:d?d.saved:null,
+              originPrice:originPriceText(), finalPrice:finalPriceDisplay(), finalPriceRaw:finalPriceText(), subMonthly:subMonthlyText()};
+    },
+    /* v3.12 Step 47 — 상담 경험 칩 접기/더보기 상태 확인 */
+    fold:function(){
+      const body = document.getElementById('whyFoldBody'), btn = document.getElementById('whyFoldBtn');
+      const cs = body ? getComputedStyle(body) : null;
+      return {open:whyFoldOpen, dataOpen:(document.getElementById('whyFold')||{}).dataset ? document.getElementById('whyFold').dataset.open : '',
+              btn:btn ? btn.textContent.trim() : '', folded:body ? body.classList.contains('folded') : null,
+              maxH:body ? body.style.maxHeight : '', scrollH:body ? body.scrollHeight : 0, clientH:body ? body.clientHeight : 0,
+              mask:cs ? (cs.webkitMaskImage || cs.maskImage || '') : ''};
+    },
+    toggleFold:function(open){ whyFoldOpen = !!open; applyWhyFold(); return this.fold(); }
   };
 })();
 </script>
