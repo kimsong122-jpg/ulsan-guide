@@ -1385,10 +1385,10 @@
       <button class="lkbtn" id="btnLookup" type="button">🔍 내 완성본 후기 확인하기</button>
       <span class="lkbadge" id="lookupBadge" hidden></span>
     </div>
-    <h1>어떤 상황이었나요?</h1>
-    <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적과 품목만 골라도 되고, 아래 키워드까지 골라 주시면 글이 훨씬 구체적으로 채워집니다. 말투는 세 가지 중 어울리는 걸로 저희가 골라 드려요.</p>
+    <h1>어떤 가전을 사셨나요?</h1>
+    <p class="sub">사신 가전이랑 집 정보만 콕콕 눌러주세요!</p>
 
-    <h2 class="qh">구매 목적</h2>
+    <h2 class="qh">이번에 가전 왜 사시나요?</h2>
     <div class="rtslot" data-slot="purpose" role="status" aria-live="polite" aria-atomic="true">
       <div class="rtbar" data-rtbar="purpose"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
@@ -1477,7 +1477,7 @@
       <button class="chip" type="button" data-value="s40" aria-pressed="false">40평대 이상</button>
     </div>
 
-    <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
+    <h2 class="qh">매장은 어떻게 알고 오셨나요? <span class="opt">여러 개 선택</span></h2>
     <div class="rtslot" data-slot="route" role="status" aria-live="polite" aria-atomic="true">
       <div class="rtbar" data-rtbar="route"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
@@ -1503,7 +1503,7 @@
     </div>
 
     <div id="cmpTree">
-      <h2 class="qh">비교한 지역 <span class="opt">여러 개 선택</span></h2>
+      <h2 class="qh">어느 지역 매장을 보셨나요? <span class="opt">여러 개 선택</span></h2>
       <div class="chips" id="cmpRegions"></div>
 
       <div id="cmpCards"></div>
@@ -1594,7 +1594,7 @@
       <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
     </div>
 
-    <h2 class="qh">상담 경험</h2>
+    <h2 class="qh">현대울산에서 뭐가 제일 좋았나요?</h2>
     <div class="whyfold" id="whyFold" data-open="0">
       <div class="whyfold-body" id="whyFoldBody">
         <div class="chips" data-group="whyChips" data-multi="1">
@@ -1615,8 +1615,8 @@
 
     <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 (상담 경험 바로 아래) -->
     <div class="fieldhead">
-      <h2 class="qh" id="benefitMemoLabel">매니저가 조합해 준 설계 포인트 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="benefitMemo" aria-label="매니저가 조합해 준 설계 포인트 다른 예시 보기">다른 예시 보기 ↻</button>
+      <h2 class="qh" id="benefitMemoLabel">어떤 혜택·조합으로 할인받으셨나요? <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="benefitMemo" aria-label="어떤 혜택·조합으로 할인받으셨나요? 다른 예시 보기">다른 예시 보기 ↻</button>
     </div>
     <div class="whyfield">
       <textarea id="benefitMemo" class="whyta" maxlength="400" aria-labelledby="benefitMemoLabel"
@@ -1625,8 +1625,8 @@
 
     <!-- v3.12 공식 5 — 매니저 상담 중 기억에 남는 조언들 1장면 (조합 포인트 아래) -->
     <div class="fieldhead">
-      <h2 class="qh" id="whyMemoLabel">매니저 상담 중 기억에 남는 조언들 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="whyMemo" aria-label="매니저 상담 중 기억에 남는 조언들 다른 예시 보기">다른 예시 보기 ↻</button>
+      <h2 class="qh" id="whyMemoLabel">상담할 때 제일 도움 됐던 매니저 조언은? <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="whyMemo" aria-label="상담할 때 제일 도움 됐던 매니저 조언은? 다른 예시 보기">다른 예시 보기 ↻</button>
     </div>
     <div class="whyfield">
       <div class="starters" id="whyStarters" hidden></div>
@@ -1663,13 +1663,13 @@
 
   <!-- ───────── Step 5 (화면상 STEP 5/6) · 마무리 · 사진 ───────── -->
   <section class="step" data-step="5" hidden>
-    <h1>마무리 · <span class="gold">사진</span></h1>
-    <p class="sub">거의 다 오셨어요! 마지막으로 계약 후 안심됐던 점이나 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
+    <h1>마지막 한 줄 &amp; <span class="gold">사진 팁</span></h1>
+    <p class="sub">거의 다 오셨어요! 마지막 한 줄 남겨 주시고, 아래 사진 팁도 확인해 주세요.</p>
     <p class="fpecho" id="fpEcho" hidden></p>
 
     <div class="fieldhead">
-      <h2 class="qh" id="regretLabel">계약 후 안심된 점이나 살짝 아쉬웠던 점 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="regretMemo" aria-label="계약 후 안심된 점이나 살짝 아쉬웠던 점 다른 예시 보기">다른 예시 보기 ↻</button>
+      <h2 class="qh" id="regretLabel">계약하고 나서 좋았던 점 / 아쉬웠던 점 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="regretMemo" aria-label="계약하고 나서 좋았던 점 / 아쉬웠던 점 다른 예시 보기">다른 예시 보기 ↻</button>
     </div>
     <p class="reghint">안심된 점도, 아쉬웠던 점도 함께 적어 주셔도 좋아요. 없으시면 비워 두고 넘어가셔도 됩니다.</p>
     <div class="whyfield">
