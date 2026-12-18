@@ -1225,6 +1225,12 @@
   @media (prefers-color-scheme: dark){
     .lk-copybtn{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
   }
+  .lk-photobtn{
+    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin:9px 0 0;min-height:48px;padding:12px 10px;border-radius:13px;
+    font-size:14.3px;font-weight:800;letter-spacing:-.02em;text-decoration:none;
+    color:var(--brass-t);background:var(--tint);border:1px solid var(--brass);
+  }
+  .lk-photobtn:active{transform:scale(.99)}
   .lk-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;font-weight:600;color:var(--ink-3)}
   /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
   .lk-mask.lock-mode{
@@ -5520,6 +5526,7 @@
       '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
       '<p class="lk-done-body" id="lkDoneBody"></p>' +
       '<button class="lk-copybtn" id="lkCopyBtn" type="button">📋 완성본 전체 복사하기</button>' +
+      '<a class="lk-photobtn" id="lkPhotoBtn" href="https://photo-warehouse.kimsong122.workers.dev/" target="_blank" rel="noopener">📸 후기에서 쓸 사진 내려받기</a>' +
       '<p class="lk-note">⏳ 완성본은 3일 뒤 자동 삭제돼요</p>';
     $('#lkDoneBody').textContent = text;
     const cb = $('#lkCopyBtn');
