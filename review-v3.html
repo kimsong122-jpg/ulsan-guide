@@ -890,6 +890,11 @@
   }
   /* 자유 서술칸 — 10줄 넘게 적어도 내부 스크롤 없이 세로로 자란다 */
   .whyfield{margin-top:2px}
+  /* v3.12 — 자유 입력칸 라벨 우측 '다른 예시 보기 ↻' 필 버튼 (좁은 화면에서도 라벨 줄바꿈만 허용·버튼은 한 줄 고정) */
+  .fieldhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:26px 0 11px}
+  .fieldhead .qh{margin:0;flex:1 1 auto;min-width:0}
+  .fieldhead .reroll{flex:0 0 auto}
+  .whyta.rerolled{animation:memofade .3s ease}
   /* 장면 칩을 고르면 입력칸 바로 위에 뜨는 원클릭 문장 스타터 */
   .starters{margin:0 0 9px;padding:11px 12px 12px;border-radius:14px;
     background:var(--btn-bg);border:1px solid var(--btn-line);
@@ -1246,10 +1251,13 @@
     <p class="hint" id="step1Hint"></p>
 
     <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 가장 고민했던 품목과 고른 이유 -->
-    <h2 class="qh" id="itemStoryLabel">가장 고민했던 품목과 고른 이유 <span class="opt">(선택)</span></h2>
+    <div class="fieldhead">
+      <h2 class="qh" id="itemStoryLabel">가장 고민했던 품목과 고른 이유 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="itemStory" aria-label="가장 고민했던 품목과 고른 이유 다른 예시 보기">다른 예시 보기 ↻</button>
+    </div>
     <div class="whyfield">
       <textarea id="itemStory" class="whyta" maxlength="400" aria-labelledby="itemStoryLabel"
-        placeholder="예: 냉장고 냉툭튀랑 키친핏 고민하다가 장 시공비 설명 듣고 키친핏으로 정했어요"></textarea>
+        placeholder="예: 냉툭튀 vs 키친핏 고민하다 장 시공비 차이 듣고 키친핏으로 정함"></textarea>
     </div>
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
@@ -1381,11 +1389,14 @@
     </div>
 
     <!-- v3.12 공식 5 — 매니저의 실생활 조언 1장면 -->
-    <h2 class="qh" id="whyMemoLabel">매니저님 조언 중 기억에 남는 한 마디 <span class="opt">(선택)</span></h2>
+    <div class="fieldhead">
+      <h2 class="qh" id="whyMemoLabel">매니저님 조언 중 기억에 남는 한 마디 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="whyMemo" aria-label="매니저님 조언 중 기억에 남는 한 마디 다른 예시 보기">다른 예시 보기 ↻</button>
+    </div>
     <div class="whyfield">
       <div class="starters" id="whyStarters" hidden></div>
       <textarea id="whyMemo" class="whyta" maxlength="1200" aria-labelledby="whyMemoLabel"
-        placeholder="예: 냉장고장 실측을 먼저 봐주셔서 안심됐고, 필요 없는 고가 옵션은 먼저 빼주셨어요"></textarea>
+        placeholder="예: 힘 줄 가전이랑 뺄 가전 나눠주고 필요 없는 고가 옵션은 빼줬음"></textarea>
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
     </div>
 
@@ -1397,10 +1408,13 @@
     </div>
 
     <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 -->
-    <h2 class="qh" id="benefitMemoLabel">실속 있었던 혜택·조합 포인트 <span class="opt">(선택)</span></h2>
+    <div class="fieldhead">
+      <h2 class="qh" id="benefitMemoLabel">실속 있었던 혜택·조합 포인트 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="benefitMemo" aria-label="실속 있었던 혜택·조합 포인트 다른 예시 보기">다른 예시 보기 ↻</button>
+    </div>
     <div class="whyfield">
       <textarea id="benefitMemo" class="whyta" maxlength="400" aria-labelledby="benefitMemoLabel"
-        placeholder="예: 불필요한 사은품 빼고 단가 할인으로 맞춰주셨고, 복잡한 카드 실적 조건이 없어서 좋았어요"></textarea>
+        placeholder="예: 불필요한 사은품 빼고 단가 할인받으니 체감가가 확 내려갔음"></textarea>
     </div>
 
     <div class="togglegroup">
@@ -1435,7 +1449,10 @@
     <p class="sub">거의 다 오셨어요! 마지막으로 계약 후 안심됐던 점이나 살짝 아쉬웠던 점이 있으면 한 줄만 남겨 주시고, 아래 사진 가이드를 확인해 주세요.</p>
     <p class="fpecho" id="fpEcho" hidden></p>
 
-    <h2 class="qh" id="regretLabel">계약 후 안심된 점이나 살짝 아쉬웠던 점 <span class="opt">(선택)</span></h2>
+    <div class="fieldhead">
+      <h2 class="qh" id="regretLabel">계약 후 안심된 점이나 살짝 아쉬웠던 점 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="regretMemo" aria-label="계약 후 안심된 점이나 살짝 아쉬웠던 점 다른 예시 보기">다른 예시 보기 ↻</button>
+    </div>
     <p class="reghint">안심된 점도, 아쉬웠던 점도 함께 적어 주셔도 좋아요. 없으시면 비워 두고 넘어가셔도 됩니다. 아래에서 고르셔도 되고, 직접 적으셔도 돼요.</p>
     <div class="chips regchips" id="regretChips">
       <button class="chip" type="button" data-regret="wait" aria-pressed="false">🕒 주말이라 상담 대기가 살짝 있었음</button>
@@ -1445,7 +1462,7 @@
     </div>
     <div class="whyfield">
       <textarea id="regretMemo" class="whyta regta" maxlength="300" aria-labelledby="regretLabel"
-        placeholder="예: 주말 대기는 살짝 있었지만 배송·혜택 일정을 미리 챙겨주셔서 안심됐어요"></textarea>
+        placeholder="예: 주말 매장 대기는 살짝 있었지만 배송·페이백 일정 미리 챙겨줘서 안심됨"></textarea>
     </div>
 
     <div class="photoguide" id="photoGuide">
@@ -1752,17 +1769,51 @@
   };
   const MOOD_ORDER = ['dapdap','aswium','munan','chinjeol'];
 
-  /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 (객관적 기록·관찰 톤) */
+  /* STEP 4 채널 성격별 예시(placeholder) — 오프라인 매장 / 온라인 몰 2풀 (v3.12 메모체 ~함/~했음) */
   const MEMO_POOL = {
     offline:[
-      '예: 견적서를 안 주셔서 패스했어요 / 상조 결합을 권유해서 부담됐어요',
-      '예: 설명은 친절했는데 계약을 자꾸 재촉해서 부담스러웠어요',
-      '예: 가격은 저렴해 보였는데 보급형 모델만 권해서 아쉬웠어요',
-      '예: 상담 대기가 길었고 견적 비교가 어려웠어요'
+      '예: 대략 금액만 부르고 계약 전엔 견적서 안 줘서 비교가 안 됐음',
+      '예: 상조 가입 계속 권유하고 필요 없는 품목까지 끼워 팔아서 부담됐음',
+      '예: 사은품 빵빵한 대신 단가가 높고 백화점 포인트 환급이라 별로였음',
+      '예: 고른 제품 두고 직원 잔소리가 심해서 상담 내내 기분만 상했음'
     ],
     online:[
-      '예: 단품 가격은 쌌는데 묶음 할인·설치 조건이 애매했어요',
-      '예: 카드 할인은 좋았는데 AS·배송일 지정이 아쉬웠어요'
+      '예: 다나와·특가몰은 단품은 싼데 여러 품목 묶으니 매장보다 비쌌음',
+      '예: 비대면 견적 답장이 너무 늦거나 누락돼서 일정 맞추기 어려웠음',
+      '예: 카톡 견적만으론 실물 색감이나 도어 크기를 못 봐서 불안했음',
+      '예: 싸긴 한데 말투가 퉁명스럽고 사후 케어 물어보기 애매했음'
+    ]
+  };
+
+  /* 자유 입력칸 예시문 풀 — v3.12 메모체(~함/~했음). 처음엔 랜덤 1개, 「다른 예시 보기 ↻」 버튼으로 중복 없이 순환 */
+  const FIELD_POOL = {
+    itemStory:[
+      '예: 냉툭튀 vs 키친핏 고민하다 장 시공비 차이 듣고 키친핏으로 정함',
+      '예: 전세라 가성비 모델만 보려다 할인율 좋은 상위 옵션으로 바꿨음',
+      '예: 원바디 세탁건조기 보다가 이사 때 분리 문제 설명 듣고 분리형 고름',
+      '예: 로봇청소기 타사 거랑 고민하다 가격·직배수 조건 맞아서 삼성 픽함',
+      '예: 5품목 구간 맞추려고 정수기 추가했는데 오히려 총액 내려가서 결정했음'
+    ],
+    whyMemo:[
+      '예: 힘 줄 가전이랑 뺄 가전 나눠주고 필요 없는 고가 옵션은 빼줬음',
+      '예: 실제 쓸 때 단점까지 솔직하게 말해주고 우리 집 동선에 맞춰 추천함',
+      '예: 카드 사용 패턴 물어보더니 실적 부담 없는 조합으로 딱 맞춰줬음',
+      '예: 임직원몰·공홈 가격까지 같이 비교해 주면서 유리한 쪽으로 골라줌',
+      '예: 이사 갈 때 분리 안 되는 구조까지 미리 짚어줘서 실수 피했음'
+    ],
+    benefitMemo:[
+      '예: 불필요한 사은품 빼고 단가 할인받으니 체감가가 확 내려갔음',
+      '예: 현금 페이백 위주에 카드 실적도 한 달만 채우면 돼서 깔끔했음',
+      '예: 정수기만 구독으로 묶어 품목 구간 채우니 전체 견적이 더 싸졌음',
+      '예: 가성비 예산으로 갔는데 행사 모델로 바꿔줘서 상위 옵션 챙겼음',
+      '예: 카드 3장 혜택이랑 으뜸효율 환급까지 묶어서 실결제 부담 줄였음'
+    ],
+    regretMemo:[
+      '예: 주말 매장 대기는 살짝 있었지만 배송·페이백 일정 미리 챙겨줘서 안심됨',
+      '예: 계약 후 신제품 나왔는데 추가금 없이 재견적 해줘서 믿음 갔음',
+      '예: 삼성닷컴 주문내역 바로 뜨고 배송 당일까지 연락 줘서 편했음',
+      '예: 사은품·카드 혜택 날짜마다 문자 주셔서 놓칠 걱정 없어서 좋았음',
+      '예: 일정은 순조로웠는데 추천해 준 빌트인 옵션 안 고른 건 살짝 아쉬움'
     ]
   };
 
@@ -1861,7 +1912,7 @@
     cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
     whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
-    regret:'', regretChip:null,
+    regret:'', regretChip:null, fieldIdx:{},
     view:'calm', flow:0
   };
 
@@ -1981,17 +2032,57 @@
     return (row.full === '쿠팡' || /공식몰/.test(row.full)) ? 'online' : 'offline';
   }
   function memoPool(row){ return MEMO_POOL[memoKind(row)]; }
-  function memoStart(row){
-    if(memoKind(row) === 'online') return 0;
-    if(row.channel === '하이마트' || row.channel === '전자랜드') return 2;
-    if(row.channel === '백화점') return 1;
-    return 0;
-  }
   function memoPlaceholder(row){
     const pool = memoPool(row);
-    const cur = state.memoIdx ? state.memoIdx[row.id] : undefined;
-    const i = (typeof cur === 'number' ? cur : memoStart(row)) % pool.length;
-    return pool[i];
+    if(!state.memoIdx) state.memoIdx = {};
+    let cur = state.memoIdx[row.id];
+    /* v3.12 — 처음 열 때는 풀에서 랜덤 1개(매장별로 저장해 다시 그려도 유지) */
+    if(typeof cur !== 'number'){
+      cur = Math.floor(Math.random() * pool.length);
+      state.memoIdx[row.id] = cur;
+    }
+    return pool[((cur % pool.length) + pool.length) % pool.length];
+  }
+  /* 자유 입력칸(itemStory·whyMemo·benefitMemo·regretMemo) 예시문 — 랜덤 시작 + 버튼 순환 */
+  function fieldPool(key){ return FIELD_POOL[key] || []; }
+  function fieldIdxInit(){
+    if(!state.fieldIdx) state.fieldIdx = {};
+    Object.keys(FIELD_POOL).forEach(function(k){
+      const n = FIELD_POOL[k].length;
+      if(!n) return;
+      if(typeof state.fieldIdx[k] !== 'number') state.fieldIdx[k] = Math.floor(Math.random() * n);
+      else state.fieldIdx[k] = ((state.fieldIdx[k] % n) + n) % n;
+    });
+  }
+  function fieldPlaceholder(key){
+    const pool = fieldPool(key);
+    if(!pool.length) return '';
+    fieldIdxInit();
+    return pool[state.fieldIdx[key]];
+  }
+  function paintFieldPlaceholders(){
+    fieldIdxInit();
+    Object.keys(FIELD_POOL).forEach(function(k){
+      const ta = document.getElementById(k);
+      if(ta) ta.placeholder = fieldPlaceholder(k);
+    });
+  }
+  function rerollField(key){
+    const pool = fieldPool(key);
+    if(!pool.length) return;
+    fieldIdxInit();
+    const cur = state.fieldIdx[key];
+    /* 중복 없이 다음 예시로 — 풀이 2개 이상이면 직전 예시는 다시 나오지 않는다 */
+    const next = (cur + 1) % pool.length;
+    state.fieldIdx[key] = next;
+    const ta = document.getElementById(key);
+    if(ta){
+      ta.placeholder = pool[next];
+      /* placeholder만 바꾼다 — 입력한 값(ta.value)은 건드리지 않는다 */
+      ta.classList.remove('rerolled');
+      void ta.offsetWidth;
+      ta.classList.add('rerolled');
+    }
   }
   function priceOf(id){ return String((state.cmpPrice || {})[id] || '').trim(); }
   function moodOf(id){ const k = (state.cmpMood || {})[id]; return (k && MOOD[k]) ? k : ''; }
@@ -3592,8 +3683,8 @@
     const row = cmpMemoRows().filter(function(r){ return r.id === id; })[0];
     if(!row) return;
     const pool = memoPool(row);
-    const cur = (state.memoIdx && typeof state.memoIdx[id] === 'number') ? state.memoIdx[id] : memoStart(row);
     if(!state.memoIdx) state.memoIdx = {};
+    const cur = (typeof state.memoIdx[id] === 'number') ? state.memoIdx[id] : Math.floor(Math.random() * pool.length);
     state.memoIdx[id] = (cur + 1) % pool.length;
     const card = findCard(id);
     if(!card) return;
@@ -3843,6 +3934,11 @@
       autoGrow(this, REGRET_MIN_H);
     });
   }
+
+  /* v3.12 — 자유 입력칸 「다른 예시 보기 ↻」: placeholder만 다음 예시로 바꾼다 */
+  $$('[data-example]').forEach(function(btn){
+    btn.addEventListener('click', function(){ rerollField(btn.dataset.example); });
+  });
 
   /* STEP 3/7 — 비교 트리 클릭 (지역 → 채널 → 지점 / 바구니 제거) */
   $('[data-step="2"]').addEventListener('click', function(e){
@@ -4339,7 +4435,7 @@
       cmpNone:false, cmpRegions:[], cmpChannels:{}, cmpStores:[],
       cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
       whyChips:[], whyMemo:'', finalPrice:'', benefitMemo:'', recOn:true, visitOn:false, praiseChips:[],
-      regret:'', regretChip:null,
+      regret:'', regretChip:null, fieldIdx:{},
       view:'calm', flow:0
     });
     $('#complexName').value = '';
@@ -4355,6 +4451,7 @@
     const rta = $('#regretMemo');
     if(rta){ rta.value = ''; rta.style.height = ''; }
     syncWhyCount(); syncSwitches();
+    paintFieldPlaceholders(); /* 처음부터 — 예시문도 새로 랜덤 */
     hideReactToast(); /* 처음부터 — 모든 섹션 리액션 바 숨김 */
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -4541,6 +4638,7 @@
   window.addEventListener('resize', function(){ if(admAuthed && !$('#admBar').hidden) admBarOpen(true); });
   syncNavH();
   syncTopbarStuck();
+  paintFieldPlaceholders();
   syncChips(); paint();
   if(admAuthed) admBarOpen(true);
 
@@ -4567,7 +4665,14 @@
     },
     /* v3.12 — 서버로 나갈 payload를 전송 없이 그대로 확인하는 용도(무과금 점검) */
     payload:function(retry){ return apiPayload(retry); },
-    extra:function(){ return {itemStory:String(state.itemStory || '').trim(), benefitMemo:String(state.benefitMemo || '').trim()}; }
+    extra:function(){ return {itemStory:String(state.itemStory || '').trim(), benefitMemo:String(state.benefitMemo || '').trim()}; },
+    /* v3.12 — 자유 입력칸 예시문 상태 확인(무과금 점검) */
+    fieldPlaceholders:function(){
+      const out = {};
+      Object.keys(FIELD_POOL).forEach(function(k){ out[k] = {ph:fieldPlaceholder(k), idx:state.fieldIdx[k], n:FIELD_POOL[k].length}; });
+      return out;
+    },
+    reroll:function(k){ rerollField(k); return fieldPlaceholder(k); }
   };
 })();
 </script>
