@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f0e6">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>후기 OS v3.10 · 편한 인터뷰 가전 후기</title>
-<meta property="og:title" content="후기 OS v3.10 · 편한 인터뷰 가전 후기">
+<title>후기 OS v3.11 · 편한 인터뷰 가전 후기</title>
+<meta property="og:title" content="후기 OS v3.11 · 편한 인터뷰 가전 후기">
 <meta property="og:description" content="질문 몇 개에 톡 치고 넘어가면 네이버 블로그에 그대로 올릴 수 있는 후기가 완성됩니다.">
 <style>
   :root{
@@ -1193,7 +1193,7 @@
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
-      <span class="brand">후기 OS <b>v3.10</b> <span class="proto">프로토타입</span></span>
+      <span class="brand">후기 OS <b>v3.11</b> <span class="proto">프로토타입</span></span>
       <button class="ab-reset" id="btnReset" type="button">처음부터</button>
     </div>
 
@@ -4023,8 +4023,10 @@
                         .map(function(b){ return b.v; }).join(' ');
     const len = full.replace(/\s/g,'').length;
     const memoN = Math.max(0, r.blocks.filter(function(b){ return b.t==='q'; }).length - (whyMemoText() ? 1 : 0));
-    /* 같은 어미 3연속은 생성 문장만 본다 — 인용 블록(p.q)은 고객이 직접 쓴 문장이라 제외 */
-    const runs = sameEndingRuns(body);
+    /* 같은 어미 3연속은 생성 문장만 본다 — 인용 블록(p.q)은 고객이 직접 쓴 문장이라 제외.
+       v3.11 규칙은 '3번째 문장은 다른 어미나 줄바꿈으로 끊기'라서 연속은 문단 안에서만 센다 */
+    const runs = r.blocks.filter(function(b){ return b.t==='p'; })
+                         .reduce(function(m,b){ return Math.max(m, sameEndingRuns(b.v)); }, 0);
 
     const stats = [
       '본문 <b>' + len.toLocaleString() + '</b>자',
@@ -4041,7 +4043,7 @@
     if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceText()) + '</b>');
     $('#resStats').innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
-    }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 5연속 <b>' + runs + '</b>건</span>' +
+    }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
       (source === 'ai'
         ? '<span class="' + (strayAmounts(body).length ? 'warn' : 'ok') + '">입력 밖 금액 <b>' + strayAmounts(body).length + '</b>건</span>'
         : '<span class="ok">입력 밖 사실 <b>0</b>건</span>');
@@ -4136,7 +4138,7 @@
   }
 
   /* STEP 6 · 전개 바꾸기 · 다른 말투로 다시 쓰기 때마다 중계 서버에 원고를 맡긴다 */
-  /* v3.10 — 1차 생성만 돌려 보통 20~30초, 드물게 40~55초(추론이 길게 붙는 편). 70초에 끊어 안전하게 로컬 엔진으로 넘긴다 */
+  /* v3.11 — 1차 생성만 돌려 보통 20~30초, 드물게 40~55초(추론이 길게 붙는 편). 70초에 끊어 안전하게 로컬 엔진으로 넘긴다 */
   const AI_TIMEOUT_MS = 70000;
 
   function requestAI(opts){
@@ -4227,7 +4229,7 @@
       let f = null;
       for(let i=0;i<fams.length;i++){ if(fams[i][0].test(s)){ f=fams[i][1]; break; } }
       if(f===null) f='other'+(uid++);
-      if(f===prev){ run++; if(run===5) cnt++; }
+      if(f===prev){ run++; if(run===3) cnt++; }
       else { prev=f; run=1; }
     });
     return cnt;
