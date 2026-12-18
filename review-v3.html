@@ -451,9 +451,6 @@
   .paper .skl-line.w58{width:58%}
   @keyframes sklsh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
-  /* 로딩 중에는 복사 버튼을 '후기 작성 중...'으로 잠근다 */
-  #btnCopy[disabled]{opacity:.55;cursor:default;box-shadow:none}
-
   /* 복사에는 들어가지 않는 안내 팁 — 네이버 '장소 추가' 1곳 */
   .placetip{
     margin:14px 0 0;padding:11px 13px;border-radius:12px;
@@ -1220,6 +1217,109 @@
   body.adm-on{padding-top:var(--admh,0px)}
   body.adm-on .topbar{top:var(--admh,0px)}
 
+  /* ── v3.20 · 내 완성본 후기 확인 + 사람 냄새 극대화 업그레이드 ── */
+  .lkbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+  .lkbtn{
+    display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 13px;border-radius:999px;
+    font-size:12.6px;font-weight:800;letter-spacing:-.02em;color:var(--brass-t);
+    background:var(--tint);border:1px solid var(--brass);cursor:pointer;
+  }
+  .lkbtn:active{transform:scale(.985)}
+  .lkbadge{
+    display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;
+    font-size:11px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+  }
+  .lk-mask{
+    position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:rgba(20,16,12,.5);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    opacity:0;transition:opacity .18s ease;
+  }
+  .lk-mask.on{opacity:1}
+  .lk-card{
+    position:relative;width:min(430px,100%);max-height:88vh;overflow:auto;padding:22px 18px 18px;border-radius:20px;
+    text-align:left;background:var(--sheet);border:1px solid var(--card-line);
+    box-shadow:0 26px 60px -22px rgba(20,14,6,.55);
+    transform:translateY(8px) scale(.97);
+    transition:transform .2s cubic-bezier(.2,.8,.3,1);
+  }
+  .lk-mask.on .lk-card{transform:none}
+  .lk-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--brass-t)}
+  .lk-title{margin:6px 0 0;font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.028em;color:var(--ink)}
+  .lk-sub{margin:6px 0 0;font-size:12.4px;line-height:1.6;font-weight:600;color:var(--ink-2)}
+  .lk-fields{display:flex;flex-direction:column;gap:10px;margin:14px 0 0}
+  .lk-field label{display:block;margin:0 0 5px;font-size:12px;font-weight:800;color:var(--ink-2)}
+  .lk-field label .hintx{font-weight:600;color:var(--ink-3)}
+  .lk-field input{
+    width:100%;padding:12px 12px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;
+    color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  }
+  .lk-field input::placeholder{font-size:12.6px;font-weight:600;color:var(--ink-3);opacity:.72}
+  .lk-field input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .lk-err{margin:9px 0 0;font-size:11.8px;line-height:1.5;font-weight:700;color:#a8434f}
+  @media (prefers-color-scheme: dark){ .lk-err{color:#ff9aa4} }
+  .lk-btns{display:flex;gap:8px;margin:14px 0 0}
+  .lk-btn{
+    flex:1 1 0;min-height:48px;padding:12px 10px;border-radius:13px;cursor:pointer;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    border:1px solid var(--btn-line);background:var(--card);color:var(--ink-2);
+  }
+  .lk-btn.go{
+    flex:1.5 1 0;color:var(--solid-ink);border-color:transparent;
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+  }
+  @media (prefers-color-scheme: dark){
+    .lk-btn.go{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
+  .lk-btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
+  .lk-result{margin:14px 0 0;padding:13px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+  .lk-msg{margin:0;font-size:13px;line-height:1.65;font-weight:700;color:var(--ink)}
+  .lk-msg small{display:block;margin-top:5px;font-size:11.6px;font-weight:600;color:var(--ink-3)}
+  .lk-done-title{margin:0 0 8px;font-size:16px;line-height:1.42;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .lk-done-body{margin:0;font-size:13.2px;line-height:1.8;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .lk-copybtn{
+    display:block;width:100%;margin:12px 0 0;min-height:48px;padding:12px 10px;border-radius:13px;cursor:pointer;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+  }
+  @media (prefers-color-scheme: dark){
+    .lk-copybtn{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
+  .lk-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;font-weight:600;color:var(--ink-3)}
+
+  /* STEP 6 · 사람 냄새 극대화 업그레이드 단일 메인 CTA */
+  .upgcard{
+    margin:4px 0 14px;padding:16px 14px 15px;border-radius:18px;text-align:center;
+    background:var(--tint);border:1px solid var(--brass);
+    box-shadow:0 12px 26px -20px rgba(43,32,17,.7);
+  }
+  .upg-lead{margin:0;font-size:12.8px;line-height:1.5;font-weight:800;letter-spacing:-.015em;color:var(--brass-t)}
+  .upg-desc{margin:5px 0 0;font-size:11.8px;line-height:1.55;font-weight:600;color:var(--ink-2)}
+  .upgbtn{
+    display:block;width:100%;margin:12px 0 0;min-height:54px;padding:14px 12px;border-radius:14px;cursor:pointer;
+    font-size:14.6px;line-height:1.35;font-weight:800;letter-spacing:-.02em;
+    color:var(--solid-ink);border:1px solid transparent;
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+    box-shadow:0 12px 24px -16px rgba(43,32,17,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    .upgbtn{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
+  .upgbtn:active{transform:scale(.99)}
+  .upgbtn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+  .upgform{
+    margin:12px 0 0;padding:13px 12px 12px;border-radius:14px;text-align:left;
+    background:var(--paper);border:1px solid var(--line);
+  }
+  .upgform .lk-fields{margin:0}
+  .upgform .lk-btns{margin-top:12px}
+  .upgdone{
+    margin:11px 0 0;padding:12px 12px;border-radius:13px;background:var(--paper);border:1px solid var(--line);
+    font-size:12.6px;line-height:1.65;font-weight:700;color:var(--ink);text-align:left;
+  }
+  .upgdone b{color:var(--brass-t)}
+  .upgdone small{display:block;margin-top:5px;font-size:11.4px;font-weight:600;color:var(--ink-3)}
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
     .adm-card{padding:21px 16px 16px}
@@ -1280,6 +1380,11 @@
 
   <!-- ───────── Step 1 · 상황 · 품목 (화면상 STEP 1/6) ───────── -->
   <section class="step" data-step="1">
+    <!-- v3.20 · 내 완성본 후기 확인하기 (STEP 1 상단 상시 노출) -->
+    <div class="lkbar" id="lkBar">
+      <button class="lkbtn" id="btnLookup" type="button">🔍 내 완성본 후기 확인하기</button>
+      <span class="lkbadge" id="lookupBadge" hidden></span>
+    </div>
     <h1>어떤 상황이었나요?</h1>
     <p class="sub">후기 맨 앞에 들어갈 재료입니다. 목적과 품목만 골라도 되고, 아래 키워드까지 골라 주시면 글이 훨씬 구체적으로 채워집니다. 말투는 세 가지 중 어울리는 걸로 저희가 골라 드려요.</p>
 
@@ -1623,15 +1728,66 @@
     </div>
 
     <p class="aistatus" id="aiStatus" hidden></p>
+
+    <!-- v3.20 · 사람 냄새 극대화 업그레이드 (10분 뒤 완성 · 3일 자동 삭제) — STEP 6 단일 메인 CTA -->
+    <div class="upgcard" id="upgCard">
+      <p class="upg-lead">다 만들어진 초안, 매니저와 비서가 한 번 더 사람 냄새를 입혀 드려요</p>
+      <p class="upg-desc">무료 · 약 10분 뒤 완성 · 성함과 4자리 비번으로 3일간 확인</p>
+      <button class="upgbtn" id="btnUpgrade" type="button" aria-expanded="false">✨ 사람 냄새 극대화 업그레이드 받기 (무료 · 10분 뒤 완성)</button>
+      <div class="upgform" id="upgForm" hidden>
+        <div class="lk-fields">
+          <div class="lk-field">
+            <label for="upgName">성함</label>
+            <input id="upgName" type="text" maxlength="40" autocomplete="off" placeholder="성함 (예: 홍길동)">
+          </div>
+          <div class="lk-field">
+            <label for="upgPin">숫자 4자리 비밀번호 <span class="hintx">(예: 휴대폰 뒷 4자리)</span></label>
+            <input id="upgPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
+          </div>
+        </div>
+        <p class="lk-err" id="upgErr" hidden></p>
+        <div class="lk-btns">
+          <button class="lk-btn go" id="btnUpgSubmit" type="button">신청하기</button>
+          <button class="lk-btn" id="btnUpgCancel" type="button">닫기</button>
+        </div>
+      </div>
+      <p class="upgdone" id="upgDone" hidden></p>
+    </div>
+
     <article class="paper" id="resPaper" aria-live="polite"></article>
 
     <div class="stats" id="resStats"></div>
 
     <p class="placetip">📍 네이버 블로그 올리실 때 '장소 추가'에서 '삼성스토어 현대울산점' 1곳만 꼭 찍어 주세요!</p>
-    <p class="phototip">💡 복사된 본문의 □ (ㅇㅇㅇ 사진) 표시를 지우고, 그 자리에 그 사진을 넣어 주세요!</p>
+    <p class="phototip">💡 완성본을 받으면 □ (ㅇㅇㅇ 사진) 표시를 지우고, 그 자리에 그 사진을 넣어 주세요!</p>
 
-    <p class="badge"><i aria-hidden="true">🛈</i><span>AI가 고르신 재료로 후기를 정리합니다. 연결이 잠시 안 되면 기본 엔진이 대신 씁니다. 복사해서 네이버에 붙여넣고, 사진 자리 □만 채워 주세요.</span></p>
+    <p class="badge"><i aria-hidden="true">🛈</i><span>AI가 고르신 재료로 후기 초안을 정리합니다. 위 [✨ 사람 냄새 극대화 업그레이드 받기]로 신청하면 약 10분 뒤 완성본을 받아 복사할 수 있어요. 사진 자리 □만 채워 주세요.</span></p>
   </section>
+</div>
+
+<!-- v3.20 · 내 완성본 후기 확인 모달 (성함 + 4자리 비번 → /upgrade/lookup) -->
+<div class="lk-mask" id="lkModal" hidden>
+  <div class="lk-card" id="lkCard" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+    <div class="lk-eyebrow">MY UPGRADE</div>
+    <h2 class="lk-title" id="lkTitle">🔍 내 완성본 후기 확인하기</h2>
+    <p class="lk-sub">신청할 때 적은 성함과 4자리 비번을 입력해 주세요. 완성본은 3일간 보관되고 3일 뒤 자동 삭제돼요.</p>
+    <div class="lk-fields">
+      <div class="lk-field">
+        <label for="lkName">성함</label>
+        <input id="lkName" type="text" maxlength="40" autocomplete="off" placeholder="성함 (예: 홍길동)">
+      </div>
+      <div class="lk-field">
+        <label for="lkPin">숫자 4자리 비밀번호</label>
+        <input id="lkPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4자리 (예: 휴대폰 뒷 4자리)">
+      </div>
+    </div>
+    <p class="lk-err" id="lkErr" hidden></p>
+    <div class="lk-btns">
+      <button class="lk-btn go" id="lkGo" type="button">확인하기</button>
+      <button class="lk-btn" id="lkClose" type="button">닫기</button>
+    </div>
+    <div class="lk-result" id="lkResult" hidden></div>
+  </div>
 </div>
 
 <!-- 숨김 관리자 모드 — 첫 화면 하단 ⚙ 로 열리는 비밀번호 모달 -->
@@ -3580,8 +3736,6 @@
   const TOTAL_STEPS = 6;
 
   function paint(){
-    const cb = $('#btnCopy');
-    if(cb) cb.hidden = (state.step !== 6);
     $$('.step').forEach(function(sec){
       sec.hidden = (Number(sec.dataset.step) !== state.step);
     });
@@ -4517,12 +4671,19 @@
     if(st) st.innerHTML = '';
   }
 
-  /* 복사 버튼 상태 — AI 완료 전에는 잠근다 */
+  /* v3.20 — 업그레이드 CTA 상태. AI 초안이 준비되기 전에는 잠그고, 초안이 새로 나오면(재생성) 이전 신청 표시를 초기화한다 */
   function setCopyState(on){
-    const b = $('#btnCopy');
+    const b = $('#btnUpgrade');
     if(!b) return;
+    if(on && b.dataset.sent === '1') return;   /* 이 초안으로 이미 신청 완료 */
+    if(!on){
+      b.dataset.sent = '';
+      const ud = $('#upgDone'); if(ud) ud.hidden = true;
+      const uf = $('#upgForm'); if(uf) uf.hidden = true;
+      b.setAttribute('aria-expanded', 'false');
+    }
     b.disabled = !on;
-    b.textContent = on ? '전체 복사' : '후기 작성 중...';
+    b.textContent = on ? '✨ 사람 냄새 극대화 업그레이드 받기 (무료 · 10분 뒤 완성)' : '후기 작성 중... 잠시만요';
     b.setAttribute('aria-disabled', on ? 'false' : 'true');
   }
 
@@ -4805,27 +4966,6 @@
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
-  /* 복사 */
-  const copyBtn = document.createElement('button');
-  copyBtn.className = 'btn primary';
-  copyBtn.type = 'button';
-  copyBtn.id = 'btnCopy';
-  copyBtn.textContent = '전체 복사';
-  $('.navin').insertBefore(copyBtn, $('#btnNext'));
-  copyBtn.addEventListener('click', function(){
-    if(!lastResult || !lastResult.blocks) return;
-    const lines = [lastResult.title, ''];
-    lastResult.blocks.forEach(function(b){
-      lines.push(b.v);
-      lines.push('');
-    });
-    const text = lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
-    const done = function(){ toast('복사했어요. 네이버에 붙여넣으세요'); };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
-  });
-
   function fallbackCopy(text){
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -5063,6 +5203,247 @@
     toast('관리자 모드 닫음 · 일반 화면으로 돌아왔어요');
   });
 
+  /* ═══════════════ v3.20 · 10분 뒤 사람 냄새 극대화 업그레이드 신청·조회 ═══════════════ */
+  const UPGRADE_TICKET_KEY = 'review_upgrade_ticket';
+
+  function readUpgradeTicket(){
+    try{
+      const raw = localStorage.getItem(UPGRADE_TICKET_KEY);
+      if(!raw) return null;
+      const t = JSON.parse(raw);
+      if(!t || !t.name || !/^\d{4}$/.test(String(t.pin || ''))) return null;
+      return t;
+    }catch(e){ return null; }
+  }
+  function saveUpgradeTicket(t){
+    try{ localStorage.setItem(UPGRADE_TICKET_KEY, JSON.stringify(t)); }catch(e){}
+  }
+  function fmtKSTClock(ts, withDate){
+    if(!ts) return '';
+    try{
+      const d = new Date(Number(ts));
+      if(isNaN(d.getTime())) return '';
+      const opt = withDate
+        ? { timeZone:'Asia/Seoul', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false }
+        : { timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false };
+      return d.toLocaleString('ko-KR', opt);
+    }catch(e){
+      const d = new Date(Number(ts));
+      return isNaN(d.getTime()) ? '' : d.toLocaleString();
+    }
+  }
+  /* 메인 상단 버튼 옆 배지 — localStorage에 신청 내역이 있으면 표시 */
+  function syncLookupBadge(){
+    const b = $('#lookupBadge');
+    if(!b) return;
+    const t = readUpgradeTicket();
+    if(!t){ b.hidden = true; b.textContent = ''; return; }
+    const late = Number(t.etaAt) && Date.now() >= Number(t.etaAt);
+    b.hidden = false;
+    b.textContent = late
+      ? ('📝 ' + t.name + '님 · 완성본 확인해 보세요')
+      : ('📝 ' + t.name + '님 · 완료 예정 ' + fmtKSTClock(t.etaAt, false));
+  }
+
+  /* ── 완성본 확인 모달 ── */
+  const lkModal = $('#lkModal');
+  function lkResultReset(){
+    const r = $('#lkResult');
+    if(r){ r.hidden = true; r.innerHTML = ''; }
+    const er = $('#lkErr');
+    if(er){ er.hidden = true; er.textContent = ''; }
+  }
+  function lkShowErr(msg){
+    const er = $('#lkErr');
+    if(!er) return;
+    er.hidden = false; er.textContent = msg;
+  }
+  function lkOpen(){
+    if(!lkModal) return;
+    lkResultReset();
+    const t = readUpgradeTicket();
+    const n = $('#lkName'), p = $('#lkPin');
+    if(n) n.value = (t && t.name) ? t.name : '';
+    if(p) p.value = (t && t.pin) ? String(t.pin) : '';
+    lkModal.hidden = false;
+    void lkModal.offsetWidth;
+    lkModal.classList.add('on');
+    setTimeout(function(){
+      try{ ((n && !n.value) ? n : (p || n)).focus({preventScroll:true}); }catch(e){}
+    }, 60);
+  }
+  function lkCloseModal(){
+    if(!lkModal) return;
+    lkModal.classList.remove('on');
+    lkModal.hidden = true;
+  }
+  function lkShowPending(d){
+    const r = $('#lkResult');
+    if(!r) return;
+    const eta = Number(d.etaAt) || 0;
+    const late = eta && Date.now() >= eta;
+    const etaTxt = fmtKSTClock(eta, false);
+    r.hidden = false;
+    if(late){
+      r.innerHTML = '<p class="lk-msg">거의 다 마무리됐어요! 1~2분 뒤 다시 확인해 주세요' +
+        (etaTxt ? '<small>완료 예정 시각 ' + esc(etaTxt) + ' 은 지났어요 · 조금만 더 기다려 주세요</small>' : '') + '</p>';
+    } else {
+      r.innerHTML = '<p class="lk-msg">지금 매니저와 비서가 고객님 후기에 사람 냄새를 입히고 있어요! (약 10분 소요' +
+        (etaTxt ? ' · 완료 예정 시각 ' + esc(etaTxt) : '') + ')<small>잠시 뒤 다시 확인해 주세요. 완성본은 3일 뒤 자동 삭제돼요.</small></p>';
+    }
+  }
+  function lkShowDone(d){
+    const r = $('#lkResult');
+    if(!r) return;
+    const title = d.finalTitle || '내 완성본 후기';
+    const text = String(d.finalText || '');
+    r.hidden = false;
+    r.innerHTML =
+      '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
+      '<p class="lk-done-body" id="lkDoneBody"></p>' +
+      '<button class="lk-copybtn" id="lkCopyBtn" type="button">📋 완성본 전체 복사하기</button>' +
+      '<p class="lk-note">⏳ 완성본은 3일 뒤 자동 삭제돼요' + (d.expiresAt ? ' (삭제 예정: ' + esc(fmtKSTClock(d.expiresAt, true)) + ')' : '') + '</p>';
+    $('#lkDoneBody').textContent = text;
+    const cb = $('#lkCopyBtn');
+    if(cb) cb.addEventListener('click', function(){
+      const copyText = (title ? title + '\n\n' : '') + text;
+      const done = function(){ toast('완성본을 복사했어요. 네이버에 붙여넣으세요'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(copyText).then(done).catch(function(){ fallbackCopy(copyText); done(); });
+      } else { fallbackCopy(copyText); done(); }
+    });
+  }
+  function lkSubmit(){
+    const n = $('#lkName'), p = $('#lkPin'), go = $('#lkGo');
+    const name = String((n && n.value) || '').trim();
+    const pin = String((p && p.value) || '').trim();
+    if(!name){ lkShowErr('성함을 입력해 주세요.'); return; }
+    if(!/^\d{4}$/.test(pin)){ lkShowErr('숫자 4자리 비밀번호를 입력해 주세요.'); return; }
+    lkResultReset();
+    if(go){ go.disabled = true; go.textContent = '확인 중...'; }
+    fetch(REVIEW_API + '/upgrade/lookup', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name:name, pin:pin})
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(d){ return {status:res.status, d:d}; });
+    }).then(function(out){
+      const d = out.d || {};
+      if(out.status === 404 || (d && d.error === 'not_found')){
+        lkShowErr('신청 내역을 찾을 수 없어요. 성함과 4자리 비번을 다시 확인해 주세요. (3일이 지나면 자동 삭제돼요)');
+        return;
+      }
+      if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
+      if(d.status === 'done') lkShowDone(d);
+      else lkShowPending(d);
+    }).catch(function(err){
+      lkShowErr('잠시 연결이 원활하지 않아요. 잠깐 뒤 다시 확인해 주세요.');
+    }).then(function(){
+      if(go){ go.disabled = false; go.textContent = '확인하기'; }
+    });
+  }
+  if($('#btnLookup')) $('#btnLookup').addEventListener('click', lkOpen);
+  if($('#lkGo')) $('#lkGo').addEventListener('click', lkSubmit);
+  if($('#lkClose')) $('#lkClose').addEventListener('click', lkCloseModal);
+  if(lkModal){
+    lkModal.addEventListener('click', function(e){ if(e.target === lkModal) lkCloseModal(); });
+  }
+  if($('#lkPin')) $('#lkPin').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); lkSubmit(); }
+  });
+
+  /* ── STEP 6 · 업그레이드 신청 (성함 + 4자리 비번 → /upgrade/request) ── */
+  function upgErrShow(msg){
+    const er = $('#upgErr');
+    if(!er) return;
+    er.hidden = false; er.textContent = msg;
+  }
+  function upgErrClear(){ const er = $('#upgErr'); if(er){ er.hidden = true; er.textContent = ''; } }
+  function upgShowDone(etaAt){
+    const done = $('#upgDone');
+    if(!done) return;
+    done.hidden = false;
+    done.innerHTML = '';
+    const p1 = document.createElement('span');
+    p1.innerHTML = '신청이 완료됐어요! 약 10분 뒤 후기 메인 페이지 상단 <b>[내 완성본 확인하기]</b>에서 성함과 4자리 비번으로 3일간 확인할 수 있어요.';
+    done.appendChild(p1);
+    const sm = document.createElement('small');
+    sm.textContent = '완료 예정 시각 ' + (fmtKSTClock(etaAt, false) || '약 10분 뒤') + ' · 3일 뒤 자동 삭제';
+    done.appendChild(sm);
+  }
+  function draftTextForUpgrade(){
+    if(!lastResult || !lastResult.blocks) return '';
+    return lastResult.blocks.map(function(b){ return b.v; }).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  function upgSubmit(){
+    const nEl = $('#upgName'), pEl = $('#upgPin'), sb = $('#btnUpgSubmit');
+    const name = String((nEl && nEl.value) || '').trim();
+    const pin = String((pEl && pEl.value) || '').trim();
+    if(!name){ upgErrShow('성함을 입력해 주세요.'); return; }
+    if(!/^\d{4}$/.test(pin)){ upgErrShow('숫자 4자리 비밀번호를 입력해 주세요. (예: 휴대폰 뒷 4자리)'); return; }
+    if(!lastResult || !lastResult.blocks || !lastResult.blocks.length){
+      upgErrShow('후기 초안이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.'); return;
+    }
+    upgErrClear();
+    if(sb){ sb.disabled = true; sb.textContent = '신청 중...'; }
+    const payload = {
+      name: name,
+      pin: pin,
+      title: lastResult.title || '',
+      text: draftTextForUpgrade(),
+      inputs: apiPayload()
+    };
+    fetch(REVIEW_API + '/upgrade/request', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(d){ return {status:res.status, d:d}; });
+    }).then(function(out){
+      const d = out.d || {};
+      if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
+      saveUpgradeTicket({ name: name, pin: pin, etaAt: d.etaAt });
+      if($('#upgForm')) $('#upgForm').hidden = true;
+      const b = $('#btnUpgrade');
+      if(b){
+        b.dataset.sent = '1';
+        b.disabled = true;
+        b.textContent = '✅ 업그레이드 신청 완료 · 메인에서 확인하세요';
+        b.setAttribute('aria-expanded', 'false');
+      }
+      upgShowDone(d.etaAt);
+      syncLookupBadge();
+      toast('업그레이드 신청 완료! 약 10분 뒤 메인에서 확인하세요');
+    }).catch(function(err){
+      upgErrShow('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    }).then(function(){
+      if(sb){ sb.disabled = false; sb.textContent = '신청하기'; }
+    });
+  }
+  if($('#btnUpgrade')) $('#btnUpgrade').addEventListener('click', function(){
+    if(!lastResult || !lastResult.blocks || !lastResult.blocks.length){
+      toast('후기 초안이 아직 없어요. 잠시만 기다려 주세요'); return;
+    }
+    const uf = $('#upgForm');
+    if(!uf) return;
+    const willShow = uf.hidden;
+    uf.hidden = !willShow;
+    upgErrClear();
+    this.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    if(willShow){
+      try{ $('#upgName').focus({preventScroll:true}); }catch(e){}
+    }
+  });
+  if($('#btnUpgCancel')) $('#btnUpgCancel').addEventListener('click', function(){
+    if($('#upgForm')) $('#upgForm').hidden = true;
+    upgErrClear();
+    const b = $('#btnUpgrade'); if(b) b.setAttribute('aria-expanded', 'false');
+  });
+  if($('#btnUpgSubmit')) $('#btnUpgSubmit').addEventListener('click', upgSubmit);
+  if($('#upgPin')) $('#upgPin').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); upgSubmit(); }
+  });
+
   /* 시작 */
   window.addEventListener('resize', syncNavH);
   window.addEventListener('resize', function(){ if(admAuthed && !$('#admBar').hidden) admBarOpen(true); });
@@ -5070,6 +5451,7 @@
   syncTopbarStuck();
   paintFieldPlaceholders();
   syncChips(); paint();
+  syncLookupBadge();
   if(admAuthed) admBarOpen(true);
 
   /* 테스트용 훅 */
