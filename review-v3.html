@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f0e6">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>후기 OS v3.12 · 편한 인터뷰 가전 후기</title>
-<meta property="og:title" content="후기 OS v3.12 · 편한 인터뷰 가전 후기">
+<title>삼성스토어 현대울산 · 후기 도우미</title>
+<meta property="og:title" content="삼성스토어 현대울산 · 후기 도우미">
 <meta property="og:description" content="질문 몇 개에 톡 치고 넘어가면 네이버 블로그에 그대로 올릴 수 있는 후기가 완성됩니다.">
 <style>
   :root{
@@ -103,16 +103,10 @@
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:16px 0 10px;
   }
+  /* v3.34 Step 75 — 실고객용 서비스명(프로토타입 배지·버전 표기 제거) */
   .brand{
-    display:flex;align-items:baseline;gap:6px;
-    font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--brass-t);
-    text-transform:uppercase;
-  }
-  .brand b{font-weight:800;font-size:11px;letter-spacing:.06em}
-  .brand .proto{
-    font-size:9.5px;font-weight:700;letter-spacing:.02em;
-    color:var(--ink-3);border:1px solid var(--line);border-radius:999px;
-    padding:2px 7px 1px;background:var(--btn-bg);
+    display:flex;align-items:baseline;gap:6px;min-width:0;
+    font-size:12.4px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t);
   }
   .ab-reset{
     background:none;border:0;padding:6px 2px;cursor:pointer;
@@ -202,7 +196,7 @@
   /* STEP 2 리액션 — 각 소제목 바로 아래에 미리 비워 둔 인라인 슬롯(42px) 안에서만 톡 튀어나온다.
      슬롯 높이가 이미 잡혀 있어 칩이 덜컥 밀리지 않고, 소제목·칩을 하나도 가리지 않는다 */
   .rtslot{
-    height:42px;margin:-4px 0 7px;
+    min-height:42px;margin:-4px 0 7px;
     display:flex;align-items:center;
   }
   .rtbar{
@@ -1232,6 +1226,7 @@
   .gg-step:last-child{padding-bottom:0;border-bottom:0}
   .gg-h{margin:0 0 3px;font-size:12.6px;line-height:1.5;font-weight:800;letter-spacing:-.01em;color:#4a300f}
   .gg-num{display:inline-block}
+  .gg-card .gg-one{color:#a03a1a}
   .gg-t{margin:0;font-size:12px;line-height:1.68;font-weight:600;color:#4d3b23}
   .gg-card b{font-weight:800;color:#3a2508}
   .gg-pill{
@@ -1268,6 +1263,7 @@
     .gg-card{background:#2a2118;border-color:#5c4831;color:#f0e2cb}
     .gg-title,.gg-place-name,.gg-more summary{color:#e6c98f}
     .gg-h,.gg-card b,.gg-key{color:#f6ead6}
+    .gg-card .gg-one{color:#ffb9a6}
     .gg-t,.gg-place-rule,.gg-more-body{color:#e2d2b8}
     .gg-step{border-bottom-color:#4e3d2a}
     .gg-pill{background:#3a2e20;border-color:#6b5438;color:#e6c98f}
@@ -1373,7 +1369,7 @@
     .hv-pill{font-size:11px;padding:4px 9px 3px}
     .hv-meterhead b{font-size:15.5px}
     .storecard{padding:13px 12px 12px}
-    .rtslot{height:44px}
+    .rtslot{min-height:44px}
     .rt-text{font-size:11.6px}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
@@ -1391,7 +1387,7 @@
 <div class="app">
   <div class="topbar" id="topbar">
     <div class="appbar">
-      <span class="brand">후기 OS <b>v3.12</b> <span class="proto">프로토타입</span></span>
+      <span class="brand">삼성스토어 현대울산 · 후기 도우미</span>
       <button class="ab-reset" id="btnReset" type="button">처음부터</button>
     </div>
 
@@ -1696,7 +1692,7 @@
     <!-- v3.25 Step 65 · 4자리 비번 입력 카드 — 아래 1버튼(생성+다듬기 접수)과 함께 동작 -->
     <div class="pincard" id="s5PinCard">
       <label class="pincard-label" for="s5Pin">숫자 4자리 비밀번호 <span class="hintx">(예: 휴대폰 뒷 4자리)</span></label>
-      <input id="s5Pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"
+      <input id="s5Pin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
         placeholder="숫자 4자리 (예: 휴대폰 뒷 4자리)" aria-describedby="s5PinErr">
       <p class="lk-err" id="s5PinErr" hidden></p>
       <p class="s5load" id="s5Load" hidden><span class="spin" aria-hidden="true"></span>후기 초안을 만들고 다듬기 접수를 진행하고 있어요…</p>
@@ -5572,15 +5568,16 @@
           '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, <b>글씨체 · 크기 · 색상 · 구분선</b> 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기<br><b>(맨 아래 사은품 안내 문구는 지우지 말고 꼭 유지해 주세요)</b></p>' +
         '</li>' +
         '<li class="gg-step">' +
-          '<p class="gg-h"><span class="gg-num" aria-hidden="true">3️⃣</span> 올리는 곳별 필수 체크</p>' +
+          /* v3.34 Step 75 — 올리는 곳 택1(둘 중 1곳만) 안내: 카페 우선 표기 + 중복 복붙 방지 */
+          '<p class="gg-h"><span class="gg-num" aria-hidden="true">3️⃣</span> 올리는 곳 <b class="gg-one">(둘 중 1곳만!)</b></p>' +
           '<div class="gg-places">' +
             '<div class="gg-place">' +
-              '<p class="gg-place-name">📗 네이버 블로그</p>' +
-              '<p class="gg-place-rule"><b class="gg-key">전체공개</b> + 글 맨 아래 <b class="gg-key">삼성스토어 현대울산점</b> 위치 추가 필수</p>' +
+              '<p class="gg-place-name">☕ 네이버 카페 <span class="gg-small">(이미 가입된 분)</span></p>' +
+              '<p class="gg-place-rule"><b>위위유</b> 등 비제휴 후기 허용 카페에 작성<br><span class="gg-small">(위치 추가도 가능, 카페 규정 확인! · 대가성 후기 금지 카페는 피해 주세요)</span></p>' +
             '</div>' +
             '<div class="gg-place">' +
-              '<p class="gg-place-name">☕ 네이버 카페</p>' +
-              '<p class="gg-place-rule"><b>위치 추가 없이</b> 글·사진만 자연스럽게 작성 <span class="gg-small">(광고 오해 방지)</span></p>' +
+              '<p class="gg-place-name">📗 네이버 블로그 <span class="gg-small">(카페 미가입자)</span></p>' +
+              '<p class="gg-place-rule"><b class="gg-key">전체공개</b> + 글 맨 아래 <b class="gg-key">삼성스토어 현대울산점</b> 위치 추가 필수</p>' +
             '</div>' +
           '</div>' +
           '<details class="gg-more" id="ggPlaceHow">' +
@@ -6071,7 +6068,11 @@
   }
   const s5PinEl = $('#s5Pin');
   if(s5PinEl){
-    s5PinEl.addEventListener('input', function(){ s5PinClearErr(); });
+    /* v3.34 Step 75 — 숫자 이외 문자 즉시 제거(붙여넣기·오타 방지) */
+    s5PinEl.addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+      s5PinClearErr();
+    });
     s5PinEl.addEventListener('keydown', function(e){
       if(e.key === 'Enter'){ e.preventDefault(); s5Submit(); }
     });
