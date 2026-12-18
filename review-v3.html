@@ -891,7 +891,7 @@
   .whyin::placeholder{color:var(--ink-3);opacity:.76;font-weight:500;font-size:13.4px}
   .whyin:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
   .fphint{margin:-2px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
-  /* STEP 4 금액 영역 — 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 */
+  /* STEP 4 금액 영역 — 할인 전 정상가 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 */
   .pricebox{
     margin:14px 0 0;padding:0 13px 13px;border-radius:16px;
     background:var(--btn-bg);border:1px solid var(--btn-line);overflow:hidden;
@@ -924,7 +924,7 @@
     font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;
   }
   .amtrow .whyin::placeholder{font-weight:500;font-size:13.2px}
-  /* 자동 할인율 배지 — 원 판매금액 > 체감가 > 0 일 때만 */
+  /* 자동 할인율 배지 — 할인 전 정상가 > 체감가 > 0 일 때만 */
   .discbadge{
     display:inline-block;max-width:100%;margin:9px 0 0;
     padding:8px 12px;border-radius:11px;
@@ -974,6 +974,30 @@
   /* ── STEP 5 · 살짝 아쉬웠던 점 (v3.22: 사진 가이드 박스 제거 → 사진은 완성본 확인 화면에서 내려받기) ── */
   .reghint{margin:-4px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
   .whyta.regta{min-height:84px}
+  /* v3.25 Step 65 — STEP 5 · 4자리 비번 입력 카드 + 1버튼 통합(생성+다듬기 접수) 로딩 안내 */
+  .pincard{
+    margin:18px 0 4px;padding:14px 13px 13px;border-radius:16px;
+    background:var(--btn-bg);border:1px solid var(--line);
+  }
+  .pincard-label{display:block;margin:0 0 6px;font-size:12.6px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
+  .pincard-label .hintx{font-weight:600;color:var(--ink-3)}
+  .pincard input{
+    width:100%;padding:12px 12px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;
+    color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  }
+  .pincard input::placeholder{font-size:12.6px;font-weight:600;color:var(--ink-3);opacity:.72}
+  .pincard input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
+  .pincard .lk-err{margin-top:8px}
+  .s5load{
+    display:flex;align-items:center;gap:9px;margin:10px 0 0;
+    font-size:12.4px;line-height:1.5;font-weight:700;letter-spacing:-.01em;color:var(--brass-t);
+  }
+  .s5load[hidden]{display:none}
+  .s5load .spin{
+    width:14px;height:14px;flex:0 0 14px;border-radius:50%;
+    border:2px solid rgba(120,95,50,.25);border-top-color:var(--brass-t);
+    animation:aispin .8s linear infinite;
+  }
 
   /* ── 숨김 관리자 모드 — STEP 1 하단 ⚙ → 비밀번호 4자리 → STEP 1~7 점프 바 ──
      고객 화면에는 작은 장식처럼만 보인다(opacity .35). 터치 영역은 ::after로 42px 확보 */
@@ -1158,39 +1182,6 @@
   .lock-notice b{font-weight:800;color:var(--ink-2)}
   .lock-notice span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--ink-3);opacity:.85}
 
-  /* STEP 6 · 더 자연스럽게 다듬기 신청 단일 메인 CTA */
-  .upgcard{
-    margin:4px 0 14px;padding:16px 14px 15px;border-radius:18px;text-align:center;
-    background:var(--tint);border:1px solid var(--brass);
-    box-shadow:0 12px 26px -20px rgba(43,32,17,.7);
-  }
-  .upg-lead{margin:0;font-size:12.8px;line-height:1.5;font-weight:800;letter-spacing:-.015em;color:var(--brass-t)}
-  .upg-desc{margin:5px 0 0;font-size:11.8px;line-height:1.55;font-weight:600;color:var(--ink-2)}
-  .upgbtn{
-    display:block;width:100%;margin:12px 0 0;min-height:54px;padding:14px 12px;border-radius:14px;cursor:pointer;
-    font-size:14.6px;line-height:1.35;font-weight:800;letter-spacing:-.02em;
-    color:var(--solid-ink);border:1px solid transparent;
-    background:linear-gradient(160deg,#4a3720,#2b2011);
-    box-shadow:0 12px 24px -16px rgba(43,32,17,.9);
-  }
-  @media (prefers-color-scheme: dark){
-    .upgbtn{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
-  }
-  .upgbtn:active{transform:scale(.99)}
-  .upgbtn[disabled]{opacity:.55;cursor:default;box-shadow:none}
-  .upgform{
-    margin:12px 0 0;padding:13px 12px 12px;border-radius:14px;text-align:left;
-    background:var(--paper);border:1px solid var(--line);
-  }
-  .upgform .lk-fields{margin:0}
-  .upgform .lk-btns{margin-top:12px}
-  .upgdone{
-    margin:11px 0 0;padding:12px 12px;border-radius:13px;background:var(--paper);border:1px solid var(--line);
-    font-size:12.6px;line-height:1.65;font-weight:700;color:var(--ink);text-align:left;
-  }
-  .upgdone b{color:var(--brass-t)}
-  .upgdone small{display:block;margin-top:5px;font-size:11.4px;font-weight:600;color:var(--ink-3)}
-
   @media (max-width:359px){
     .step h1{font-size:22.5px}
     .adm-card{padding:21px 16px 16px}
@@ -1353,10 +1344,10 @@
   <!-- ───────── Step 2 (화면상 STEP 2/6) · 비교 경험 ───────── -->
   <section class="step" data-step="2" hidden>
     <h1>다른 곳도 <span class="gold">비교해 보셨나요?</span></h1>
-    <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 담아 드립니다. 비교하지 않고 바로 오셨다면 아래 칩 하나만 눌러 주세요.</p>
+    <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 담아 드립니다. 비교하지 않고 바로 구매하셨다면 아래 칩 하나만 눌러 주세요.</p>
 
     <div class="escrow">
-      <button class="chip esc" id="cmpNoneBtn" type="button" aria-pressed="false">비교 없이 바로 왔어요</button>
+      <button class="chip esc" id="cmpNoneBtn" type="button" aria-pressed="false">비교 없이 바로 구매했어요</button>
       <p class="escnote" id="cmpNoneNote" hidden>지역·매장 선택을 접어 두고, 비교 문단 없이 다음으로 넘어갑니다. 다시 누르면 펼쳐집니다.</p>
     </div>
 
@@ -1410,20 +1401,20 @@
 
   <!-- ───────── Step 4 (화면상 STEP 4/6) · 상담 경험 ───────── -->
   <section class="step" data-step="4" hidden>
-    <h1>현대백화점 울산점 삼성스토어,<br><span class="gold">왜 여기서 정하셨나요?</span></h1>
+    <h1>현대백화점 울산점 삼성스토어,<br><span class="gold">왜 여기로 정하셨나요?</span></h1>
     <p class="sub">금액이랑 좋았던 점만 체크하시면 글이 뚝딱 완성돼요.</p>
 
-    <!-- STEP 4 맨 위 — 금액 영역(선택): 원 판매금액 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 -->
+    <!-- STEP 4 맨 위 — 금액 영역(선택): 할인 전 정상가 → 현대울산 최종 금액 체감가(+자동 할인율) → 월 구독료 -->
     <div class="pricebox" id="priceBox">
       <div class="pricebox-head" id="priceboxHead">
         <span class="pvh-ic" aria-hidden="true">🏷️</span>
         <span>현대백화점 울산점 삼성스토어 <b>견적</b></span>
       </div>
       <div class="pfield">
-        <h2 class="qh">원 판매금액 <span class="opt">선택</span></h2>
+        <h2 class="qh">할인 전 정상가 <span class="opt">선택</span></h2>
         <div class="amtrow">
           <input id="originPrice" class="whyin amtin" type="text" inputmode="numeric" maxlength="12" autocomplete="off"
-            aria-label="원 판매금액 (만원)" placeholder="예: 2,200">
+            aria-label="할인 전 정상가 (만원)" placeholder="예: 2,200">
           <span class="amtunit" aria-hidden="true">만원</span>
         </div>
       </div>
@@ -1533,32 +1524,22 @@
         placeholder="예: 배송·혜택 일정마다 먼저 연락 주셔서 놓칠 걱정 없이 안심됐음"></textarea>
     </div>
 
+    <!-- v3.25 Step 65 · 4자리 비번 입력 카드 — 아래 1버튼(생성+다듬기 접수)과 함께 동작 -->
+    <div class="pincard" id="s5PinCard">
+      <label class="pincard-label" for="s5Pin">숫자 4자리 비밀번호 <span class="hintx">(예: 휴대폰 뒷 4자리)</span></label>
+      <input id="s5Pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"
+        placeholder="숫자 4자리 (예: 휴대폰 뒷 4자리)" aria-describedby="s5PinErr">
+      <p class="lk-err" id="s5PinErr" hidden></p>
+      <p class="s5load" id="s5Load" hidden><span class="spin" aria-hidden="true"></span>후기 초안을 만들고 다듬기 접수를 진행하고 있어요…</p>
+    </div>
+
   </section>
 
   <!-- ───────── Step 6 (화면상 STEP 6/6) · 완성 ───────── -->
+  <!-- v3.25 Step 65 — 일반 고객은 STEP 5 1버튼 통합으로 바로 완성본 확인 전용 화면(lock-mode)으로 넘어간다.
+       STEP 6은 관리자 6번 점프(previewStep6) 로컬 미리보기 용도만 남긴다. -->
   <section class="step" data-step="6" hidden>
     <p class="aistatus" id="aiStatus" hidden></p>
-
-    <!-- v3.21 · 더 자연스럽게 다듬기 신청 (약 10분 뒤 완성 · 숫자 4자리 비번 전용 · 3일간 확인) — STEP 6 단일 메인 CTA -->
-    <div class="upgcard" id="upgCard">
-      <p class="upg-lead">초안 완성! 한 번 더 다듬어서 훨씬 자연스러운 후기로 만들어 드려요</p>
-      <p class="upg-desc">무료 · 약 10분 뒤 완성 · 숫자 4자리 비번으로 3일간 확인</p>
-      <button class="upgbtn" id="btnUpgrade" type="button" aria-expanded="false">✨ 더 자연스럽게 다듬기 신청 (무료 · 약 10분)</button>
-      <div class="upgform" id="upgForm" hidden>
-        <div class="lk-fields">
-          <div class="lk-field">
-            <label for="upgPin">숫자 4자리 비밀번호 <span class="hintx">(예: 휴대폰 뒷 4자리)</span></label>
-            <input id="upgPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
-          </div>
-        </div>
-        <p class="lk-err" id="upgErr" hidden></p>
-        <div class="lk-btns">
-          <button class="lk-btn go" id="btnUpgSubmit" type="button">신청하기</button>
-          <button class="lk-btn" id="btnUpgCancel" type="button">닫기</button>
-        </div>
-      </div>
-      <p class="upgdone" id="upgDone" hidden></p>
-    </div>
 
     <article class="paper" id="resPaper" aria-live="polite"></article>
 
@@ -2614,7 +2595,7 @@
   }
   function praiseSays(){ return praiseChips().map(function(k){ return PRAISE[k].say; }); }
   function whyMemoText(){ return String(state.whyMemo || '').trim(); }
-  /* ── STEP 4 금액 — 원 판매금액 · 현대울산 최종 금액 체감가 · 자동 할인율 · 월 구독료 ── */
+  /* ── STEP 4 금액 — 할인 전 정상가 · 현대울산 최종 금액 체감가 · 자동 할인율 · 월 구독료 ── */
   function amountNum(v){
     const s = String(v == null ? '' : v).replace(/\s/g, '');
     const m = s.match(/\d[\d,]*(?:\.\d+)?/);
@@ -2635,7 +2616,7 @@
   function originNum(){ return amountNum(state.originPrice); }
   function finalNum(){ return amountNum(state.finalPrice); }
   function subNum(){ return amountNum(state.subMonthly); }
-  /* 원 판매금액 > 체감가 > 0 일 때만 할인율·절감액을 계산한다 */
+  /* 할인 전 정상가 > 체감가 > 0 일 때만 할인율·절감액을 계산한다 */
   function discountInfo(){
     const o = originNum(), f = finalNum();
     if(o === null || f === null || !(o > f && f > 0)) return null;
@@ -2674,13 +2655,13 @@
       const sT = d.savedText + '만원';
       if(persona === 'calm'){
         out.push(PG([
-          '원 판매금액 ' + oT + '이던 것이 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
-          '원 판매금액 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 정리돼 ' + dT + ' 할인으로 ' + sT + '을 아낀 셈이에요.'
+          '할인 전 정상가 ' + oT + '이던 것이 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
+          '할인 전 정상가 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 정리돼 ' + dT + ' 할인으로 ' + sT + '을 아낀 셈이에요.'
         ]));
       } else {
         out.push(PG([
-          '원 판매금액 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
-          '원 판매금액 ' + oT + '이던 금액이 ' + dT + ' 할인돼 최종 ' + fT + '으로 정리됐고 ' + sT + '을 아낀 셈이에요.'
+          '할인 전 정상가 ' + oT + '에서 현대울산 최종 금액 체감가 ' + fT + '으로 내려가 ' + dT + ' 할인, ' + sT + '을 아꼈어요.',
+          '할인 전 정상가 ' + oT + '이던 금액이 ' + dT + ' 할인돼 최종 ' + fT + '으로 정리됐고 ' + sT + '을 아낀 셈이에요.'
         ]));
       }
     } else if(f !== null){
@@ -2689,7 +2670,7 @@
         '현대울산에서 마지막으로 느낀 금액은 ' + fT + '이었습니다.'
       ]));
     } else if(o !== null){
-      out.push(PG(['원 판매금액은 ' + oT + '이었어요.', '원 판매금액은 ' + oT + '.']));
+      out.push(PG(['할인 전 정상가는 ' + oT + '이었어요.', '할인 전 정상가는 ' + oT + '.']));
     }
     if(sub !== null){
       out.push(PG([
@@ -2708,11 +2689,11 @@
     const fT = f !== null ? fmtAmtNum(f) + '만원' : '';
     const subT = sub !== null ? fmtAmtNum(sub) + '원' : '';
     if(d){
-      out.push(blockP('원 판매금액이 ' + oT + '이었는데, 현대울산 최종 금액은 ' + fT + '이었어요. 약 ' + d.pctText + '% 할인이라 ' + d.savedText + '만원을 아낀 거예요 ㅎㅎ'));
+      out.push(blockP('할인 전 정상가가 ' + oT + '이었는데, 현대울산 최종 금액은 ' + fT + '이었어요. 약 ' + d.pctText + '% 할인이라 ' + d.savedText + '만원을 아낀 거예요 ㅎㅎ'));
     } else if(f !== null){
       out.push(blockP('현대울산 최종 금액 체감가는 ' + fT + '이었어요.'));
     } else if(o !== null){
-      out.push(blockP('원 판매금액은 ' + oT + '이었어요.'));
+      out.push(blockP('할인 전 정상가는 ' + oT + '이었어요.'));
     }
     if(sub !== null) out.push(blockP('월 구독료는 ' + subT + '이었어요.'));
     return out;
@@ -3616,7 +3597,7 @@
     } else {
       nx.hidden = false;
       $('#btnPrev').textContent = '이전';
-      nx.textContent = state.step===5 ? '후기 만들기' : '다음';
+      nx.textContent = state.step===5 ? '✨ 내 후기 만들기 (약 10분 뒤 완성)' : '다음';
       nx.disabled = !valid(state.step);
     }
     if(state.step===1){ syncStep1Hint(); syncComplexField(); }
@@ -3794,14 +3775,14 @@
 
     const hint = $('#cmpHint');
     if(state.cmpNone){
-      hint.innerHTML = '<b>비교 없이 바로 왔어요</b>로 접수했습니다. 이대로 다음으로 넘어가실 수 있습니다.';
+      hint.innerHTML = '<b>비교 없이 바로 구매했어요</b>로 접수했습니다. 이대로 다음으로 넘어가실 수 있습니다.';
     } else if(sel.length){
       hint.innerHTML = '고른 곳 <b>' + sel.length + '</b>곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 반영합니다.';
     } else if((state.cmpStores || []).length){
       /* 현대울산(삼성)만 선택된 상태 — 비교한 다른 매장이 0곳이라 STEP 3을 건너뜁니다 */
       hint.innerHTML = '비교한 다른 매장을 고르지 않으셨어요. 이대로 <b>다음</b>을 누르면 상담 경험으로 바로 넘어갑니다.';
     } else {
-      hint.innerHTML = '비교한 지역·매장을 하나 골라 주시거나, 맨 위의 <b>비교 없이 바로 왔어요</b> 칩을 눌러 주세요.';
+      hint.innerHTML = '비교한 지역·매장을 하나 골라 주시거나, 맨 위의 <b>비교 없이 바로 구매했어요</b> 칩을 눌러 주세요.';
     }
   }
   function syncCmpNone(){
@@ -4155,7 +4136,7 @@
       if(ta.value !== val) ta.value = val;
       autoGrow(ta);
     }
-    /* STEP 4 금액 입력칸 3개(원 판매금액·체감가·월 구독료) — 기존 '1,750만원' 문자열도 숫자만 남겨 보여 준다 */
+    /* STEP 4 금액 입력칸 3개(할인 전 정상가·체감가·월 구독료) — 기존 '1,750만원' 문자열도 숫자만 남겨 보여 준다 */
     ['originPrice','finalPrice','subMonthly'].forEach(function(id){
       const el = document.getElementById(id);
       if(!el) return;
@@ -4193,7 +4174,7 @@
       fp.hidden = !v;
       fp.innerHTML = v
         ? '💳 현대울산 최종 금액 체감가 <b>' + esc(v) + '</b>' +
-          (d ? ' <span>(원 판매금액 ' + esc(originPriceText()) + ' 대비 약 ' + esc(d.pctText) + '% 할인)</span>' : '') +
+          (d ? ' <span>(할인 전 정상가 ' + esc(originPriceText()) + ' 대비 약 ' + esc(d.pctText) + '% 할인)</span>' : '') +
           ' — 이 금액이 결정 문단에 그대로 들어갑니다'
         : '';
     }
@@ -4279,7 +4260,7 @@
       syncWhyCount();
     });
   }
-  /* STEP 4 — 금액 입력칸 3개(원 판매금액·체감가·월 구독료): 입력 즉시 할인율 배지·state 갱신, 마치면 쉼표 정리 */
+  /* STEP 4 — 금액 입력칸 3개(할인 전 정상가·체감가·월 구독료): 입력 즉시 할인율 배지·state 갱신, 마치면 쉼표 정리 */
   [['originPrice','originPrice'], ['finalPrice','finalPrice'], ['subMonthly','subMonthly']].forEach(function(pair){
     const el = document.getElementById(pair[0]);
     if(!el) return;
@@ -4425,7 +4406,7 @@
     if(!admAuthed && state.step===6 && (lockActive() || generating)) return; /* v3.22 — 3일 잠금 중 STEP 1~5로 돌아가기 차단 */
     /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/7(코드상 1)로 돌아갑니다 */
     if(state.step===6) state.step = 1;
-    /* '비교 없이 바로 왔어요'이거나 비교한 다른 매장이 0곳이라 STEP 3을 건너뛴 경우,
+    /* '비교 없이 바로 구매했어요'이거나 비교한 다른 매장이 0곳이라 STEP 3을 건너뛴 경우,
        STEP 4의 이전은 STEP 3이 아니라 STEP 2로 돌아간다 */
     else if(state.step===4 && (state.cmpNone || !cmpMemoRows().length)) state.step = 2;
     else state.step--;
@@ -4435,14 +4416,11 @@
   $('#btnNext').addEventListener('click', function(){
     if(!valid(state.step)) return;
     if(state.step===5){
-      state.view = state.persona || 'calm';
-      state.step = 6;
-      paint();
-      render();
-      window.scrollTo({top:0, behavior:'smooth'});
+      /* v3.25 Step 65 — 1버튼 통합: PIN 검증 → 초안 생성·캐시 → 다듬기 접수 → 완성본 확인 전용 화면 */
+      s5Submit();
       return;
     }
-    /* STEP 2에서 '비교 없이 바로 왔어요'를 골랐거나 비교한 다른 매장이 0곳(현대울산만 선택)이면
+    /* STEP 2에서 '비교 없이 바로 구매했어요'를 골랐거나 비교한 다른 매장이 0곳(현대울산만 선택)이면
        빈 STEP 3을 건너뛰고 STEP 4로 바로 넘어갑니다 */
     if(state.step===2 && (state.cmpNone || !cmpMemoRows().length)){
       state.step = 4;
@@ -4467,7 +4445,6 @@
       const fl = ((state.flow % 4) + 4) % 4;
       setAiStatus(null);
       paintResult({title:titlePattern(fl), blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, shape:hit.shape}, 'ai');
-      setCopyState(true);
       return;
     }
     /* AI가 쓰는 동안에는 로컬 초안을 먼저 그리지 않는다 — 스켈레톤만 */
@@ -4481,12 +4458,10 @@
     /* 이미 AI로 만든 원고가 있으면 그대로 둔다. 로컬 미리보기는 지금 입력 기준으로 다시 그린다 */
     if(lastResult && lastResult.blocks && lastResult.blocks.length && lastResultSource === 'ai'){
       setAiStatus(null);
-      setCopyState(true);
       return;
     }
     setAiStatus(null);
     paintResult(gen(state.view || 'calm', state.flow), 'local');
-    setCopyState(true);
   }
 
   /* 로딩 상태 — 본문은 스켈레톤, 복사 버튼은 잠금 */
@@ -4495,7 +4470,6 @@
     lastResultSource = null;
     generating = true;
     syncLockUi();
-    setCopyState(false);
     setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 20~30초 안팎 걸립니다.');
     const paper = $('#resPaper');
     paper.classList.remove('swap');
@@ -4509,22 +4483,6 @@
       '</div>';
     const st = $('#resStats');
     if(st) st.innerHTML = '';
-  }
-
-  /* v3.20 — 다듬기 신청 CTA 상태. AI 초안이 준비되기 전에는 잠그고, 초안이 새로 나오면 이전 신청 표시를 초기화한다 */
-  function setCopyState(on){
-    const b = $('#btnUpgrade');
-    if(!b) return;
-    if(on && b.dataset.sent === '1') return;   /* 이 초안으로 이미 신청 완료 */
-    if(!on){
-      b.dataset.sent = '';
-      const ud = $('#upgDone'); if(ud) ud.hidden = true;
-      const uf = $('#upgForm'); if(uf) uf.hidden = true;
-      b.setAttribute('aria-expanded', 'false');
-    }
-    b.disabled = !on;
-    b.textContent = on ? '✨ 더 자연스럽게 다듬기 신청 (무료 · 약 10분)' : '후기 작성 중... 잠시만요';
-    b.setAttribute('aria-disabled', on ? 'false' : 'true');
   }
 
   /* 원고를 종이에 그리고 통계를 다시 계산한다 (기본 엔진 · AI 공통) */
@@ -4576,7 +4534,7 @@
     const whyN = whyChips().length;
     if(whyN) stats.push('상담 경험 <b>' + whyN + '</b>개');
     if(whyMemoText()) stats.push('이유 메모 반영');
-    if(originNum() !== null) stats.push('원 판매금액 <b>' + esc(originPriceText()) + '</b>');
+    if(originNum() !== null) stats.push('할인 전 정상가 <b>' + esc(originPriceText()) + '</b>');
     if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceDisplay()) + '</b>');
     if(discountInfo()) stats.push('할인율 <b>약 ' + esc(discountInfo().pctText) + '%</b>');
     if(subMonthlyText()) stats.push('월 구독료 <b>' + esc(subMonthlyText()) + '</b>');
@@ -4597,7 +4555,7 @@
   /* 입력 밖 금액 점검 — AI 본문의 금액이 입력(prices · compared price)에 있는지 */
   function allowedAmounts(){
     const set = {};
-    /* 원 판매금액·최종 체감가·월 구독료는 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
+    /* 할인 전 정상가·최종 체감가·월 구독료는 고객이 적은 금액이다 — 입력 밖 금액으로 보면 안 된다 */
     [String(state.originPrice || ''), String(state.finalPrice || ''), String(state.subMonthly || ''),
      String(state.itemStory || ''), String(state.benefitMemo || '')].forEach(function(s){
       (s.match(/\d[\d,]*/g) || []).forEach(function(n){ set[n.replace(/,/g,'')] = 1; });
@@ -4710,7 +4668,6 @@
       const hit = aiCache.get(key);
       setAiStatus(null);
       paintResult({title:title, blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, shape:hit.shape}, 'ai');
-      setCopyState(true);
       return;
     }
 
@@ -4733,7 +4690,6 @@
     function fallback(){
       settle();
       paintResult(gen(state.view, state.flow), 'local');
-      setCopyState(true);
       setAiStatus('warn', 'AI 응답이 늦어 기본 엔진으로 먼저 만들었어요.');
     }
 
@@ -4757,7 +4713,6 @@
       settle();
       setAiStatus(null);
       paintResult({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, shape:shape}, 'ai');
-      setCopyState(true);
     }).catch(function(err){
       if(seq !== aiSeq) return;
       /* 새 요청 때문에 끊긴 경우(AbortError·타임아웃 아님)는 그대로 둔다 */
@@ -4864,6 +4819,8 @@
     if(bta){ bta.value = ''; bta.style.height = ''; }
     const rta = $('#regretMemo');
     if(rta){ rta.value = ''; rta.style.height = ''; }
+    const s5p = $('#s5Pin'); if(s5p) s5p.value = '';
+    s5PinClearErr(); s5LoadShow(false); s5Busy = false;
     syncWhyCount(); syncSwitches();
     paintFieldPlaceholders(); /* 처음부터 — 예시문도 새로 랜덤 */
     hideReactToast(); /* 처음부터 — 모든 섹션 리액션 바 숨김 */
@@ -5104,10 +5061,11 @@
   function snapshotState(){
     try{ return JSON.parse(JSON.stringify(state)); }catch(e){ return null; }
   }
-  /* 후기 만들기 성공(paintResult) 시점에 72시간 잠금 + 초안·입력 저장. 이미 잠금이 있으면 남은 만료 시각 유지 */
-  function saveLockDraft(r, source){
+  /* 후기 만들기 성공(paintResult) 시점에 72시간 잠금 + 초안·입력 저장. 이미 잠금이 있으면 남은 만료 시각 유지
+     force=true면 STEP 5 1버튼 통합 흐름에서도 생성 직후 바로 초안을 캐시한다 */
+  function saveLockDraft(r, source, force){
     if(admAuthed) return;               /* 관리자 테스트는 잠금을 만들지 않고 우회한다 */
-    if(state.step !== 6) return;
+    if(!force && state.step !== 6) return;
     try{
       let lk = readLock();
       const now = Date.now();
@@ -5120,7 +5078,8 @@
         model: r.model || '',
         personaLabel: r.personaLabel || '',
         shape: r.shape || null,
-        source: source || null
+        source: source || null,
+        sig: JSON.stringify(apiPayload(false))
       };
       lk.inputs = snapshotState();
       writeLock(lk);
@@ -5170,20 +5129,18 @@
     const rta = $('#regretMemo'); if(rta){ rta.value = state.regret || ''; autoGrow(rta, REGRET_MIN_H); }
     syncWhyCount(); syncSwitches(); syncChips(); renderCmp(); syncCmpNone();
   }
-  /* 잠금 상태로 재접속(초안만 있고 신청 전) — STEP 1로 돌아가지 않고 STEP 6 초안·다듬기 신청 화면만 복원 */
+  /* 잠금 상태로 재접속(초안만 있고 신청 전) — 초안은 review_lock_v1.draft에 캐시돼 있으므로 STEP 5로 복원해
+     비번만 넣고 1버튼을 다시 누르면 /generate 재호출 없이 바로 다듬기 접수가 이어진다. */
   function restoreLockDraft(lk){
     try{
       if(lk.inputs) restoreInputs(lk.inputs);
       const d = lk.draft || {};
-      state.step = 6;
+      state.step = 5;
       state.flow = Number.isFinite(Number(d.flow)) ? Number(d.flow) : 0;
-      state.view = d.view || state.persona || 'calm';
+      state.view = d.view || state.persona || state.view || 'calm';
       paint();
       if(d.blocks && d.blocks.length){
         paintResult({title:d.title || '', blocks:d.blocks, flow:state.flow, model:d.model || '', personaLabel:d.personaLabel || '', shape:d.shape || null}, d.source || 'ai');
-        setCopyState(true);
-      } else {
-        previewStep6();
       }
     }catch(e){}
   }
@@ -5381,45 +5338,101 @@
     if(e.key === 'Enter'){ e.preventDefault(); lkSubmit(); }
   });
 
-  /* ── STEP 6 · 더 자연스럽게 다듬기 신청 (4자리 비번 전용 → /upgrade/request) ── */
-  function upgErrShow(msg){
-    const er = $('#upgErr');
+  /* ── v3.25 Step 65 · STEP 5 1버튼 통합 (PIN 검증 → 초안 생성·캐시 → 다듬기 접수 → 완성본 확인 전용 화면) ── */
+  let s5Busy = false;
+  function s5PinShowErr(msg){
+    const er = $('#s5PinErr');
     if(!er) return;
     er.hidden = false; er.textContent = msg;
   }
-  function upgErrClear(){ const er = $('#upgErr'); if(er){ er.hidden = true; er.textContent = ''; } }
-  function upgShowDone(etaAt){
-    const done = $('#upgDone');
-    if(!done) return;
-    done.hidden = false;
-    done.innerHTML = '';
-    const p1 = document.createElement('span');
-    p1.innerHTML = '다듬기 신청 완료! 약 10분 뒤 <b>완성본 확인 화면</b>에서 숫자 4자리 비번으로 3일간 확인할 수 있어요.';
-    done.appendChild(p1);
-    const sm = document.createElement('small');
-    sm.textContent = '완료 예정 시각 ' + (fmtKSTClock(etaAt, false) || '약 10분 뒤') + ' · 완성본은 3일간 보관돼요';
-    done.appendChild(sm);
+  function s5PinClearErr(){
+    const er = $('#s5PinErr'); if(er){ er.hidden = true; er.textContent = ''; }
   }
-  function draftTextForUpgrade(){
-    if(!lastResult || !lastResult.blocks) return '';
-    return lastResult.blocks.map(function(b){ return b.v; }).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+  function s5LoadShow(on){
+    const l = $('#s5Load'); if(l) l.hidden = !on;
   }
-  function upgSubmit(){
-    const pEl = $('#upgPin'), sb = $('#btnUpgSubmit');
-    const pin = String((pEl && pEl.value) || '').trim();
-    if(!/^\d{4}$/.test(pin)){ upgErrShow('숫자 4자리 비밀번호를 입력해 주세요. (예: 휴대폰 뒷 4자리)'); return; }
-    if(!lastResult || !lastResult.blocks || !lastResult.blocks.length){
-      upgErrShow('후기 초안이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.'); return;
+  function s5FinishBusy(){
+    s5Busy = false;
+    s5LoadShow(false);
+    if(state.step === 5){
+      const b = $('#btnNext');
+      if(b) b.disabled = !valid(state.step);
     }
-    upgErrClear();
-    if(sb){ sb.disabled = true; sb.textContent = '신청 중...'; }
+  }
+  function draftTextForUpgrade(r){
+    const res = r || lastResult;
+    if(!res || !res.blocks) return '';
+    return res.blocks.map(function(b){ return b.v; }).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  /* review_lock_v1에 저장된 draft 캐시 → 결과 객체 (있으면 /generate 다시 호출 안 함)
+     입력이 바뀌었으면(sig 불일치) 캐시를 쓰지 않고 새로 만든다. sig가 없는 예전/수동 캐시는 그대로 재사용 */
+  function s5ResultFromLockDraft(lk){
+    const d = lk && lk.draft;
+    if(!d || !d.blocks || !d.blocks.length) return null;
+    if(d.sig && d.sig !== JSON.stringify(apiPayload(false))) return null;
+    return {
+      title: d.title || '',
+      blocks: d.blocks,
+      flow: Number.isFinite(Number(d.flow)) ? Number(d.flow) : 0,
+      model: d.model || '',
+      personaLabel: d.personaLabel || '',
+      shape: d.shape || null,
+      source: d.source || 'ai'
+    };
+  }
+  /* 초안 생성 — 이번 세션(aiCache)에 없으면 /generate 1회, 실패·70초 타임아웃 시 로컬 엔진 폴백 */
+  function s5GenerateDraft(){
+    return new Promise(function(resolve){
+      const fl = ((state.flow % 4) + 4) % 4;
+      const title = titlePattern(fl);
+      const payload = apiPayload(false);
+      const key = JSON.stringify(payload);
+      const hit = aiCache.get(key);
+      if(hit && hit.blocks && hit.blocks.length){
+        resolve({title:title, blocks:hit.blocks, flow:fl, model:hit.model || '', personaLabel:hit.personaLabel || '', shape:hit.shape || null, source:'ai'});
+        return;
+      }
+      const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      let timedOut = false, timer = null, done = false;
+      function finish(r){ if(done) return; done = true; if(timer){ clearTimeout(timer); timer = null; } resolve(r); }
+      function localFallback(){
+        const g = gen(state.view || state.persona || 'calm', state.flow);
+        finish({title:g.title || title, blocks:g.blocks, flow:fl, model:'', personaLabel:'', shape:null, source:'local'});
+      }
+      if(ctl){
+        timer = setTimeout(function(){ timedOut = true; try{ ctl.abort(); }catch(e){} }, AI_TIMEOUT_MS);
+      }
+      fetch(REVIEW_API + '/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function(res){
+        if(!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      }).then(function(d){
+        if(!d || !d.ok || !d.text) throw new Error('bad response');
+        const blocks = parseAiText(d.text);
+        if(!blocks.length) throw new Error('empty');
+        const model = d.model || '', personaLabel = d.personaLabel || '', shape = d.shape || null;
+        aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, shape:shape});
+        finish({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, shape:shape, source:'ai'});
+      }).catch(function(err){
+        if(done) return;
+        if(err && err.name === 'AbortError' && !timedOut) return;
+        localFallback();
+      });
+    });
+  }
+  /* 자동 다듬기 접수 — 기존 /upgrade/request 형식 그대로 ({pin, title, text, inputs}) */
+  function s5RequestUpgrade(pin, r){
     const payload = {
       pin: pin,
-      title: lastResult.title || '',
-      text: draftTextForUpgrade(),
+      title: r.title || '',
+      text: draftTextForUpgrade(r),
       inputs: apiPayload()
     };
-    fetch(REVIEW_API + '/upgrade/request', {
+    return fetch(REVIEW_API + '/upgrade/request', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify(payload)
@@ -5428,53 +5441,64 @@
     }).then(function(out){
       const d = out.d || {};
       if(out.status === 409 || (d && d.error === 'pin_in_use')){
-        upgErrShow('이미 사용 중인 4자리 번호예요. 다른 4자리 숫자를 입력해 주세요!');
+        /* 409 중복 비번 — draft는 이미 review_lock_v1에 캐시됨 → 재시도 시 /generate 0회 */
+        s5FinishBusy();
+        s5PinShowErr('이미 사용 중인 4자리 비밀번호예요. 다른 숫자 4자리로 다시 눌러 주세요!');
+        const p = $('#s5Pin');
+        try{ if(p) p.focus({preventScroll:true}); }catch(e){ try{ if(p) p.focus(); }catch(e2){} }
         return;
       }
       if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
-      saveUpgradeTicket({ pin: pin, etaAt: d.etaAt });
-      if($('#upgForm')) $('#upgForm').hidden = true;
-      const b = $('#btnUpgrade');
-      if(b){
-        b.dataset.sent = '1';
-        b.disabled = true;
-        b.textContent = '✅ 다듬기 신청 완료 · 완성본 확인 화면에서 확인하세요';
-        b.setAttribute('aria-expanded', 'false');
-      }
-      upgShowDone(d.etaAt);
+      saveUpgradeTicket({ pin: pin, etaAt: d.etaAt });   /* pin·etaAt을 review_lock_v1에 저장 */
       syncLookupBadge();
+      s5FinishBusy();
+      s5PinClearErr();
       toast('다듬기 신청 완료! 약 10분 뒤 완성본을 확인하세요');
-      /* v3.22 — 신청 완료(비번 저장)는 완성본 확인 전용 화면으로 바로 전환(관리자 모드는 예외) */
+      /* 완성본 확인 전용 전체 화면(lock-mode)으로 바로 전환 — 관리자 모드는 예외 */
       if(!admAuthed) lkOpenLocked();
-    }).catch(function(err){
-      upgErrShow('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
-    }).then(function(){
-      if(sb){ sb.disabled = false; sb.textContent = '신청하기'; }
+    }).catch(function(){
+      s5FinishBusy();
+      s5PinShowErr('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     });
   }
-  if($('#btnUpgrade')) $('#btnUpgrade').addEventListener('click', function(){
-    if(!lastResult || !lastResult.blocks || !lastResult.blocks.length){
-      toast('후기 초안이 아직 없어요. 잠시만 기다려 주세요'); return;
+  function s5Submit(){
+    if(s5Busy) return;
+    const pinEl = $('#s5Pin');
+    const pin = String((pinEl && pinEl.value) || '').trim();
+    /* 1) 프론트 PIN 검증 먼저 — 실패 시 /generate 절대 호출 안 함 */
+    if(!/^\d{4}$/.test(pin)){
+      s5PinShowErr('숫자 4자리 비밀번호를 입력해 주세요. (예: 휴대폰 뒷 4자리)');
+      try{ if(pinEl) pinEl.focus({preventScroll:true}); }catch(e){ try{ if(pinEl) pinEl.focus(); }catch(e2){} }
+      return;
     }
-    const uf = $('#upgForm');
-    if(!uf) return;
-    const willShow = uf.hidden;
-    uf.hidden = !willShow;
-    upgErrClear();
-    this.setAttribute('aria-expanded', willShow ? 'true' : 'false');
-    if(willShow){
-      try{ $('#upgPin').focus({preventScroll:true}); }catch(e){}
-    }
-  });
-  if($('#btnUpgCancel')) $('#btnUpgCancel').addEventListener('click', function(){
-    if($('#upgForm')) $('#upgForm').hidden = true;
-    upgErrClear();
-    const b = $('#btnUpgrade'); if(b) b.setAttribute('aria-expanded', 'false');
-  });
-  if($('#btnUpgSubmit')) $('#btnUpgSubmit').addEventListener('click', upgSubmit);
-  if($('#upgPin')) $('#upgPin').addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); upgSubmit(); }
-  });
+    s5PinClearErr();
+    s5Busy = true;
+    const bn = $('#btnNext'); if(bn) bn.disabled = true;
+    /* 2) 로딩 안내 */
+    s5LoadShow(true);
+    state.view = state.persona || state.view || 'calm';
+    /* 3) 초안 — 이번 세션/잠금에 저장된 draft가 있으면 재호출 없이 재사용 */
+    const cached = s5ResultFromLockDraft(readLock());
+    const ready = cached ? Promise.resolve(cached) : s5GenerateDraft();
+    ready.then(function(r){
+      paintResult(r, r.source);
+      /* 생성 직후 draft + expiresAt(72h)를 review_lock_v1에 저장 (관리자 모드는 기존처럼 우회) */
+      saveLockDraft(r, r.source, true);
+      syncLockUi();
+      /* 4) 즉시 자동 다듬기 접수 */
+      return s5RequestUpgrade(pin, r);
+    }).catch(function(){
+      s5FinishBusy();
+      s5PinShowErr('후기 초안을 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+  const s5PinEl = $('#s5Pin');
+  if(s5PinEl){
+    s5PinEl.addEventListener('input', function(){ s5PinClearErr(); });
+    s5PinEl.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); s5Submit(); }
+    });
+  }
 
   /* 시작 */
   window.addEventListener('resize', syncNavH);
