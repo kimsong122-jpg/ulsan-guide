@@ -40,8 +40,6 @@
     --rt-bg:#e8ddc9;
     --rt-line:#d2bfa2;
     --rt-ink:#4a3b2c;
-    --rt-badge-bg:rgba(97,74,47,.10);
-    --rt-badge-line:rgba(97,74,47,.22);
     --rt-sh:0 5px 14px -10px rgba(74,59,44,.42);
   }
   @media (prefers-color-scheme: dark){
@@ -74,8 +72,6 @@
       --rt-bg:#6f5f4f;
       --rt-line:#8a7864;
       --rt-ink:#fdfaf5;
-      --rt-badge-bg:rgba(253,250,245,.14);
-      --rt-badge-line:rgba(253,250,245,.24);
       --rt-sh:0 6px 14px -8px rgba(0,0,0,.6);
     }
   }
@@ -226,13 +222,7 @@
     60%{opacity:1;transform:translateY(1px) scale(1.012)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
-  .rt-badge{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:22px;height:22px;border-radius:7px;font-size:11.5px;line-height:1;
-    background:var(--rt-badge-bg);
-    border:1px solid var(--rt-badge-line);
-  }
-  /* 아이콘과 멘트를 한 덩어리로 가운데 정렬 — 멘트가 두 줄이 되어도 가운데 선에 맞춘다 */
+  /* 멘트를 한 덩어리로 가운데 정렬 — 멘트가 두 줄이 되어도 가운데 선에 맞춘다 */
   .rt-body{flex:0 1 auto;min-width:0}
   .rt-text{
     margin:0;font-size:12px;line-height:1.28;font-weight:600;
@@ -1348,7 +1338,6 @@
     .storecard{padding:13px 12px 12px}
     .rtslot{height:44px}
     .rt-text{font-size:11.6px}
-    .rt-badge{width:20px;height:20px;border-radius:6px;font-size:10.5px}
     .srow{grid-template-columns:16px minmax(0,1fr);gap:6px}
     .snum{width:16px;height:16px;font-size:10px}
     .slab{font-size:10.9px;margin-bottom:5px}
@@ -1390,18 +1379,19 @@
 
     <h2 class="qh">이번에 가전 왜 사시나요?</h2>
     <div class="rtslot" data-slot="purpose" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="purpose"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="purpose"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="purpose">
       <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">신혼가전</button>
       <button class="chip" type="button" data-value="newhome" aria-pressed="false">신축입주</button>
       <button class="chip" type="button" data-value="move" aria-pressed="false">이사</button>
       <button class="chip" type="button" data-value="replace" aria-pressed="false">노후교체</button>
+      <button class="chip" type="button" data-value="addon" aria-pressed="false">단품·추가 구매</button>
     </div>
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
     <div class="rtslot" data-slot="items" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="items"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="items"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="items" data-multi="1">
       <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고</button>
@@ -1440,7 +1430,7 @@
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="region" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="region"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="region"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="region">
       <button class="chip" type="button" data-value="nam-samsan" aria-pressed="false">남구(삼산·달동)</button>
@@ -1454,7 +1444,7 @@
 
     <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="housing" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="housing"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="housing"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="housing">
       <button class="chip" type="button" data-value="apt" aria-pressed="false">아파트</button>
@@ -1469,7 +1459,7 @@
 
     <h2 class="qh">집 평수 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="size" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="size"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="size"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="size">
       <button class="chip" type="button" data-value="s10" aria-pressed="false">10~20평대</button>
@@ -1479,7 +1469,7 @@
 
     <h2 class="qh">매장은 어떻게 알고 오셨나요? <span class="opt">여러 개 선택</span></h2>
     <div class="rtslot" data-slot="route" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="route"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="route"><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="route" data-multi="1">
       <button class="chip" type="button" data-value="wedding" aria-pressed="false">웨딩박람회·플래너</button>
@@ -1880,6 +1870,12 @@
       advice:{calm:'오래 쓴 가전은 어느 게 먼저 망가지는지 알고 바꾸면 편하다. 한 번에 다 바꾸지 않아도 된다.',
               fun:'오래 쓴 가전은 한 번에 다 바꾸면 지갑이 아파요 ㅜㅜ 바꿀 순서만 정해 두면 생각보다 편하더라고요.',
               direct:'노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 망가질 것부터 순서대로 바꾸면 됩니다.'}
+    },
+    addon:{
+      label:'단품·추가 구매', head:'단품·추가 구매 가전', scene:'단품이나 추가로 살 가전을 고르면서',
+      advice:{calm:'단품이나 추가로 사는 가전은 한 대라도 설치 자리와 배송일을 같이 봐야 한다. 그 한 대가 매일 쓰는 물건이라 고르는 기준이 오래 남는다.',
+              fun:'단품이나 추가로 사는 가전은 한 대라도 설치 자리랑 배송일부터 챙겨야 해요. 매일 쓰는 물건이라 고를 때 본 기준이 은근 오래 남더라고요 ㅎㅎ',
+              direct:'단품·추가 구매는 한 대라도 설치 자리와 배송일을 함께 확인해야 합니다. 매일 쓰는 품목이라 선택 기준이 오래 남습니다.'}
     }
   };
 
@@ -1925,7 +1921,8 @@
     honeymoon:'엇 결혼하세요?! 축하합니다! (통장 눈 감아 🙈)',
     newhome:'새 집 부럽다… 첫 가전 쫙 깔면 기분 째지죠 🏠',
     move:'짐 싸다 현타 오셨죠… 후기는 제가 1분 만에 끝내드릴게요',
-    replace:'수고했다 옛 가전아… 이제 새 걸로 호강할 시간 ✨'
+    replace:'수고했다 옛 가전아… 이제 새 걸로 호강할 시간 ✨',
+    addon:'단품 하나만 사러 오셨다가… 하나 더 담는 게 인지상정이죠 ㅋㅋ'
   };
   /* 산 품목 — 인정 품목 수(1~18)마다 다른 한 줄, index = 인정 개수-1 */
   const REACT_ITEMS = [
@@ -2976,9 +2973,10 @@
   function titlePattern(fl){
     const purpose = state.purpose;
     const honeymoon = purpose === 'honeymoon';
-    const kwPlain = purpose === 'replace' ? '가전' : (honeymoon ? '신혼가전' : '입주가전');
-    const kwPoint = honeymoon ? '혼수가전' : (purpose === 'replace' ? '가전' : '입주가전');
-    const kwHook = '울산 ' + (honeymoon ? '혼수가전' : (purpose === 'replace' ? '가전' : '입주가전'));
+    const single = purpose === 'addon';
+    const kwPlain = (purpose === 'replace' || single) ? '가전' : (honeymoon ? '신혼가전' : '입주가전');
+    const kwPoint = honeymoon ? '혼수가전' : ((purpose === 'replace' || single) ? '가전' : '입주가전');
+    const kwHook = '울산 ' + (honeymoon ? '혼수가전' : ((purpose === 'replace' || single) ? '가전' : '입주가전'));
     const n = cmpMemoRows().length;
     const items = itemTitle();
     const cx = complexText();
@@ -3323,6 +3321,14 @@
       direct:['노후 가전은 한 번에 다 바꿀 필요 없어요.',
               '노후 가전은 한 번에 다 바꿀 필요 없습니다. 먼저 맛이 가는 것부터 바꾸면 되고요.',
               '노후 가전은 결국 순서 문제입니다.']
+    },
+    addon:{
+      calm:['단품이나 추가로 사는 가전은 한 대라도 설치 자리와 배송일을 같이 봐야 하는데, 그 한 대가 매일 쓰는 물건이라 기준이 오래 남고요.',
+            '단품이나 추가로 사는 가전은 한 대라도 설치 자리와 배송일을 같이 봐야 해요.',
+            '단품·추가 구매는 한 대라도 설치 자리와 배송일부터 확인하면 편합니다.'],
+      direct:['단품·추가 구매는 한 대라도 설치 자리와 배송일을 함께 봐야 해요.',
+              '단품·추가 구매도 한 대라도 설치 자리와 배송일을 함께 확인해야 합니다. 그 한 대가 매일 쓰는 품목이니까요.',
+              '단품·추가 구매는 결국 설치 자리와 배송일 문제입니다.']
     }
   };
   const LONGEV31 = {
