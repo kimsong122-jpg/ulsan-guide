@@ -4793,6 +4793,16 @@
       .replace(/^[ \t]*#{1,6}[ \t]*$/gm, '');
   }
 
+  /* v3.33 Step 74 — 완성본 맨 아래 사은품 안내 문구(1번) 자동 포함.
+     본문 끝에 이미 문구(또는 '소정의 사은품을')가 없으면 빈 줄 1개(\n\n) 뒤에 1줄 추가하고, 있으면 그대로 둬 중복 삽입을 막는다. */
+  const GIFT_NOTICE = '직접 구매하고 솔직하게 남긴 후기이며, 후기 작성으로 소정의 사은품을 제공받습니다.';
+  function withGiftNotice(text){
+    const t = String(text == null ? '' : text);
+    if(t.indexOf('소정의 사은품을') !== -1) return t;
+    const body = t.replace(/\s+$/, '');
+    return (body ? body + '\n\n' : '') + GIFT_NOTICE;
+  }
+
   /* AI 본문 → 블록. '## '는 소제목, '□' 한 줄은 사진 자리, 나머지는 문단.
      서버가 □를 3개만 내려줘도 ensurePhotoSlots가 본문 문단 사이 5곳으로 늘리고
      '□ (ㅇㅇㅇ 사진)' 힌트를 붙여서 Worker 재배포 없이 똑같이 동작한다. */
@@ -5558,7 +5568,8 @@
         '</li>' +
         '<li class="gg-step">' +
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">2️⃣</span> 붙여넣고 글 꾸미기 · 다듬기</p>' +
-          '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, <b>글씨체 · 크기 · 색상 · 구분선</b> 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기</p>' +
+          /* v3.33 Step 74 — 맨 아래 사은품 안내 문구 유지 안내 추가 */
+          '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, <b>글씨체 · 크기 · 색상 · 구분선</b> 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기<br><b>(맨 아래 사은품 안내 문구는 지우지 말고 꼭 유지해 주세요)</b></p>' +
         '</li>' +
         '<li class="gg-step">' +
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">3️⃣</span> 올리는 곳별 필수 체크</p>' +
@@ -5582,8 +5593,8 @@
           '<p class="gg-t">발행한 글 링크를 복사해 <b>김수용 매니저에게 카톡/문자 전송</b>하면 끝!</p>' +
         '</li>' +
       '</ol>' +
-      /* v3.32 Step 73 — 주의 문구를 '전체공개 + 위치 추가' 두 키워드만 남겨 짧게 정리 */
-      '<p class="gg-warn" role="note">⚠️ 블로그 전체공개 + 위치 추가가 꼭 있어야 사은품을 드릴 수 있어요!</p>' +
+      /* v3.33 Step 74 — 주의 문구에 '마지막 사은품 안내 문구 유지' 조건 추가 */
+      '<p class="gg-warn" role="note">⚠️ 블로그 전체공개 + 위치 추가 + 마지막 사은품 안내 문구 유지가 꼭 있어야 사은품을 드릴 수 있어요!</p>' +
     '</section>';
   }
   function lkShowDone(d){
@@ -5591,7 +5602,8 @@
     if(!r) return;
     const title = d.finalTitle || '내 완성본 후기';
     /* v3.31 Step 72 — 서버 완성본에 '## ' 소제목 기호가 남아 있어도 화면 표시·복사에 '#'이 노출되지 않게 제거 */
-    const text = stripMdHeading(d.finalText || '');
+    /* v3.33 Step 74 — 표시·복사 모두 같은 text를 쓰므로 맨 아래 사은품 안내 문구가 함께 포함된다 */
+    const text = withGiftNotice(stripMdHeading(d.finalText || ''));
     r.hidden = false;
     r.innerHTML =
       '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
