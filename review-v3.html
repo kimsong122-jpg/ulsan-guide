@@ -1371,7 +1371,7 @@
     <p class="memoFoot" id="memoFoot">비워 두셔도 다음으로 넘어갈 수 있어요. <b>정리 끝</b>을 누르지 않아도 적어 주신 내용은 후기에 그대로 들어갑니다.</p>
   </section>
 
-  <!-- ───────── Step 4 (화면상 STEP 4/6) · 결정적 이유 ───────── -->
+  <!-- ───────── Step 4 (화면상 STEP 4/6) · 상담 경험 ───────── -->
   <section class="step" data-step="4" hidden>
     <!-- 감사 편지 카드 — 인사·메인 질문·안내를 편지지 한 장으로 통합 -->
     <div class="letter">
@@ -1382,35 +1382,36 @@
       <p class="letter-guide">다른 매장과 달리 “여기가 진짜 다르다” 싶었던 순간을 아래에서 골라 주세요. 고른 장면만으로도 글이 훨씬 생생해집니다.</p>
     </div>
 
-    <h2 class="qh">결정적인 이유</h2>
+    <!-- STEP 4 맨 위 — 현대울산 최종 금액 체감가(선택) -->
+    <h2 class="qh">현대울산 최종 금액 체감가 <span class="opt">선택</span></h2>
+    <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
+    <div class="whyfield fpone">
+      <input id="finalPrice" class="whyin" type="text" inputmode="text" maxlength="30" autocomplete="off"
+        aria-label="현대울산 최종 금액 체감가" placeholder="예: 1,750만원 (선택 · 비워두셔도 돼요)">
+    </div>
+
+    <h2 class="qh">상담 경험</h2>
     <div class="chips" data-group="whyChips" data-multi="1">
-      <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 도면·평수 보고 딱 맞게 추천</button>
+      <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
       <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·고가 모델은 솔직히 제외</button>
+      <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 모델과 비슷한 금액으로 고급 모델 업그레이드</button>
       <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
       <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
       <button class="chip hchip" type="button" data-value="check" aria-pressed="false">🔍 타 매장 견적의 빠진 부분까지 짚어줌</button>
       <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
-      <button class="chip hchip" type="button" data-value="gift" aria-pressed="false">🎁 생각 못 한 사은품·추가 혜택 챙겨줌</button>
       <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
     </div>
 
-    <!-- v3.12 공식 5 — 매니저의 실생활 조언 1장면 -->
+    <!-- v3.12 공식 5 — 상담 중 기억에 남는 한 마디 1장면 -->
     <div class="fieldhead">
-      <h2 class="qh" id="whyMemoLabel">매니저님 조언 중 기억에 남는 한 마디 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="whyMemo" aria-label="매니저님 조언 중 기억에 남는 한 마디 다른 예시 보기">다른 예시 보기 ↻</button>
+      <h2 class="qh" id="whyMemoLabel">상담 중 기억에 남는 한 마디 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="whyMemo" aria-label="상담 중 기억에 남는 한 마디 다른 예시 보기">다른 예시 보기 ↻</button>
     </div>
     <div class="whyfield">
       <div class="starters" id="whyStarters" hidden></div>
       <textarea id="whyMemo" class="whyta" maxlength="1200" aria-labelledby="whyMemoLabel"
         placeholder="예: 힘 줄 가전이랑 뺄 가전 나눠주고 필요 없는 고가 옵션은 빼줬음"></textarea>
       <div class="whyfoot"><span class="wn">적은 만큼 칸이 알아서 늘어나요</span><span class="wc" id="whyCount">0자</span></div>
-    </div>
-
-    <h2 class="qh">최종 구매 체감가 <span class="opt">선택</span></h2>
-    <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
-    <div class="whyfield fpone">
-      <input id="finalPrice" class="whyin" type="text" inputmode="text" maxlength="30" autocomplete="off"
-        aria-label="최종 구매 체감가" placeholder="예: 1,750만원 (선택 · 비워두셔도 돼요)">
     </div>
 
     <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 -->
@@ -1560,7 +1561,7 @@
       <button class="adm-j" type="button" data-admstep="1" aria-label="STEP 1 상황 품목">1</button>
       <button class="adm-j" type="button" data-admstep="2" aria-label="STEP 2 비교 경험">2</button>
       <button class="adm-j" type="button" data-admstep="3" aria-label="STEP 3 비교 상세 메모">3</button>
-      <button class="adm-j" type="button" data-admstep="4" aria-label="STEP 4 결정적 이유">4</button>
+      <button class="adm-j" type="button" data-admstep="4" aria-label="STEP 4 상담 경험">4</button>
       <button class="adm-j" type="button" data-admstep="5" aria-label="STEP 5 마무리 사진">5</button>
       <button class="adm-j" type="button" data-admstep="6" aria-label="STEP 6 완성 원고">6</button>
     </div>
@@ -1861,24 +1862,24 @@
     direct:'✔️ 방문 안내 → 현대백화점 울산점 12층 삼성스토어 · 네이버 예약 요청사항에 김수용 매니저 기재.'
   };
 
-  /* STEP 5 — 구입 결정적 이유: 구체적 장면 8종 (다중 선택, ♥ 하트 연출)
+  /* STEP 4 — 상담 경험: 구체적 장면 8종 (다중 선택, ♥ 하트 연출)
      label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미(고정 문장 복붙 방지) */
   const WHY = {
-    fit:{label:'우리 집 도면·평수 보고 딱 맞게 추천', say:'도면·동선에 맞춘 모델 추천'},
+    fit:{label:'우리 집 구조·평수에 딱 맞게 추천', say:'우리 집 구조·평수에 맞춘 모델 추천'},
     trim:{label:'필요 없는 옵션·고가 모델은 솔직히 제외', say:'불필요한 고가 옵션 제외'},
+    upgrade:{label:'보급 모델과 비슷한 금액으로 고급 모델 업그레이드', say:'보급형과 비슷한 금액으로 상위 모델 업그레이드'},
     price:{label:'카드·상품권·페이백 체감가 한눈에 정리', say:'카드·상품권·페이백 체감가 정리'},
     time:{label:'계약 재촉 없이 편하게 고민할 시간', say:'재촉 없는 고민할 시간'},
     check:{label:'타 매장 견적의 빠진 부분까지 짚어줌', say:'타 매장 견적 누락까지 점검'},
     ship:{label:'배송일·설치 주의사항 미리 체크', say:'배송일·설치 주의사항 사전 체크'},
-    gift:{label:'생각 못 한 사은품·추가 혜택 챙겨줌', say:'사은품·추가 혜택 챙김'},
     mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'}
   };
-  const WHY_ORDER = ['fit','trim','price','time','check','ship','gift','mood'];
+  const WHY_ORDER = ['fit','trim','upgrade','price','time','check','ship','mood'];
 
   /* STEP 5 — 장면 칩을 고르면 나타나는 원클릭 문장 스타터(2~3개). 누르면 빈칸 ○○를 둔 뼈대 문장이 입력칸에 붙는다 */
   const STARTERS = {
     fit:[
-      '우리 집 도면이랑 평수를 먼저 보시고 ○○에 딱 맞는 모델로 추천해 주셨어요.',
+      '우리 집 구조랑 평수를 먼저 보시고 ○○에 딱 맞는 모델로 추천해 주셨어요.',
       '다른 곳은 평수만 듣고 대충 알려줬는데, 여기선 실측까지 해서 ○○을 맞춰 주셨어요.',
       '냉장고장 폭을 다시 재 주셔서 ○○로 정했어요.'
     ],
@@ -1886,6 +1887,11 @@
       '다른 곳에선 무조건 큰 모델만 권했는데, 여기선 우리 집 구조 보고 ○○로 추천해 주셨어요.',
       '안 쓸 기능이 붙은 비싼 모델 대신 ○○만 있으면 된다고 솔직히 말해 주셨어요.',
       '예산보다 비싼 모델은 권하지 않고 ○○ 쪽으로 정리해 주셔서 부담이 없었어요.'
+    ],
+    upgrade:[
+      '보급 모델 보러 갔는데 비슷한 금액이면 윗급이 낫다고 해서 ○○로 업그레이드했어요.',
+      '같은 예산 안에서 더 높은 등급 ○○을 추천해 주셔서 바로 올렸어요.',
+      '보급형이랑 금액 차이가 크지 않아서 ○○로 올렸는데 만족스러워요.'
     ],
     price:[
       '카드 할인·상품권·페이백까지 다 합친 금액으로 ○○만원이라고 한눈에 정리해 주셨어요.',
@@ -1906,11 +1912,6 @@
       '배송일이랑 설치할 때 주의할 점을 미리 ○○까지 체크해 주셨어요.',
       '설치 전에 ○○를 준비해야 한다고 미리 알려 주셔서 당황하지 않았어요.',
       '이사 일정에 맞춰 배송일을 ○○로 잡아 주셨어요.'
-    ],
-    gift:[
-      '생각도 못 한 ○○을 사은품으로 챙겨 주셨어요.',
-      '다른 곳은 말하지 않은 ○○까지 추가로 챙겨 주셨어요.',
-      '결제하고 나서도 쓸 수 있는 ○○ 혜택을 다시 알려 주셨어요.'
     ],
     mood:[
       '상담 내내 분위기가 편해서 ○○ 같은 것도 편하게 물어봤어요.',
@@ -2490,7 +2491,7 @@
     return [blockP(p.advice[persona]), blockP(LONGEV[persona])];
   }
 
-  /* ── STEP 5 결정적 이유 → 원고 블록 (고른 칩·적은 문장만 반영) ── */
+  /* ── STEP 4 상담 경험 → 원고 블록 (고른 칩·적은 문장만 반영) ── */
   function whyChips(){
     const picked = state.whyChips || [];
     return WHY_ORDER.filter(function(k){ return picked.indexOf(k) > -1; });
@@ -3358,7 +3359,7 @@
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['상황 · 품목','비교 경험','비교 상세 메모','결정적 이유','마무리 · 사진','완성'];
+  const STEP_NAME = ['상황 · 품목','비교 경험','비교 상세 메모','상담 경험','마무리 · 사진','완성'];
   const TOTAL_STEPS = 6;
 
   function paint(){
@@ -3867,7 +3868,7 @@
       const v = String(state.finalPrice || '').trim();
       fp.hidden = !v;
       fp.innerHTML = v
-        ? '💳 최종 구매 체감가 <b>' + esc(v) + '</b> — 이 금액이 결정 문단에 그대로 들어갑니다'
+        ? '💳 현대울산 최종 금액 체감가 <b>' + esc(v) + '</b> — 이 금액이 결정 문단에 그대로 들어갑니다'
         : '';
     }
   }
@@ -3960,7 +3961,7 @@
       syncWhyCount();
     });
   }
-  /* STEP 5 — 최종 구매 체감가 한 줄 입력(선택) */
+  /* STEP 4 — 현대울산 최종 금액 체감가 한 줄 입력(선택) */
   const finalPriceIn = $('#finalPrice');
   if(finalPriceIn){
     finalPriceIn.addEventListener('input', function(){ state.finalPrice = this.value; });
@@ -4246,7 +4247,7 @@
     if(priceN) stats.push('체감가 <b>' + priceN + '</b>곳');
     if(moodN) stats.push('감정 <b>' + moodN + '</b>곳');
     const whyN = whyChips().length;
-    if(whyN) stats.push('결정 이유 <b>' + whyN + '</b>개');
+    if(whyN) stats.push('상담 경험 <b>' + whyN + '</b>개');
     if(whyMemoText()) stats.push('이유 메모 반영');
     if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceText()) + '</b>');
     $('#resStats').innerHTML = stats.map(function(s){
