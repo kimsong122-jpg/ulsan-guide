@@ -992,80 +992,9 @@
     .chip.hchip[aria-pressed="true"]::before{color:#ff8c96}
   }
 
-  /* ── STEP 6 · 살짝 아쉬웠던 점 + 사진 가이드 + 사진 요청 문자 ── */
+  /* ── STEP 5 · 살짝 아쉬웠던 점 (v3.22: 사진 가이드 박스 제거 → 사진은 완성본 확인 화면에서 내려받기) ── */
   .reghint{margin:-4px 0 9px;font-size:11.8px;line-height:1.6;font-weight:500;color:var(--ink-3);letter-spacing:-.01em}
   .whyta.regta{min-height:84px}
-  .photoguide{
-    position:relative;margin:24px 0 0;padding:19px 17px 18px;border-radius:18px;
-    background:
-      radial-gradient(132% 100% at 50% -22%, rgba(232,209,166,.58), rgba(232,209,166,0) 72%),
-      linear-gradient(180deg,#fdf8ec,#f8efdb);
-    border:1px solid #d5bf93;
-    box-shadow:0 2px 0 rgba(213,191,147,.3) inset, var(--card-sh);
-    overflow:hidden;
-  }
-  .photoguide::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:3px;
-    background:linear-gradient(90deg,rgba(213,191,147,0),#d5bf93 20%,#f0ddb6 50%,#d5bf93 80%,rgba(213,191,147,0));
-  }
-  .pg-title{
-    margin:2px 0 0;font-size:17px;line-height:1.42;font-weight:800;
-    letter-spacing:-.028em;color:#7a5a1d;
-  }
-  .pg-lead{
-    margin:10px 0 0;font-size:12.7px;line-height:1.72;font-weight:600;
-    letter-spacing:-.015em;color:#57472a;
-  }
-  .pg-sq{
-    display:inline-block;padding:0 4px 1px;margin:0 1px;border-radius:5px;
-    background:var(--card);border:1px solid #c5a059;
-    font-weight:800;color:#8a6a2f;line-height:1.35;
-  }
-  .pg-list{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:8px}
-  .pg-item{
-    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;
-    background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-sh);
-  }
-  .pg-num{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:25px;height:25px;border-radius:50%;
-    background:linear-gradient(180deg,#ecdcb8,#d3b47c);color:#3b2d11;
-    font-size:12.2px;font-weight:800;line-height:1;
-    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 2px 6px -3px rgba(102,76,27,.5);
-  }
-  .pg-body{min-width:0;display:flex;flex-direction:column;gap:1px}
-  .pg-name{font-size:13.7px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-  .pg-desc{font-size:11.7px;font-weight:600;letter-spacing:-.01em;color:var(--ink-3)}
-  .pg-caution{
-    margin:13px 0 0;padding:8px 10px;border-radius:10px;
-    background:rgba(201,79,92,.08);border:1px solid rgba(201,79,92,.28);
-    font-size:11.4px;line-height:1.55;font-weight:700;letter-spacing:-.01em;color:#9c3d48;
-  }
-  .pg-sms{
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    min-height:54px;margin:13px 0 0;padding:14px 12px;border-radius:14px;
-    text-decoration:none;text-align:center;
-    font-size:15px;font-weight:800;letter-spacing:-.022em;
-    color:var(--solid-ink);
-    background:linear-gradient(160deg,#4a3720,#2b2011);
-    box-shadow:0 10px 22px -14px rgba(43,32,17,.9);
-    transition:transform .12s;
-  }
-  .pg-sms:active{transform:scale(.99)}
-  @media (prefers-color-scheme: dark){
-    .photoguide{
-      background:
-        radial-gradient(132% 100% at 50% -22%, rgba(203,171,109,.26), rgba(203,171,109,0) 72%),
-        linear-gradient(180deg,#2b2419,#231e16);
-      border-color:#8a7448;
-      box-shadow:0 2px 0 rgba(203,171,109,.16) inset, var(--card-sh);
-    }
-    .pg-title{color:#f2dfae}
-    .pg-lead{color:#e6dac2}
-    .pg-sq{background:#33291b;border-color:#c5a059;color:#f6e6bd}
-    .pg-caution{background:rgba(255,140,150,.1);border-color:rgba(255,140,150,.32);color:#ffb3ba}
-    .pg-sms{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c;box-shadow:none}
-  }
 
   /* ── 숨김 관리자 모드 — STEP 1 하단 ⚙ → 비밀번호 4자리 → STEP 1~7 점프 바 ──
      고객 화면에는 작은 장식처럼만 보인다(opacity .35). 터치 영역은 ::after로 42px 확보 */
@@ -1289,11 +1218,6 @@
     .adm-title{font-size:16.6px}
     .adm-j{font-size:12px;height:30px}
     .adm-fill,.adm-out,.adm-lock{font-size:11.9px;padding:0 7px;height:30px}
-    .photoguide{padding:17px 14px 16px}
-    .pg-title{font-size:15.4px}
-    .pg-lead{font-size:12px}
-    .pg-name{font-size:13px}
-    .pg-sms{font-size:13.8px;min-height:50px;padding:13px 10px}
     .chip.hchip{font-size:12.4px;padding:9px 12px}
     .whyta{font-size:13.4px;padding:12px 12px}
     .cmpcard{padding:13px 12px 14px}
@@ -1614,10 +1538,10 @@
     </div>
   </section>
 
-  <!-- ───────── Step 5 (화면상 STEP 5/6) · 마무리 · 사진 ───────── -->
+  <!-- ───────── Step 5 (화면상 STEP 5/6) · 마무리 한 줄 ───────── -->
   <section class="step" data-step="5" hidden>
-    <h1>마지막 한 줄 &amp; <span class="gold">사진 팁</span></h1>
-    <p class="sub">거의 다 오셨어요! 마지막 한 줄 남겨 주시고, 아래 사진 팁도 확인해 주세요.</p>
+    <h1>거의 다 왔어요! <span class="gold">마지막 한 줄</span></h1>
+    <p class="sub">계약하고 나서 좋았던 점이나 아쉬웠던 점만 한 줄 남겨 주시면 바로 후기를 만들어 드릴게요.</p>
     <p class="fpecho" id="fpEcho" hidden></p>
 
     <div class="fieldhead">
@@ -1630,49 +1554,6 @@
         placeholder="예: 배송·혜택 일정마다 먼저 연락 주셔서 놓칠 걱정 없이 안심됐음"></textarea>
     </div>
 
-    <div class="photoguide" id="photoGuide">
-      <h2 class="pg-title">📷 블로그 사진, 3~5장만 넣으시면 완벽해요!</h2>
-      <p class="pg-lead">다음 단계에서 글을 복사하면 사진 넣을 자리에 <b class="pg-sq">□ (ㅇㅇㅇ 사진)</b> 처럼 <b>어떤 사진을 넣을지</b> 적혀 있어요. 블로그에 붙여넣고 그 표시를 지운 뒤, 아래 사진을 순서대로 1장씩 넣어 주세요!</p>
-      <ol class="pg-list">
-        <li class="pg-item">
-          <span class="pg-num" aria-hidden="true">1</span>
-          <span class="pg-body">
-            <b class="pg-name">매장 입구 · 전경 사진</b>
-            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
-          </span>
-        </li>
-        <li class="pg-item">
-          <span class="pg-num" aria-hidden="true">2</span>
-          <span class="pg-body">
-            <b class="pg-name">전시 가전 실물 사진</b>
-            <span class="pg-desc">매장에서 직접 보신 제품 · 요청하면 보내드려요</span>
-          </span>
-        </li>
-        <li class="pg-item">
-          <span class="pg-num" aria-hidden="true">3</span>
-          <span class="pg-body">
-            <b class="pg-name">상담 테이블 · 견적 비교 사진</b>
-            <span class="pg-desc">요청하면 매니저가 보내드려요</span>
-          </span>
-        </li>
-        <li class="pg-item">
-          <span class="pg-num" aria-hidden="true">4</span>
-          <span class="pg-body">
-            <b class="pg-name">사은품 · 혜택 인증 사진</b>
-            <span class="pg-desc">고객님 폰으로 찍은 사진</span>
-          </span>
-        </li>
-        <li class="pg-item">
-          <span class="pg-num" aria-hidden="true">5</span>
-          <span class="pg-body">
-            <b class="pg-name">매니저 명함 · 설치 사진</b>
-            <span class="pg-desc">고객님 폰으로 찍은 사진 · 없으면 매니저가 보내드려요</span>
-          </span>
-        </li>
-      </ol>
-      <p class="pg-caution">🔒 계약서·견적서 사진은 개인정보가 담길 수 있어 절대 올리지 마세요!</p>
-      <a class="pg-sms" id="btnSmsPhoto" href="sms:01027059715?body=%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%20%ED%9B%84%EA%B8%B0%20%EC%82%AC%EC%A7%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A0%A4%EC%9A%94%21%20%EB%A7%A4%EC%9E%A5%20%EC%9E%85%EA%B5%AC%C2%B7%EC%A0%84%EA%B2%BD%2C%20%EC%A0%84%EC%8B%9C%20%EA%B0%80%EC%A0%84%20%EC%8B%A4%EB%AC%BC%2C%20%EC%83%81%EB%8B%B4%20%ED%85%8C%EC%9D%B4%EB%B8%94%C2%B7%EA%B2%AC%EC%A0%81%20%EB%B9%84%EA%B5%90%2C%20%EB%A7%A4%EB%8B%88%EC%A0%80%20%EB%AA%85%ED%95%A8%20%EC%82%AC%EC%A7%84%20%EB%B3%B4%EB%82%B4%EC%A3%BC%EC%84%B8%EC%9A%94%20%3A)">📩 김수용 매니저에게 사진 요청하기</a>
-    </div>
   </section>
 
   <!-- ───────── Step 6 (화면상 STEP 6/6) · 완성 ───────── -->
@@ -3729,7 +3610,7 @@
   }
 
   /* ═══════════════ 화면 ═══════════════ */
-  const STEP_NAME = ['상황 · 품목','비교 경험','비교 상세 메모','상담 경험','마무리 · 사진','완성'];
+  const STEP_NAME = ['상황 · 품목','비교 경험','비교 상세 메모','상담 경험','마무리 한 줄','완성'];
   const TOTAL_STEPS = 6;
 
   /* v3.22 — 3일 잠금 상태 UI: STEP 1~5로 돌아가는 버튼(처음부터·입력 고치기·다시 쓰기)과 빈 하단바를 숨긴다.
