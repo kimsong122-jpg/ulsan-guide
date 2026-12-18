@@ -1221,6 +1221,62 @@
   @media (prefers-color-scheme: dark){
     .pw-claim,.pw-saveall,.pw-save{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
   }
+  /* v3.31 Step 72 — 완성본 화면 '📌 사은품 인정 · 올리기 가이드' 카드 (#lkUploadGuide) — 크림/브라운, 다크모드는 모카 */
+  .gg-card{
+    margin:11px 0 0;padding:13px 12px 12px;border-radius:14px;min-width:0;overflow-wrap:anywhere;
+    background:#f6ead2;border:1px solid #d7be91;color:#3d2c15;
+  }
+  .gg-title{margin:0 0 9px;font-size:13.4px;line-height:1.45;font-weight:800;letter-spacing:-.02em;color:#6a4614}
+  .gg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .gg-step{min-width:0;margin:0;padding:0 0 9px;border-bottom:1px dashed #ddc8a2}
+  .gg-step:last-child{padding-bottom:0;border-bottom:0}
+  .gg-h{margin:0 0 3px;font-size:12.6px;line-height:1.5;font-weight:800;letter-spacing:-.01em;color:#4a300f}
+  .gg-num{display:inline-block}
+  .gg-t{margin:0;font-size:12px;line-height:1.68;font-weight:600;color:#4d3b23}
+  .gg-card b{font-weight:800;color:#3a2508}
+  .gg-pill{
+    display:inline-block;padding:1px 6px;border-radius:6px;background:#fffaf0;border:1px solid #d7be91;
+    font-size:11.6px;font-weight:800;color:#6a4614;white-space:nowrap;
+  }
+  .gg-places{display:flex;flex-direction:column;gap:6px;margin:4px 0 0}
+  .gg-place{
+    display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 9px;border-radius:10px;
+    background:rgba(255,250,240,.78);border:1px solid #e0cda9;
+  }
+  .gg-place-name{margin:0;font-size:12px;line-height:1.45;font-weight:800;color:#6a4614}
+  .gg-place-rule{margin:0;font-size:11.8px;line-height:1.6;font-weight:600;color:#4d3b23}
+  .gg-key{
+    font-weight:800;color:#3a2508;background:#fde9b8;padding:0 3px;border-radius:4px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .gg-small{font-weight:600;color:#7a6547}
+  .gg-more{margin:7px 0 0;border-radius:10px;background:rgba(255,250,240,.72);border:1px solid #e0cda9;overflow:hidden}
+  .gg-more summary{
+    display:flex;align-items:center;gap:4px;min-height:40px;padding:8px 10px;cursor:pointer;list-style:none;
+    font-size:11.6px;line-height:1.45;font-weight:800;color:#6a4614;
+  }
+  .gg-more summary::-webkit-details-marker{display:none}
+  .gg-more summary::after{content:'▾';margin-left:auto;flex:0 0 auto;font-size:12px;transition:transform .15s ease}
+  .gg-more[open] summary::after{transform:rotate(180deg)}
+  .gg-more summary:focus-visible{outline:2px solid var(--brass);outline-offset:-2px;border-radius:10px}
+  .gg-more-body{margin:0;padding:8px 10px 10px;border-top:1px dashed #ddc8a2;font-size:11.8px;line-height:1.68;font-weight:600;color:#4d3b23}
+  .gg-warn{
+    margin:11px 0 0;padding:8px 10px;border-radius:10px;background:#fbe7dd;border:1px solid #e2a68f;
+    font-size:11.6px;line-height:1.6;font-weight:800;color:#8a2f1c;
+  }
+  @media (prefers-color-scheme: dark){
+    .gg-card{background:#2a2118;border-color:#5c4831;color:#f0e2cb}
+    .gg-title,.gg-place-name,.gg-more summary{color:#e6c98f}
+    .gg-h,.gg-card b,.gg-key{color:#f6ead6}
+    .gg-t,.gg-place-rule,.gg-more-body{color:#e2d2b8}
+    .gg-step{border-bottom-color:#4e3d2a}
+    .gg-pill{background:#3a2e20;border-color:#6b5438;color:#e6c98f}
+    .gg-place,.gg-more{background:#33281c;border-color:#5c4831}
+    .gg-key{background:#5a4520}
+    .gg-small{color:#b9a685}
+    .gg-more-body{border-top-color:#4e3d2a}
+    .gg-warn{background:#3c211a;border-color:#7d4434;color:#ffb9a6}
+  }
   /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
   .lk-mask.lock-mode{
     align-items:flex-start;
@@ -4729,6 +4785,14 @@
     return body;
   }
 
+  /* v3.31 Step 72 — 완성본에 남는 마크다운 헤더 기호('## ', '### ') 제거.
+     네이버 블로그·카페 앱은 마크다운을 읽지 않아 '##'가 글자로 그대로 남는다 → 줄 맨 앞 기호만 지우고 소제목 텍스트만 남긴다. */
+  function stripMdHeading(text){
+    return String(text == null ? '' : text)
+      .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
+      .replace(/^[ \t]*#{1,6}[ \t]*$/gm, '');
+  }
+
   /* AI 본문 → 블록. '## '는 소제목, '□' 한 줄은 사진 자리, 나머지는 문단.
      서버가 □를 3개만 내려줘도 ensurePhotoSlots가 본문 문단 사이 5곳으로 늘리고
      '□ (ㅇㅇㅇ 사진)' 힌트를 붙여서 Worker 재배포 없이 똑같이 동작한다. */
@@ -5053,8 +5117,9 @@
       state.cmpPrice[ADM_S2] = '314'; state.cmpMood[ADM_S2] = 'munan'; state.cmpMemo[ADM_S2] = '가격은 조금 쌌는데 설치 조건 설명이 짧았음.';
       const g = gen('fun', 0);
       title = g.title || '내 완성본 후기';
-      text = (g.blocks || []).filter(function(b){ return b.t === 'p' || b.t === 'q' || b.t === 'h'; })
-        .map(function(b){ return b.t === 'h' ? '## ' + b.v : b.v; }).join('\n\n');
+      /* v3.31 Step 72 — 소제목 블록도 '## ' 기호 없이 텍스트만 (블로그·카페 붙여넣기 시 '#' 노출 방지) */
+      text = stripMdHeading((g.blocks || []).filter(function(b){ return b.t === 'p' || b.t === 'q' || b.t === 'h'; })
+        .map(function(b){ return b.v; }).join('\n\n'));
     }catch(e){}
     finally{
       if(keep){
@@ -5482,11 +5547,50 @@
         (etaTxt ? ' · 완료 예정 시각 ' + esc(etaTxt) : '') + ')<small>잠시 뒤 다시 확인해 주세요. 완성본은 3일간 보관돼요.</small></p>';
     }
   }
+  /* v3.31 Step 72 — 완성본 화면 하단 '📌 사은품 인정 · 올리기 가이드' 카드 (블로그·카페 올리기 4단계 + 주의 안내) */
+  function lkGuideHtml(){
+    return '<section class="gg-card" id="lkUploadGuide" aria-labelledby="ggTitle">' +
+      '<h4 class="gg-title" id="ggTitle">📌 사은품 인정 · 올리기 가이드</h4>' +
+      '<ol class="gg-list">' +
+        '<li class="gg-step">' +
+          '<p class="gg-h"><span class="gg-num" aria-hidden="true">1️⃣</span> 사진 넣기</p>' +
+          '<p class="gg-t"><b>최소 4~5장 이상 (많을수록 좋아요!)</b><br><b>설치 받은 우리 집 가전 사진</b> + 위에서 <b>내려받은 매장 사진</b> 함께 넣기</p>' +
+        '</li>' +
+        '<li class="gg-step">' +
+          '<p class="gg-h"><span class="gg-num" aria-hidden="true">2️⃣</span> 붙여넣고 글 꾸미기 · 다듬기</p>' +
+          '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, <b>글씨체 · 크기 · 색상 · 구분선</b> 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기</p>' +
+        '</li>' +
+        '<li class="gg-step">' +
+          '<p class="gg-h"><span class="gg-num" aria-hidden="true">3️⃣</span> 올리는 곳별 필수 체크</p>' +
+          '<div class="gg-places">' +
+            '<div class="gg-place">' +
+              '<p class="gg-place-name">📗 네이버 블로그</p>' +
+              '<p class="gg-place-rule"><b class="gg-key">전체공개</b> + 글 맨 아래 <b class="gg-key">삼성스토어 현대울산점</b> 위치 추가 필수</p>' +
+            '</div>' +
+            '<div class="gg-place">' +
+              '<p class="gg-place-name">☕ 네이버 카페</p>' +
+              '<p class="gg-place-rule"><b>위치 추가 없이</b> 글·사진만 자연스럽게 작성 <span class="gg-small">(광고 오해 방지)</span></p>' +
+            '</div>' +
+          '</div>' +
+          '<details class="gg-more" id="ggPlaceHow">' +
+            '<summary>📍 블로그 위치 추가 방법 보기</summary>' +
+            '<p class="gg-more-body">글쓰기 하단 <b>📍 장소 아이콘</b> → <b>\'삼성스토어 현대울산점\' 검색</b> → <b>선택</b></p>' +
+          '</details>' +
+        '</li>' +
+        '<li class="gg-step">' +
+          '<p class="gg-h"><span class="gg-num" aria-hidden="true">4️⃣</span> 링크 보내고 사은품 받기</p>' +
+          '<p class="gg-t">발행한 글 링크를 복사해 <b>김수용 매니저에게 카톡/문자 전송</b>하면 끝!</p>' +
+        '</li>' +
+      '</ol>' +
+      '<p class="gg-warn" role="note">⚠️ 블로그 비공개 · 서로이웃공개나 위치 누락 시 사은품 지급이 어려워요!</p>' +
+    '</section>';
+  }
   function lkShowDone(d){
     const r = $('#lkResult');
     if(!r) return;
     const title = d.finalTitle || '내 완성본 후기';
-    const text = String(d.finalText || '');
+    /* v3.31 Step 72 — 서버 완성본에 '## ' 소제목 기호가 남아 있어도 화면 표시·복사에 '#'이 노출되지 않게 제거 */
+    const text = stripMdHeading(d.finalText || '');
     r.hidden = false;
     r.innerHTML =
       '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
@@ -5498,6 +5602,7 @@
         '<div class="pw-picker" id="pwPicker"></div>' +
         '<div class="pw-results" id="pwResults"></div>' +
       '</div>' +
+      lkGuideHtml() +
       '<p class="lk-note">⏳ 완성본은 3일간 보관돼요</p>';
     $('#lkDoneBody').textContent = text;
     const cb = $('#lkCopyBtn');
@@ -5820,7 +5925,7 @@
   function draftTextForUpgrade(r){
     const res = r || lastResult;
     if(!res || !res.blocks) return '';
-    return res.blocks.map(function(b){ return b.v; }).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+    return stripMdHeading(res.blocks.map(function(b){ return b.v; }).join('\n\n')).replace(/\n{3,}/g,'\n\n').trim();
   }
   /* review_lock_v1에 저장된 draft 캐시 → 결과 객체 (있으면 /generate 다시 호출 안 함)
      입력이 바뀌었으면(sig 불일치) 캐시를 쓰지 않고 새로 만든다. sig가 없는 예전/수동 캐시는 그대로 재사용 */
