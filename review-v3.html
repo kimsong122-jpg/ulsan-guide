@@ -678,23 +678,23 @@
   .sbody input[type="text"]::placeholder{color:var(--ink-3);opacity:.72}
   .sbody input[type="text"]:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
   .sbody .memotop{margin:0 0 7px}
-  /* ① 대략 체감가 — 카드 좌우 폭 100% */
+  /* ① 대략 체감가 — [대략] [입력칸] [만원] 한 줄 */
   .prow{margin:0}
   .prow-head{display:flex;align-items:center;gap:7px;margin:0 0 8px}
   .prow-head .snum{margin-top:0}
   .prow-head .slab{margin:0}
+  .prow .prow-unit{display:flex;align-items:center;gap:8px}
+  .prow .prow-affix{
+    flex:0 0 auto;font-size:13px;font-weight:800;letter-spacing:-.02em;
+    color:var(--brass-t);white-space:nowrap;
+  }
   .prow input[type="text"]{
-    display:block;width:100%;min-width:0;min-height:46px;padding:12px 14px;border-radius:12px;
+    display:block;flex:1 1 auto;width:auto;min-width:0;min-height:46px;padding:12px 14px;border-radius:12px;
     font:inherit;font-size:13.8px;line-height:1.4;color:var(--ink);background:var(--sheet);
     border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(66,52,26,.04);
   }
   .prow input[type="text"]::placeholder{color:var(--ink-3);opacity:.72}
   .prow input[type="text"]:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--tint)}
-  .reassure{
-    display:inline-flex;align-items:center;margin:8px 0 0;padding:5px 9px 4px;
-    border-radius:999px;background:rgba(213,191,147,.14);border:1px solid rgba(213,191,147,.6);
-    font-size:10.8px;font-weight:700;letter-spacing:-.01em;color:#7a5f2c;
-  }
   .donebtn{
     display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
     margin:15px 0 0;padding:12px 14px;border-radius:13px;cursor:pointer;
@@ -806,7 +806,6 @@
     .mood[aria-pressed="true"]{border-color:#8a7448;color:#f0dcae;background:rgba(203,171,109,.24)}
     .storecard.open{border-color:#8a7448;box-shadow:0 2px 0 rgba(203,171,109,.14) inset, var(--card-sh)}
     .snum{background:linear-gradient(180deg,#d9c496,#b99c63);color:#241c0d;box-shadow:none}
-    .reassure{background:rgba(203,171,109,.13);border-color:rgba(203,171,109,.42);color:#e0c894}
     .donebtn{background:linear-gradient(180deg,#d9c496,#b99c63);border-color:#8a7448;color:#241c0d;box-shadow:none}
     .sc-toggle{background:linear-gradient(180deg,#322a1a,#2a2419);border-color:#c5a059;color:#f4e6c6;box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 3px 10px -6px rgba(0,0,0,.6)}
     .sc-toggle:hover{background:linear-gradient(180deg,#382f1d,#2f2718);border-color:#d3b274}
@@ -1193,7 +1192,6 @@
     .prow-head{gap:6px;margin-bottom:6px}
     .prow input[type="text"]{font-size:13px;padding:11px 12px;min-height:44px}
     .sc-toggle{font-size:12.1px;padding:11px 12px;min-height:44px}
-    .reassure{font-size:10.2px;padding:4px 8px 3px}
     .donebar{font-size:11.9px;padding:9px 10px}
     .storecard textarea{font-size:13px}
   }
@@ -1365,7 +1363,7 @@
       </div>
     </div>
 
-    <h1>각 곳에서 <span class="gold">견적이 어땠나요?</span></h1>
+    <h1>각 매장에서 <span class="gold">견적이 어땠나요?</span></h1>
     <p class="sub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일·아쉬웠던 이유</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
 
     <div id="memoCards"></div>
@@ -2117,7 +2115,38 @@
       ta.classList.add('rerolled');
     }
   }
-  function priceOf(id){ return String((state.cmpPrice || {})[id] || '').trim(); }
+  /* ① 체감가 — 입력칸 앞 '대략'·뒤 '만원'과 어울리게 값 정리.
+     고객이 숫자만(1500 · 1,500) 적어도 '1,500만원'으로 저장·전달하고,
+     '만원'까지 같이 적어도 '1,500만원만원'처럼 겹치지 않는다. */
+  function fmtPriceNum(s){
+    return String(s).replace(/\d[\d,]*/g, function(m){
+      const d = m.replace(/,/g, '');
+      return d.length <= 9 ? Number(d).toLocaleString('en-US') : m;
+    });
+  }
+  function normPrice(raw){
+    let s = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' ');
+    if(!s) return '';
+    if(s.indexOf('원') > -1){
+      /* 이미 '만원'·'원' 단위가 있으면 그대로 두고 단위 표기·쉼표만 정리 */
+      return fmtPriceNum(s.replace(/\s*만\s*원\s*/g, '만원'));
+    }
+    if(/\d/.test(s)){
+      s = fmtPriceNum(s);
+      const tail = s.match(/\s*(대|정도|쯤|선|초반|중반|후반)$/);
+      const head = tail ? s.slice(0, s.length - tail[0].length) : s;
+      return (/\d$/.test(head) ? head + '만원' : head) + (tail ? ' ' + tail[1] : '');
+    }
+    return s;
+  }
+  function priceInputVal(raw){
+    let s = String(raw == null ? '' : raw).trim();
+    if(!s) return '';
+    /* 입력칸 뒤에 '만원' 장식이 이미 있으므로 단위는 벗겨 숫자만 남긴다 */
+    s = s.replace(/\s*만\s*원\s*$/, '');
+    return fmtPriceNum(s);
+  }
+  function priceOf(id){ return normPrice((state.cmpPrice || {})[id] || ''); }
   function moodOf(id){ const k = (state.cmpMood || {})[id]; return (k && MOOD[k]) ? k : ''; }
   function hasJong(s){
     const ch = String(s).slice(-1);
@@ -3571,8 +3600,12 @@
           '<span class="snum" aria-hidden="true">①</span>' +
           '<label class="slab" for="pr' + i + '">대략 체감가 <em>기억나는 금액만</em></label>' +
         '</div>' +
-        '<input id="pr' + i + '" type="text" inputmode="text" maxlength="24" autocomplete="off" ' +
-          'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500만 원대" value="' + escAttr(price) + '">' +
+        '<div class="prow-unit">' +
+          '<span class="prow-affix" aria-hidden="true">대략</span>' +
+          '<input id="pr' + i + '" type="text" inputmode="numeric" maxlength="24" autocomplete="off" ' +
+            'data-price="' + escAttr(r.id) + '" placeholder="예: 1,500" aria-label="' + escAttr(r.full) + ' 대략 체감가 (만원)" value="' + escAttr(priceInputVal(price)) + '">' +
+          '<span class="prow-affix" aria-hidden="true">만원</span>' +
+        '</div>' +
       '</div>' +
       '<button class="sc-toggle" type="button" data-toggle="' + escAttr(r.id) + '" aria-expanded="' + (open?'true':'false') + '">' +
         '<span data-tglabel>' + esc(toggleLabel(r.id)) + '</span>' +
@@ -3592,11 +3625,10 @@
             '<div class="sbody">' +
               '<div class="memotop">' +
                 '<span class="ml">있었던 일 · 아쉬웠던 이유 <em>선택</em></span>' +
-                '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '">다른 기억 떠올리기 ↻</button>' +
+                '<button class="reroll" type="button" data-reroll="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 있었던 일·아쉬웠던 이유 다른 예시 보기">다른 예시 보기 ↻</button>' +
               '</div>' +
               '<textarea rows="3" maxlength="200" data-memo="' + escAttr(r.id) + '" aria-label="' + escAttr(r.full) + ' 있었던 일·아쉬웠던 이유 메모" ' +
                 'placeholder="' + escAttr(memoPlaceholder(r)) + '">' + esc(String((state.cmpMemo || {})[r.id] || '')) + '</textarea>' +
-              '<p class="reassure">거칠게 적어도 후기엔 부드럽게 다듬어져요</p>' +
             '</div>' +
           '</div>' +
           '<button class="donebtn" type="button" data-done="' + escAttr(r.id) + '">✓ 이 매장 정리 끝</button>' +
@@ -4026,6 +4058,16 @@
       paintCharge();
       $('#btnNext').disabled = !valid(state.step);
     }
+  });
+  /* 체감가 칸 — 다 쓰고 나면 '1500' → '1,500', '1,500만원' → '1,500'으로 정리해 보여 준다 */
+  $('#memoCards').addEventListener('change', function(e){
+    const p = e.target.closest('[data-price]');
+    if(!p) return;
+    const v = priceInputVal(p.value);
+    p.value = v;
+    if(!state.cmpPrice) state.cmpPrice = {};
+    state.cmpPrice[p.dataset.price] = v;
+    paintCharge();
   });
   $('#memoCards').addEventListener('click', function(e){
     const dn = e.target.closest('[data-done]');
@@ -4595,7 +4637,7 @@
   function admFillSample(){
     Object.assign(state, ADM_SAMPLE);
     state.cmpPrice = {}; state.cmpMood = {}; state.cmpMemo = {};
-    state.cmpPrice[ADM_S1] = '320만원'; state.cmpPrice[ADM_S2] = '314만원';
+    state.cmpPrice[ADM_S1] = '320'; state.cmpPrice[ADM_S2] = '314';
     state.cmpMood[ADM_S1] = 'dapdap'; state.cmpMood[ADM_S2] = 'munan';
     state.cmpMemo[ADM_S1] = '상담은 친절했는데 견적서를 안 줘서 비교가 어려웠음.';
     state.cmpMemo[ADM_S2] = '가격은 조금 쌌는데 설치 조건 설명이 짧았음.';
