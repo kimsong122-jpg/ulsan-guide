@@ -1424,10 +1424,10 @@
     <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 15개</p>
     <p class="hint" id="step1Hint"></p>
 
-    <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 옵션 고민하거나 추가 구매한 가전 & 이유 -->
+    <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 옵션 고민 · 빼거나 추가 구매한 가전 -->
     <div class="fieldhead">
-      <h2 class="qh" id="itemStoryLabel">옵션 고민하거나 추가 구매한 가전 &amp; 이유 <span class="opt">(선택)</span></h2>
-      <button class="reroll" type="button" data-example="itemStory" aria-label="옵션 고민하거나 추가 구매한 가전 & 이유 다른 예시 보기">다른 예시 보기 ↻</button>
+      <h2 class="qh" id="itemStoryLabel">옵션 고민 · 빼거나 추가 구매한 가전 <span class="opt">(선택)</span></h2>
+      <button class="reroll" type="button" data-example="itemStory" aria-label="옵션 고민 · 빼거나 추가 구매한 가전 다른 예시 보기">다른 예시 보기 ↻</button>
     </div>
     <div class="whyfield">
       <textarea id="itemStory" class="whyta" maxlength="400" aria-labelledby="itemStoryLabel"
@@ -4423,7 +4423,7 @@
     });
   }
   window.addEventListener('resize', function(){ if(state.step === 4) applyWhyFold(); });
-  /* STEP 1 — 옵션 고민하거나 추가 구매한 가전 & 이유(선택, 자동 세로 확장) */
+  /* STEP 1 — 옵션 고민 · 빼거나 추가 구매한 가전(선택, 자동 세로 확장) */
   const itemStoryTa = $('#itemStory');
   if(itemStoryTa){
     itemStoryTa.addEventListener('input', function(){
