@@ -820,6 +820,20 @@
     margin:16px 0 0;font-size:11.8px;line-height:1.68;color:var(--ink-3);
   }
   .memoFoot b{color:var(--brass-t);font-weight:700}
+  /* STEP 3 — 비교한 다른 매장이 0곳일 때의 안내(빈 화면 대신) */
+  .cmpempty{
+    margin:18px 0 0;padding:26px 18px;border-radius:18px;text-align:center;
+    background:linear-gradient(180deg,#fffefa 0%,#fdf8ed 100%);border:1px solid #d9c299;
+    box-shadow:0 1px 0 rgba(255,255,255,.92) inset, 0 12px 24px -18px rgba(94,69,26,.55);
+  }
+  .cmpempty .ce-icon{margin:0 0 8px;font-size:26px;line-height:1}
+  .cmpempty .ce-title{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .cmpempty .ce-sub{margin:6px 0 0;font-size:12.6px;line-height:1.6;color:var(--ink-3)}
+  @media (prefers-color-scheme:dark){
+    .cmpempty{background:linear-gradient(180deg,#221f18,#1d1a14);border-color:#6b5c3b}
+    .cmpempty .ce-title{color:#f4e6c6}
+    .cmpempty .ce-sub{color:#b9ab8e}
+  }
 
   /* ── STEP 5 · 감사 편지 카드(인사·메인 질문·안내 통합) + 하트 칩·자동 확장 입력칸·토글 ── */
   .letter{
@@ -1412,12 +1426,19 @@
       </div>
     </div>
 
-    <h1>각 매장에서 <span class="gold">견적이 어땠나요?</span></h1>
-    <p class="sub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일·아쉬웠던 이유</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
+    <h1 id="cmpTitle">각 매장에서 <span class="gold">견적이 어땠나요?</span></h1>
+    <p class="sub" id="cmpSub">고르신 곳마다 <b>①체감가 · ②분위기 · ③있었던 일·아쉬웠던 이유</b> 세 칸만 적으면 끝나요. 기억나는 만큼만 적으셔도 되고, 다 적은 곳은 <b>✓ 이 매장 정리 끝</b>으로 접어 두세요.</p>
 
     <div id="memoCards"></div>
 
     <p class="memoFoot" id="memoFoot">비워 두셔도 다음으로 넘어갈 수 있어요. <b>정리 끝</b>을 누르지 않아도 적어 주신 내용은 후기에 그대로 들어갑니다.</p>
+
+    <!-- 비교한 다른 매장이 0곳일 때(현대울산만 선택한 경우 등) 빈 화면 대신 보여 주는 안내 -->
+    <div class="cmpempty" id="cmpEmpty" hidden>
+      <p class="ce-icon" aria-hidden="true">🧾</p>
+      <p class="ce-title">비교한 다른 매장을 고르지 않으셨어요.</p>
+      <p class="ce-sub">바로 다음으로 넘어가시면 됩니다.</p>
+    </div>
   </section>
 
   <!-- ───────── Step 4 (화면상 STEP 4/6) · 상담 경험 ───────── -->
@@ -2111,6 +2132,17 @@
     if(region === '그외·온라인' || channel === '백화점') return branch;
     return channel + ' ' + branch;
   }
+  /* 우리 매장(삼성스토어 현대울산점)은 비교한 '다른' 매장이 아니다.
+     STEP 2에서 선택돼 있더라도 STEP 3 카드·카운트·원고·AI payload에서는 빼고 비교 매장만 다룬다.
+     (현대울산(LG)·현대동구(삼성)·롯데울산(삼성)은 다른 매장이라 그대로 비교 대상) */
+  function isOwnStoreId(id){
+    const p = cmpParse(id);
+    const nm = String(p.channel || '') + ' ' + String(p.branch || '');
+    return /현대울산/.test(nm) && /삼성/.test(nm);
+  }
+  function cmpCompareIds(){
+    return (state.cmpStores || []).filter(function(id){ return !isOwnStoreId(id); });
+  }
   /* 원고에 넣을 때 읽히는 매장 표기 — 백화점은 (LG)/(삼성)을 매장 표기로 풀어 쓴다 */
   function cmpProseName(region, channel, branch){
     if(region === '그외·온라인') return branch;
@@ -2122,7 +2154,7 @@
     return channel + ' ' + branch;
   }
   function cmpProseList(){
-    const names = state.cmpStores.map(function(id){ const p = cmpParse(id); return cmpProseName(p.region, p.channel, p.branch); });
+    const names = cmpCompareIds().map(function(id){ const p = cmpParse(id); return cmpProseName(p.region, p.channel, p.branch); });
     if(!names.length) return '';
     /* 발품 다니신 곳은 되도록 다 짚어 준다 — 5곳까지는 이름을 그대로, 그 이상은 앞 3곳 + 몇 곳 */
     if(names.length <= 5) return names.join(', ');
@@ -2130,7 +2162,7 @@
   }
   /* STEP 4 매장별 메모 입력값 */
   function cmpMemoRows(){
-    return state.cmpStores.map(function(id){
+    return cmpCompareIds().map(function(id){
       const p = cmpParse(id);
       return {
         id:id,
@@ -2346,7 +2378,7 @@
       out.push(blockP(CMP_NONE[persona]));
       return out;
     }
-    if(!state.cmpStores.length) return out;
+    if(!cmpMemoRows().length) return out;
     out.push(blockH(head || CMP_HEAD[persona]));
     out.push(blockP((lead ? lead + ' ' : '') + CMP_INTRO[persona](cmpProseList())));
     const lines = cmpStoreLines(persona);
@@ -2772,7 +2804,7 @@
     const kwPlain = purpose === 'replace' ? '가전' : (honeymoon ? '신혼가전' : '입주가전');
     const kwPoint = honeymoon ? '혼수가전' : (purpose === 'replace' ? '가전' : '입주가전');
     const kwHook = '울산 ' + (honeymoon ? '혼수가전' : (purpose === 'replace' ? '가전' : '입주가전'));
-    const n = (state.cmpStores || []).length;
+    const n = cmpMemoRows().length;
     const items = itemTitle();
     const cx = complexText();
     const rg = REGION[state.region] ? String(REGION[state.region].area1 || REGION[state.region].area || '') : '';
@@ -3227,7 +3259,7 @@
         : ['처음부터 여기만 보기로 했죠.', '처음부터 여기만 보기로 했습니다.']));
       return out;
     }
-    if(!state.cmpStores.length) return out;
+    if(!cmpMemoRows().length) return out;
     out.push(blockH(H31[persona].cmp[fl]));
     const names = cmpProseList();
     if(calm){
@@ -3451,7 +3483,7 @@
     const intro = introBlocks(persona, fl);
     const checks = checkBlocks(persona, fl);
     const cmpHead = H_CMP[fl] ? H_CMP[fl][persona] : null;
-    const cmpLead = state.cmpStores.length ? WARE[fl].turn[persona] : '';
+    const cmpLead = cmpMemoRows().length ? WARE[fl].turn[persona] : '';
     const cmp = cmpBlocks(persona, cmpHead, cmpLead);
     const why = whyBlocks(persona);
     const reason = reasonBlocks(persona, fl === 1).concat(amountBlocksFun());
@@ -3724,20 +3756,24 @@
     $('#cmpCards').innerHTML = state.cmpRegions.map(cmpCardHTML).join('');
 
     const basket = $('#cmpBasket'), empty = $('#cmpBasketEmpty');
-    basket.innerHTML = state.cmpStores.map(function(id){
+    const sel = cmpCompareIds(); /* 우리 매장(현대울산(삼성))은 비교 매장에서 뺀다 */
+    basket.innerHTML = sel.map(function(id){
       const p = cmpParse(id);
       return '<button class="btag" type="button" data-cmp="remove" data-id="' + escAttr(id) + '">' +
         '✓ ' + esc(cmpFullName(p.region, p.channel, p.branch)) +
         '<span class="x" aria-hidden="true">×</span></button>';
     }).join('');
-    basket.hidden = state.cmpStores.length === 0;
-    empty.hidden = state.cmpStores.length > 0;
+    basket.hidden = sel.length === 0;
+    empty.hidden = sel.length > 0;
 
     const hint = $('#cmpHint');
     if(state.cmpNone){
       hint.innerHTML = '<b>비교 없이 바로 왔어요</b>로 접수했습니다. 이대로 다음으로 넘어가실 수 있습니다.';
-    } else if(state.cmpStores.length){
-      hint.innerHTML = '고른 곳 <b>' + state.cmpStores.length + '</b>곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 반영합니다.';
+    } else if(sel.length){
+      hint.innerHTML = '고른 곳 <b>' + sel.length + '</b>곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 반영합니다.';
+    } else if((state.cmpStores || []).length){
+      /* 현대울산(삼성)만 선택된 상태 — 비교한 다른 매장이 0곳이라 STEP 3을 건너뜁니다 */
+      hint.innerHTML = '비교한 다른 매장을 고르지 않으셨어요. 이대로 <b>다음</b>을 누르면 상담 경험으로 바로 넘어갑니다.';
     } else {
       hint.innerHTML = '비교한 지역·매장을 하나 골라 주시거나, 맨 위의 <b>비교 없이 바로 왔어요</b> 칩을 눌러 주세요.';
     }
@@ -3862,6 +3898,13 @@
     const n = rows.length;
     const hv = $('#cmpHarvest');
     if(hv) hv.hidden = (n === 0);
+    /* 비교한 다른 매장이 0곳이면 빈 카드 목록 대신 안내 문구만 보여 준다 */
+    const ce = $('#cmpEmpty');
+    if(ce) ce.hidden = (n !== 0);
+    ['#cmpTitle', '#cmpSub'].forEach(function(sel){
+      const el = $(sel);
+      if(el) el.hidden = (n === 0);
+    });
     if(n > 0){
       const rk = rankOf(n);
       $('#hvCount').textContent = String(n);
@@ -4355,8 +4398,9 @@
     if(state.step===1) return;
     /* 결과 화면의 '입력 고치기'는 재료를 고르는 STEP 2/7(코드상 1)로 돌아갑니다 */
     if(state.step===6) state.step = 1;
-    /* '비교 없이 바로 왔어요'로 STEP 4를 건너뛴 경우 STEP 5의 이전은 STEP 3으로 */
-    else if(state.step===4 && state.cmpNone) state.step = 2;
+    /* '비교 없이 바로 왔어요'이거나 비교한 다른 매장이 0곳이라 STEP 3을 건너뛴 경우,
+       STEP 4의 이전은 STEP 3이 아니라 STEP 2로 돌아간다 */
+    else if(state.step===4 && (state.cmpNone || !cmpMemoRows().length)) state.step = 2;
     else state.step--;
     paint();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -4371,8 +4415,9 @@
       window.scrollTo({top:0, behavior:'smooth'});
       return;
     }
-    /* STEP 3에서 '비교 없이 바로 왔어요'를 골랐으면 STEP 4를 건너뜁니다 */
-    if(state.step===2 && state.cmpNone){
+    /* STEP 2에서 '비교 없이 바로 왔어요'를 골랐거나 비교한 다른 매장이 0곳(현대울산만 선택)이면
+       빈 STEP 3을 건너뛰고 STEP 4로 바로 넘어갑니다 */
+    if(state.step===2 && (state.cmpNone || !cmpMemoRows().length)){
       state.step = 4;
       paint();
       window.scrollTo({top:0, behavior:'smooth'});
@@ -5058,6 +5103,8 @@
       return out;
     },
     reroll:function(k){ rerollField(k); return fieldPlaceholder(k); },
+    /* v3.12 Step 49 — 비교 매장 행(현대울산(삼성) 제외) 확인(무과금 점검) */
+    cmpRows:function(){ return cmpMemoRows().map(function(r){ return {id:r.id, full:r.full, prose:r.prose}; }); },
     /* v3.12 Step 47 — STEP 4 금액·할인율·구독료 상태 확인(무과금 점검) */
     amount:function(){
       const d = discountInfo();
