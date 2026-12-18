@@ -1161,11 +1161,66 @@
   }
   .lk-photobtn{
     display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin:9px 0 0;min-height:48px;padding:12px 10px;border-radius:13px;
-    font-size:14.3px;font-weight:800;letter-spacing:-.02em;text-decoration:none;
+    font-size:14.3px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;
     color:var(--brass-t);background:var(--tint);border:1px solid var(--brass);
   }
   .lk-photobtn:active{transform:scale(.99)}
+  .lk-photobtn[disabled]{opacity:.55;cursor:default}
   .lk-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;font-weight:600;color:var(--ink-3)}
+  /* v3.30 Step 71 — 1회용 사진 창고 위젯 (#photoWarehouseBox) */
+  .pw-box{margin:9px 0 0;padding:12px 11px;border-radius:13px;background:var(--paper);border:1px dashed var(--line);min-width:0}
+  .pw-msg{margin:0;font-size:12.4px;line-height:1.6;font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
+  .pw-msg:empty{display:none}
+  .pw-picker{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .pw-picker:empty,.pw-results:empty{display:none}
+  .pw-note{margin:0;font-size:11.6px;line-height:1.55;font-weight:600;color:var(--ink-3);overflow-wrap:anywhere}
+  .pw-cat{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 8px;
+    padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);min-width:0;
+  }
+  .pw-cat strong{min-width:0;font-size:12.8px;line-height:1.45;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+  .pw-cat .pw-sub{flex:0 0 100%;margin:0;font-size:11.4px;font-weight:600;color:var(--ink-3)}
+  .pw-qty{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .pw-qty button{
+    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:9px;
+    border:1px solid var(--btn-line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;line-height:1;cursor:pointer;
+  }
+  .pw-qty button:disabled{opacity:.4;cursor:default}
+  .pw-qty output{min-width:32px;text-align:center;font-size:12.4px;font-weight:800;color:var(--ink)}
+  .pw-total{margin:1px 0 0;font-size:11.8px;font-weight:700;color:var(--ink-3)}
+  .pw-claim{
+    display:block;width:100%;min-height:44px;padding:10px;border-radius:12px;cursor:pointer;
+    font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+  }
+  .pw-claim[disabled],.pw-saveall[disabled]{opacity:.45;cursor:default}
+  .pw-results{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .pw-guide{margin:0;font-size:11.6px;line-height:1.55;font-weight:600;color:var(--ink-2)}
+  .pw-saveall{
+    display:block;width:100%;min-height:42px;padding:9px 10px;border-radius:11px;cursor:pointer;
+    font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+  }
+  .pw-card{
+    margin:0;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;
+  }
+  .pw-card figcaption{font-size:11.6px;line-height:1.45;font-weight:800;color:var(--brass-t);overflow-wrap:anywhere}
+  .pw-card img{display:block;width:100%;max-width:160px;height:auto;border-radius:9px;border:1px solid var(--line);background:var(--paper)}
+  .pw-save{
+    display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border-radius:10px;
+    font-size:12.4px;font-weight:800;text-decoration:none;color:var(--solid-ink);
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+  }
+  .pw-photo-status{margin:0;font-size:11.4px;line-height:1.5;font-weight:600;color:var(--ink-3)}
+  .pw-photo-status:empty{display:none}
+  .pw-retry{
+    min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid var(--btn-line);background:var(--card);
+    color:var(--ink-2);font-size:12px;font-weight:800;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){
+    .pw-claim,.pw-saveall,.pw-save{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
   /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
   .lk-mask.lock-mode{
     align-items:flex-start;
@@ -5273,6 +5328,7 @@
     try{ window.scrollTo(0, 0); }catch(e){}
   }
   function hideLockScreen(){
+    pwReset(); /* v3.30 Step 71 — 완성본 확인 전용 화면을 닫으면 1회용 사진 Blob URL 정리 */
     if(lkModal){
       lkModal.classList.remove('on'); lkModal.classList.remove('lock-mode'); lkModal.hidden = true;
     }
@@ -5373,6 +5429,7 @@
   /* ── 완성본 확인 모달 ── */
   const lkModal = $('#lkModal');
   function lkResultReset(){
+    pwReset(); /* v3.30 Step 71 — 1회용 사진 창고: 발급된 Blob URL 해제 + 진행 중 요청 무효화 */
     const r = $('#lkResult');
     if(r){ r.hidden = true; r.innerHTML = ''; }
     const er = $('#lkErr');
@@ -5406,6 +5463,7 @@
   function lkCloseModal(){
     if(!lkModal) return;
     if(lkModal.classList.contains('lock-mode')) return; /* 완성본 확인 전용 화면은 닫기·돌아가기 없음 */
+    pwReset(); /* v3.30 Step 71 — 모달을 닫으면 1회용 사진 Blob URL 정리 */
     lkModal.classList.remove('on');
     lkModal.hidden = true;
   }
@@ -5434,7 +5492,12 @@
       '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
       '<p class="lk-done-body" id="lkDoneBody"></p>' +
       '<button class="lk-copybtn" id="lkCopyBtn" type="button">📋 완성본 전체 복사하기</button>' +
-      '<a class="lk-photobtn" id="lkPhotoBtn" href="https://photo-warehouse.kimsong122.workers.dev/" target="_blank" rel="noopener">📸 후기에서 쓸 사진 내려받기</a>' +
+      '<button class="lk-photobtn" id="btnClaimPhotos" type="button" aria-expanded="false" aria-controls="photoWarehouseBox">📸 후기에서 쓸 사진 내려받기</button>' +
+      '<div class="pw-box" id="photoWarehouseBox" hidden>' +
+        '<p class="pw-msg" id="pwMsg" role="status" aria-live="polite"></p>' +
+        '<div class="pw-picker" id="pwPicker"></div>' +
+        '<div class="pw-results" id="pwResults"></div>' +
+      '</div>' +
       '<p class="lk-note">⏳ 완성본은 3일간 보관돼요</p>';
     $('#lkDoneBody').textContent = text;
     const cb = $('#lkCopyBtn');
@@ -5445,6 +5508,245 @@
         navigator.clipboard.writeText(copyText).then(done).catch(function(){ fallbackCopy(copyText); done(); });
       } else { fallbackCopy(copyText); done(); }
     });
+    /* v3.30 Step 71 — 1회용 사진 창고 위젯: 외부 페이지 대신 페이지 안에서 GET /categories → POST /claim-photos */
+    const pb = $('#btnClaimPhotos');
+    if(pb) pb.addEventListener('click', pwOpen);
+  }
+
+  /* ═══════════════ v3.30 Step 71 · 1회용 사진 창고 위젯 (photo-warehouse) ═══════════════
+     handoffs/photo-warehouse/photo-warehouse/review-v3-snippet.js 로직을 review-v3.html 카드 톤에 맞춰 통합.
+     · GET /categories → 카테고리별 장수 선택(최대 4장) → POST /claim-photos → 1회용 서명 URL GET /p/... Blob 로드
+     · 발급된 Blob URL은 모달을 닫거나 다른 완성본을 열 때 pwReset()으로 회수한다. */
+  const PHOTO_WAREHOUSE_API = 'https://photo-warehouse.kimsong122.workers.dev';
+  const PW_MAX_COUNT = 4;
+  let pwGen = 0;
+  let pwLocalUrls = [];
+  let pwBusy = false;
+
+  function pwReset(){
+    pwGen++;
+    pwBusy = false;
+    pwLocalUrls.forEach(function(url){ try{ URL.revokeObjectURL(url); }catch(e){} });
+    pwLocalUrls = [];
+  }
+  window.addEventListener('pagehide', function(e){ if(!e.persisted) pwReset(); });
+
+  function pwEl(tag, cls, text){
+    const node = document.createElement(tag);
+    if(cls) node.className = cls;
+    if(text !== undefined) node.textContent = text;
+    return node;
+  }
+  function pwButton(cls, text){
+    const node = pwEl('button', cls, text);
+    node.type = 'button';
+    return node;
+  }
+  async function pwRequest(path, options){
+    let response;
+    try{
+      response = await fetch(new URL(path, PHOTO_WAREHOUSE_API), Object.assign({}, options || {}, {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer'
+      }));
+    }catch(e){
+      throw new Error('사진 창고에 연결하지 못했어요. 네트워크 연결 후 다시 시도해 주세요.');
+    }
+    if(!response.ok){
+      const body = await response.json().catch(function(){ return {}; });
+      throw new Error((body && body.error) || '사진 요청에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    }
+    return response;
+  }
+  function pwParts(){
+    return {
+      btn: $('#btnClaimPhotos'),
+      box: $('#photoWarehouseBox'),
+      msg: $('#pwMsg'),
+      picker: $('#pwPicker'),
+      results: $('#pwResults')
+    };
+  }
+  function pwRenderPhotos(photos, gen){
+    const parts = pwParts();
+    if(!parts.results) return;
+    parts.results.replaceChildren();
+    const guide = pwEl('p', 'pw-guide', '아이폰 Safari에서는 사진을 길게 눌러 저장해 주세요.');
+    const saveAll = pwButton('pw-saveall', '전체 저장');
+    parts.results.append(guide, saveAll);
+    const links = [];
+    let loading = 0;
+    function update(){
+      saveAll.disabled = loading > 0 || !links.length;
+      saveAll.textContent = loading > 0 ? '사진을 불러오는 중…' : '전체 저장';
+    }
+    saveAll.onclick = function(){ links.forEach(function(link){ link.click(); }); };
+    photos.forEach(function(photo){
+      photo = photo || {};
+      const card = pwEl('figure', 'pw-card');
+      const caption = pwEl('figcaption', '', photo.category || '사진');
+      const image = pwEl('img');
+      image.alt = photo.name || photo.category || '후기 사진';
+      image.hidden = true;
+      const save = pwEl('a', 'pw-save', '저장');
+      save.hidden = true;
+      const status = pwEl('p', 'pw-photo-status');
+      status.setAttribute('role', 'status');
+      const retry = pwButton('pw-retry', '사진 다시 불러오기');
+      retry.hidden = true;
+      card.append(caption, image, save, status, retry);
+      parts.results.append(card);
+      async function load(){
+        if(gen !== pwGen || !photo.url) return;
+        loading++; retry.hidden = true; status.textContent = '사진을 불러오는 중…'; update();
+        try{
+          /* 사진 주소는 한 번만 읽을 수 있어 저장과 미리보기에 같은 Blob을 쓴다. */
+          const response = await pwRequest(photo.url);
+          const blob = await response.blob();
+          if(gen !== pwGen) return;
+          const url = URL.createObjectURL(blob);
+          pwLocalUrls.push(url);
+          image.src = url; image.hidden = false;
+          save.href = url;
+          save.download = (photo.name || photo.category || 'photo') + '-' + (photo.id || '') + '.jpg';
+          save.hidden = false;
+          links.push(save);
+          status.textContent = '';
+        }catch(err){
+          if(gen !== pwGen) return;
+          status.textContent = (err && err.message) || '사진을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+          retry.hidden = false;
+        }finally{
+          loading--; update();
+        }
+      }
+      retry.onclick = load;
+      load();
+    });
+    update();
+  }
+  function pwChoose(categories, gen){
+    const parts = pwParts();
+    if(!parts.picker || !parts.msg) return;
+    const picker = parts.picker;
+    picker.replaceChildren();
+    const list = (Array.isArray(categories) ? categories : []).filter(function(c){
+      return c && typeof c.name === 'string' && c.name;
+    }).map(function(c){
+      return { name: c.name, available: Math.max(0, Number(c.available) || 0) };
+    });
+    const hasAvailable = list.some(function(c){ return c.available > 0; });
+    if(!hasAvailable){
+      parts.msg.textContent = '아직 창고에 준비된 사진이 없어요. 조금 뒤에 다시 확인해 주세요!';
+      return;
+    }
+    parts.msg.textContent = '받고 싶은 사진 종류와 장수를 골라 주세요.';
+    const rows = [];
+    const totalLabel = pwEl('p', 'pw-total');
+    const claim = pwButton('pw-claim', '이 사진 받기');
+    let initial = 0, busy = false;
+    const total = function(){ return rows.reduce(function(sum, r){ return sum + r.qty; }, 0); };
+    function update(){
+      const sum = total();
+      rows.forEach(function(r){
+        r.count.textContent = r.qty + '장';
+        r.less.disabled = busy || r.qty === 0;
+        r.more.disabled = busy || sum >= PW_MAX_COUNT || r.qty >= r.available;
+      });
+      totalLabel.textContent = '선택 ' + sum + ' / 최대 ' + PW_MAX_COUNT + '장';
+      claim.disabled = busy || !sum;
+    }
+    list.forEach(function(c){
+      const line = pwEl('div', 'pw-cat');
+      const label = pwEl('strong', '', c.name + ' · 남음 ' + c.available + '장');
+      line.append(label);
+      if(!c.available){
+        line.append(pwEl('p', 'pw-sub', '곧 채워 둘게요'));
+        picker.append(line);
+        return;
+      }
+      const less = pwButton('pw-step', '−');
+      const more = pwButton('pw-step', '+');
+      const count = pwEl('output');
+      less.setAttribute('aria-label', c.name + ' 수량 줄이기');
+      more.setAttribute('aria-label', c.name + ' 수량 늘리기');
+      const qty = initial < PW_MAX_COUNT ? 1 : 0;
+      initial += qty;
+      const row = { name:c.name, available:c.available, qty:qty, less:less, more:more, count:count };
+      less.onclick = function(){ row.qty--; update(); };
+      more.onclick = function(){ row.qty++; update(); };
+      const qtyWrap = pwEl('div', 'pw-qty');
+      qtyWrap.append(less, count, more);
+      line.append(qtyWrap);
+      picker.append(line);
+      rows.push(row);
+    });
+    picker.append(totalLabel, claim);
+    update();
+    claim.onclick = async function(){
+      if(busy || !total()) return;
+      busy = true; pwBusy = true;
+      if(parts.btn) parts.btn.disabled = true;
+      update();
+      parts.msg.textContent = '선택한 사진을 준비하고 있어요.';
+      try{
+        const items = {};
+        rows.forEach(function(r){ if(r.qty > 0) items[r.name] = r.qty; });
+        const response = await pwRequest('/claim-photos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: items })
+        });
+        const data = await response.json().catch(function(){ return {}; });
+        if(gen !== pwGen) return;
+        const photos = (data && Array.isArray(data.photos)) ? data.photos : [];
+        const short = (data && Array.isArray(data.short)) ? data.short : [];
+        picker.replaceChildren();
+        parts.msg.textContent = photos.length ? (photos.length + '장을 준비했어요.') : '선택한 사진이 모두 소진됐어요.';
+        short.forEach(function(s){
+          s = s || {};
+          picker.append(pwEl('p', 'pw-note', (s.category || '사진') + ' · ' +
+            (s.got ? ((s.requested || 0) + '장 중 ' + s.got + '장 준비했어요.') : '곧 채워 둘게요')));
+        });
+        if(photos.length){
+          if(parts.btn) parts.btn.hidden = true;
+          pwRenderPhotos(photos, gen);
+        }
+      }catch(err){
+        if(gen !== pwGen) return;
+        parts.msg.textContent = (err && err.message) || '사진 요청에 실패했어요. 잠시 후 다시 시도해 주세요.';
+      }finally{
+        if(gen === pwGen){
+          busy = false; pwBusy = false;
+          if(parts.btn) parts.btn.disabled = false;
+          update();
+        }
+      }
+    };
+  }
+  async function pwOpen(){
+    const parts = pwParts();
+    if(!parts.btn || !parts.box || !parts.picker || !parts.results) return;
+    if(pwBusy) return;
+    const gen = pwGen;
+    pwBusy = true;
+    parts.btn.disabled = true;
+    parts.btn.setAttribute('aria-expanded', 'true');
+    parts.box.hidden = false;
+    parts.picker.replaceChildren();
+    parts.results.replaceChildren();
+    parts.msg.textContent = '남은 사진을 확인하고 있어요.';
+    try{
+      const response = await pwRequest('/categories');
+      const data = await response.json().catch(function(){ return null; });
+      if(gen !== pwGen) return;
+      pwChoose(data, gen);
+    }catch(err){
+      if(gen !== pwGen) return;
+      parts.msg.textContent = (err && err.message) || '사진 창고에 연결하지 못했어요. 네트워크 연결 후 다시 시도해 주세요.';
+    }finally{
+      if(gen === pwGen){ pwBusy = false; parts.btn.disabled = false; }
+    }
   }
   function lkSubmit(){
     const p = $('#lkPin'), go = $('#lkGo');
