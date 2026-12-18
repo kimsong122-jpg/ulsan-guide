@@ -1184,6 +1184,63 @@
   .lock-notice b{font-weight:800;color:var(--ink-2)}
   .lock-notice span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--ink-3);opacity:.85}
 
+  /* ── v3.27 Step 68 · STEP 6 10분 대기실 (실시간 카운트다운) ── */
+  .waitcard{
+    padding:26px 18px 20px;border-radius:20px;text-align:center;
+    background:var(--sheet);border:1px solid var(--card-line);box-shadow:var(--shadow);
+  }
+  .step .wait-title{
+    margin:0 0 14px;font-size:21px;line-height:1.42;font-weight:800;letter-spacing:-.03em;color:var(--ink);
+  }
+  .wait-reason{margin:0}
+  .wait-reason p{
+    margin:0 0 7px;font-size:13.4px;line-height:1.7;font-weight:600;
+    color:var(--ink-2);letter-spacing:-.012em;
+  }
+  .wait-reason p:last-child{margin-bottom:0}
+  .wait-ready{
+    margin:0;padding:11px 10px;border-radius:12px;
+    font-size:13.6px;line-height:1.6;font-weight:800;letter-spacing:-.012em;color:var(--brass-t);
+    background:var(--tint);border:1px solid var(--btn-line);
+  }
+  .wait-clock{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    margin:18px 0 0;padding:15px 12px 12px;border-radius:16px;
+    background:var(--paper);border:1px solid var(--line);
+  }
+  .wait-clock-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-3)}
+  .wait-timer{
+    font-size:44px;line-height:1.1;font-weight:800;letter-spacing:.02em;
+    color:var(--brass-t);font-variant-numeric:tabular-nums;
+  }
+  .waitcard.is-ready .wait-timer{color:var(--brass)}
+  .wait-pin{
+    margin:12px 0 0;padding:10px 12px;border-radius:12px;
+    font-size:13.6px;font-weight:800;color:var(--ink);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    background:var(--tint);border:1px solid var(--btn-line);
+  }
+  .wait-check{
+    display:block;width:100%;min-height:52px;margin:14px 0 0;padding:14px 12px;border-radius:14px;
+    border:1px solid transparent;cursor:pointer;
+    font-size:15.4px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);
+    background:linear-gradient(160deg,#4a3720,#2b2011);
+    box-shadow:0 10px 22px -14px rgba(43,32,17,.9);
+  }
+  .wait-check:active{transform:scale(.99)}
+  @media (prefers-color-scheme: dark){
+    .wait-check{background:linear-gradient(160deg,var(--brass-2),var(--solid));color:#14110c}
+  }
+  .wait-note{
+    margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:11.8px;line-height:1.6;font-weight:600;color:var(--ink-3);
+  }
+
+  @media (max-width:359px){
+    .step .wait-title{font-size:19px}
+    .wait-timer{font-size:38px}
+  }
+
   @media (max-width:359px){
     .step h1{font-size:22.5px}
     .adm-card{padding:21px 16px 16px}
@@ -1531,18 +1588,27 @@
 
   </section>
 
-  <!-- ───────── Step 6 (화면상 STEP 6/6) · 완성 ───────── -->
-  <!-- v3.25 Step 65 — 일반 고객은 STEP 5 1버튼 통합으로 바로 완성본 확인 전용 화면(lock-mode)으로 넘어간다.
-       STEP 6은 관리자 6번 점프(previewStep6) 로컬 미리보기 용도만 남긴다. -->
+  <!-- ───────── Step 6 (화면상 STEP 6/6) · 10분 대기실 ───────── -->
+  <!-- v3.27 Step 68 — STEP 5 접수 성공·재접속(etaAt 전) 시 이 10분 카운트다운 대기실이 열린다.
+       구 초안 표시 영역(.paper·.stats·.placetip·.phototip·#aiStatus)은 대기실 UI로 교체했다.
+       관리자 6번 점프(previewStep6)는 10:00·비번 2468 예시로 로컬 미리보기만 한다. -->
   <section class="step" data-step="6" hidden>
-    <p class="aistatus" id="aiStatus" hidden></p>
-
-    <article class="paper" id="resPaper" aria-live="polite"></article>
-
-    <div class="stats" id="resStats"></div>
-
-    <p class="placetip">📍 블로그 '장소 추가'에서 삼성스토어 현대울산점 1곳만 꼭 찍어 주세요</p>
-    <p class="phototip">📸 글 속 □ 표시를 지우고, 완성본 아래 '사진 내려받기' 사진을 넣어 주세요</p>
+    <div class="waitcard" id="waitCard">
+      <h1 class="wait-title">⏳ 지금 정성껏 후기를 다듬고 있어요</h1>
+      <div class="wait-reason" id="waitReason">
+        <p>1초 만에 대충 찍어 내는 글이 아니라,</p>
+        <p>🤖 GPT · 클로드 · 제미나이 · 뮤즈 · 피클 · 그록 봇 친구들이 총출동해 한 문장씩 다듬고 있어요.</p>
+        <p>기대하셔도 좋아요 ✨ 커피 한 잔 마시고 오시면 딱 완성돼 있을 거예요 ☕</p>
+      </div>
+      <p class="wait-ready" id="waitReady" hidden>✨ 완성됐을 시간이에요! 아래 버튼으로 바로 확인해 보세요</p>
+      <div class="wait-clock">
+        <span class="wait-clock-label">남은 시간</span>
+        <span class="wait-timer" id="waitTimer" role="timer">10:00</span>
+      </div>
+      <p class="wait-pin" id="waitPin">🔑 내 비밀번호: 2468</p>
+      <button class="wait-check" id="waitCheckBtn" type="button">🔍 지금 완성본 확인하기</button>
+      <p class="wait-note">⏳ 완성본은 3일간 보관되며, 3일 뒤 새로 작성할 수 있어요</p>
+    </div>
   </section>
 </div>
 
@@ -1597,7 +1663,7 @@
       <button class="adm-j" type="button" data-admstep="3" aria-label="STEP 3 비교 상세 메모">3</button>
       <button class="adm-j" type="button" data-admstep="4" aria-label="STEP 4 상담 경험">4</button>
       <button class="adm-j" type="button" data-admstep="5" aria-label="STEP 5 마무리 사진">5</button>
-      <button class="adm-j" type="button" data-admstep="6" aria-label="STEP 6 완성 원고">6</button>
+      <button class="adm-j" type="button" data-admstep="6" aria-label="STEP 6 10분 대기실">6</button>
     </div>
     <div class="adm-row">
       <button class="adm-fill" id="admFillSample" type="button">🧪 샘플 채우기</button>
@@ -3555,6 +3621,7 @@
   }
 
   function paint(){
+    if(state.step !== 6) stopWaitTimer(); /* v3.27 Step 68 — STEP 6 대기실을 떠나면 카운트다운 정지 */
     $$('.step').forEach(function(sec){
       sec.hidden = (Number(sec.dataset.step) !== state.step);
     });
@@ -4423,16 +4490,11 @@
     requestAI();
   }
 
-  /* 관리자 바로가기 6 — 유료 /generate API를 부르지 않고 STEP 6 화면만 보여 준다.
-     이미 AI로 만든 원고가 있으면 그대로 두고, 없으면 지금 입력 기준의 로컬 엔진 미리보기를 그린다. */
+  /* 관리자 바로가기 6 — 유료 /generate API를 부르지 않고 STEP 6 10분 대기실을 미리 본다.
+     v3.27 Step 68 — 10:00 예시 타이머 · 2468 예시 비번 · 관리자 바 유지 */
   function previewStep6(){
-    /* 이미 AI로 만든 원고가 있으면 그대로 둔다. 로컬 미리보기는 지금 입력 기준으로 다시 그린다 */
-    if(lastResult && lastResult.blocks && lastResult.blocks.length && lastResultSource === 'ai'){
-      setAiStatus(null);
-      return;
-    }
     setAiStatus(null);
-    paintResult(gen(state.view || 'calm', state.flow), 'local');
+    openWaitRoom({ preview: true });
   }
 
   /* 로딩 상태 — 본문은 스켈레톤, 복사 버튼은 잠금 */
@@ -4442,16 +4504,19 @@
     generating = true;
     syncLockUi();
     setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 20~30초 안팎 걸립니다.');
+    /* v3.27 Step 68 — 구 초안 종이(#resPaper)는 STEP 6 대기실로 교체돼 없을 수 있다 */
     const paper = $('#resPaper');
-    paper.classList.remove('swap');
-    paper.innerHTML = '<div class="skl" aria-hidden="true">' +
-      '<span class="skl-line w92"></span><span class="skl-line w100"></span>' +
-      '<span class="skl-line w84"></span>' +
-      '<span class="skl-line h"></span><span class="skl-line w100"></span>' +
-      '<span class="skl-line w92"></span><span class="skl-line w72"></span>' +
-      '<span class="skl-line h"></span><span class="skl-line w100"></span>' +
-      '<span class="skl-line w84"></span><span class="skl-line w58"></span>' +
-      '</div>';
+    if(paper){
+      paper.classList.remove('swap');
+      paper.innerHTML = '<div class="skl" aria-hidden="true">' +
+        '<span class="skl-line w92"></span><span class="skl-line w100"></span>' +
+        '<span class="skl-line w84"></span>' +
+        '<span class="skl-line h"></span><span class="skl-line w100"></span>' +
+        '<span class="skl-line w92"></span><span class="skl-line w72"></span>' +
+        '<span class="skl-line h"></span><span class="skl-line w100"></span>' +
+        '<span class="skl-line w84"></span><span class="skl-line w58"></span>' +
+        '</div>';
+    }
     const st = $('#resStats');
     if(st) st.innerHTML = '';
   }
@@ -4461,22 +4526,26 @@
     lastResult = r;
     lastResultSource = source || null;
     generating = false;
+    /* v3.27 Step 68 — 구 초안 종이(#resPaper)는 STEP 6 대기실로 교체돼 없을 수 있다.
+       STEP 5 1버튼 통합은 결과 객체만 캐시·접수에 쓰므로 DOM이 없으면 그리기만 건넌다. */
     const paper = $('#resPaper');
-    let html = '<h2>' + esc(r.title) + '</h2>';
-    r.blocks.forEach(function(b){
-      if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
-      else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
-      else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
-      else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' +
-        '<span class="phsq" aria-hidden="true">□</span>' +
-        (b.hint ? '<span class="phhint">(' + esc(b.hint) + ')</span>' : '') + '</p>';
-    });
-    html += '<span class="stamp">' + (source === 'ai' ? 'AI 원고 · ' + esc(modelLabel(r.model)) : '기본 엔진 미리보기') + '</span>';
-    paper.innerHTML = html;
-    paper.classList.remove('swap');
-    void paper.offsetWidth;
-    paper.classList.add('swap');
-    paintStats(r, source);
+    if(paper){
+      let html = '<h2>' + esc(r.title) + '</h2>';
+      r.blocks.forEach(function(b){
+        if(b.t==='p') html += '<p>' + esc(b.v) + '</p>';
+        else if(b.t==='q') html += '<p class="q">' + esc(b.v) + '</p>';
+        else if(b.t==='h') html += '<h3>' + esc(b.v) + '</h3>';
+        else if(b.t==='ph') html += '<p class="phmark" aria-label="사진 넣을 자리">' +
+          '<span class="phsq" aria-hidden="true">□</span>' +
+          (b.hint ? '<span class="phhint">(' + esc(b.hint) + ')</span>' : '') + '</p>';
+      });
+      html += '<span class="stamp">' + (source === 'ai' ? 'AI 원고 · ' + esc(modelLabel(r.model)) : '기본 엔진 미리보기') + '</span>';
+      paper.innerHTML = html;
+      paper.classList.remove('swap');
+      void paper.offsetWidth;
+      paper.classList.add('swap');
+      paintStats(r, source);
+    }
     if(state.step === 6) saveLockDraft(r, source); /* v3.22 — 생성 성공 시 72시간 잠금 + 초안 저장 */
     syncLockUi();
   }
@@ -4509,7 +4578,9 @@
     if(finalPriceText()) stats.push('최종 체감가 <b>' + esc(finalPriceDisplay()) + '</b>');
     if(discountInfo()) stats.push('할인율 <b>약 ' + esc(discountInfo().pctText) + '%</b>');
     if(subMonthlyText()) stats.push('월 구독료 <b>' + esc(subMonthlyText()) + '</b>');
-    $('#resStats').innerHTML = stats.map(function(s){
+    const stEl = $('#resStats');
+    if(!stEl) return;
+    stEl.innerHTML = stats.map(function(s){
       return '<span>' + s + '</span>';
     }).join('') + '<span class="' + (runs===0?'ok':'') + '">같은 어미 3연속 <b>' + runs + '</b>건</span>' +
       (source === 'ai'
@@ -5157,6 +5228,51 @@
     document.body.classList.remove('rv-lock-screen');
   }
 
+  /* ═══════════════ v3.27 Step 68 · STEP 6 10분 대기실 (실시간 카운트다운) ═══════════════ */
+  let waitTimerId = null;
+  let waitEtaAt = 0;
+  let waitPreview = false;
+
+  function stopWaitTimer(){
+    if(waitTimerId){ clearInterval(waitTimerId); waitTimerId = null; }
+  }
+  /* 남은 밀리초 → MM:SS (올림으로 10:00에서 1초씩 줄어든다) */
+  function fmtWaitLeft(msLeft){
+    const total = Math.max(0, Math.ceil(msLeft / 1000));
+    const m = Math.floor(total / 60), s = total % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  /* 대기실 카운트다운 1틱 — etaAt - Date.now() 기준 · 00:00이면 안내 문구를 준비 완료 문구로 전환 */
+  function paintWaitClock(){
+    const tEl = $('#waitTimer'), rEl = $('#waitReason'), dEl = $('#waitReady'), card = $('#waitCard');
+    if(!tEl) return;
+    const left = waitPreview ? (10 * 60 * 1000) : (waitEtaAt - Date.now());
+    const done = !waitPreview && left <= 0;
+    tEl.textContent = done ? '00:00' : fmtWaitLeft(left);
+    if(rEl) rEl.hidden = done;
+    if(dEl) dEl.hidden = !done;
+    if(card) card.classList.toggle('is-ready', done);
+    if(done) stopWaitTimer();
+  }
+  /* STEP 6 대기실 열기 — opts { pin, etaAt } 또는 { preview:true }
+     preview(관리자 6번)는 10:00 예시 타이머 · 2468 예시 비번으로 고정한다 */
+  function openWaitRoom(opts){
+    opts = opts || {};
+    stopWaitTimer();
+    waitPreview = !!opts.preview;
+    waitEtaAt = waitPreview ? 0 : (Number(opts.etaAt) || 0);
+    const pin = waitPreview ? '2468' : String(opts.pin || '');
+    const pinEl = $('#waitPin');
+    if(pinEl) pinEl.textContent = '🔑 내 비밀번호: ' + pin;
+    state.step = 6;
+    paint();
+    paintWaitClock();
+    if(!waitPreview && waitEtaAt > Date.now()){
+      waitTimerId = setInterval(paintWaitClock, 250);
+    }
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+
   function readUpgradeTicket(){
     try{
       const raw = localStorage.getItem(UPGRADE_TICKET_KEY);
@@ -5212,7 +5328,7 @@
     if(!er) return;
     er.hidden = false; er.textContent = msg;
   }
-  function lkOpen(){
+  function lkOpen(pinOverride){
     if(!lkModal) return;
     lkModal.classList.remove('lock-mode');
     const closeBtn = $('#lkClose'); if(closeBtn) closeBtn.hidden = false;
@@ -5222,7 +5338,8 @@
     const t = readUpgradeTicket();
     const lk = readLock();
     const p = $('#lkPin');
-    if(p) p.value = (t && t.pin) ? String(t.pin) : ((lk && lk.pin) ? String(lk.pin) : '');
+    const overridePin = (typeof pinOverride === 'string' && /^\d{4}$/.test(pinOverride)) ? pinOverride : '';
+    if(p) p.value = overridePin || ((t && t.pin) ? String(t.pin) : ((lk && lk.pin) ? String(lk.pin) : ''));
     lkModal.hidden = false;
     void lkModal.offsetWidth;
     lkModal.classList.add('on');
@@ -5300,7 +5417,11 @@
       if(go){ go.disabled = false; go.textContent = '확인하기'; }
     });
   }
-  if($('#btnLookup')) $('#btnLookup').addEventListener('click', lkOpen);
+  if($('#btnLookup')) $('#btnLookup').addEventListener('click', function(){ lkOpen(); });
+  /* v3.27 Step 68 — 대기실 메인 버튼: #lkModal 완성본 조회 화면을 열고 비번을 자동 입력한다 */
+  if($('#waitCheckBtn')) $('#waitCheckBtn').addEventListener('click', function(){
+    lkOpen(waitPreview ? '2468' : '');
+  });
   if($('#lkGo')) $('#lkGo').addEventListener('click', lkSubmit);
   if($('#lkClose')) $('#lkClose').addEventListener('click', lkCloseModal);
   if(lkModal){
@@ -5421,13 +5542,14 @@
         return;
       }
       if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
-      saveUpgradeTicket({ pin: pin, etaAt: d.etaAt });   /* pin·etaAt을 review_lock_v1에 저장 */
+      const etaAt = Number(d.etaAt) || (Date.now() + 10 * 60 * 1000);
+      saveUpgradeTicket({ pin: pin, etaAt: etaAt });   /* pin·etaAt을 review_lock_v1에 저장 */
       syncLookupBadge();
       s5FinishBusy();
       s5PinClearErr();
       toast('다듬기 신청 완료! 약 10분 뒤 완성본을 확인하세요');
-      /* 완성본 확인 전용 전체 화면(lock-mode)으로 바로 전환 — 관리자 모드는 예외 */
-      if(!admAuthed) lkOpenLocked();
+      /* v3.27 Step 68 — 접수 성공 시 곧바로 STEP 6 10분 대기실로 이동(하단 .nav·#btnReset 숨김은 syncLockUi) — 관리자 모드는 예외 */
+      if(!admAuthed) openWaitRoom({ pin: pin, etaAt: etaAt });
     }).catch(function(){
       s5FinishBusy();
       s5PinShowErr('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
@@ -5484,8 +5606,15 @@
   migrateLegacyTicket();
   const bootLock = readLock();
   if(bootLock && !admAuthed && bootLock.pin){
-    paint();
-    lkOpenLocked();
+    const bootEta = Number(bootLock.etaAt) || 0;
+    if(bootEta && Date.now() < bootEta){
+      /* v3.27 Step 68 — 10분 대기 중 재접속: STEP 6 대기실이 열리고 남은 타이머가 이어서 돈다 */
+      openWaitRoom({ pin: bootLock.pin, etaAt: bootEta });
+    } else {
+      /* 10분 경과 후 재접속: 기존처럼 완성본 확인 전용 전체 화면(lock-mode) */
+      paint();
+      lkOpenLocked();
+    }
   } else if(bootLock && !admAuthed){
     restoreLockDraft(bootLock);
   } else {
