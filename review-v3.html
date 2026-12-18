@@ -1185,8 +1185,10 @@
   .lock-notice span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--ink-3);opacity:.85}
 
   /* ── v3.27 Step 68 · STEP 6 10분 대기실 (실시간 카운트다운) ── */
+  /* v3.28 Step 69 — 모바일 바깥 여백 축소(#waitCard 확장) + 의미 단위 줄바꿈(.wr-sub) */
+  .step[data-step="6"]{margin:0 calc(-1 * clamp(6px,2vw,10px))}
   .waitcard{
-    padding:26px 18px 20px;border-radius:20px;text-align:center;
+    padding:24px 15px 18px;border-radius:20px;text-align:center;
     background:var(--sheet);border:1px solid var(--card-line);box-shadow:var(--shadow);
   }
   .step .wait-title{
@@ -1194,10 +1196,11 @@
   }
   .wait-reason{margin:0}
   .wait-reason p{
-    margin:0 0 7px;font-size:13.4px;line-height:1.7;font-weight:600;
+    margin:0 0 8px;font-size:clamp(12.2px,3.58vw,13.7px);line-height:1.7;font-weight:600;
     color:var(--ink-2);letter-spacing:-.012em;
   }
   .wait-reason p:last-child{margin-bottom:0}
+  .wait-reason .wr-sub{display:block}
   .wait-ready{
     margin:0;padding:11px 10px;border-radius:12px;
     font-size:13.6px;line-height:1.6;font-weight:800;letter-spacing:-.012em;color:var(--brass-t);
@@ -1239,6 +1242,8 @@
   @media (max-width:359px){
     .step .wait-title{font-size:19px}
     .wait-timer{font-size:38px}
+    .waitcard{padding:22px 12px 16px}
+    .wait-reason p{font-size:12.2px}
   }
 
   @media (max-width:359px){
@@ -1597,8 +1602,8 @@
       <h1 class="wait-title">⏳ 지금 정성껏 후기를 다듬고 있어요</h1>
       <div class="wait-reason" id="waitReason">
         <p>1초 만에 대충 찍어 내는 글이 아니라,</p>
-        <p>🤖 GPT · 클로드 · 제미나이 · 뮤즈 · 피클 · 그록 봇 친구들이 총출동해 한 문장씩 다듬고 있어요.</p>
-        <p>기대하셔도 좋아요 ✨ 커피 한 잔 마시고 오시면 딱 완성돼 있을 거예요 ☕</p>
+        <p>🤖 GPT · 클로드 · 제미나이 · 뮤즈 · 피클 · 그록<span class="wr-sub">봇 친구들이 총출동해 한 문장씩 다듬고 있어요.</span></p>
+        <p>기대하셔도 좋아요 ✨<span class="wr-sub">커피 한 잔 마시고 오시면 딱 완성돼 있을 거예요 ☕</span></p>
       </div>
       <p class="wait-ready" id="waitReady" hidden>✨ 완성됐을 시간이에요! 아래 버튼으로 바로 확인해 보세요</p>
       <div class="wait-clock">
@@ -1664,6 +1669,7 @@
       <button class="adm-j" type="button" data-admstep="4" aria-label="STEP 4 상담 경험">4</button>
       <button class="adm-j" type="button" data-admstep="5" aria-label="STEP 5 마무리 사진">5</button>
       <button class="adm-j" type="button" data-admstep="6" aria-label="STEP 6 10분 대기실">6</button>
+      <button class="adm-j" type="button" data-admstep="7" aria-label="STEP 7 완성본 확인 화면">7</button>
     </div>
     <div class="adm-row">
       <button class="adm-fill" id="admFillSample" type="button">🧪 샘플 채우기</button>
@@ -3604,13 +3610,15 @@
   const TOTAL_STEPS = 6;
 
   /* v3.22 — 3일 잠금 상태 UI: STEP 1~5로 돌아가는 버튼(처음부터·입력 고치기)과 빈 하단바를 숨긴다.
-     관리자 모드(admAuthed)에서는 이 함수가 아무것도 숨기지 않아 STEP 1~6을 자유롭게 이동할 수 있다. */
+     v3.28 Step 69 — STEP 6 대기실에서는 일반 고객은 물론 관리자 6번 미리보기까지 #btnReset·.nav·#btnPrev를 모두 숨긴다.
+     (관리자는 상단 관리자 바 1~5번 또는 🔓 잠금 초기화로 이동하고, STEP 1~5에서는 그대로 자유롭게 이동한다) */
   function syncLockUi(){
     const locked = lockBlocksUi();
-    const rb = $('#btnReset'); if(rb) rb.hidden = locked;
+    const inWait = state.step === 6;
+    const rb = $('#btnReset'); if(rb) rb.hidden = locked || inWait;
     const nav = document.querySelector('.nav');
     const pv = $('#btnPrev');
-    if(locked && state.step === 6){
+    if(inWait){
       if(pv) pv.style.display = 'none';
       if(nav) nav.hidden = true;
     } else {
@@ -4964,6 +4972,50 @@
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
+  /* v3.28 Step 69 — 관리자 프리패스 판정(⚙→9709 · ?admin=1 · 처음부터 5탭) */
+  function isAdmin(){ return !!admAuthed; }
+
+  /* v3.28 Step 69 — 관리자 바 7번(완성본 확인 화면)·관리자 프리패스용 샘플 완성본.
+     로컬 엔진(gen)만 사용해 서버 호출(/generate·/upgrade/lookup) 0회로 샘플 제목·본문을 만든다. */
+  function adminSampleDone(){
+    const keep = snapshotState();
+    let title = '', text = '';
+    try{
+      Object.assign(state, {
+        step:6, persona:'fun', purpose:ADM_SAMPLE.purpose,
+        items:ADM_SAMPLE.items.slice(), region:ADM_SAMPLE.region, housing:ADM_SAMPLE.housing,
+        complex:ADM_SAMPLE.complex, size:ADM_SAMPLE.size, route:ADM_SAMPLE.route.slice(),
+        cmpNone:false, cmpRegions:ADM_SAMPLE.cmpRegions.slice(),
+        cmpChannels:{ '울산':['백화점','하이마트'] }, cmpStores:[ADM_S1, ADM_S2],
+        cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
+        whyChips:ADM_SAMPLE.whyChips.slice(), praiseChips:ADM_SAMPLE.praiseChips.slice(),
+        whyMemo:ADM_SAMPLE.whyMemo, originPrice:'2,200', finalPrice:'1,750', subMonthly:'59,000',
+        itemStory:ADM_SAMPLE.itemStory, benefitMemo:ADM_SAMPLE.benefitMemo, recOn:true,
+        regret:ADM_SAMPLE.regret, view:'fun', flow:0
+      });
+      state.cmpPrice[ADM_S1] = '320'; state.cmpMood[ADM_S1] = 'dapdap'; state.cmpMemo[ADM_S1] = '상담은 친절했는데 견적서를 안 줘서 비교가 어려웠음.';
+      state.cmpPrice[ADM_S2] = '314'; state.cmpMood[ADM_S2] = 'munan'; state.cmpMemo[ADM_S2] = '가격은 조금 쌌는데 설치 조건 설명이 짧았음.';
+      const g = gen('fun', 0);
+      title = g.title || '내 완성본 후기';
+      text = (g.blocks || []).filter(function(b){ return b.t === 'p' || b.t === 'q' || b.t === 'h'; })
+        .map(function(b){ return b.t === 'h' ? '## ' + b.v : b.v; }).join('\n\n');
+    }catch(e){}
+    finally{
+      if(keep){
+        Object.keys(state).forEach(function(k){ delete state[k]; });
+        Object.assign(state, keep);
+      }
+    }
+    return { finalTitle: title || '내 완성본 후기', finalText: text };
+  }
+  /* v3.28 Step 69 — 7번: #lkModal 완성본 확인 화면을 샘플 완성본 + 복사하기 + 사진 내려받기 버튼으로 즉시 연다 */
+  function admOpenDone(){
+    if(!lkModal) return;
+    lkOpen('2468');
+    lkResultReset();
+    lkShowDone(adminSampleDone());
+  }
+
   /* 테스트용 샘플 — 목적·품목·지역·단지·비교 매장·STEP 4/5/6 메모까지 한 번에 */
   const ADM_S1 = '울산|백화점|롯데울산(삼성)';
   const ADM_S2 = '울산|하이마트|신정';
@@ -5049,7 +5101,9 @@
     admJumps.addEventListener('click', function(e){
       const b = e.target.closest('[data-admstep]');
       if(!b) return;
-      admGo(Number(b.dataset.admstep));
+      const n = Number(b.dataset.admstep);
+      if(n === 7){ admOpenDone(); return; }   /* v3.28 Step 69 — 7번: 완성본 확인 화면 미리보기 */
+      admGo(n);
       syncAdminBar();
     });
   }
@@ -5344,6 +5398,7 @@
     void lkModal.offsetWidth;
     lkModal.classList.add('on');
     setTimeout(function(){
+      if(isAdmin()) return; /* v3.28 Step 69 — 관리자 프리패스·7번 미리보기는 비번 입력이 필요 없어 키보드를 띄우지 않는다 */
       try{ if(p) p.focus({preventScroll:true}); }catch(e){}
     }, 60);
   }
@@ -5393,6 +5448,13 @@
   function lkSubmit(){
     const p = $('#lkPin'), go = $('#lkGo');
     const pin = String((p && p.value) || '').trim();
+    /* v3.28 Step 69 — 관리자 모드 프리패스: 비번이 비어 있거나 아무 숫자여도 검증·서버 호출 없이 샘플 완성본을 즉시 표시.
+       일반 고객 모드는 기존과 동일하게 4자리 숫자 검증 후 /upgrade/lookup 호출. */
+    if(isAdmin()){
+      lkResultReset();
+      lkShowDone(adminSampleDone());
+      return;
+    }
     if(!/^\d{4}$/.test(pin)){ lkShowErr('숫자 4자리 비밀번호를 입력해 주세요.'); return; }
     lkResultReset();
     if(go){ go.disabled = true; go.textContent = '확인 중...'; }
