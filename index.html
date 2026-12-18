@@ -481,7 +481,7 @@
     background:var(--paper);border:1px solid var(--line);border-radius:13px;
   }
   #p1 .tvask-t{
-    margin:0 0 10px;font-size:14px;font-weight:800;
+    margin:0 0 10px;font-size:14px;font-weight:600;
     letter-spacing:-.025em;line-height:1.45;color:var(--ink);
   }
   #p1 .tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
@@ -491,29 +491,29 @@
     border:1px solid var(--card-line);border-radius:11px;box-shadow:var(--card-sh);
   }
   #p1 .tvbox-t{
-    margin:0 0 8px;font-size:13.4px;font-weight:800;
+    margin:0 0 8px;font-size:13.4px;font-weight:600;
     letter-spacing:-.025em;line-height:1.42;color:var(--ink);
   }
   #p1 .tvbox-sub{
-    display:inline-block;margin-top:1px;font-size:11.8px;font-weight:700;
-    letter-spacing:-.015em;color:var(--brass-t);
+    display:inline-block;margin-top:1px;font-size:11.8px;font-weight:400;
+    letter-spacing:-.015em;color:var(--ink-3);
   }
   #p1 .tvlist{list-style:none;margin:0;padding:0}
   #p1 .tvlist li{
     position:relative;padding:0 0 0 9px;
-    font-size:12.4px;line-height:1.62;letter-spacing:-.012em;color:var(--ink-2);
+    font-size:12.4px;font-weight:400;line-height:1.62;letter-spacing:-.012em;color:var(--ink-2);
   }
   #p1 .tvlist li + li{margin-top:5px}
   #p1 .tvlist li::before{
     content:"";position:absolute;left:0;top:.66em;width:3px;height:3px;
     border-radius:50%;background:var(--brass);
   }
-  #p1 .tvlist b{font-weight:700;color:var(--ink)}
-  #p1 .tvnote{display:block;font-size:11.6px;line-height:1.55;letter-spacing:-.012em;color:var(--ink-2)}
+  #p1 .tvlist b{font-weight:600;color:var(--ink)}
+  #p1 .tvnote{display:block;font-size:11.6px;line-height:1.55;letter-spacing:-.012em;color:var(--ink-3)}
   #p1 .tvwarn{
     margin:9px 0 0;padding:7px 8px;border-radius:8px;
     background:var(--tint);border:1px solid var(--btn-line);
-    font-size:11.9px;font-weight:700;line-height:1.55;letter-spacing:-.015em;color:var(--ink);
+    font-size:11.8px;font-weight:500;line-height:1.55;letter-spacing:-.015em;color:var(--ink-2);
   }
   @media (max-width:359px){
     #p1 .tvask{padding:11px 8px 9px}
@@ -1223,21 +1223,21 @@
         <li><span class="k">TV 벽걸이 브라켓 <span class="ksub">(85인치 이상 · 삼성 타공)</span></span><span class="ld" aria-hidden="true"></span><span class="v">200,000원</span></li>
       </ul>
       <div class="tvask">
-        <p class="tvask-t">📺 TV 벽걸이 어디에 맡길까요?</p>
+        <p class="tvask-t">TV 벽걸이 어디에 맡길까요?</p>
         <div class="tvgrid">
           <div class="tvbox">
-            <p class="tvbox-t">🏢 삼성 공식 설치</p>
+            <p class="tvbox-t">삼성 공식 설치</p>
             <ul class="tvlist">
-              <li><b>타공(구멍 뚫기)만 가능</b> · 브라켓 별도 구매</li>
-              <li><b>선정리 불가</b> <span class="tvnote">(필요하면 시공업체 다시 불러야 해요)</span></li>
+              <li>타공(구멍 뚫기)만 가능 · 브라켓 별도 구매</li>
+              <li>선정리 불가 <span class="tvnote">(필요하면 시공업체 다시 불러야 해요)</span></li>
             </ul>
-            <p class="tvwarn">⚠️ 원하시면 설치 전 매니저에게 꼭 미리 요청해 주세요!</p>
+            <p class="tvwarn">원하시면 설치 전 매니저에게 꼭 미리 요청해 주세요.</p>
           </div>
           <div class="tvbox">
-            <p class="tvbox-t">🛠️ 전문 시공업체 <span class="tvbox-sub">(원스탑 해결)</span></p>
+            <p class="tvbox-t">전문 시공업체 <span class="tvbox-sub">(원스탑 해결)</span></p>
             <ul class="tvlist">
-              <li><b>타공 · 무타공</b> 모두 가능</li>
-              <li>지저분한 <b>셋탑 숨기기 + 선정리 + 사운드바</b>까지 한 번에 끝!</li>
+              <li>타공 · 무타공 모두 가능</li>
+              <li>지저분한 셋탑 숨기기 + 선정리 + 사운드바까지 한 번에 끝</li>
             </ul>
           </div>
         </div>
