@@ -4142,6 +4142,7 @@
   }
 
   let lastResult = null;
+  let lastResultSource = null;
 
   function syncFlowTag(){
     const el = $('#flowTag');
@@ -4168,9 +4169,26 @@
     requestAI();
   }
 
+  /* 관리자 바로가기 6 — 유료 /generate API를 부르지 않고 STEP 6 화면만 보여 준다.
+     이미 AI로 만든 원고가 있으면 그대로 두고, 없으면 지금 입력 기준의 로컬 엔진 미리보기를 그린다.
+     (AI 호출은 STEP 6의 '다른 구성으로 다시 쓰기'·'다른 말투로 다시 쓰기'를 누를 때만 일어난다) */
+  function previewStep6(){
+    syncFlowTag();
+    /* 이미 AI로 만든 원고가 있으면 그대로 둔다. 로컬 미리보기는 지금 입력 기준으로 다시 그린다 */
+    if(lastResult && lastResult.blocks && lastResult.blocks.length && lastResultSource === 'ai'){
+      setAiStatus(null);
+      setCopyState(true);
+      return;
+    }
+    setAiStatus(null);
+    paintResult(gen(state.view || 'calm', state.flow), 'local');
+    setCopyState(true);
+  }
+
   /* 로딩 상태 — 본문은 스켈레톤, 복사 버튼은 잠금 */
   function paintLoading(){
     lastResult = null;
+    lastResultSource = null;
     setCopyState(false);
     setAiStatus('loading', 'AI가 고객님 입력을 바탕으로 자연스러운 후기를 쓰고 있어요. 20~30초 안팎 걸립니다.');
     const paper = $('#resPaper');
@@ -4199,6 +4217,7 @@
   /* 원고를 종이에 그리고 통계를 다시 계산한다 (기본 엔진 · AI 공통) */
   function paintResult(r, source){
     lastResult = r;
+    lastResultSource = source || null;
     const ptag = $('#personaTag');
     if(ptag) ptag.innerHTML = '말투 · <b>' + esc(r.personaLabel || '서버가 골라 줌') + '</b>';
     const ftag = $('#flowTag');
@@ -4529,6 +4548,9 @@
     syncWhyCount(); syncSwitches();
     paintFieldPlaceholders(); /* 처음부터 — 예시문도 새로 랜덤 */
     hideReactToast(); /* 처음부터 — 모든 섹션 리액션 바 숨김 */
+    lastResult = null; lastResultSource = null; /* 처음부터 — 남아 있던 원고 미리보기와 통계도 비움 */
+    const paper = $('#resPaper'); if(paper) paper.innerHTML = '';
+    const st = $('#resStats'); if(st) st.innerHTML = '';
     syncChips(); renderCmp(); syncCmpNone(); paint();
     window.scrollTo({top:0, behavior:'smooth'});
   });
@@ -4611,7 +4633,8 @@
     state.step = Math.max(1, Math.min(6, Number(n) || 1));
     if(state.step === 6) state.view = state.persona || state.view || 'calm';
     paint();
-    if(state.step === 6) render();
+    /* 관리자 바로가기로 STEP 6에 들어갈 때는 API를 부르지 않고 미리보기만 그린다 */
+    if(state.step === 6) previewStep6();
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
@@ -4726,7 +4749,7 @@
       if(s.complex !== undefined) $('#complexName').value = s.complex;
       syncChips(); paint();
     },
-    go:function(n){ state.step = n; paint(); if(n===6){ render(); } },
+    go:function(n){ state.step = n; paint(); if(n===6){ previewStep6(); } },
     gen:function(p, f){ return gen(p, f); },
     flow:function(){ return state.flow; },
     setFlow:function(f){ state.flow = ((f % 4) + 4) % 4; if(state.step === 6) render(); else syncFlowTag(); return state.flow; },
