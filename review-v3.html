@@ -36,6 +36,13 @@
     --tint:rgba(155,123,63,.10);
     --bar:rgba(245,240,230,.94);
     --shadow:0 1px 0 rgba(0,0,0,.03), 0 18px 40px -28px rgba(66,52,26,.5);
+    /* v3.12 리액션 팝업 — 톤다운 웜 스톤 (다크모드는 아래에서 모카로 바꾼다) */
+    --rt-bg:#e8ddc9;
+    --rt-line:#d2bfa2;
+    --rt-ink:#4a3b2c;
+    --rt-badge-bg:rgba(97,74,47,.10);
+    --rt-badge-line:rgba(97,74,47,.22);
+    --rt-sh:0 5px 14px -10px rgba(74,59,44,.42);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -64,6 +71,12 @@
       --tint:rgba(203,171,109,.13);
       --bar:rgba(18,17,15,.94);
       --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 44px -28px rgba(0,0,0,.95);
+      --rt-bg:#6f5f4f;
+      --rt-line:#8a7864;
+      --rt-ink:#fdfaf5;
+      --rt-badge-bg:rgba(253,250,245,.14);
+      --rt-badge-line:rgba(253,250,245,.24);
+      --rt-sh:0 6px 14px -8px rgba(0,0,0,.6);
     }
   }
 
@@ -197,12 +210,12 @@
     display:flex;align-items:center;
   }
   .rtbar{
-    display:flex;align-items:center;gap:7px;width:100%;min-height:38px;
-    padding:4px 12px 4px 9px;border-radius:11px;
-    background:rgba(76,57,43,.92);
-    border:1px solid rgba(255,246,232,.22);
-    box-shadow:0 6px 14px -8px rgba(45,32,22,.5);
-    color:#fffaf1;
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:38px;
+    padding:4px 14px;border-radius:12px;
+    background:var(--rt-bg);
+    border:1px solid var(--rt-line);
+    box-shadow:var(--rt-sh);
+    color:var(--rt-ink);
     opacity:0;visibility:hidden;transform:translateY(-4px) scale(.985);
     transition:opacity .2s ease, transform .2s cubic-bezier(.2,.8,.3,1), visibility .2s;
   }
@@ -216,22 +229,15 @@
   .rt-badge{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;
     width:22px;height:22px;border-radius:7px;font-size:11.5px;line-height:1;
-    background:rgba(255,246,232,.14);
-    border:1px solid rgba(255,246,232,.24);
+    background:var(--rt-badge-bg);
+    border:1px solid var(--rt-badge-line);
   }
-  .rt-body{flex:1 1 auto;min-width:0}
+  /* 아이콘과 멘트를 한 덩어리로 가운데 정렬 — 멘트가 두 줄이 되어도 가운데 선에 맞춘다 */
+  .rt-body{flex:0 1 auto;min-width:0}
   .rt-text{
     margin:0;font-size:12px;line-height:1.28;font-weight:600;
-    letter-spacing:-.008em;color:#fffaf1;
+    letter-spacing:-.008em;color:var(--rt-ink);text-align:center;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
-  }
-  /* 라벨은 본문 안에 붙여 쓰는 굵은 머리말 — 두 줄로 넘어가도 본문 왼쪽 선에 맞춰 접힌다 */
-  .rt-label{
-    font-size:10.9px;font-weight:800;letter-spacing:.01em;
-    color:rgba(255, 236, 205, .88);
-  }
-  .rt-label::after{
-    content:"·";margin:0 5px 0 4px;font-weight:700;color:rgba(255,236,205,.5);
   }
   @media (prefers-reduced-motion:reduce){
     .rtbar{transition:none}
@@ -1218,7 +1224,7 @@
 
     <h2 class="qh">구매 목적</h2>
     <div class="rtslot" data-slot="purpose" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="purpose"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="purpose"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="purpose">
       <button class="chip" type="button" data-value="honeymoon" aria-pressed="false">신혼가전</button>
@@ -1229,12 +1235,14 @@
 
     <h2 class="qh">산 품목 <span class="opt">여러 개 선택</span></h2>
     <div class="rtslot" data-slot="items" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="items"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="items"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="items" data-multi="1">
       <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고·키친핏</button>
       <button class="chip" type="button" data-value="kimchi" aria-pressed="false">김치냉장고</button>
       <button class="chip" type="button" data-value="tv" aria-pressed="false">TV</button>
+      <button class="chip" type="button" data-value="soundbar" aria-pressed="false">사운드바</button>
+      <button class="chip" type="button" data-value="movingstyle" aria-pressed="false">무빙스타일</button>
       <button class="chip" type="button" data-value="wash" aria-pressed="false">세탁건조기</button>
       <button class="chip" type="button" data-value="dresser" aria-pressed="false">에어드레서</button>
       <button class="chip" type="button" data-value="dish" aria-pressed="false">식기세척기</button>
@@ -1247,7 +1255,7 @@
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
-    <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 13개</p>
+    <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 15개</p>
     <p class="hint" id="step1Hint"></p>
 
     <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 옵션 고민하거나 추가 구매한 가전 & 이유 -->
@@ -1262,7 +1270,7 @@
 
     <h2 class="qh">거주 지역 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="region" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="region"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="region"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="region">
       <button class="chip" type="button" data-value="nam-samsan" aria-pressed="false">남구(삼산·달동)</button>
@@ -1276,7 +1284,7 @@
 
     <h2 class="qh">주거 형태 &amp; 단지명 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="housing" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="housing"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="housing"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="housing">
       <button class="chip" type="button" data-value="apt" aria-pressed="false">아파트</button>
@@ -1291,7 +1299,7 @@
 
     <h2 class="qh">집 평수 <span class="opt">선택</span></h2>
     <div class="rtslot" data-slot="size" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="size"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="size"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="size">
       <button class="chip" type="button" data-value="s10" aria-pressed="false">10~20평대</button>
@@ -1301,7 +1309,7 @@
 
     <h2 class="qh">방문 계기 <span class="opt">여러 개 선택</span></h2>
     <div class="rtslot" data-slot="route" role="status" aria-live="polite" aria-atomic="true">
-      <div class="rtbar" data-rtbar="route"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-label"></span><span class="rt-msg"></span></p></div></div>
+      <div class="rtbar" data-rtbar="route"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="route" data-multi="1">
       <button class="chip" type="button" data-value="wedding" aria-pressed="false">웨딩박람회·플래너</button>
@@ -1583,6 +1591,8 @@
     fridge:{label:'냉장고·키친핏', tip:'키친핏은 주방 폭'},
     kimchi:{label:'김치냉장고', tip:'김치냉장고는 문 열림 방향과 자리 폭'},
     tv:{label:'TV', tip:'TV는 벽걸이 브라켓'},
+    soundbar:{label:'사운드바', tip:'사운드바는 TV 아래 자리와 연결'},
+    movingstyle:{label:'무빙스타일', tip:'무빙스타일은 이동 거치대와 전원 자리'},
     wash:{label:'세탁건조기', tip:'세탁건조기는 배수와 전기 조건'},
     dresser:{label:'에어드레서', tip:'에어드레서는 전원과 배수 위치'},
     dish:{label:'식기세척기', tip:'식기세척기는 설치 자리 폭'},
@@ -1666,7 +1676,7 @@
     move:'짐 싸다 현타 오셨죠… 후기는 제가 1분 만에 끝내드릴게요',
     replace:'수고했다 옛 가전아… 이제 새 걸로 호강할 시간 ✨'
   };
-  /* 산 품목 — 고른 개수(1~13)마다 다른 한 줄, index = 개수-1 */
+  /* 산 품목 — 고른 개수(1~15)마다 다른 한 줄, index = 개수-1 */
   const REACT_ITEMS = [
     '단품 하나? 에이~ 구경하다 하나 더 담으신 거 아니에요? 👀',
     '2개! 소소하게 시작하셨네요? (아직까지는요 😏)',
@@ -1680,7 +1690,9 @@
     '10개! 슬슬 "집에 콘센트가 모자란 거 아니에요?" 걱정될 정도 ⚡',
     '11개…! 이 집 이사하는 날 사다리차가 쉬지를 못하겠는데요 🚚',
     '12개! 이제 집에 없는 게 전자레인지 말곤 없으신 듯 ㅋㅋ',
-    '13개 올클리어! 님 혹시 새 집이 아니라 리조트 차리세요? 👑'
+    '13개! 님 혹시 새 집이 아니라 리조트 차리세요? 👑',
+    '14개! 이제 매장 진열대를 통째로 옮기신 수준인데요 🏬',
+    '15개 올클리어! 여기까지 담으시면 견적서가 책 한 권 됩니다 📚'
   ];
   const REACT_REGION = {
     'nam-samsan':'삼산·달동 라인… 울산 핫플 권역 거주 확인 완료. 📋',
@@ -3393,7 +3405,7 @@
       }
       const sig = msg.label + '|' + msg.text;
       const changed = bar.dataset.sig !== sig;
-      bar.querySelector('.rt-label').textContent = msg.label;
+      /* v3.12 — 앞 머리말(구분·개수 라벨)은 표시하지 않고 멘트만 보여 준다 */
       bar.querySelector('.rt-msg').textContent = msg.text;
       bar.dataset.sig = sig;
       bar.classList.add('on'); /* 고정 유지 — 지우는 쪽은 선택이 0개가 될 때뿐 */
