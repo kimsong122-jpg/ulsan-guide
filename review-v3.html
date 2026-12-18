@@ -1729,17 +1729,13 @@
 
     <p class="aistatus" id="aiStatus" hidden></p>
 
-    <!-- v3.20 · 사람 냄새 극대화 업그레이드 (10분 뒤 완성 · 3일 자동 삭제) — STEP 6 단일 메인 CTA -->
+    <!-- v3.21 · 사람 냄새 극대화 업그레이드 (10분 뒤 완성 · 4자리 비번 전용 · 3일 자동 삭제 안내) — STEP 6 단일 메인 CTA -->
     <div class="upgcard" id="upgCard">
       <p class="upg-lead">다 만들어진 초안, 매니저와 비서가 한 번 더 사람 냄새를 입혀 드려요</p>
-      <p class="upg-desc">무료 · 약 10분 뒤 완성 · 성함과 4자리 비번으로 3일간 확인</p>
+      <p class="upg-desc">무료 · 약 10분 뒤 완성 · 4자리 비번으로 3일간 확인</p>
       <button class="upgbtn" id="btnUpgrade" type="button" aria-expanded="false">✨ 사람 냄새 극대화 업그레이드 받기 (무료 · 10분 뒤 완성)</button>
       <div class="upgform" id="upgForm" hidden>
         <div class="lk-fields">
-          <div class="lk-field">
-            <label for="upgName">성함</label>
-            <input id="upgName" type="text" maxlength="40" autocomplete="off" placeholder="성함 (예: 홍길동)">
-          </div>
           <div class="lk-field">
             <label for="upgPin">숫자 4자리 비밀번호 <span class="hintx">(예: 휴대폰 뒷 4자리)</span></label>
             <input id="upgPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
@@ -1765,17 +1761,13 @@
   </section>
 </div>
 
-<!-- v3.20 · 내 완성본 후기 확인 모달 (성함 + 4자리 비번 → /upgrade/lookup) -->
+<!-- v3.21 · 내 완성본 후기 확인 모달 (4자리 비번 전용 → /upgrade/lookup) -->
 <div class="lk-mask" id="lkModal" hidden>
   <div class="lk-card" id="lkCard" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
     <div class="lk-eyebrow">MY UPGRADE</div>
     <h2 class="lk-title" id="lkTitle">🔍 내 완성본 후기 확인하기</h2>
-    <p class="lk-sub">신청할 때 적은 성함과 4자리 비번을 입력해 주세요. 완성본은 3일간 보관되고 3일 뒤 자동 삭제돼요.</p>
+    <p class="lk-sub">신청할 때 정한 4자리 비번을 입력해 주세요. 완성본은 3일간 보관되고 3일 뒤 자동 삭제돼요.</p>
     <div class="lk-fields">
-      <div class="lk-field">
-        <label for="lkName">성함</label>
-        <input id="lkName" type="text" maxlength="40" autocomplete="off" placeholder="성함 (예: 홍길동)">
-      </div>
       <div class="lk-field">
         <label for="lkPin">숫자 4자리 비밀번호</label>
         <input id="lkPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="숫자 4자리 (예: 휴대폰 뒷 4자리)">
@@ -5203,7 +5195,7 @@
     toast('관리자 모드 닫음 · 일반 화면으로 돌아왔어요');
   });
 
-  /* ═══════════════ v3.20 · 10분 뒤 사람 냄새 극대화 업그레이드 신청·조회 ═══════════════ */
+  /* ═══════════════ v3.21 · 10분 뒤 사람 냄새 극대화 업그레이드 신청·조회 (4자리 비번 전용) ═══════════════ */
   const UPGRADE_TICKET_KEY = 'review_upgrade_ticket';
 
   function readUpgradeTicket(){
@@ -5211,8 +5203,8 @@
       const raw = localStorage.getItem(UPGRADE_TICKET_KEY);
       if(!raw) return null;
       const t = JSON.parse(raw);
-      if(!t || !t.name || !/^\d{4}$/.test(String(t.pin || ''))) return null;
-      return t;
+      if(!t || !/^\d{4}$/.test(String(t.pin || ''))) return null;
+      return { pin: String(t.pin), etaAt: t.etaAt };
     }catch(e){ return null; }
   }
   function saveUpgradeTicket(t){
@@ -5241,8 +5233,8 @@
     const late = Number(t.etaAt) && Date.now() >= Number(t.etaAt);
     b.hidden = false;
     b.textContent = late
-      ? ('📝 ' + t.name + '님 · 완성본 확인해 보세요')
-      : ('📝 ' + t.name + '님 · 완료 예정 ' + fmtKSTClock(t.etaAt, false));
+      ? '📝 비번 **** · 완성본 확인해 보세요'
+      : ('📝 비번 **** 신청 중 · 완료 예정 ' + fmtKSTClock(t.etaAt, false));
   }
 
   /* ── 완성본 확인 모달 ── */
@@ -5262,14 +5254,13 @@
     if(!lkModal) return;
     lkResultReset();
     const t = readUpgradeTicket();
-    const n = $('#lkName'), p = $('#lkPin');
-    if(n) n.value = (t && t.name) ? t.name : '';
+    const p = $('#lkPin');
     if(p) p.value = (t && t.pin) ? String(t.pin) : '';
     lkModal.hidden = false;
     void lkModal.offsetWidth;
     lkModal.classList.add('on');
     setTimeout(function(){
-      try{ ((n && !n.value) ? n : (p || n)).focus({preventScroll:true}); }catch(e){}
+      try{ if(p) p.focus({preventScroll:true}); }catch(e){}
     }, 60);
   }
   function lkCloseModal(){
@@ -5302,7 +5293,7 @@
       '<h3 class="lk-done-title">' + esc(title) + '</h3>' +
       '<p class="lk-done-body" id="lkDoneBody"></p>' +
       '<button class="lk-copybtn" id="lkCopyBtn" type="button">📋 완성본 전체 복사하기</button>' +
-      '<p class="lk-note">⏳ 완성본은 3일 뒤 자동 삭제돼요' + (d.expiresAt ? ' (삭제 예정: ' + esc(fmtKSTClock(d.expiresAt, true)) + ')' : '') + '</p>';
+      '<p class="lk-note">⏳ 완성본은 3일 뒤 자동 삭제돼요</p>';
     $('#lkDoneBody').textContent = text;
     const cb = $('#lkCopyBtn');
     if(cb) cb.addEventListener('click', function(){
@@ -5314,23 +5305,21 @@
     });
   }
   function lkSubmit(){
-    const n = $('#lkName'), p = $('#lkPin'), go = $('#lkGo');
-    const name = String((n && n.value) || '').trim();
+    const p = $('#lkPin'), go = $('#lkGo');
     const pin = String((p && p.value) || '').trim();
-    if(!name){ lkShowErr('성함을 입력해 주세요.'); return; }
     if(!/^\d{4}$/.test(pin)){ lkShowErr('숫자 4자리 비밀번호를 입력해 주세요.'); return; }
     lkResultReset();
     if(go){ go.disabled = true; go.textContent = '확인 중...'; }
     fetch(REVIEW_API + '/upgrade/lookup', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({name:name, pin:pin})
+      body: JSON.stringify({pin: pin})
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(d){ return {status:res.status, d:d}; });
     }).then(function(out){
       const d = out.d || {};
       if(out.status === 404 || (d && d.error === 'not_found')){
-        lkShowErr('신청 내역을 찾을 수 없어요. 성함과 4자리 비번을 다시 확인해 주세요. (3일이 지나면 자동 삭제돼요)');
+        lkShowErr('신청 내역을 찾을 수 없어요. 4자리 비번을 다시 확인해 주세요. (3일이 지나면 자동 삭제돼요)');
         return;
       }
       if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
@@ -5352,7 +5341,7 @@
     if(e.key === 'Enter'){ e.preventDefault(); lkSubmit(); }
   });
 
-  /* ── STEP 6 · 업그레이드 신청 (성함 + 4자리 비번 → /upgrade/request) ── */
+  /* ── STEP 6 · 업그레이드 신청 (4자리 비번 전용 → /upgrade/request) ── */
   function upgErrShow(msg){
     const er = $('#upgErr');
     if(!er) return;
@@ -5365,7 +5354,7 @@
     done.hidden = false;
     done.innerHTML = '';
     const p1 = document.createElement('span');
-    p1.innerHTML = '신청이 완료됐어요! 약 10분 뒤 후기 메인 페이지 상단 <b>[내 완성본 확인하기]</b>에서 성함과 4자리 비번으로 3일간 확인할 수 있어요.';
+    p1.innerHTML = '신청이 완료됐어요! 약 10분 뒤 후기 메인 페이지 상단 <b>[내 완성본 확인하기]</b>에서 4자리 비번으로 3일간 확인할 수 있어요.';
     done.appendChild(p1);
     const sm = document.createElement('small');
     sm.textContent = '완료 예정 시각 ' + (fmtKSTClock(etaAt, false) || '약 10분 뒤') + ' · 3일 뒤 자동 삭제';
@@ -5376,10 +5365,8 @@
     return lastResult.blocks.map(function(b){ return b.v; }).join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
   }
   function upgSubmit(){
-    const nEl = $('#upgName'), pEl = $('#upgPin'), sb = $('#btnUpgSubmit');
-    const name = String((nEl && nEl.value) || '').trim();
+    const pEl = $('#upgPin'), sb = $('#btnUpgSubmit');
     const pin = String((pEl && pEl.value) || '').trim();
-    if(!name){ upgErrShow('성함을 입력해 주세요.'); return; }
     if(!/^\d{4}$/.test(pin)){ upgErrShow('숫자 4자리 비밀번호를 입력해 주세요. (예: 휴대폰 뒷 4자리)'); return; }
     if(!lastResult || !lastResult.blocks || !lastResult.blocks.length){
       upgErrShow('후기 초안이 아직 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.'); return;
@@ -5387,7 +5374,6 @@
     upgErrClear();
     if(sb){ sb.disabled = true; sb.textContent = '신청 중...'; }
     const payload = {
-      name: name,
       pin: pin,
       title: lastResult.title || '',
       text: draftTextForUpgrade(),
@@ -5401,8 +5387,12 @@
       return res.json().catch(function(){ return {}; }).then(function(d){ return {status:res.status, d:d}; });
     }).then(function(out){
       const d = out.d || {};
+      if(out.status === 409 || (d && d.error === 'pin_in_use')){
+        upgErrShow('이미 사용 중인 4자리 번호예요. 다른 4자리 숫자를 입력해 주세요!');
+        return;
+      }
       if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
-      saveUpgradeTicket({ name: name, pin: pin, etaAt: d.etaAt });
+      saveUpgradeTicket({ pin: pin, etaAt: d.etaAt });
       if($('#upgForm')) $('#upgForm').hidden = true;
       const b = $('#btnUpgrade');
       if(b){
@@ -5431,7 +5421,7 @@
     upgErrClear();
     this.setAttribute('aria-expanded', willShow ? 'true' : 'false');
     if(willShow){
-      try{ $('#upgName').focus({preventScroll:true}); }catch(e){}
+      try{ $('#upgPin').focus({preventScroll:true}); }catch(e){}
     }
   });
   if($('#btnUpgCancel')) $('#btnUpgCancel').addEventListener('click', function(){
