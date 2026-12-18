@@ -1470,15 +1470,16 @@
     <div class="whyfold" id="whyFold" data-open="0">
       <div class="whyfold-body" id="whyFoldBody">
         <div class="chips" data-group="whyChips" data-multi="1">
-          <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
-          <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·제품은 솔직히 제외</button>
           <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 모델과 비슷한 금액으로 고급 모델 업그레이드</button>
+          <button class="chip hchip" type="button" data-value="subs" aria-pressed="false">💎 구독은 이득인 경우만 추천</button>
+          <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
           <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
+          <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·제품은 솔직히 제외</button>
           <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
           <button class="chip hchip" type="button" data-value="ask" aria-pressed="false">💬 많은 질문을 해도 친절하게 다 해결해 줌</button>
           <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
-          <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
           <button class="chip hchip" type="button" data-value="solve" aria-pressed="false">🛠️ 예상치 못한 상황도 끝까지 해결해 줌</button>
+          <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
         </div>
       </div>
       <button class="foldbtn" type="button" id="whyFoldBtn" aria-expanded="false" aria-controls="whyFoldBody">더 보기 ▾</button>
@@ -1955,9 +1956,11 @@
     ask:{label:'많은 질문을 해도 친절하게 다 해결해 줌', say:'많은 질문에도 친절하게 해결'},
     ship:{label:'배송일·설치 주의사항 미리 체크', say:'배송일·설치 주의사항 사전 체크'},
     mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'},
-    solve:{label:'예상치 못한 상황도 끝까지 해결해 줌', say:'예상치 못한 상황까지 끝까지 해결'}
+    solve:{label:'예상치 못한 상황도 끝까지 해결해 줌', say:'예상치 못한 상황까지 끝까지 해결'},
+    subs:{label:'구독은 이득인 경우만 추천', say:'구독은 이득인 경우만 추천'}
   };
-  const WHY_ORDER = ['fit','trim','upgrade','price','time','ask','ship','mood','solve'];
+  /* 1·2번(upgrade·subs)이 접힌 상태에서 선명하게 먼저 보이는 주력 상담 강점 */
+  const WHY_ORDER = ['upgrade','subs','fit','price','trim','time','ask','ship','solve','mood'];
 
   /* STEP 5 — 장면 칩을 고르면 나타나는 원클릭 문장 스타터(2~3개). 누르면 빈칸 ○○를 둔 뼈대 문장이 입력칸에 붙는다 */
   const STARTERS = {
@@ -1975,6 +1978,11 @@
       '보급 모델 보러 갔는데 비슷한 금액이면 윗급이 낫다고 해서 ○○로 업그레이드했어요.',
       '같은 예산 안에서 더 높은 등급 ○○을 추천해 주셔서 바로 올렸어요.',
       '보급형이랑 금액 차이가 크지 않아서 ○○로 올렸는데 만족스러워요.'
+    ],
+    subs:[
+      '무조건 구독을 권하는 게 아니라 이득인 품목만 골라 추천해 주셨어요.',
+      '일시불로 사는 게 나은 것과 구독이 나은 걸 나눠서 ○○만 구독으로 추천해 주셨어요.',
+      '월 구독료랑 혜택을 따져 보시고 ○○은 구독이 더 이득이라고 짚어 주셨어요.'
     ],
     price:[
       '카드 할인·상품권·페이백까지 다 합친 금액으로 ○○만원이라고 한눈에 정리해 주셨어요.',
