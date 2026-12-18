@@ -206,7 +206,7 @@
   /* STEP 2 리액션 — 각 소제목 바로 아래에 미리 비워 둔 인라인 슬롯(42px) 안에서만 톡 튀어나온다.
      슬롯 높이가 이미 잡혀 있어 칩이 덜컥 밀리지 않고, 소제목·칩을 하나도 가리지 않는다 */
   .rtslot{
-    height:42px;margin:-4px 0 2px;
+    height:42px;margin:-4px 0 7px;
     display:flex;align-items:center;
   }
   .rtbar{
@@ -1404,8 +1404,11 @@
       <div class="rtbar" data-rtbar="items"><span class="rt-badge" aria-hidden="true">💬</span><div class="rt-body"><p class="rt-text"><span class="rt-msg"></span></p></div></div>
     </div>
     <div class="chips" data-group="items" data-multi="1">
-      <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고·키친핏</button>
+      <button class="chip" type="button" data-value="fridge" aria-pressed="false">냉장고</button>
+      <button class="chip" type="button" data-value="onedoor3" aria-pressed="false">1도어냉장고 3개</button>
+      <button class="chip" type="button" data-value="onedoor2" aria-pressed="false">1도어냉장고 2개</button>
       <button class="chip" type="button" data-value="kimchi" aria-pressed="false">김치냉장고</button>
+      <button class="chip" type="button" data-value="wine" aria-pressed="false">와인냉장고</button>
       <button class="chip" type="button" data-value="tv" aria-pressed="false">TV</button>
       <button class="chip" type="button" data-value="soundbar" aria-pressed="false">사운드바</button>
       <button class="chip" type="button" data-value="movingstyle" aria-pressed="false">무빙스타일</button>
@@ -1413,6 +1416,7 @@
       <button class="chip" type="button" data-value="dresser" aria-pressed="false">에어드레서</button>
       <button class="chip" type="button" data-value="dish" aria-pressed="false">식기세척기</button>
       <button class="chip" type="button" data-value="induction" aria-pressed="false">인덕션</button>
+      <button class="chip" type="button" data-value="oven" aria-pressed="false">오븐</button>
       <button class="chip" type="button" data-value="water" aria-pressed="false">정수기</button>
       <button class="chip" type="button" data-value="ac" aria-pressed="false">에어컨</button>
       <button class="chip" type="button" data-value="sac" aria-pressed="false">시스템에어컨</button>
@@ -1421,7 +1425,7 @@
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
     </div>
-    <p class="mininote">에어컨·시스템에어컨은 <b>둘 중 하나만</b> 선택됩니다 · 최대 15개</p>
+    <p class="mininote">냉장고(일반·1도어)와 에어컨(일반·시스템)은 <b>각각 1개씩만</b> 선택됩니다 · 최대 17개</p>
     <p class="hint" id="step1Hint"></p>
 
     <!-- v3.12 공식 3 — 핵심 품목 기준 전환: 옵션 고민 · 빼거나 추가 구매한 가전 -->
@@ -1490,7 +1494,7 @@
 
   <!-- ───────── Step 2 (화면상 STEP 2/6) · 비교 경험 ───────── -->
   <section class="step" data-step="2" hidden>
-    <h1>다른 곳도 <span class="gold">보고 오셨나요?</span></h1>
+    <h1>다른 곳도 <span class="gold">비교해 보셨나요?</span></h1>
     <p class="sub">비교하고 오셨다면 어디를 보셨는지 골라 주세요. 고르신 곳은 다음 단계에서 한 곳씩 적어 주시면 후기에 담아 드립니다. 비교하지 않고 바로 오셨다면 아래 칩 하나만 눌러 주세요.</p>
 
     <div class="escrow">
@@ -1831,8 +1835,11 @@
 
   /* ═══════════════ 데이터 ═══════════════ */
   const ITEM = {
-    fridge:{label:'냉장고·키친핏', tip:'키친핏은 주방 폭'},
+    fridge:{label:'냉장고', tip:'키친핏은 주방 폭'},
+    onedoor3:{label:'1도어냉장고 3개', tip:'1도어냉장고는 문 열림 방향과 설치 자리'},
+    onedoor2:{label:'1도어냉장고 2개', tip:'1도어냉장고는 문 열림 방향과 설치 자리'},
     kimchi:{label:'김치냉장고', tip:'김치냉장고는 문 열림 방향과 자리 폭'},
+    wine:{label:'와인냉장고', tip:'와인냉장고는 설치 자리 폭과 전용 전원'},
     tv:{label:'TV', tip:'TV는 벽걸이 브라켓'},
     soundbar:{label:'사운드바', tip:'사운드바는 TV 아래 자리와 연결'},
     movingstyle:{label:'무빙스타일', tip:'무빙스타일은 이동 거치대와 전원 자리'},
@@ -1840,6 +1847,7 @@
     dresser:{label:'에어드레서', tip:'에어드레서는 전원과 배수 위치'},
     dish:{label:'식기세척기', tip:'식기세척기는 설치 자리 폭'},
     induction:{label:'인덕션', tip:'인덕션은 상판 아래 전기 용량'},
+    oven:{label:'오븐', tip:'오븐은 빌트인 자리 폭과 전원'},
     water:{label:'정수기', tip:'정수기는 급수·배수 위치'},
     ac:{label:'에어컨', tip:'에어컨은 실외기 자리와 배관'},
     sac:{label:'시스템에어컨', tip:'시스템에어컨은 천장 배관과 실외기실'},
@@ -1919,7 +1927,7 @@
     move:'짐 싸다 현타 오셨죠… 후기는 제가 1분 만에 끝내드릴게요',
     replace:'수고했다 옛 가전아… 이제 새 걸로 호강할 시간 ✨'
   };
-  /* 산 품목 — 고른 개수(1~15)마다 다른 한 줄, index = 개수-1 */
+  /* 산 품목 — 인정 품목 수(1~18)마다 다른 한 줄, index = 인정 개수-1 */
   const REACT_ITEMS = [
     '단품 하나? 에이~ 구경하다 하나 더 담으신 거 아니에요? 👀',
     '2개! 소소하게 시작하셨네요? (아직까지는요 😏)',
@@ -1935,8 +1943,13 @@
     '12개! 이제 집에 없는 게 전자레인지 말곤 없으신 듯 ㅋㅋ',
     '13개! 님 혹시 새 집이 아니라 리조트 차리세요? 👑',
     '14개! 이제 매장 진열대를 통째로 옮기신 수준인데요 🏬',
-    '15개 올클리어! 여기까지 담으시면 견적서가 책 한 권 됩니다 📚'
+    '15개! 견적서가 벌써 책 한 권 두께에 가까워지고 있네요 📚',
+    '16개! 이쯤 되면 매장 한 코너를 통째로 들이신 격이네요 🛍️',
+    '17개! 매장 진열대가 텅 비는 게 아닌지 살짝 걱정됩니다 🫣',
+    '18개! 이제는 이사 날 트럭을 두 대 불러야 하실 듯요 🚛'
   ];
+  /* 산 품목 — 휴젠트·밥솥·음식물처리기만 골랐을 때(인정 품목 수 0개) */
+  const REACT_ITEMS_ZERO = '밥솥·휴젠트·음식물처리기는 품목 수엔 안 들어가지만 챙길 건 다 챙기셨네요 ㅎㅎ';
   const REACT_REGION = {
     'nam-samsan':'삼산·달동 라인… 울산 핫플 권역 거주 확인 완료. 📋',
     'nam-ok':'옥동·신정·야음 라인… 남구 생활권 정밀 확인 대상으로 분류합니다. 📋',
@@ -2206,6 +2219,20 @@
   const countWord = n => ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][n] || String(n);
   const label = k => ITEM[k] ? ITEM[k].label : k;
   const itemPhrase = () => state.items.map(label).join(', ');
+  /* 인정 품목 수 — 1도어냉장고 3개=3 · 2개=2 · 휴젠트/밥솥/음식물처리기=0 · 나머지=1.
+     선택 자체와 API 전송(items)에는 그대로 포함된다. */
+  const ITEM_COUNT = { onedoor3:3, onedoor2:2, hujent:0, rice:0, food:0 };
+  const MAX_ITEMS = 17;
+  const ITEM_EXCL_GROUPS = [['fridge','onedoor3','onedoor2'], ['ac','sac']];
+  function effectiveItemCount(){
+    return state.items.reduce(function(sum, k){
+      return sum + (Object.prototype.hasOwnProperty.call(ITEM_COUNT, k) ? ITEM_COUNT[k] : 1);
+    }, 0);
+  }
+  function itemExclusivePeers(v){
+    const g = ITEM_EXCL_GROUPS.find(function(grp){ return grp.indexOf(v) > -1; });
+    return g ? g.filter(function(x){ return x !== v; }) : [];
+  }
   function itemTitle(){
     const ls = state.items.map(label);
     return ls.length <= 2 ? ls.join('·') : ls.slice(0,2).join('·') + ' 등 ' + ls.length + '종';
@@ -3781,10 +3808,16 @@
     if(key === 'purpose'){
       text = REACT_PURPOSE[state.purpose] || '';
     } else if(key === 'items'){
-      const n = state.items.length;
-      if(!n) return null;
-      text = REACT_ITEMS[n-1] || '';
-      label = '산 품목 ' + n + '개';
+      if(!state.items.length) return null;
+      const n = effectiveItemCount();
+      if(!n){
+        /* 휴젠트·밥솥·음식물처리기만 고른 경우 — 품목 수 0개로 인정, 별도 멘트 */
+        text = REACT_ITEMS_ZERO;
+        label = '산 품목 ' + state.items.length + '개(수 미인정)';
+      } else {
+        text = REACT_ITEMS[n-1] || REACT_ITEMS[REACT_ITEMS.length-1];
+        label = '산 품목 ' + n + '개';
+      }
     } else if(key === 'region'){
       text = REACT_REGION[state.region] || '';
     } else if(key === 'housing'){
@@ -4349,11 +4382,11 @@
       const arr = state[key];
       const i = arr.indexOf(v);
       if(i < 0){
-        /* 에어컨 ↔ 시스템에어컨은 둘 중 1택 — 하나를 고르면 다른 하나는 자동 해제 */
+        /* 냉장고·1도어냉장고3개·1도어냉장고2개는 셋 중 1택 · 에어컨 ↔ 시스템에어컨은 둘 중 1택 */
         if(key === 'items'){
-          const twin = v === 'ac' ? 'sac' : (v === 'sac' ? 'ac' : null);
-          const t = twin ? arr.indexOf(twin) : -1;
-          if(t > -1) arr.splice(t, 1);
+          const peers = itemExclusivePeers(v).filter(function(p){ return arr.indexOf(p) > -1; });
+          if(arr.length - peers.length >= MAX_ITEMS) return;
+          peers.forEach(function(p){ arr.splice(arr.indexOf(p), 1); });
         }
         arr.push(v);
       } else {
