@@ -1259,12 +1259,12 @@
     margin:11px 0 0;padding:8px 10px;border-radius:10px;background:#fbe7dd;border:1px solid #e2a68f;
     font-size:11.6px;line-height:1.6;font-weight:800;color:#8a2f1c;
   }
-  /* v3.36 Step 77 — 가이드 맨 아래 바로가기 버튼 (.gg-actions: 1행 블로그 풀폭 + 2행 카페 2열) */
-  .gg-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:11px 0 0;min-width:0}
+  /* v3.36 Step 77 — 가이드 맨 아래 바로가기 버튼 (.gg-actions: 1행 블로그 풀폭 + 2행 카페 3열) */
+  .gg-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 0;min-width:0}
   .gg-act{
-    display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:8px 4px;
+    display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:8px 3px;
     border-radius:11px;text-decoration:none;text-align:center;
-    font-size:clamp(11.4px,3.2vw,13px);line-height:1.2;font-weight:800;letter-spacing:-.03em;
+    font-size:clamp(11px,3vw,12.6px);line-height:1.2;font-weight:800;letter-spacing:-.03em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     background:#fffaf0;color:#5a3d12;border:1px solid #c9a86b;
     box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 4px 10px -8px rgba(90,61,18,.4);
@@ -1279,6 +1279,7 @@
   }
   .gg-act--cafe{background:linear-gradient(160deg,#fff6e2,#fbe9c8);border-color:#c9a86b;color:#6a4614}
   .gg-act--wed{background:linear-gradient(160deg,#fff3ea,#fbe0ce);border-color:#d8a685;color:#8a3b1c}
+  .gg-act--dir{background:linear-gradient(160deg,#fff2f6,#fbe1ea);border-color:#d99cb3;color:#7e2b4b}
   .gg-act:active{transform:scale(.985)}
   .gg-act:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   @media (prefers-color-scheme: dark){
@@ -1298,6 +1299,7 @@
     .gg-act--blog{background:linear-gradient(160deg,var(--brass-2),var(--solid));border-color:transparent;color:#14110c}
     .gg-act--cafe{background:#33281c;border-color:#6b5438;color:#e6c98f}
     .gg-act--wed{background:#3a2a22;border-color:#7d5a48;color:#f0c8a8}
+    .gg-act--dir{background:#38242e;border-color:#7c4d62;color:#f0b8cf}
   }
   /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
   .lk-mask.lock-mode{
@@ -4566,15 +4568,16 @@
     if(st) addStarter(st.dataset.starter);
   });
 
-  /* v3.37 — 게시 채널 버튼 클릭(네이버 블로그 · 위위유 · 결직웨딩) */
+  /* v3.37 — 게시 채널 버튼 클릭(네이버 블로그 · 위위유 · 결직웨딩 · 다이렉트) */
   document.addEventListener('click', function(e){
     try {
       if(!window.__RV3T) return;
-      var el = e.target && e.target.closest ? e.target.closest('#ggGoBlog, #ggGoWewiu, #ggGoKgwed') : null;
+      var el = e.target && e.target.closest ? e.target.closest('#ggGoBlog, #ggGoWewiu, #ggGoKgwed, #ggGoDirect') : null;
       if(!el) return;
       if(el.id === 'ggGoBlog') window.__RV3T.track('click_channel', 'naver_blog', {});
       else if(el.id === 'ggGoWewiu') window.__RV3T.track('click_channel', 'wiwiyu', {});
       else if(el.id === 'ggGoKgwed') window.__RV3T.track('click_channel', 'kgwed', {});
+      else if(el.id === 'ggGoDirect') window.__RV3T.track('click_channel', 'directwedding', {});
     } catch(e){}
   }, true);
 
@@ -5782,8 +5785,8 @@
           '<div class="gg-places">' +
             '<div class="gg-place">' +
               '<p class="gg-place-name">☕ 네이버 카페 <span class="gg-small">(이미 가입된 분)</span></p>' +
-              /* v3.35 Step 76 — 카페 2곳 지정(위위유 · 결직웨딩) · 위치 추가 없이 글·사진만 안내 */
-              '<p class="gg-place-rule"><b>위위유 · 결직웨딩</b> 카페에 작성<br><b>(위치 추가 없이 글·사진만 자연스럽게 올려 주세요)</b></p>' +
+              /* v3.35 Step 76 + 다이렉트 추가 — 카페 3곳 지정(위위유 · 결직웨딩 · 다이렉트) · 위치 추가 없이 글·사진만 안내 */
+              '<p class="gg-place-rule"><b>위위유 · 결직웨딩 · 다이렉트</b> 카페에 작성<br><b>(위치 추가 없이 글·사진만 자연스럽게 올려 주세요)</b></p>' +
             '</div>' +
             '<div class="gg-place">' +
               '<p class="gg-place-name">📗 네이버 블로그 <span class="gg-small">(카페 미가입자)</span></p>' +
@@ -5802,11 +5805,12 @@
       '</ol>' +
       /* v3.33 Step 74 — 주의 문구에 '마지막 사은품 안내 문구 유지' 조건 추가 */
       '<p class="gg-warn" role="note">⚠️ 블로그 전체공개 + 위치 추가 + 마지막 사은품 안내 문구 유지가 꼭 있어야 사은품을 드릴 수 있어요!</p>' +
-      /* v3.36 Step 77 — 가이드 맨 아래 바로가기 버튼: 1행 블로그 글쓰기(풀폭) + 2행 위위유 카페·결직웨딩(2열) */
+      /* v3.36 Step 77 + 다이렉트 추가 — 가이드 맨 아래 바로가기 버튼: 1행 블로그 글쓰기(풀폭) + 2행 위위유·결직웨딩·다이렉트(3열) */
       '<div class="gg-actions" role="group" aria-label="블로그·카페 바로가기">' +
         '<a class="gg-act gg-act--blog" id="ggGoBlog" href="https://m.blog.naver.com/PostWriteForm.naver" target="_blank" rel="noopener noreferrer">📗 네이버 블로그 글쓰기</a>' +
-        '<a class="gg-act gg-act--cafe" id="ggGoWewiu" href="https://cafe.naver.com/wewiu" target="_blank" rel="noopener noreferrer">☕ 위위유 카페</a>' +
+        '<a class="gg-act gg-act--cafe" id="ggGoWewiu" href="https://cafe.naver.com/wewiu" target="_blank" rel="noopener noreferrer">☕ 위위유</a>' +
         '<a class="gg-act gg-act--wed" id="ggGoKgwed" href="https://kgwed.com/" target="_blank" rel="noopener noreferrer">💍 결직웨딩</a>' +
+        '<a class="gg-act gg-act--dir" id="ggGoDirect" href="https://cafe.naver.com/directwedding" target="_blank" rel="noopener noreferrer">💐 다이렉트</a>' +
       '</div>' +
     '</section>';
   }
