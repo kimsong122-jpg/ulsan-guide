@@ -1640,23 +1640,14 @@
       <p class="fphint">현대백화점 울산점 삼성스토어에서 마지막에 느끼신 금액이에요. 적어 주시면 후기 결정 문단에 그대로 담아 드려요.</p>
     </div>
 
-    <h2 class="qh">현대울산에서 뭐가 제일 좋았나요?</h2>
-    <div class="whyfold" id="whyFold" data-open="0">
-      <div class="whyfold-body" id="whyFoldBody">
-        <div class="chips" data-group="whyChips" data-multi="1">
-          <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 모델과 비슷한 금액으로 고급 모델 업그레이드</button>
-          <button class="chip hchip" type="button" data-value="subs" aria-pressed="false">💎 구독은 이득인 경우만 추천</button>
-          <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞게 추천</button>
-          <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
-          <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 필요 없는 옵션·제품은 솔직히 제외</button>
-          <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
-          <button class="chip hchip" type="button" data-value="ask" aria-pressed="false">💬 많은 질문을 해도 친절하게 다 해결해 줌</button>
-          <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송일·설치 주의사항 미리 체크</button>
-          <button class="chip hchip" type="button" data-value="solve" aria-pressed="false">🛠️ 예상치 못한 상황도 끝까지 해결해 줌</button>
-          <button class="chip hchip" type="button" data-value="mood" aria-pressed="false">☕ 상담 내내 분위기 편하고 질문하기 쉬움</button>
-        </div>
-      </div>
-      <button class="foldbtn" type="button" id="whyFoldBtn" aria-expanded="false" aria-controls="whyFoldBody">더 보기 ▾</button>
+    <h2 class="qh">상담하면서 특히 좋았던 점은요? <span class="opt">(선택 · 여러 개 가능)</span></h2>
+    <div class="chips" data-group="whyChips" data-multi="1">
+      <button class="chip hchip" type="button" data-value="upgrade" aria-pressed="false">⬆️ 보급 가격대로 고급 모델 업그레이드</button>
+      <button class="chip hchip" type="button" data-value="trim" aria-pressed="false">✂️ 불필요한 옵션·구독은 솔직히 제외</button>
+      <button class="chip hchip" type="button" data-value="fit" aria-pressed="false">📐 우리 집 구조·평수에 딱 맞는 설계</button>
+      <button class="chip hchip" type="button" data-value="price" aria-pressed="false">💳 카드·상품권·페이백 체감가 한눈에 정리</button>
+      <button class="chip hchip" type="button" data-value="time" aria-pressed="false">⏳ 계약 재촉 없이 편하게 고민할 시간</button>
+      <button class="chip hchip" type="button" data-value="ship" aria-pressed="false">🚚 배송·설치 주의사항 & 돌발상황 끝까지 케어</button>
     </div>
 
     <!-- v3.12 공식 4 — 다품목·구독·혜택 체감 구조 (상담 경험 바로 아래) -->
@@ -1687,16 +1678,6 @@
           <span class="ts">끄면 추천 문구 없이 후기만 완성됩니다</span>
         </span>
         <button class="switch" type="button" role="switch" id="swRec" data-sw="rec" aria-checked="true" aria-label="후기에 김수용 매니저 추천 한 줄 넣기"></button>
-      </div>
-    </div>
-
-    <!-- 매니저 추천 토글이 켜져 있을 때만 — 고마웠던 포인트 3종 -->
-    <div class="praiseblock" id="praiseBlock">
-      <p class="praiseh">매니저님께 고마웠던 포인트 <span class="opt">선택</span></p>
-      <div class="chips" data-group="praiseChips" data-multi="1">
-        <button class="chip hchip" type="button" data-value="easy" aria-pressed="false">🙂 설명이 쉬웠어요</button>
-        <button class="chip hchip" type="button" data-value="honest" aria-pressed="false">🤝 솔직해서 믿음이 갔어요</button>
-        <button class="chip hchip" type="button" data-value="care" aria-pressed="false">🫶 끝까지 신경 써주셨어요</button>
       </div>
     </div>
   </section>
@@ -2244,22 +2225,17 @@
     direct:'✔️ 가전을 알아보고 계신다면 삼성스토어 현대울산점 김수용 매니저님께 상담받아 보시길 권합니다.'
   };
 
-  /* STEP 4 — 상담 경험: 구체적 장면 9종 (다중 선택, ♥ 하트 연출)
-     label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미(고정 문장 복붙 방지) */
+  /* STEP 4 — 상담 경험: 중복 제거 통합 6종 (다중 선택)
+     label = 고객 화면에 보이는 장면 문구, say = 서버로 넘길 핵심 의미 */
   const WHY = {
-    fit:{label:'우리 집 구조·평수에 딱 맞게 추천', say:'우리 집 구조·평수에 맞춘 모델 추천'},
-    trim:{label:'필요 없는 옵션·제품은 솔직히 제외', say:'불필요한 옵션·제품 제외'},
-    upgrade:{label:'보급 모델과 비슷한 금액으로 고급 모델 업그레이드', say:'보급형과 비슷한 금액으로 상위 모델 업그레이드'},
+    upgrade:{label:'보급 가격대로 고급 모델 업그레이드', say:'보급형 가격대로 상위 모델 업그레이드'},
+    trim:{label:'불필요한 옵션·구독은 솔직히 제외', say:'불필요한 옵션과 구독은 제외하고 꼭 필요한 것만 추천'},
+    fit:{label:'우리 집 구조·평수에 딱 맞는 설계', say:'우리 집 구조·평수에 딱 맞춘 모델 설계'},
     price:{label:'카드·상품권·페이백 체감가 한눈에 정리', say:'카드·상품권·페이백 체감가 정리'},
-    time:{label:'계약 재촉 없이 편하게 고민할 시간', say:'재촉 없는 고민할 시간'},
-    ask:{label:'많은 질문을 해도 친절하게 다 해결해 줌', say:'많은 질문에도 친절하게 해결'},
-    ship:{label:'배송일·설치 주의사항 미리 체크', say:'배송일·설치 주의사항 사전 체크'},
-    mood:{label:'상담 내내 분위기 편하고 질문하기 쉬움', say:'편안한 상담 분위기'},
-    solve:{label:'예상치 못한 상황도 끝까지 해결해 줌', say:'예상치 못한 상황까지 끝까지 해결'},
-    subs:{label:'구독은 이득인 경우만 추천', say:'구독은 이득인 경우만 추천'}
+    time:{label:'계약 재촉 없이 편하게 고민할 시간', say:'재촉 없이 편하게 고민할 시간'},
+    ship:{label:'배송·설치 주의사항 & 돌발상황 끝까지 케어', say:'배송·설치 주의사항 사전 체크 및 끝까지 케어'}
   };
-  /* 1·2번(upgrade·subs)이 접힌 상태에서 선명하게 먼저 보이는 주력 상담 강점 */
-  const WHY_ORDER = ['upgrade','subs','fit','price','trim','time','ask','ship','solve','mood'];
+  const WHY_ORDER = ['upgrade','trim','fit','price','time','ship'];
 
   /* STEP 5 — 장면 칩을 고르면 나타나는 원클릭 문장 스타터(2~3개). 누르면 빈칸 ○○를 둔 뼈대 문장이 입력칸에 붙는다 */
   const STARTERS = {
@@ -2322,7 +2298,7 @@
     honest:{label:'솔직해서 믿음이 갔어요', say:'과장 없이 솔직하게 안내해 준 점', clause:'과장 없이 솔직하게 말해 주신 것'},
     care:{label:'끝까지 신경 써주셨어요', say:'마무리까지 신경 써 준 점', clause:'마무리까지 신경 써 주신 것'}
   };
-  const PRAISE_ORDER = ['easy','honest','care'];
+  const PRAISE_ORDER = [];
 
   /* ═══════════════ 상태 ═══════════════ */
   const state = {
@@ -5365,7 +5341,7 @@
     cmpStores:[ADM_S1, ADM_S2],
     cmpPrice:{}, cmpMood:{}, cmpMemo:{}, cmpOpen:{}, cmpDone:{}, memoIdx:{},
     whyChips:['fit','trim','price'],
-    praiseChips:['easy','honest'],
+    praiseChips:[],
     whyMemo:'다른 매장은 계약하고 나서 견적서를 준다고 했는데, 여기는 그 자리에서 항목별로 비교해서 보여 주셨어요. 주방 폭을 다시 재 가면서 키친핏 사이즈를 맞춰 주신 것도 컸고요.',
     originPrice:'2,200', finalPrice:'1,750', subMonthly:'59,000',
     itemStory:'냉장고 냉툭튀랑 키친핏 사이에서 고민하다가, 주방 폭을 다시 재보고 장 시공비 설명을 듣고 키친핏으로 정했어요.',
