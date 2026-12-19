@@ -1162,55 +1162,79 @@
   .lk-photobtn:active{transform:scale(.99)}
   .lk-photobtn[disabled]{opacity:.55;cursor:default}
   .lk-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;font-weight:600;color:var(--ink-3)}
-  /* v3.30 Step 71 — 1회용 사진 창고 위젯 (#photoWarehouseBox) */
+  /* v3.30 Step 71 — 1회용 사진 창고 위젯 (#photoWarehouseBox)
+     v3.38 Step 78 — 고객용 위젯 개편: 재고 있는 폴더만 큰 카테고리(group_name)별로 묶고,
+     맞춤 추천 배지 · 상단 선택 수 바 · 폴더별 −/숫자/+ · 하단 큰 받기 버튼 · 썸네일 그리드 저장 */
   .pw-box{margin:9px 0 0;padding:12px 11px;border-radius:13px;background:var(--paper);border:1px dashed var(--line);min-width:0}
   .pw-msg{margin:0;font-size:12.4px;line-height:1.6;font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
   .pw-msg:empty{display:none}
-  .pw-picker{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .pw-picker{display:flex;flex-direction:column;gap:10px;margin-top:8px}
   .pw-picker:empty,.pw-results:empty{display:none}
   .pw-note{margin:0;font-size:11.6px;line-height:1.55;font-weight:600;color:var(--ink-3);overflow-wrap:anywhere}
+  .pw-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 11px;border-radius:11px;background:var(--tint);border:1px solid var(--brass);
+  }
+  .pw-bar strong{font-size:13.4px;font-weight:800;letter-spacing:-.01em;color:var(--brass-t);white-space:nowrap}
+  .pw-bar span{font-size:11.2px;line-height:1.4;font-weight:700;color:var(--ink-2);text-align:right}
+  .pw-bar.full{border-color:var(--brass-2)}
+  .pw-groups{display:flex;flex-direction:column;gap:10px}
+  .pw-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .pw-grouphead{
+    display:flex;align-items:center;gap:6px;margin:0 1px;
+    font-size:12.4px;line-height:1.4;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);
+  }
   .pw-cat{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
     padding:9px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);min-width:0;
   }
-  .pw-cat strong{min-width:0;font-size:12.8px;line-height:1.45;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
-  .pw-cat .pw-sub{flex:0 0 100%;margin:0;font-size:11.4px;font-weight:600;color:var(--ink-3)}
+  .pw-cat.on{border-color:var(--brass);background:var(--tint)}
+  .pw-catinfo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1}
+  .pw-catname{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;font-size:12.8px;line-height:1.4;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+  .pw-rec{
+    display:inline-flex;align-items:center;flex:0 0 auto;padding:2px 6px;border-radius:999px;
+    font-size:10px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--solid-ink);
+    background:linear-gradient(160deg,var(--brass-2),var(--brass));
+  }
+  .pw-remain{font-size:11.2px;line-height:1.4;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .pw-remain b{color:var(--ink-2);font-weight:800}
   .pw-qty{display:flex;align-items:center;gap:5px;flex:0 0 auto}
   .pw-qty button{
-    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:9px;
-    border:1px solid var(--btn-line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:11px;
+    border:1.5px solid var(--btn-line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;line-height:1;cursor:pointer;
   }
-  .pw-qty button:disabled{opacity:.4;cursor:default}
-  .pw-qty output{min-width:32px;text-align:center;font-size:12.4px;font-weight:800;color:var(--ink)}
-  .pw-total{margin:1px 0 0;font-size:11.8px;font-weight:700;color:var(--ink-3)}
+  .pw-qty button:disabled{opacity:.38;cursor:default}
+  .pw-qty output{min-width:30px;text-align:center;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
   .pw-claim{
-    display:block;width:100%;min-height:44px;padding:10px;border-radius:12px;cursor:pointer;
-    font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
+    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:52px;padding:12px 10px;border-radius:13px;cursor:pointer;
+    font-size:14.6px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
     background:linear-gradient(160deg,#4a3720,#2b2011);
   }
+  .pw-claim:active:not(:disabled){transform:scale(.99)}
   .pw-claim[disabled],.pw-saveall[disabled]{opacity:.45;cursor:default}
-  .pw-results{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-  .pw-guide{margin:0;font-size:11.6px;line-height:1.55;font-weight:600;color:var(--ink-2)}
+  .pw-results{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .pw-guide{margin:0;font-size:11.4px;line-height:1.5;font-weight:600;color:var(--ink-3)}
   .pw-saveall{
-    display:block;width:100%;min-height:42px;padding:9px 10px;border-radius:11px;cursor:pointer;
-    font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
+    display:block;width:100%;min-height:48px;padding:11px 10px;border-radius:12px;cursor:pointer;
+    font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--solid-ink);border:1px solid transparent;
     background:linear-gradient(160deg,#4a3720,#2b2011);
   }
+  .pw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .pw-card{
-    margin:0;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);
-    display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;
+    margin:0;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;
   }
-  .pw-card figcaption{font-size:11.6px;line-height:1.45;font-weight:800;color:var(--brass-t);overflow-wrap:anywhere}
-  .pw-card img{display:block;width:100%;max-width:160px;height:auto;border-radius:9px;border:1px solid var(--line);background:var(--paper)}
+  .pw-card figcaption{font-size:11.4px;line-height:1.4;font-weight:800;color:var(--brass-t);overflow-wrap:anywhere}
+  .pw-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--paper)}
   .pw-save{
-    display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border-radius:10px;
-    font-size:12.4px;font-weight:800;text-decoration:none;color:var(--solid-ink);
+    display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border-radius:10px;
+    font-size:12.8px;font-weight:800;text-decoration:none;color:var(--solid-ink);
     background:linear-gradient(160deg,#4a3720,#2b2011);
   }
   .pw-photo-status{margin:0;font-size:11.4px;line-height:1.5;font-weight:600;color:var(--ink-3)}
   .pw-photo-status:empty{display:none}
   .pw-retry{
-    min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid var(--btn-line);background:var(--card);
+    min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--btn-line);background:var(--card);
     color:var(--ink-2);font-size:12px;font-weight:800;cursor:pointer;
   }
   @media (prefers-color-scheme: dark){
@@ -1256,12 +1280,10 @@
   .gg-more[open] summary::after{transform:rotate(180deg)}
   .gg-more summary:focus-visible{outline:2px solid var(--brass);outline-offset:-2px;border-radius:10px}
   .gg-more-body{margin:0;padding:8px 10px 10px;border-top:1px dashed #ddc8a2;font-size:11.8px;line-height:1.68;font-weight:600;color:#4d3b23}
-  .gg-warn{
-    margin:11px 0 0;padding:8px 10px;border-radius:10px;background:#fbe7dd;border:1px solid #e2a68f;
-    font-size:11.6px;line-height:1.6;font-weight:800;color:#8a2f1c;
-  }
-  /* v3.36 Step 77 — 가이드 맨 아래 바로가기 버튼 (.gg-actions: 1행 블로그 풀폭 + 2행 카페 3열) */
+  /* v3.36 Step 77 — 바로가기 버튼 (.gg-actions: 1행 블로그 풀폭 + 2행 카페 3열)
+     v3.39 Step 79 — 중복 경고 박스(.gg-warn) 제거, 단계 안 버튼 여백 + 문자 보내기 보조 버튼 추가 */
   .gg-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 0;min-width:0}
+  .gg-step .gg-actions{margin-top:8px}
   .gg-act{
     display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:8px 3px;
     border-radius:11px;text-decoration:none;text-align:center;
@@ -1281,6 +1303,11 @@
   .gg-act--cafe{background:linear-gradient(160deg,#fff6e2,#fbe9c8);border-color:#c9a86b;color:#6a4614}
   .gg-act--wed{background:linear-gradient(160deg,#fff3ea,#fbe0ce);border-color:#d8a685;color:#8a3b1c}
   .gg-act--dir{background:linear-gradient(160deg,#fff2f6,#fbe1ea);border-color:#d99cb3;color:#7e2b4b}
+  .gg-act--sms{
+    grid-column:1 / -1;min-height:46px;padding:9px 8px;
+    font-size:clamp(12.4px,3.4vw,13.8px);letter-spacing:-.02em;
+    background:linear-gradient(160deg,#fff6e2,#fbe9c8);border-color:#c9a86b;color:#6a4614;
+  }
   .gg-act:active{transform:scale(.985)}
   .gg-act:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   @media (prefers-color-scheme: dark){
@@ -1295,12 +1322,12 @@
     .gg-key{background:#5a4520}
     .gg-small{color:#b9a685}
     .gg-more-body{border-top-color:#4e3d2a}
-    .gg-warn{background:#3c211a;border-color:#7d4434;color:#ffb9a6}
     .gg-act{background:#33281c;border-color:#6b5438;color:#e6c98f;box-shadow:none}
     .gg-act--blog{background:linear-gradient(160deg,var(--brass-2),var(--solid));border-color:transparent;color:#14110c}
     .gg-act--cafe{background:#33281c;border-color:#6b5438;color:#e6c98f}
     .gg-act--wed{background:#3a2a22;border-color:#7d5a48;color:#f0c8a8}
     .gg-act--dir{background:#38242e;border-color:#7c4d62;color:#f0b8cf}
+    .gg-act--sms{background:#33281c;border-color:#6b5438;color:#e6c98f}
   }
   /* v3.22 — 3일(72시간) 잠금 · 완성본 확인 전용 전체 화면 모드(=lkModal.lock-mode) */
   .lk-mask.lock-mode{
@@ -1529,19 +1556,19 @@
       <button class="chip" type="button" data-value="onedoor3" aria-pressed="false">1도어냉장고 3개</button>
       <button class="chip" type="button" data-value="onedoor2" aria-pressed="false">1도어냉장고 2개</button>
       <button class="chip" type="button" data-value="kimchi" aria-pressed="false">김치냉장고</button>
-      <button class="chip" type="button" data-value="wine" aria-pressed="false">와인냉장고</button>
       <button class="chip" type="button" data-value="tv" aria-pressed="false">TV</button>
       <button class="chip" type="button" data-value="soundbar" aria-pressed="false">사운드바</button>
       <button class="chip" type="button" data-value="movingstyle" aria-pressed="false">무빙스타일</button>
       <button class="chip" type="button" data-value="wash" aria-pressed="false">세탁건조기</button>
       <button class="chip" type="button" data-value="dresser" aria-pressed="false">에어드레서</button>
+      <button class="chip" type="button" data-value="robot" aria-pressed="false">로봇청소기</button>
       <button class="chip" type="button" data-value="dish" aria-pressed="false">식기세척기</button>
       <button class="chip" type="button" data-value="induction" aria-pressed="false">인덕션</button>
       <button class="chip" type="button" data-value="oven" aria-pressed="false">오븐</button>
       <button class="chip" type="button" data-value="water" aria-pressed="false">정수기</button>
       <button class="chip" type="button" data-value="ac" aria-pressed="false">에어컨</button>
       <button class="chip" type="button" data-value="sac" aria-pressed="false">시스템에어컨</button>
-      <button class="chip" type="button" data-value="robot" aria-pressed="false">로봇청소기</button>
+      <button class="chip" type="button" data-value="wine" aria-pressed="false">와인냉장고</button>
       <button class="chip" type="button" data-value="hujent" aria-pressed="false">휴젠트</button>
       <button class="chip" type="button" data-value="rice" aria-pressed="false">밥솥</button>
       <button class="chip" type="button" data-value="food" aria-pressed="false">음식물처리기</button>
@@ -5985,7 +6012,9 @@
         (etaTxt ? ' · 완료 예정 시각 ' + esc(etaTxt) : '') + ')<small>잠시 뒤 다시 확인해 주세요. 완성본은 3일간 보관돼요.</small></p>';
     }
   }
-  /* v3.31 Step 72 — 완성본 화면 하단 '📌 사은품 인정 · 올리기 가이드' 카드 (블로그·카페 올리기 4단계 + 주의 안내) */
+  /* v3.31 Step 72 — 완성본 화면 하단 '📌 사은품 인정 · 올리기 가이드' 카드 (블로그·카페 올리기 4단계)
+     v3.39 Step 79 — 실제 행동 순서에 맞춰 3️⃣ 단계 안에 블로그 글쓰기 버튼 이동 + 4️⃣ 아래 문자 보내기 버튼 추가,
+     중복 경고 박스 제거, 과도한 볼드 완화(핵심 단어만 굵게), 1️⃣ 사진 안내 문구 완화 */
   function lkGuideHtml(){
     return '<p class="gg-more-body" style="margin:11px 4px 0;font-size:12px;line-height:1.5;color:#64748b;">※ 다이렉트 결혼준비 등 기존 웨딩카페 포인트 적립도 함께 원하시는 분은 작성 전 매니저에게 미리 연락 주세요.</p>' +
       '<section class="gg-card" id="lkUploadGuide" aria-labelledby="ggTitle">' +
@@ -5993,15 +6022,15 @@
       '<ol class="gg-list">' +
         '<li class="gg-step">' +
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">1️⃣</span> 사진 넣기</p>' +
-          '<p class="gg-t"><b>최소 4~5장 이상 (많을수록 좋아요!)</b><br><b>설치 받은 우리 집 가전 사진</b> + 위에서 <b>내려받은 매장 사진</b> 함께 넣기</p>' +
+          '<p class="gg-t">최소 <b>4~5장 이상</b> 넣으면 좋아요!<br>설치 받은 우리 집 가전 사진 (필요 시 위 매장 사진도 함께)</p>' +
         '</li>' +
         '<li class="gg-step">' +
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">2️⃣</span> 붙여넣고 글 꾸미기 · 다듬기</p>' +
-          /* v3.33 Step 74 — 맨 아래 사은품 안내 문구 유지 안내 추가 */
-          '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, <b>글씨체 · 크기 · 색상 · 구분선</b> 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기<br><b>(맨 아래 사은품 안내 문구는 지우지 말고 꼭 유지해 주세요)</b></p>' +
+          /* v3.33 Step 74 — 맨 아래 사은품 안내 문구 유지 안내 (v3.39 핵심 단어만 굵게) */
+          '<p class="gg-t">위 <span class="gg-pill">📋 완성본 전체 복사하기</span> 눌러 붙여넣은 뒤, 글씨체 · 크기 · 색상 · 구분선 등으로 예쁘게 꾸미면서 마음에 안 드는 부분은 내 말투로 살짝 수정하기<br>(맨 아래 사은품 안내 문구는 <b>지우지 말고 꼭 유지</b>해 주세요)</p>' +
         '</li>' +
         '<li class="gg-step">' +
-          /* v3.37 — 네이버 블로그 단독 올인 안내 */
+          /* v3.37 — 네이버 블로그 단독 올인 안내 · v3.39 — 블로그 글쓰기 버튼을 3️⃣ 단계 안으로 이동 */
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">3️⃣</span> 올리는 곳 <b class="gg-one">(네이버 블로그)</b></p>' +
           '<div class="gg-places">' +
             '<div class="gg-place">' +
@@ -6011,25 +6040,26 @@
           '</div>' +
           '<details class="gg-more" id="ggPlaceHow">' +
             '<summary>📍 블로그 위치 추가 방법 보기</summary>' +
-            '<p class="gg-more-body">글쓰기 하단 <b>📍 장소 아이콘</b> → <b>\'삼성스토어 현대울산점\' 검색</b> → <b>선택</b></p>' +
+            '<p class="gg-more-body">글쓰기 하단 📍 장소 아이콘 → <b>삼성스토어 현대울산점</b> 검색 → 선택</p>' +
           '</details>' +
+          '<div class="gg-actions" role="group" aria-label="네이버 블로그 바로가기">' +
+            '<a class="gg-act gg-act--blog" id="ggGoBlog" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener noreferrer">📗 네이버 블로그 글쓰기</a>' +
+          '</div>' +
         '</li>' +
         '<li class="gg-step">' +
           '<p class="gg-h"><span class="gg-num" aria-hidden="true">4️⃣</span> 링크 보내고 사은품 받기</p>' +
-          '<p class="gg-t">발행한 글 링크를 복사해 <b>김수용 매니저에게 문자로 전송</b>하면 끝!</p>' +
+          '<p class="gg-t">발행한 글 링크를 복사해 김수용 매니저에게 문자로 전송하면 끝!</p>' +
+          '<div class="gg-actions" role="group" aria-label="매니저에게 문자 보내기">' +
+            '<a class="gg-act gg-act--sms" id="ggGoSms" href="sms:010-2705-9715">💬 김수용 매니저에게 문자 보내기</a>' +
+          '</div>' +
         '</li>' +
       '</ol>' +
-      /* v3.33 Step 74 — 주의 문구에 '마지막 사은품 안내 문구 유지' 조건 추가 */
-      '<p class="gg-warn" role="note">⚠️ 블로그 전체공개 + 위치 추가 + 마지막 사은품 안내 문구 유지가 꼭 있어야 사은품을 드릴 수 있어요!</p>' +
-      /* 가이드 맨 아래 바로가기 버튼: 네이버 블로그 글쓰기 단독 풀폭 */
-      '<div class="gg-actions" role="group" aria-label="네이버 블로그 바로가기">' +
-        '<a class="gg-act gg-act--blog" id="ggGoBlog" href="https://m.blog.naver.com/PostWriteForm.naver" target="_blank" rel="noopener noreferrer">📗 네이버 블로그 글쓰기</a>' +
-      '</div>' +
     '</section>';
   }
   function lkShowDone(d){
     const r = $('#lkResult');
     if(!r) return;
+    pwDoneData = d || null; /* v3.38 Step 78 — 사진 위젯 맞춤 추천에 쓸 완성본 조회 데이터 */
     try{ if(window.__RV3T) window.__RV3T.onStep(7); }catch(e){}
     const title = d.finalTitle || '내 완성본 후기';
     /* v3.31 Step 72 — 서버 완성본에 '## ' 소제목 기호가 남아 있어도 화면 표시·복사에 '#'이 노출되지 않게 제거 */
@@ -6064,19 +6094,82 @@
 
   /* ═══════════════ v3.30 Step 71 · 1회용 사진 창고 위젯 (photo-warehouse) ═══════════════
      handoffs/photo-warehouse/photo-warehouse/review-v3-snippet.js 로직을 review-v3.html 카드 톤에 맞춰 통합.
-     · GET /categories → 카테고리별 장수 선택(최대 4장) → POST /claim-photos → 1회용 서명 URL GET /p/... Blob 로드
+     v3.38 Step 78 — 고객용 위젯 개편:
+     · GET /categories 의 group_name 으로 큰 카테고리별 묶음 표시(재고 0인 폴더는 숨김, 전체 0이면 안내)
+     · STEP 1(state.items)·완성본 조회 데이터의 가전 품목을 폴더에 맞춰 '추천' 배지 표시(매장 입구·매니저 명함 포함)
+     · 상단 '선택 N / 4장' 바 + 폴더별 −/숫자/+ 버튼 + 하단 큰 '📸 선택한 사진 N장 받기' 버튼
+     · 저장 파일명은 매번 새 일반 스마트폰 카메라 형식(YYYYMMDD_HHMMSS_랜덤4자리.jpg)
      · 발급된 Blob URL은 모달을 닫거나 다른 완성본을 열 때 pwReset()으로 회수한다. */
   const PHOTO_WAREHOUSE_API = 'https://photo-warehouse.kimsong122.workers.dev';
   const PW_MAX_COUNT = 4;
+  const PW_GROUP_ORDER = ['매장 전경 · 공간', '전시 제품', '상담 · 혜택'];
+  const PW_GROUP_EMOJI = { '매장 전경 · 공간':'🏬', '전시 제품':'📺', '상담 · 혜택':'🤝' };
+  /* 고객이 고른 가전 품목 → 사진 창고 폴더 */
+  const PW_FOLDER_RULES = [
+    { folder:'TV · 무빙스타일', keys:['tv','movingstyle'], words:['TV','티비','무빙스타일'] },
+    { folder:'냉장고 · 김치냉장고', keys:['fridge','onedoor3','onedoor2','kimchi','wine'], words:['냉장고','김치냉장고','와인냉장고','1도어'] },
+    { folder:'세탁기 · 건조기 · 에어드레서', keys:['wash','dresser'], words:['세탁건조기','세탁기','건조기','에어드레서'] },
+    { folder:'에어컨 · 공기청정기', keys:['ac','sac'], words:['에어컨','공기청정기'] },
+    { folder:'로봇청소기 · 무선청소기', keys:['robot'], words:['로봇청소기','무선청소기'] },
+    { folder:'주방가전 (식기세척기·인덕션·오븐·정수기)', keys:['dish','induction','oven','water'], words:['식기세척기','인덕션','오븐','정수기','주방가전'] },
+    { folder:'사운드바 · 기타 소형가전', keys:['soundbar','hujent','rice','food'], words:['사운드바','휴젠트','밥솥','음식물처리기'] }
+  ];
+  /* 어떤 품목을 골랐든 후기 사진에 늘 쓰기 좋은 폴더 */
+  const PW_ALWAYS_RECOMMEND = ['매장 입구 · 간판', '매니저 명함'];
   let pwGen = 0;
   let pwLocalUrls = [];
   let pwBusy = false;
+  let pwDoneData = null;
 
   function pwReset(){
     pwGen++;
     pwBusy = false;
+    pwDoneData = null;
     pwLocalUrls.forEach(function(url){ try{ URL.revokeObjectURL(url); }catch(e){} });
     pwLocalUrls = [];
+  }
+  function pwGroupLabel(name){
+    if(PW_GROUP_EMOJI[name]) return PW_GROUP_EMOJI[name] + ' ' + name;
+    try{ if(/^[\p{Extended_Pictographic}]/u.test(name)) return name; }catch(e){}
+    return '📁 ' + name;
+  }
+  /* STEP 1(state.items)·완성본 조회 데이터에서 고른 가전을 찾아 추천 폴더 집합을 만든다. */
+  function pwRecommendedFolders(doneData){
+    const hit = {};
+    PW_ALWAYS_RECOMMEND.forEach(function(f){ hit[f] = true; });
+    const keys = {}, textParts = [];
+    (state.items || []).forEach(function(k){
+      keys[k] = true;
+      const l = ITEM[k] && ITEM[k].label;
+      if(l) textParts.push(l);
+    });
+    if(doneData && typeof doneData === 'object'){
+      if(Array.isArray(doneData.items)){
+        doneData.items.forEach(function(x){
+          if(typeof x !== 'string' || !x) return;
+          if(ITEM[x]){ keys[x] = true; if(ITEM[x].label) textParts.push(ITEM[x].label); return; }
+          Object.keys(ITEM).forEach(function(k){ if(ITEM[k].label === x) keys[k] = true; });
+          textParts.push(x);
+        });
+      }
+      ['finalTitle','finalText','title','text'].forEach(function(f){
+        if(typeof doneData[f] === 'string') textParts.push(doneData[f]);
+      });
+    }
+    const hay = textParts.join(' ').toLowerCase();
+    PW_FOLDER_RULES.forEach(function(r){
+      const byKey = r.keys.some(function(k){ return !!keys[k]; });
+      const byWord = r.words.some(function(w){ return hay.indexOf(w.toLowerCase()) !== -1; });
+      if(byKey || byWord) hit[r.folder] = true;
+    });
+    return hit;
+  }
+  /* 저장할 때마다 출처 흔적 없는 새 스마트폰 카메라 파일명(YYYYMMDD_HHMMSS_랜덤4자리.jpg) */
+  function pwCameraName(){
+    const d = new Date(), p = function(n){ return String(n).padStart(2,'0'); };
+    return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '_' +
+      p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '_' +
+      String(Math.floor(1000 + Math.random() * 9000)) + '.jpg';
   }
   window.addEventListener('pagehide', function(e){ if(!e.persisted) pwReset(); });
 
@@ -6120,14 +6213,16 @@
     const parts = pwParts();
     if(!parts.results) return;
     parts.results.replaceChildren();
-    const guide = pwEl('p', 'pw-guide', '아이폰 Safari에서는 사진을 길게 눌러 저장해 주세요.');
-    const saveAll = pwButton('pw-saveall', '전체 저장');
+    const guide = pwEl('p', 'pw-guide', '사진이 안 내려받아지면 사진을 길게 눌러 저장해 주세요.');
+    const saveAll = pwButton('pw-saveall', '전체 저장하기');
     parts.results.append(guide, saveAll);
+    const grid = pwEl('div', 'pw-grid');
+    parts.results.append(grid);
     const links = [];
     let loading = 0;
     function update(){
       saveAll.disabled = loading > 0 || !links.length;
-      saveAll.textContent = loading > 0 ? '사진을 불러오는 중…' : '전체 저장';
+      saveAll.textContent = loading > 0 ? '사진을 불러오는 중…' : '전체 저장하기';
     }
     saveAll.onclick = function(){ try{ if(window.__RV3T) window.__RV3T.track('download_photo','all',{mode:'all'}); }catch(e){} links.forEach(function(link){ link.click(); }); };
     photos.forEach(function(photo){
@@ -6138,14 +6233,19 @@
       image.alt = photo.name || photo.category || '후기 사진';
       image.hidden = true;
       const save = pwEl('a', 'pw-save', '저장');
-      save.addEventListener('click', function(){ try{ if(window.__RV3T) window.__RV3T.track('download_photo','single',{mode:'single'}); }catch(e){} });
+      save.download = pwCameraName();
+      save.addEventListener('click', function(){
+        /* 저장할 때마다 출처가 드러나지 않는 새 스마트폰 카메라 파일명으로 바꿔 저장한다 */
+        save.download = pwCameraName();
+        try{ if(window.__RV3T) window.__RV3T.track('download_photo','single',{mode:'single'}); }catch(e){}
+      });
       save.hidden = true;
       const status = pwEl('p', 'pw-photo-status');
       status.setAttribute('role', 'status');
       const retry = pwButton('pw-retry', '사진 다시 불러오기');
       retry.hidden = true;
       card.append(caption, image, save, status, retry);
-      parts.results.append(card);
+      grid.append(card);
       async function load(){
         if(gen !== pwGen || !photo.url) return;
         loading++; retry.hidden = true; status.textContent = '사진을 불러오는 중…'; update();
@@ -6158,7 +6258,7 @@
           pwLocalUrls.push(url);
           image.src = url; image.hidden = false;
           save.href = url;
-          save.download = (photo.name || photo.category || 'photo') + '-' + (photo.id || '') + '.jpg';
+          save.download = pwCameraName();
           save.hidden = false;
           links.push(save);
           status.textContent = '';
@@ -6180,58 +6280,95 @@
     if(!parts.picker || !parts.msg) return;
     const picker = parts.picker;
     picker.replaceChildren();
+    /* v3.38 Step 78 — 재고가 있는 폴더만 고객 선택지로 보여 준다(빈 폴더는 숨김). */
     const list = (Array.isArray(categories) ? categories : []).filter(function(c){
       return c && typeof c.name === 'string' && c.name;
     }).map(function(c){
-      return { name: c.name, available: Math.max(0, Number(c.available) || 0) };
-    });
-    const hasAvailable = list.some(function(c){ return c.available > 0; });
-    if(!hasAvailable){
-      parts.msg.textContent = '아직 창고에 준비된 사진이 없어요. 조금 뒤에 다시 확인해 주세요!';
+      return {
+        name: c.name,
+        group_name: (typeof c.group_name === 'string' && c.group_name.trim()) ? c.group_name.trim() : '기타',
+        available: Math.max(0, Number(c.available) || 0)
+      };
+    }).filter(function(c){ return c.available > 0; });
+    if(!list.length){
+      parts.msg.textContent = '지금 준비된 매장 사진이 없어요. 조금 뒤에 다시 확인해 주세요!';
       return;
     }
-    parts.msg.textContent = '받고 싶은 사진 종류와 장수를 골라 주세요.';
+    const recommended = pwRecommendedFolders(pwDoneData);
+    /* group_name 기준 묶음: 아는 큰 카테고리 순서 → 나머지는 서버 순서대로 */
+    const groupMap = {}, groupNames = [];
+    list.forEach(function(c){
+      if(!groupMap[c.group_name]){ groupMap[c.group_name] = []; groupNames.push(c.group_name); }
+      groupMap[c.group_name].push(c);
+    });
+    groupNames.sort(function(a, b){
+      const ia = PW_GROUP_ORDER.indexOf(a), ib = PW_GROUP_ORDER.indexOf(b);
+      if(ia === -1 && ib === -1) return 0;
+      if(ia === -1) return 1;
+      if(ib === -1) return -1;
+      return ia - ib;
+    });
+    const anyRec = list.some(function(c){ return !!recommended[c.name]; });
+    parts.msg.textContent = anyRec
+      ? '내 가전에 맞는 폴더에 추천 표시를 해 뒀어요. 받고 싶은 사진 장수를 골라 주세요.'
+      : '받고 싶은 사진 종류와 장수를 골라 주세요.';
+    const bar = pwEl('div', 'pw-bar');
+    const barCount = pwEl('strong', '', '선택 0 / ' + PW_MAX_COUNT + '장');
+    const barHint = pwEl('span', '', '폴더마다 − / + 로 장수 선택');
+    bar.append(barCount, barHint);
+    const groupWrap = pwEl('div', 'pw-groups');
+    const totalLabel = pwEl('p', 'pw-note');
+    const claim = pwButton('pw-claim', '📸 선택한 사진 0장 받기');
     const rows = [];
-    const totalLabel = pwEl('p', 'pw-total');
-    const claim = pwButton('pw-claim', '이 사진 받기');
-    let initial = 0, busy = false;
+    let busy = false;
     const total = function(){ return rows.reduce(function(sum, r){ return sum + r.qty; }, 0); };
     function update(){
       const sum = total();
       rows.forEach(function(r){
-        r.count.textContent = r.qty + '장';
+        r.count.textContent = String(r.qty);
         r.less.disabled = busy || r.qty === 0;
         r.more.disabled = busy || sum >= PW_MAX_COUNT || r.qty >= r.available;
+        r.line.classList.toggle('on', r.qty > 0);
       });
-      totalLabel.textContent = '선택 ' + sum + ' / 최대 ' + PW_MAX_COUNT + '장';
+      barCount.textContent = '선택 ' + sum + ' / ' + PW_MAX_COUNT + '장';
+      bar.classList.toggle('full', sum >= PW_MAX_COUNT);
+      barHint.textContent = sum >= PW_MAX_COUNT ? '최대 ' + PW_MAX_COUNT + '장을 모두 골랐어요' : '폴더마다 − / + 로 장수 선택';
+      totalLabel.textContent = sum ? ('총 ' + sum + '장을 받을 준비가 됐어요.') : '아직 고른 사진이 없어요. + 버튼을 눌러 담아 보세요.';
+      claim.textContent = '📸 선택한 사진 ' + sum + '장 받기';
       claim.disabled = busy || !sum;
     }
-    list.forEach(function(c){
-      const line = pwEl('div', 'pw-cat');
-      const label = pwEl('strong', '', c.name + ' · 남음 ' + c.available + '장');
-      line.append(label);
-      if(!c.available){
-        line.append(pwEl('p', 'pw-sub', '곧 채워 둘게요'));
-        picker.append(line);
-        return;
-      }
-      const less = pwButton('pw-step', '−');
-      const more = pwButton('pw-step', '+');
-      const count = pwEl('output');
-      less.setAttribute('aria-label', c.name + ' 수량 줄이기');
-      more.setAttribute('aria-label', c.name + ' 수량 늘리기');
-      const qty = initial < PW_MAX_COUNT ? 1 : 0;
-      initial += qty;
-      const row = { name:c.name, available:c.available, qty:qty, less:less, more:more, count:count };
-      less.onclick = function(){ row.qty--; update(); };
-      more.onclick = function(){ row.qty++; update(); };
-      const qtyWrap = pwEl('div', 'pw-qty');
-      qtyWrap.append(less, count, more);
-      line.append(qtyWrap);
-      picker.append(line);
-      rows.push(row);
+    groupNames.forEach(function(gname){
+      const section = pwEl('div', 'pw-group');
+      section.append(pwEl('div', 'pw-grouphead', pwGroupLabel(gname)));
+      groupMap[gname].forEach(function(c){
+        const line = pwEl('div', 'pw-cat');
+        const info = pwEl('div', 'pw-catinfo');
+        const nameRow = pwEl('div', 'pw-catname');
+        nameRow.append(pwEl('span', '', c.name));
+        if(recommended[c.name]) nameRow.append(pwEl('span', 'pw-rec', '추천'));
+        const remain = pwEl('span', 'pw-remain');
+        remain.append('남은 ', pwEl('b', '', c.available + '장'));
+        info.append(nameRow, remain);
+        const qtyWrap = pwEl('div', 'pw-qty');
+        const less = pwButton('pw-step', '−');
+        const more = pwButton('pw-step', '+');
+        const count = pwEl('output', '', '0');
+        less.setAttribute('aria-label', c.name + ' 수량 줄이기');
+        more.setAttribute('aria-label', c.name + ' 수량 늘리기');
+        const row = { name:c.name, available:c.available, qty:0, less:less, more:more, count:count, line:line, rec:!!recommended[c.name] };
+        less.onclick = function(){ if(row.qty > 0){ row.qty--; update(); } };
+        more.onclick = function(){ if(total() < PW_MAX_COUNT && row.qty < row.available){ row.qty++; update(); } };
+        qtyWrap.append(less, count, more);
+        line.append(info, qtyWrap);
+        section.append(line);
+        rows.push(row);
+      });
+      groupWrap.append(section);
     });
-    picker.append(totalLabel, claim);
+    /* 첫 선택은 추천 폴더 1장으로 미리 채워 두어, 원하면 큰 버튼 한 번으로 바로 받게 한다. */
+    const first = rows.find(function(r){ return r.rec; }) || rows[0];
+    if(first && first.available > 0) first.qty = 1;
+    picker.append(bar, groupWrap, totalLabel, claim);
     update();
     claim.onclick = async function(){
       if(busy || !total()) return;
@@ -6252,7 +6389,7 @@
         const photos = (data && Array.isArray(data.photos)) ? data.photos : [];
         const short = (data && Array.isArray(data.short)) ? data.short : [];
         picker.replaceChildren();
-        parts.msg.textContent = photos.length ? (photos.length + '장을 준비했어요.') : '선택한 사진이 모두 소진됐어요.';
+        parts.msg.textContent = photos.length ? (photos.length + '장을 준비했어요. 아래에서 저장해 주세요.') : '선택한 사진이 모두 소진됐어요.';
         short.forEach(function(s){
           s = s || {};
           picker.append(pwEl('p', 'pw-note', (s.category || '사진') + ' · ' +
