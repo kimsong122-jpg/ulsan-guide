@@ -1137,6 +1137,51 @@
   #p5 .exk{flex:0 0 auto;white-space:nowrap;font-weight:600;color:var(--p5-em-soft)}
   #p5 .exv{font-weight:600;text-align:right;word-break:keep-all}
   #p5 .sign b{font-weight:700;color:var(--ink)}
+  /* ================= v3.39 숨김 관리자 통계 (#pStats) — 차분한 안내센터 톤 ================= */
+  #pStats .st-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;min-width:0}
+  #pStats .st-tabs{display:flex;gap:6px;min-width:0;flex-wrap:wrap}
+  #pStats .st-tab{
+    appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.2;cursor:pointer;white-space:nowrap;
+  }
+  #pStats .st-tab.on{background:var(--solid);border-color:var(--solid);color:var(--solid-ink)}
+  #pStats .st-ref{
+    appearance:none;-webkit-appearance:none;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--pill-ink);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap;
+  }
+  #pStats .st-meta{margin:0 0 10px;font-size:12.4px;line-height:1.65;color:var(--ink-3);min-width:0;overflow-wrap:anywhere}
+  #pStats .st-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;min-width:0}
+  #pStats .st-kpi{min-width:0;background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:11px 12px;box-shadow:var(--card-sh)}
+  #pStats .st-kpi .kl{display:block;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  #pStats .st-kpi .kv{display:block;margin-top:3px;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.25;overflow-wrap:anywhere}
+  #pStats .st-kpi .ks{display:block;margin-top:2px;font-size:11.4px;color:var(--ink-3);line-height:1.45;word-break:keep-all}
+  #pStats .st-sub{margin:16px 0 8px;font-size:13.2px;font-weight:800;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.4}
+  #pStats .st-sub .sn2{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:11.6px;font-weight:600;color:var(--brass-t);letter-spacing:.06em}
+  #pStats .st-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  #pStats .st-row{min-width:0;border:1px solid var(--line-soft);background:var(--paper);border-radius:12px;padding:10px 12px}
+  #pStats .st-rowh{display:flex;align-items:center;gap:7px;min-width:0}
+  #pStats .st-rank{flex:0 0 auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;line-height:1}
+  #pStats .st-no{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-size:12.4px;font-weight:700;letter-spacing:.06em;color:var(--brass-t);white-space:nowrap}
+  #pStats .st-name{flex:1 1 auto;min-width:0;font-size:13.6px;font-weight:700;letter-spacing:-.02em;line-height:1.42;color:var(--ink);word-break:keep-all}
+  #pStats .st-val{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:12.8px;font-weight:700;color:var(--ink);white-space:nowrap}
+  #pStats .st-rowmeta{display:flex;flex-wrap:wrap;gap:4px 9px;margin:5px 0 0;padding-left:27px;font-size:11.8px;line-height:1.55;color:var(--ink-3);min-width:0}
+  #pStats .st-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.8px;font-weight:700;line-height:1.4;background:rgba(184,50,39,.1);border:1px solid rgba(184,50,39,.32);color:#a8322a;white-space:nowrap}
+  @media (prefers-color-scheme: dark){
+    #pStats .st-badge{background:rgba(232,120,100,.14);border-color:rgba(232,120,100,.4);color:#f0a99c}
+  }
+  #pStats .st-bar{position:relative;display:block;height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden;margin:7px 0 0;min-width:0}
+  #pStats .st-bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brass-2),var(--solid))}
+  #pStats .st-chart{display:flex;flex-direction:column;gap:8px;margin:8px 0 0;min-width:0}
+  #pStats .st-crow{display:grid;grid-template-columns:minmax(0,74px) minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0;font-size:12.4px}
+  #pStats .st-crow .cl{min-width:0;font-weight:700;color:var(--ink);line-height:1.4;word-break:keep-all}
+  #pStats .st-crow .ct{font-family:"JetBrains Mono",monospace;font-size:11.4px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+  #pStats .st-empty{margin:10px 0 0;padding:14px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;line-height:1.65;color:var(--ink-2);text-align:center}
+  #pStats .st-note{margin:16px 0 0;padding:11px 13px;border-radius:12px;background:var(--tint);border:1px solid var(--line-soft);font-size:12.2px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+  #pStats .st-err{margin:8px 0 0;font-size:13px;font-weight:600;color:#b83227}
+  #pStats .st-pillrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-width:0}
+  #pStats .st-pill{font-size:11.8px;padding:3px 9px;border-radius:999px;background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);line-height:1.45;white-space:nowrap}
+  #pStats .endnav a{text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -1201,7 +1246,7 @@
 
   <div class="wrap foot">
     <button class="install-btn" id="installBtn" type="button"><span class="ist" aria-hidden="true">⭐</span>홈 화면에 추가</button>
-    <a class="num" id="numText" href="tel:01027059715">010-2705-9715</a>
+    <a class="num" id="numText" href="tel:01027059715" data-cta="call_manager">010-2705-9715</a>
     <p class="fine">현대백화점 울산점 삼성스토어<br>매장 052-228-0745</p>
   </div>
 </main>
@@ -1249,7 +1294,7 @@
               <li>타공 · 무타공 모두 가능</li>
               <li>지저분한 셋탑 숨기기 + 선정리 + 사운드바까지 한 번에 끝</li>
             </ul>
-            <a class="tvwarn tvlink" href="#p6">시공 비용은 메인 메뉴 ›<br><b>시공 추천업체</b> 바로 보기 →</a>
+            <a class="tvwarn tvlink" href="#p6" data-cta="go_sihuang">시공 비용은 메인 메뉴 ›<br><b>시공 추천업체</b> 바로 보기 →</a>
           </div>
         </div>
       </div>
@@ -1329,7 +1374,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">냉장고·김치냉장고</h3></div>
         <p class="pdesc">한 대 또는 조합 설치에 맞는 제품·가구장 공간을 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#refrigerators-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">냉장고 4도어 프리스탠딩</span><span class="specv">912 × 1,853 × 916</span></div>
@@ -1361,7 +1406,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">2</span><h3 class="gsec-t">식기세척기</h3></div>
         <p class="pdesc">일반 설치와 트루빌트인 패널 제작 안내를 한곳에서 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/dishwashers/dishwashers-install-guide/"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">빌트인</span><span class="specv">595 × 815 × 572</span></div>
@@ -1370,7 +1415,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">3</span><h3 class="gsec-t">인덕션</h3></div>
         <p class="pdesc">제품 유형에 맞는 설치 조건과 타공 전 확인사항을 살펴보세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#kitchen-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">가로 × 깊이 × 두께 (단위 mm)</p>
           <div class="specrow"><span class="speck">빌트인 인덕션 상판</span><span class="specv">600 × 520 × 48</span></div>
@@ -1380,7 +1425,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">4</span><h3 class="gsec-t">정수기</h3></div>
         <p class="pdesc">구매 모델에 맞는 본체 공간과 급배수·타공 조건을 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#water-purifiers-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">빌트인 본체 가로 × 깊이 × 높이 (단위 mm)</p>
           <div class="specrow"><span class="speck">냉온정수기</span><span class="specv">170 × 490 × 405</span></div>
@@ -1392,7 +1437,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">5</span><h3 class="gsec-t">세탁기·건조기·AI 콤보</h3></div>
         <p class="pdesc">설치 공간, 직렬 호환표, 모델별 호환 키트를 구분해 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#living-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">드럼세탁기</span><span class="specv">686 × 984 × 850</span></div>
@@ -1404,7 +1449,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">6</span><h3 class="gsec-t">에어드레서</h3></div>
         <p class="pdesc">제품 유형과 용량을 선택해 설치 공간과 진입 경로를 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#setting-airdresser"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">일반형</span><span class="specv">445 × 1,960 × 595</span></div>
@@ -1414,7 +1459,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">7</span><h3 class="gsec-t">TV</h3></div>
         <p class="pdesc">벽걸이 또는 스탠드를 선택해 설치할 곳의 조건을 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#tvs-installation-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">화면 사이즈 가로 × 세로 (단위 mm)</p>
           <div class="specrow"><span class="speck">55인치</span><span class="specv">1,218 × 685</span></div>
@@ -1429,7 +1474,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">8</span><h3 class="gsec-t">시스템에어컨</h3></div>
         <p class="pdesc">천장과 실외기실 등 시스템에어컨의 설치 조건을 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/buying-guide/#system-air-conditioners-installationg-guide"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">천장 내부 사이즈 · 가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">일반 · 소형 (5~10평)</span><span class="specv">970 × 135 × 410</span></div>
@@ -1446,7 +1491,7 @@
       <li class="pcard">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">9</span><h3 class="gsec-t">로봇청소기</h3></div>
         <p class="pdesc">모델과 설치 타입에 맞는 가구장·급배수 조건을 확인해 주세요.</p>
-        <a class="actrow" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="actrow" data-cta="samsung_guide" href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/"><span class="ll"><span class="ln">안내 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
         <div class="specbox">
           <p class="spechd">본체+스테이션 가로 × 높이 × 깊이 (단위 mm)</p>
           <div class="specrow"><span class="speck">신형 일반형 (물통형)</span><span class="specv">444 × 520 × 510</span></div>
@@ -1476,12 +1521,12 @@
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">할인카드 발급</h3></div>
       <p class="plain">매달 구독료가 할인되는 카드예요. 카드 이름을 누르면 그 카드의 공식 발급 신청 페이지로 이동해요.</p>
       <ul class="issuelist">
-        <li><a class="issuerow" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1841"><span class="ll"><span class="ln">삼성카드 삼성전자 AI 구독</span><small>발급 문의 1588-8700</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
-        <li><a class="issuerow" href="https://m.lottecard.co.kr/spa/card/cards/credit/catalog/card-detail?vtCdKndC=P15851-A15851"><span class="ll"><span class="ln">롯데카드 삼성구독엔로카</span><small>발급 문의 1588-8100</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
-        <li><a class="issuerow" href="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?recomNo=104123"><span class="ll"><span class="ln">우리카드 삼성AI구독 우리카드</span><small>발급 문의 1588-9955</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
-        <li><a class="issuerow" href="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?mainCC=b&amp;allianceCode=09112&amp;solicitorcode=7029887001"><span class="ll"><span class="ln">KB국민카드 삼성AI구독</span><small>발급 문의 1588-1688</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
-        <li><a class="issuerow" href="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=18071"><span class="ll"><span class="ln">하나카드 삼성 AI 구독</span><small>발급 문의 1800-1111</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
-        <li><a class="issuerow" href="https://m.kjbank.com/mweb/spa/goodsDetail?pick=C092"><span class="ll"><span class="ln">광주은행BC카드 삼성AI구독 장기할부</span><small>발급 문의 1577-3650</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1841"><span class="ll"><span class="ln">삼성카드 삼성전자 AI 구독</span><small>발급 문의 1588-8700</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://m.lottecard.co.kr/spa/card/cards/credit/catalog/card-detail?vtCdKndC=P15851-A15851"><span class="ll"><span class="ln">롯데카드 삼성구독엔로카</span><small>발급 문의 1588-8100</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do?recomNo=104123"><span class="ll"><span class="ln">우리카드 삼성AI구독 우리카드</span><small>발급 문의 1588-9955</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?mainCC=b&amp;allianceCode=09112&amp;solicitorcode=7029887001"><span class="ll"><span class="ln">KB국민카드 삼성AI구독</span><small>발급 문의 1588-1688</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=18071"><span class="ll"><span class="ln">하나카드 삼성 AI 구독</span><small>발급 문의 1800-1111</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
+        <li><a class="issuerow" data-cta="card_issuer" href="https://m.kjbank.com/mweb/spa/goodsDetail?pick=C092"><span class="ll"><span class="ln">광주은행BC카드 삼성AI구독 장기할부</span><small>발급 문의 1577-3650</small></span><span class="ipill">발급 신청<span class="pa" aria-hidden="true">→</span></span></a></li>
       </ul>
     </section>
 
@@ -1528,7 +1573,7 @@
         </svg>
       </div>
     </div>
-      <a class="callbox" href="tel:15886084"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1588-6084로 구독센터 연결</span><span class="cb-ar" aria-hidden="true">→</span></a>
+      <a class="callbox" href="tel:15886084" data-cta="call_samsung_sub"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1588-6084로 구독센터 연결</span><span class="cb-ar" aria-hidden="true">→</span></a>
     </section>
 
     <section class="gsec">
@@ -1560,7 +1605,7 @@
       </div>
 
       <p class="plain" style="margin-top:14px">신청이 어려우시면 <b>삼성 AI구독 고객센터</b>로 연락 주세요. <b>평일 09:00~18:00</b> 상담하실 수 있어요.</p>
-      <a class="callbox" href="tel:15883366"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1588-3366으로 고객센터 연결</span><span class="cb-ar" aria-hidden="true">→</span></a>
+      <a class="callbox" href="tel:15883366" data-cta="call_samsung_cs"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1588-3366으로 고객센터 연결</span><span class="cb-ar" aria-hidden="true">→</span></a>
     </section>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
@@ -1581,7 +1626,7 @@
     <div class="ctabox">
       <p class="ctabadge">방문 전 필수</p>
       <p class="ctanote">현장 발급 시 대기 1~2시간<br><b>방문 전 모바일로 <em>3분</em> 만에 준비하기</b></p>
-      <a class="ctadark" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="cd-t">백화점카드 · 포인트 적립 준비하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
+      <a class="ctadark" data-cta="card_issue" href="https://www.ehyundai.com/cardRegist/view/AHC/B01/004/selectCard.do?crdItemCd=2001&amp;reIssueYn=N&amp;crdItemNm=&amp;cardReissueOp=&amp;event_id=&amp;r=01027059715"><span class="cd-t">백화점카드 · 포인트 적립 준비하기</span><span class="cd-ar" aria-hidden="true">→</span></a>
     </div>
 
     <section class="gsec">
@@ -1742,9 +1787,9 @@
     </section>
 
     <ul class="linkcards">
-      <li><a class="actrow" href="https://m.ehyundai.com/mobile/card/vip/view_select.do"><span class="ll"><span class="ln">2027년 VIP 선정·적립 기준 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a class="actrow" href="https://jasmin.ehyundai.com/mobile/VIP/2026/yp/serm.do#:~:text=2027%EB%85%84%20VIP%20%EC%84%A0%EC%A0%95%20%EA%B8%B0%EC%A4%80%EA%B3%BC%20%EA%B8%B0%EB%B3%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4"><span class="ll"><span class="ln">2027년 등급별 기본 서비스 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a class="actrow" href="https://www.ehyundai.com/newPortal/CS/TB000013_V.do"><span class="ll"><span class="ln">2026년 쇼핑 혜택·이용 조건 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a class="actrow" data-cta="vip_link" href="https://m.ehyundai.com/mobile/card/vip/view_select.do"><span class="ll"><span class="ln">2027년 VIP 선정·적립 기준 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a class="actrow" data-cta="vip_link" href="https://jasmin.ehyundai.com/mobile/VIP/2026/yp/serm.do#:~:text=2027%EB%85%84%20VIP%20%EC%84%A0%EC%A0%95%20%EA%B8%B0%EC%A4%80%EA%B3%BC%20%EA%B8%B0%EB%B3%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4"><span class="ll"><span class="ln">2027년 등급별 기본 서비스 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a class="actrow" data-cta="vip_link" href="https://www.ehyundai.com/newPortal/CS/TB000013_V.do"><span class="ll"><span class="ln">2026년 쇼핑 혜택·이용 조건 보기</span></span><span class="ar" aria-hidden="true">→</span></a></li>
     </ul>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
@@ -1783,7 +1828,7 @@
         </ol>
       </div>
 
-      <a class="callbox" href="tel:16883091"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1688-3091로 환불 신청 전화</span><span class="cb-ar" aria-hidden="true">→</span></a>
+      <a class="callbox" href="tel:16883091" data-cta="call_hyundai_refund"><span class="cb-ic" aria-hidden="true">☎</span><span class="cb-t">1688-3091로 환불 신청 전화</span><span class="cb-ar" aria-hidden="true">→</span></a>
     </section>
 
     <section class="gsec">
@@ -1835,10 +1880,10 @@
 
     <div class="ctabox">
       <p class="ctanote"><b>무타공 TV 설치 전문 GHG TV Care</b><br>문자 한 통이면 견적까지 바로 확인돼요.</p>
-      <a class="ctadark" href="sms:01098589844?&amp;body=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EC%97%90%EA%B2%8C%20%EC%86%8C%EA%B0%9C%EB%B0%9B%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EB%AC%B8%EC%9D%98%20%ED%95%B4%EB%8F%84%EB%90%A0%EA%B9%8C%EC%9A%94%3F"><span class="cd-ic" aria-hidden="true">💬</span><span class="cd-t">소개받고 문자 문의하기<br>010-9858-9844</span><span class="cd-ar" aria-hidden="true">→</span></a>
+      <a class="ctadark" data-cta="sms_sihuang" href="sms:01098589844?&amp;body=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EC%97%90%EA%B2%8C%20%EC%86%8C%EA%B0%9C%EB%B0%9B%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EB%AC%B8%EC%9D%98%20%ED%95%B4%EB%8F%84%EB%90%A0%EA%B9%8C%EC%9A%94%3F"><span class="cd-ic" aria-hidden="true">💬</span><span class="cd-t">소개받고 문자 문의하기<br>010-9858-9844</span><span class="cd-ar" aria-hidden="true">→</span></a>
     </div>
 
-    <a class="actrow" href="https://m.blog.naver.com/tokki9999"><span class="ll"><span class="ln">GHG TV Care 시공 사례 블로그 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
+    <a class="actrow" href="https://m.blog.naver.com/tokki9999" data-cta="blog_sihuang"><span class="ll"><span class="ln">GHG TV Care 시공 사례 블로그 보기</span></span><span class="ar" aria-hidden="true">→</span></a>
 
     <section class="gsec">
       <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">무타공 TV 설치 단가</h3></div>
@@ -1876,10 +1921,70 @@
           <div class="exitem"><span class="exk">선매립 (선 안 보이는 시공)</span><span class="exv">+4만 원</span></div>
         </div>
       </div>
+
+      <div class="gsub">
+        <h4 class="gsub-t">브라켓 별도 구매 시 단가</h4>
+        <div class="exbox">
+          <div class="exitem"><span class="exk">75인치 이하 (상하 각도 조절)</span><span class="exv">35,000원</span></div>
+          <div class="exitem"><span class="exk">75인치 이하 (상하 · 좌우 회전)</span><span class="exv">55,000원</span></div>
+          <div class="exitem"><span class="exk">80인치 이상 (상하 각도 조절)</span><span class="exv">55,000원</span></div>
+          <div class="exitem"><span class="exk">80인치 이상 (상하 · 좌우 회전)</span><span class="exv">10만 원</span></div>
+          <div class="exitem"><span class="exk">90인치 이상</span><span class="exv">별도 상담</span></div>
+        </div>
+      </div>
     </section>
 
     <p class="sign"><b>현대백화점 울산점 삼성스토어</b>김수용 매니저 010-2705-9715</p>
     <div class="endnav"><a href="#back"><span class="ap" aria-hidden="true">←</span>이전 페이지</a></div>
+  </article>
+</section>
+
+
+<!-- ============================================================
+     STATS — 숨김 관리자 통계 (고객 메뉴·푸터에 노출하지 않음)
+     진입: 메인 상단 헤더 5번 연속 탭 → 비밀번호 9709  또는  ?admin=1#pStats
+     ============================================================ -->
+<section class="screen" id="pStats" hidden>
+  <div class="bar"><div class="in"><a class="back" data-stats-home href="#home"><span class="ap" aria-hidden="true">←</span>고객 안내센터</a></div></div>
+  <article class="doc" id="statsGate">
+    <p class="eyebrow">Staff only</p>
+    <h2>고객 반응 통계</h2>
+    <div class="viplock">
+      <h3>관리자 비밀번호를 입력해 주세요</h3>
+      <p>고객 안내센터·후기 OS의 익명 클릭 통계입니다. 이름·전화번호·IP·입력 내용은 수집하지 않습니다.</p>
+      <form class="vipform" id="statsForm" autocomplete="off">
+        <input class="vipinput" id="statsPw" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" autocomplete="off" aria-label="관리자 비밀번호 4자리">
+        <button class="vipsubmit" type="submit">보기</button>
+      </form>
+      <p class="viperr" id="statsErr" hidden>비밀번호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+    </div>
+  </article>
+  <article class="doc" id="statsBody" hidden>
+    <p class="eyebrow">Admin · Anonymous stats</p>
+    <h2>고객 반응 통계</h2>
+    <p class="st-meta" id="statsMeta">불러오는 중…</p>
+    <div class="st-top">
+      <div class="st-tabs" role="tablist" aria-label="조회 기간">
+        <button class="st-tab" type="button" data-days="1" role="tab">오늘</button>
+        <button class="st-tab" type="button" data-days="7" role="tab">최근 7일</button>
+        <button class="st-tab" type="button" data-days="30" role="tab">최근 30일</button>
+      </div>
+      <button class="st-ref" id="statsRefresh" type="button">↻ 새로고침</button>
+    </div>
+    <p class="st-err" id="statsLoadErr" hidden></p>
+
+    <section class="gsec" id="statsGuide">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">🏠</span><h3 class="gsec-t">고객 안내센터 요약</h3></div>
+      <div id="statsGuideBody"></div>
+    </section>
+
+    <section class="gsec" id="statsReview">
+      <div class="gsec-h"><span class="gbadge" aria-hidden="true">📝</span><h3 class="gsec-t">후기 OS 요약</h3></div>
+      <div id="statsReviewBody"></div>
+    </section>
+
+    <p class="st-note">모든 수치는 익명 집계입니다. 이름·전화번호·IP·User-Agent·입력 원문·4자리 비번은 전송·저장하지 않으며, 탭을 닫으면 세션 식별자가 초기화됩니다.</p>
+    <div class="endnav"><a data-stats-home href="#home"><span class="ap" aria-hidden="true">←</span>고객 안내센터</a></div>
   </article>
 </section>
 
@@ -1986,7 +2091,7 @@
 
       <section class="gsec">
         <div class="gsec-h"><span class="gbadge" aria-hidden="true">1</span><h3 class="gsec-t">도와줘요 SOS! 자스민 가격보장제</h3></div>
-        <a class="vipbtn-soft" href="sms:01027059715?&amp;body=%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%2C%20%EC%9E%90%EC%8A%A4%EB%AF%BC%20%EB%B3%B4%EC%9E%A5%EC%A0%9C%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4%21"><span>“더 좋은 조건 보셨나요? 캡처만 보내주세요”<small>현대백화점 VIP 혜택·품질·사후관리는 그대로, 끝까지 지켜 드립니다.</small></span><span aria-hidden="true">→</span></a>
+        <a class="vipbtn-soft" data-cta="sms_vip_sos" href="sms:01027059715?&amp;body=%EA%B9%80%EC%88%98%EC%9A%A9%20%EB%A7%A4%EB%8B%88%EC%A0%80%EB%8B%98%2C%20%EC%9E%90%EC%8A%A4%EB%AF%BC%20%EB%B3%B4%EC%9E%A5%EC%A0%9C%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4%21"><span>“더 좋은 조건 보셨나요? 캡처만 보내주세요”<small>현대백화점 VIP 혜택·품질·사후관리는 그대로, 끝까지 지켜 드립니다.</small></span><span aria-hidden="true">→</span></a>
       </section>
 
       <section class="gsec">
@@ -2160,7 +2265,7 @@
         매장은 조명이 어두워서 일반 TV도 다 좋아 보이죠? 집 거실에 달아두면 대낮에 창문 햇빛 비쳐서 화면 절반이 하얗게 거울처럼 보입니다.<br><br>
         거실 커튼 맨날 치고 어둡게 살 게 아니라면, 빛 반사를 싹 지워주는 <b>'글레어 프리(무반사)'</b> 패널인지 꼭 확인하세요.
       </p>
-      <a href="https://youtu.be/nbmaSYmfY2o?si=nmEJnGwI0N0qClCg" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; padding:13px 16px; background:rgba(96,165,250,0.12); border:1px solid rgba(96,165,250,0.35); border-radius:12px; color:#93c5fd; font-size:14px; font-weight:800; text-decoration:none;">
+      <a data-cta="youtube" href="https://youtu.be/nbmaSYmfY2o?si=nmEJnGwI0N0qClCg" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; padding:13px 16px; background:rgba(96,165,250,0.12); border:1px solid rgba(96,165,250,0.35); border-radius:12px; color:#93c5fd; font-size:14px; font-weight:800; text-decoration:none;">
         ▶️ 무반사 실제 비교 영상 보기 (쇼츠)
       </a>
     </div>
@@ -2353,7 +2458,7 @@
 
 <script>
 (function(){
-  var PAGES = ["p1","p2","p3","p4","p5","p6","p-vip","p-vip-2","p-vip-3","p-vip-4","p-install","home"];
+  var PAGES = ["p1","p2","p3","p4","p5","p6","p-vip","p-vip-2","p-vip-3","p-vip-4","p-install","home","pStats"];
   var screens = document.querySelectorAll(".screen");
 
   function currentId(){
@@ -2383,6 +2488,9 @@
     }
     if (id === "p-vip"){
       checkVipAuth();
+    }
+    if (id === "pStats" && typeof window.__ugStatsEnter === "function") {
+      try { window.__ugStatsEnter(); } catch(e){}
     }
     try { window.scrollTo(0, 0); } catch(e){}
     document.documentElement.setAttribute("data-view", id);
@@ -2568,5 +2676,548 @@
   for (var i = 0; i < btns.length; i++){ bind(btns[i]); }
 })();
 </script>
+<script>
+/* ============================================================
+   v3.39 · 익명 클릭 수집(Zero-PII) + 숨김 관리자 통계 (#pStats)
+   · session_id: sessionStorage 1회용 랜덤 UUID (쿠키·localStorage 미사용)
+   · 이름·전화번호·IP·UA·입력 원문은 어디에도 담지 않는다
+   · 관리자(?admin=1 · 9709) · localhost · 자동화(navigator.webdriver) 세션은 전송 안 함
+   ============================================================ */
+(function(){
+  "use strict";
+  var WORKER = "https://review-api.kimsong122.workers.dev";
+  var ADM_PIN_DEFAULT = "9709";
+  var ADM_KEY = "ug_adm", PIN_KEY = "ug_adm_pin", SID_KEY = "ug_sid";
+
+  function qs(s, r){ return (r || document).querySelector(s); }
+  function qsa(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ── 관리자 상태 ── */
+  var admAuthed = false, admPin = "";
+  try { admAuthed = sessionStorage.getItem(ADM_KEY) === "1"; admPin = sessionStorage.getItem(PIN_KEY) || ""; } catch(e){}
+  try {
+    if (new URLSearchParams(location.search).get("admin") === "1") {
+      admAuthed = true;
+      if (!admPin) admPin = ADM_PIN_DEFAULT;
+      sessionStorage.setItem(ADM_KEY, "1");
+      sessionStorage.setItem(PIN_KEY, admPin);
+    }
+  } catch(e){}
+  function setAdmin(pin){
+    admAuthed = true; admPin = pin || ADM_PIN_DEFAULT;
+    try { sessionStorage.setItem(ADM_KEY, "1"); sessionStorage.setItem(PIN_KEY, admPin); } catch(e){}
+  }
+  function clearAdmin(){
+    admAuthed = false; admPin = "";
+    try { sessionStorage.removeItem(ADM_KEY); sessionStorage.removeItem(PIN_KEY); } catch(e){}
+  }
+
+  /* ── 익명 수집기 ── */
+  var U = (function(){
+    var skip = false;
+    try {
+      if (admAuthed) skip = true;
+      if (navigator.webdriver) skip = true;
+      if (location.protocol === "file:") skip = true;
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) skip = true;
+      if (new URLSearchParams(location.search).get("test") === "1") skip = true;
+    } catch(e){}
+    var sid = "";
+    if (!skip) {
+      try {
+        sid = sessionStorage.getItem(SID_KEY) || "";
+        if (!/^[a-zA-Z0-9_-]{8,64}$/.test(sid)) {
+          sid = (window.crypto && typeof crypto.randomUUID === "function")
+            ? crypto.randomUUID()
+            : ("ug-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+          sessionStorage.setItem(SID_KEY, sid);
+        }
+      } catch(e) {
+        sid = "ug-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+      }
+    }
+    var dev = (Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999) <= 820) ? "mobile" : "desktop";
+    var ref = "direct";
+    try {
+      var r = String(document.referrer || "");
+      if (r) {
+        if (/kakao/i.test(r)) ref = "kakao";
+        else if (/naver/i.test(r)) ref = "naver";
+        else if (/google/i.test(r)) ref = "google";
+        else if (/kimsong122-jpg\.github\.io\/ulsan-guide/i.test(r)) ref = "ulsan_guide";
+        else ref = "other";
+      }
+    } catch(e){}
+    var queue = [], timer = null;
+    function blocked(){ return skip || admAuthed; }
+    function send(useBeacon){
+      if (blocked() || !queue.length) return;
+      var batch = queue.splice(0, 40);
+      var body = JSON.stringify({ events: batch });
+      try {
+        if (useBeacon && navigator.sendBeacon) {
+          var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon(WORKER + "/track", blob)) return;
+        }
+        fetch(WORKER + "/track", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: body, keepalive: true, credentials: "omit"
+        }).catch(function(){});
+      } catch(e){}
+    }
+    function flush(final){
+      if (timer) { clearTimeout(timer); timer = null; }
+      send(!!final);
+    }
+    function track(ev, target, meta){
+      if (blocked()) return;
+      queue.push({
+        session_id: sid, page: "ulsan_guide", event_name: String(ev || ""),
+        target: String(target == null ? "" : target), meta: meta || {},
+        device_type: dev, referrer_type: ref
+      });
+      if (queue.length >= 12) { send(false); return; }
+      if (!timer) timer = setTimeout(function(){ timer = null; send(false); }, 6000);
+    }
+    function active(){ return !blocked(); }
+    return { track: track, flush: flush, active: active, sid: function(){ return sid; } };
+  })();
+
+  /* ── 화면별 이벤트 ── */
+  var SCREENS = ["home","p1","p2","p3","p4","p5","p6","p-vip","p-vip-2","p-vip-3","p-vip-4","p-install"];
+  var MENU = { p1:"01", p2:"02", p3:"03", p4:"04", p5:"05", p6:"06" };
+  function readView(){
+    var v = "";
+    try { v = document.documentElement.getAttribute("data-view") || ""; } catch(e){}
+    return v || "home";
+  }
+  function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  var current = readView();
+  var menuEnter = {};
+  if (MENU[current]) menuEnter[current] = nowMs();
+
+  function closeMenuDwell(screen){
+    var id = MENU[screen];
+    if (!id || menuEnter[screen] == null) return;
+    var ms = Math.max(0, Math.round(nowMs() - menuEnter[screen]));
+    delete menuEnter[screen];
+    if (ms > 0) U.track("menu_dwell_ms", id, { ms: ms });
+  }
+
+  var scrollSent = {};
+  function checkScroll(){
+    if (!U.active()) return;
+    if (SCREENS.indexOf(current) < 0) return;
+    var de = document.documentElement, bd = document.body;
+    var top = window.pageYOffset || de.scrollTop || bd.scrollTop || 0;
+    var docH = Math.max(de.scrollHeight, bd.scrollHeight);
+    var winH = window.innerHeight || de.clientHeight || 0;
+    var max = docH - winH;
+    if (max < 40) return;
+    var pct = Math.round((top / max) * 100);
+    var marks = [25, 50, 75, 100];
+    var sent = scrollSent[current] || (scrollSent[current] = {});
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (pct >= m && !sent[m]) { sent[m] = true; U.track("scroll_depth", current, { pct: m }); }
+    }
+  }
+  function onScreen(next){
+    next = next || "home";
+    if (next === current) return;
+    closeMenuDwell(current);
+    current = next;
+    if (MENU[next]) menuEnter[next] = nowMs();
+    try { window.setTimeout(checkScroll, 60); } catch(e){}
+  }
+  try {
+    new MutationObserver(function(){ onScreen(readView()); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-view"] });
+  } catch(e){}
+
+  /* 첫 반응 (5초 무반응 이탈률 계산용) */
+  var fiSent = false;
+  function firstInteraction(){
+    if (fiSent) return;
+    fiSent = true;
+    var ms = Math.max(0, Math.round(nowMs()));
+    if (ms <= 600000) U.track("first_interaction", "first", { ms: ms });
+  }
+  try {
+    window.addEventListener("pointerdown", firstInteraction, { passive: true });
+    window.addEventListener("touchstart", firstInteraction, { passive: true });
+    window.addEventListener("keydown", firstInteraction, { passive: true });
+    window.addEventListener("wheel", firstInteraction, { passive: true });
+    window.addEventListener("scroll", firstInteraction, { passive: true });
+  } catch(e){
+    window.addEventListener("pointerdown", firstInteraction, false);
+    window.addEventListener("scroll", firstInteraction, false);
+  }
+
+  /* 클릭 이벤트 (캡처 단계 — 다른 핸들러보다 먼저) */
+  document.addEventListener("click", function(e){
+    if (!U.active()) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var mc = t.closest("a.mcard");
+    if (mc) {
+      var no = mc.querySelector(".mno");
+      var id = no ? String(no.textContent || "").replace(/\s+/g, "") : "";
+      if (/^0[1-6]$/.test(id)) U.track("menu_click", id, {});
+    }
+    if (t.closest("a.vipcard")) U.track("click_deposit_lounge", "home_vip_card", {});
+    var a = t.closest("a[href]");
+    if (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("review-v3") >= 0) U.track("click_review_os", "review_os", {});
+    }
+    var cta = t.closest("[data-cta]");
+    if (cta) {
+      var ck = cta.getAttribute("data-cta");
+      if (ck) U.track("click_cta", ck, {});
+    }
+  }, true);
+
+  /* 통계 화면의 '고객 안내센터' 돌아가기 — 기존 홈 링크의 history.back() 대신 해시 이동 */
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[data-stats-home]") : null;
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    try { location.hash = "home"; } catch(err){}
+  }, true);
+
+  /* 스크롤 깊이 */
+  var sRaf = null;
+  window.addEventListener("scroll", function(){
+    if (sRaf) return;
+    sRaf = requestAnimationFrame(function(){ sRaf = null; checkScroll(); });
+  }, { passive: true });
+
+  /* 페이지 이탈 시 체류 flush */
+  window.addEventListener("pagehide", function(){ closeMenuDwell(current); U.flush(true); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") { closeMenuDwell(current); U.flush(false); }
+    else if (MENU[current] && menuEnter[current] == null) { menuEnter[current] = nowMs(); }
+  });
+
+  /* 첫 페이지뷰 */
+  if (U.active() && SCREENS.indexOf(current) >= 0) {
+    try { U.track("page_view", current, {}); } catch(e){}
+  }
+
+  /* ── 헤더 5번 연속 탭 → 숨김 관리자 진입 ── */
+  var tapN = 0, tapT = null;
+  var headEl = qs("#home .head");
+  if (headEl) {
+    headEl.addEventListener("click", function(){
+      tapN++;
+      if (tapT) clearTimeout(tapT);
+      tapT = setTimeout(function(){ tapN = 0; }, 2500);
+      if (tapN >= 5) {
+        tapN = 0;
+        try { if (location.hash !== "#pStats") location.hash = "pStats"; } catch(e){}
+      }
+    });
+  }
+
+  /* ── 숨김 관리자 통계 페이지 (#pStats) ── */
+  var gate = qs("#statsGate"), body = qs("#statsBody");
+  var form = qs("#statsForm"), pwEl = qs("#statsPw"), errEl = qs("#statsErr");
+  var metaEl = qs("#statsMeta"), loadErrEl = qs("#statsLoadErr");
+  var gBody = qs("#statsGuideBody"), rBody = qs("#statsReviewBody");
+  var refBtn = qs("#statsRefresh");
+  var statsDays = 7, statsBusy = false;
+
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function pct(r){ var n = Number(r) || 0; return (Math.round(n * 1000) / 10) + "%"; }
+  function fmtDur(ms){
+    ms = Number(ms) || 0;
+    if (ms < 1000) return Math.round(ms) + "ms";
+    if (ms < 60000) return (Math.round(ms / 100) / 10).toFixed(1).replace(/\.0$/, "") + "초";
+    var m = Math.floor(ms / 60000), s = Math.round((ms % 60000) / 1000);
+    return m + "분" + (s ? " " + s + "초" : "");
+  }
+  function fmtClock(ts){
+    try { var d = new Date(Number(ts)); return d.toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); }
+    catch(e){ return ""; }
+  }
+
+  var MENU_LABEL = { "01":"추가설치비", "02":"제품 · 가구장 사이즈", "03":"삼성 AI구독 가이드", "04":"포인트적립 · 백화점VIP", "05":"현금 · 상품권 지급", "06":"시공 추천업체" };
+  var CTA_LABEL = {
+    call_manager:"매니저에게 전화 (010-2705-9715)", call_samsung_sub:"삼성 AI구독 센터 (1588-6084)", call_samsung_cs:"삼성 고객센터 (1588-3366)",
+    call_hyundai_refund:"현대백화점 환불 전화 (1688-3091)", sms_sihuang:"시공 추천업체 문자 (06)", sms_vip_sos:"자스민 가격보장제 문자 (라운지)",
+    go_sihuang:"시공 추천업체 바로가기 (Guide 01)", card_issue:"현대카드 발급 신청 (Guide 04)", samsung_guide:"삼성 공식 설치 가이드 (Guide 02)",
+    card_issuer:"카드사 안내 링크 (Guide 03)", vip_link:"백화점 VIP 안내 링크 (Guide 04)", blog_sihuang:"시공 사례 블로그 (06)", youtube:"유튜브 영상 (라운지)"
+  };
+  var STEP_LABEL = { 1:"상황 · 품목", 2:"비교 경험", 3:"비교 상세 메모", 4:"상담 경험", 5:"마무리 · 비번", 6:"10분 대기실", 7:"완성본 확인" };
+  var CH_LABEL = { naver_blog:"네이버 블로그", wiwiyu:"위위유 카페", kgwed:"결직웨딩" };
+  var WHERE_LABEL = { generate:"후기 생성", request:"다듬기 접수", lookup:"완성본 조회", photos:"사진 내려받기" };
+  var TONE_LABEL = { fun:"수다·반전형", calm:"차분·스토리형", direct:"실속·비교형" };
+  var REF_LABEL = { direct:"직접", kakao:"카카오톡", naver:"네이버", google:"구글", ulsan_guide:"안내센터", other:"기타" };
+  var DEV_LABEL = { mobile:"모바일", desktop:"PC", other:"기타" };
+
+  function kpi(label, value, sub){
+    return '<div class="st-kpi"><span class="kl">' + esc(label) + '</span><span class="kv">' + esc(value) + '</span>' + (sub ? '<span class="ks">' + esc(sub) + '</span>' : '') + '</div>';
+  }
+  function chartRow(label, count, max, extra){
+    var w = max > 0 ? Math.round((count / max) * 100) : 0;
+    if (count > 0 && w < 3) w = 3;
+    return '<div class="st-crow"><span class="cl">' + esc(label) + '</span><span class="st-bar"><i style="width:' + w + '%"></i></span><span class="ct">' + esc(extra) + '</span></div>';
+  }
+
+  function renderGuide(g){
+    if (!g || !g.sessions) return '<p class="st-empty">아직 수집된 클릭 데이터가 없어요.<br>고객이 안내센터에 들어오면 여기에 쌓입니다.</p>';
+    var h = "";
+    h += '<div class="st-kpis">' +
+      kpi("총 방문 세션", String(g.sessions), "페이지뷰 " + (g.pageViews || 0)) +
+      kpi("5초 내 무반응 이탈률", pct(g.bounce && g.bounce.rate), (g.bounce ? g.bounce.sessions : 0) + " / " + g.sessions + " 세션") +
+      kpi("예약금 라운지 유입률", pct(g.lounge && g.lounge.rate), (g.lounge ? g.lounge.sessions : 0) + "세션") +
+      kpi("후기 OS 유입률", pct(g.reviewOs && g.reviewOs.rate), (g.reviewOs ? g.reviewOs.sessions : 0) + "세션") +
+      '</div>';
+    var menu = g.menu || [];
+    var menuAny = menu.some(function(m){ return m.clicks > 0; });
+    h += '<p class="st-sub">메뉴 인기 순위 <span class="sn2">01 ~ 06</span></p>';
+    if (!menuAny) h += '<p class="st-empty">아직 메뉴 클릭이 없어요.</p>';
+    else {
+      h += '<ul class="st-list">';
+      var rank = 0;
+      menu.forEach(function(m){
+        if (!m.clicks) return;
+        rank++;
+        var badge = (m.quickN > 0 && m.quickRate >= 0.25) ? ' <span class="st-badge">⚡ 6초 미만 즉시 이탈 ' + pct(m.quickRate) + '</span>' : '';
+        h += '<li class="st-row"><div class="st-rowh"><span class="st-rank">' + rank + '</span><span class="st-no">' + esc(m.id) + '</span><span class="st-name">' + esc(MENU_LABEL[m.id] || m.id) + '</span><span class="st-val">' + m.clicks + '회</span></div>' +
+          '<div class="st-rowmeta"><span>고유 ' + (m.sessions || 0) + '세션</span><span>평균 체류 ' + esc(fmtDur(m.dwellAvgMs)) + '</span>' + (m.dwellN ? badge : '') + '</div></li>';
+      });
+      h += '</ul>';
+    }
+    var cta = (g.cta || []).filter(function(c){ return c.clicks > 0; });
+    h += '<p class="st-sub">주요 CTA 클릭</p>';
+    if (!cta.length) h += '<p class="st-empty">아직 CTA 클릭이 없어요.</p>';
+    else {
+      h += '<ul class="st-list">';
+      cta.forEach(function(c){
+        h += '<li class="st-row"><div class="st-rowh"><span class="st-name">' + esc(CTA_LABEL[c.id] || c.id) + '</span><span class="st-val">' + c.clicks + '회</span></div></li>';
+      });
+      h += '</ul>';
+    }
+    var pills = [];
+    var sc = g.scroll || {};
+    pills.push("스크롤 25% " + (sc["25"] || 0));
+    pills.push("50% " + (sc["50"] || 0));
+    pills.push("75% " + (sc["75"] || 0));
+    pills.push("100% " + (sc["100"] || 0));
+    var rf = g.ref || {};
+    Object.keys(rf).forEach(function(k){ if (rf[k]) pills.push((REF_LABEL[k] || k) + " " + rf[k]); });
+    var dv = g.dev || {};
+    Object.keys(dv).forEach(function(k){ if (dv[k]) pills.push((DEV_LABEL[k] || k) + " " + dv[k]); });
+    h += '<p class="st-sub">참고 지표 <span class="sn2">세션 기준</span></p><div class="st-pillrow">' + pills.map(function(p){ return '<span class="st-pill">' + esc(p) + '</span>'; }).join("") + '</div>';
+    return h;
+  }
+
+  function renderReview(r){
+    if (!r || !r.sessions) return '<p class="st-empty">아직 수집된 후기 OS 데이터가 없어요.<br>고객이 후기 OS를 시작하면 여기에 쌓입니다.</p>';
+    var h = "";
+    var up = r.upgrade || {}, ex = r.execution || {}, cp = r.copy || {}, ph = r.photo || {};
+    h += '<div class="st-kpis">' +
+      kpi("방문 세션", String(r.sessions), "페이지뷰 " + (r.pageViews || 0)) +
+      kpi("다듬기 신청(접수)", String(up.requested || 0), "접수 이벤트 " + (up.requestedEvents || 0)) +
+      kpi("완성본 재조회율", pct(up.recheckRate), "완성 확인 " + (up.checkedDone || 0) + " / 신청 " + (up.requested || 0) + "세션") +
+      kpi("복사·사진 실행률", pct(ex.rate), "실행 " + (ex.sessions || 0) + " / 완성본 본 " + (ex.doneSessions || 0) + "세션") +
+      '</div>';
+
+    var fun = r.funnel || [];
+    var base = fun.length ? fun[0].sessions : 0;
+    h += '<p class="st-sub">STEP 1 ~ 7 퍼널 <span class="sn2">고유 세션</span></p>';
+    if (!base) h += '<p class="st-empty">아직 STEP 진입 기록이 없어요.</p>';
+    else {
+      h += '<ul class="st-list">';
+      fun.forEach(function(f){
+        var w = base > 0 ? Math.round((f.sessions / base) * 100) : 0;
+        if (f.sessions > 0 && w < 3) w = 3;
+        var meta = [];
+        if (f.step === 1) meta.push("진입 " + f.sessions + "세션");
+        else meta.push("이전 대비 " + pct(f.fromPrev), "이탈 " + pct(f.dropRate));
+        if (f.dwellN) meta.push("평균 체류 " + fmtDur(f.avgMs));
+        h += '<li class="st-row"><div class="st-rowh"><span class="st-no">STEP ' + f.step + '</span><span class="st-name">' + esc(STEP_LABEL[f.step] || "") + '</span><span class="st-val">' + f.sessions + '세션</span></div>' +
+          '<div class="st-bar"><i style="width:' + w + '%"></i></div>' +
+          '<div class="st-rowmeta">' + meta.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join("") + '</div></li>';
+      });
+      h += '</ul>';
+    }
+
+    h += '<p class="st-sub">10분 대기실 · 재조회</p>';
+    h += '<div class="st-pillrow">' +
+      '<span class="st-pill">접수 ' + (up.requested || 0) + '세션</span>' +
+      '<span class="st-pill">확인 대기 ' + (up.checkedPending || 0) + '세션</span>' +
+      '<span class="st-pill">완성 확인 ' + (up.checkedDone || 0) + '세션</span>' +
+      '<span class="st-pill">재조회율 ' + pct(up.recheckRate) + '</span>' +
+      '</div>';
+    h += '<p class="st-sub">복사 · 사진 내려받기</p>';
+    h += '<div class="st-pillrow">' +
+      '<span class="st-pill">복사 ' + (cp.sessions || 0) + '세션</span>' +
+      '<span class="st-pill">사진 내려받기 ' + (ph.sessions || 0) + '세션</span>' +
+      '<span class="st-pill">실행률 ' + pct(ex.rate) + '</span>' +
+      '</div>';
+
+    var ch = r.channel || [];
+    var chTotal = ch.reduce(function(a, c){ return a + (c.clicks || 0); }, 0);
+    h += '<p class="st-sub">게시 채널 비율</p>';
+    if (!chTotal) h += '<p class="st-empty">아직 채널 버튼 클릭이 없어요.</p>';
+    else {
+      h += '<div class="st-chart">';
+      ch.forEach(function(c){
+        h += chartRow(CH_LABEL[c.id] || c.id, c.clicks || 0, chTotal, (c.clicks || 0) + "회 · " + pct(c.rate));
+      });
+      h += '</div>';
+    }
+
+    var chars = r.chars || {};
+    var keys = ["0", "1-19", "20-49", "50+"];
+    var cMax = 0;
+    keys.forEach(function(k){ cMax = Math.max(cMax, Number(chars[k]) || 0); });
+    h += '<p class="st-sub">글자 수 구간 분포 <span class="sn2">직접 입력</span></p>';
+    if (!cMax) h += '<p class="st-empty">아직 입력 기록이 없어요.</p>';
+    else {
+      h += '<div class="st-chart">';
+      keys.forEach(function(k){
+        var n = Number(chars[k]) || 0;
+        var label = k === "0" ? "비움" : (k === "50+" ? "50자+" : k.replace("-", "~") + "자");
+        h += chartRow(label, n, cMax, n + "건");
+      });
+      h += '</div>';
+    }
+
+    var er = r.errors || {};
+    var where = er.byWhere || {};
+    var errBits = Object.keys(where).filter(function(k){ return where[k]; }).map(function(k){ return (WHERE_LABEL[k] || k) + " " + where[k]; });
+    h += '<p class="st-sub">오류 발생 수</p>';
+    h += '<div class="st-pillrow"><span class="st-pill">총 ' + (er.total || 0) + '건</span>' + (errBits.length ? errBits.map(function(x){ return '<span class="st-pill">' + esc(x) + '</span>'; }).join("") : '<span class="st-pill">오류 0건</span>') + '</div>';
+
+    var pills2 = [];
+    var tones = r.tones || {};
+    Object.keys(tones).forEach(function(k){ if (tones[k]) pills2.push("성향 " + (TONE_LABEL[k] || k) + " " + tones[k]); });
+    var exits = (r.exits && r.exits.byStep) || {};
+    Object.keys(exits).forEach(function(k){ if (exits[k]) pills2.push("이탈 STEP " + k + " " + exits[k]); });
+    if (pills2.length) h += '<p class="st-sub">참고 지표</p><div class="st-pillrow">' + pills2.map(function(p){ return '<span class="st-pill">' + esc(p) + '</span>'; }).join("") + '</div>';
+    return h;
+  }
+
+  function renderStats(data){
+    if (metaEl) {
+      var rg = data.range || {};
+      metaEl.textContent = (rg.from || "") + " ~ " + (rg.to || "") + " · 최근 " + (rg.days || statsDays) + "일 · 집계 시각 " + (fmtClock(data.generatedAt) || "—") + " · 총 이벤트 " + ((data.totals && data.totals.events) || 0) + "건 (KST)";
+    }
+    if (gBody) gBody.innerHTML = renderGuide(data.ulsan_guide);
+    if (rBody) rBody.innerHTML = renderReview(data.review_os);
+  }
+
+  function fetchStats(pin){
+    statsBusy = true;
+    if (loadErrEl) loadErrEl.hidden = true;
+    return fetch(WORKER + "/analytics?days=" + encodeURIComponent(statsDays), {
+      headers: { "x-admin-pin": String(pin || "") },
+      credentials: "omit"
+    }).then(function(res){
+      if (!res.ok) {
+        var err = new Error("http " + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    });
+  }
+
+  function loadStats(pin){
+    if (statsBusy) return;
+    fetchStats(pin).then(function(data){
+      statsBusy = false;
+      if (!data || !data.ok) throw new Error("bad");
+      setAdmin(pin);
+      if (errEl) errEl.hidden = true;
+      renderStats(data);
+    }).catch(function(err){
+      statsBusy = false;
+      var st = err && err.status;
+      if (st === 401) {
+        clearAdmin();
+        if (body) body.hidden = true;
+        if (gate) gate.hidden = false;
+        if (errEl) { errEl.textContent = "비밀번호가 일치하지 않습니다. 다시 확인해 주세요."; errEl.hidden = false; }
+        if (pwEl) { pwEl.value = ""; try { pwEl.focus({ preventScroll: true }); } catch(e){} }
+      } else if (loadErrEl) {
+        loadErrEl.textContent = "통계를 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.";
+        loadErrEl.hidden = false;
+      }
+    });
+  }
+
+  function statsEnter(){
+    if (admAuthed && admPin) {
+      if (gate) gate.hidden = true;
+      if (body) body.hidden = false;
+      loadStats(admPin);
+    } else {
+      if (body) body.hidden = true;
+      if (gate) gate.hidden = false;
+      if (errEl) errEl.hidden = true;
+      if (pwEl) { pwEl.value = ""; try { pwEl.focus({ preventScroll: true }); } catch(e){} }
+    }
+  }
+  window.__ugStatsEnter = statsEnter;
+  window.__ugTrack = U;
+
+  if (form) {
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var v = String((pwEl && pwEl.value) || "").trim();
+      if (!/^\d{4}$/.test(v)) {
+        if (errEl) { errEl.textContent = "네 자리 비밀번호를 입력해 주세요."; errEl.hidden = false; }
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      if (statsBusy) return;
+      fetchStats(v).then(function(data){
+        statsBusy = false;
+        if (!data || !data.ok) throw new Error("bad");
+        setAdmin(v);
+        if (gate) gate.hidden = true;
+        if (body) body.hidden = false;
+        renderStats(data);
+      }).catch(function(err){
+        statsBusy = false;
+        var st = err && err.status;
+        if (errEl) {
+          errEl.textContent = (st === 401) ? "비밀번호가 일치하지 않습니다. 다시 확인해 주세요." : "통계를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+          errEl.hidden = false;
+        }
+        if (pwEl) { try { pwEl.focus({ preventScroll: true }); } catch(e){} }
+      });
+    });
+  }
+  qsa("#pStats .st-tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      statsDays = Number(b.getAttribute("data-days")) || 7;
+      qsa("#pStats .st-tab").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (admAuthed && admPin) loadStats(admPin);
+    });
+  });
+  if (refBtn) refBtn.addEventListener("click", function(){ if (admAuthed && admPin) loadStats(admPin); });
+  qsa("#pStats .st-tab").forEach(function(x){ var on = Number(x.getAttribute("data-days")) === statsDays; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
+
+  /* 첫 화면이 #pStats (예: ?admin=1#pStats) 이면 바로 진입 */
+  var initView = "";
+  try { initView = document.documentElement.getAttribute("data-view") || ""; } catch(e){}
+  if (initView === "pStats" || location.hash === "#pStats") {
+    try { statsEnter(); } catch(e){}
+  }
+})();
+</script>
+
 </body>
 </html>

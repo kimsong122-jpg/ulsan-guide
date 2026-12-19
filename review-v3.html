@@ -1822,6 +1822,132 @@
 <div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
 
 <script>
+/* ============================================================
+   v3.37 · 후기 OS 익명 행동 수집 (Zero-PII · sessionStorage 1회용 UUID)
+   · 이름·전화번호·IP·User-Agent·입력 원문·4자리 비번은 어디에도 담지 않는다
+   · 관리자(?admin=1 · 9709) · localhost · 자동화(navigator.webdriver) 세션은 전송 안 함
+   · 이벤트는 묶어서(최대 12개 또는 6초) /track 으로 보내고, 페이지 이탈 시 sendBeacon
+   ============================================================ */
+(function(){
+  "use strict";
+  var WORKER = "https://review-api.kimsong122.workers.dev";
+  var SID_KEY = "rv3_sid";
+  var skip = false, disabled = false;
+  try {
+    if (sessionStorage.getItem("rv3adm") === "1") skip = true;
+    if (new URLSearchParams(location.search).get("admin") === "1") skip = true;
+    if (navigator.webdriver) skip = true;
+    if (location.protocol === "file:") skip = true;
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) skip = true;
+    if (new URLSearchParams(location.search).get("test") === "1") skip = true;
+  } catch(e){}
+  var sid = "";
+  if (!skip) {
+    try {
+      sid = sessionStorage.getItem(SID_KEY) || "";
+      if (!/^[a-zA-Z0-9_-]{8,64}$/.test(sid)) {
+        sid = (window.crypto && typeof crypto.randomUUID === "function") ? crypto.randomUUID() : ("rv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+        sessionStorage.setItem(SID_KEY, sid);
+      }
+    } catch(e) { sid = "rv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12); }
+  }
+  var dev = (window.innerWidth || 9999) <= 820 ? "mobile" : "desktop";
+  var ref = "direct";
+  try {
+    var r = String(document.referrer || "");
+    if (r) {
+      if (/kakao/i.test(r)) ref = "kakao";
+      else if (/naver/i.test(r)) ref = "naver";
+      else if (/google/i.test(r)) ref = "google";
+      else if (/kimsong122-jpg\.github\.io\/ulsan-guide/i.test(r)) ref = "ulsan_guide";
+      else ref = "other";
+    }
+  } catch(e){}
+  var queue = [], timer = null;
+  function blocked(){ return skip || disabled; }
+  function send(useBeacon){
+    if (blocked() || !queue.length) return;
+    var batch = queue.splice(0, 40);
+    var body = JSON.stringify({ events: batch });
+    try {
+      if (useBeacon && navigator.sendBeacon) {
+        var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(WORKER + "/track", blob)) return;
+      }
+      fetch(WORKER + "/track", { method: "POST", headers: {"Content-Type": "text/plain;charset=UTF-8"}, body: body, keepalive: true, credentials: "omit" }).catch(function(){});
+    } catch(e){}
+  }
+  function flush(final){
+    if (timer) { clearTimeout(timer); timer = null; }
+    send(!!final);
+  }
+  function track(ev, target, meta){
+    if (blocked()) return;
+    queue.push({ session_id: sid, page: "review_os", event_name: String(ev || ""), target: String(target == null ? "" : target), meta: meta || {}, device_type: dev, referrer_type: ref });
+    if (queue.length >= 12) { send(false); return; }
+    if (!timer) timer = setTimeout(function(){ timer = null; send(false); }, 6000);
+  }
+  function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  /* STEP 진입·체류 (한 세션에서 각 STEP step_view 1회) */
+  var curStep = null, stepStart = 0, seenStep = {}, booted = false, bootAt = now(), pageExitSent = false;
+  function onStep(n){
+    n = Number(n) || 1;
+    if (n === curStep) return;
+    if (curStep != null) {
+      var ms = Math.max(0, Math.round(now() - stepStart));
+      if (ms > 0) track("step_duration_ms", String(curStep), { ms: ms });
+    }
+    curStep = n;
+    stepStart = now();
+    if (!seenStep[n]) { seenStep[n] = true; track("step_view", String(n), {}); }
+  }
+  var toneLast = "";
+  function tone(p){
+    p = String(p || "");
+    if (!p || p === toneLast) return;
+    if (["fun","calm","direct"].indexOf(p) < 0) return;
+    toneLast = p;
+    track("tone_selected", p, { auto: true });
+  }
+  var chipLast = {};
+  function inputChips(field, count){
+    field = String(field || "");
+    count = Math.max(0, Math.min(30, Number(count) || 0));
+    if (chipLast[field] === count) return;
+    chipLast[field] = count;
+    track("input_interaction", field, { kind: "chips", chips: count, typed: count > 0 });
+  }
+  function pageView(){
+    if (booted) return;
+    booted = true;
+    bootAt = now();
+    track("page_view", "review_os", {});
+  }
+  function pageExit(){
+    if (blocked()) return;
+    var step = curStep || 1;
+    if (curStep != null) {
+      var d = Math.max(0, Math.round(now() - stepStart));
+      if (d > 0) track("step_duration_ms", String(curStep), { ms: d });
+      stepStart = now();
+    }
+    track("page_exit", String(step), { step: step, ms: Math.max(0, Math.round(now() - bootAt)) });
+    flush(true);
+  }
+  function disable(){ disabled = true; queue.length = 0; if (timer) { clearTimeout(timer); timer = null; } }
+  window.addEventListener("pagehide", function(){ if(!pageExitSent){ pageExitSent = true; pageExit(); } });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") flush(false); });
+
+  window.__RV3T = {
+    active: function(){ return !blocked(); },
+    track: track, flush: flush, onStep: onStep, tone: tone, inputChips: inputChips,
+    pageView: pageView, pageExit: pageExit, disable: disable, sid: function(){ return sid; }
+  };
+})();
+</script>
+
+<script>
 (function(){
   "use strict";
 
@@ -3762,6 +3888,7 @@
     document.body.classList.toggle('rv-locked', locked);
   }
 
+  let lockOnlyBoot = false; /* v3.37 — 잠금 전용 화면 부팅 시 STEP 1 step_view를 보내지 않는다 */
   function paint(){
     if(state.step !== 6) stopWaitTimer(); /* v3.27 Step 68 — STEP 6 대기실을 떠나면 카운트다운 정지 */
     $$('.step').forEach(function(sec){
@@ -3794,6 +3921,8 @@
     syncAdminBar();
     /* STEP 2 인라인 리액션 — 선택이 남아 있는 섹션은 그 자리에 그대로 고정 표시한다 */
     syncReactBars(null);
+    /* v3.37 — 익명 STEP 퍼널: 진입 step_view + 이전 STEP 체류시간 */
+    try{ if(window.__RV3T && !lockOnlyBoot) window.__RV3T.onStep(state.step); }catch(e){}
   }
 
   /* 주택·빌라일 때만 단지명 입력칸 숨김 */
@@ -4422,6 +4551,13 @@
       applyWhyFold();
     }
     if(key==='persona') state.view = state.persona || state.view;
+    /* v3.37 — 익명 입력 지표: 칩 그룹별 선택 개수만 (원문 없음) */
+    try {
+      if(window.__RV3T && ['purpose','items','region','housing','size','route','whyChips','praiseChips'].indexOf(key) > -1){
+        var _n = Array.isArray(state[key]) ? state[key].length : (state[key] ? 1 : 0);
+        window.__RV3T.inputChips(key, _n);
+      }
+    } catch(e){}
   });
 
   /* STEP 5 — 문장 스타터 클릭 */
@@ -4429,6 +4565,18 @@
     const st = e.target.closest('[data-starter]');
     if(st) addStarter(st.dataset.starter);
   });
+
+  /* v3.37 — 게시 채널 버튼 클릭(네이버 블로그 · 위위유 · 결직웨딩) */
+  document.addEventListener('click', function(e){
+    try {
+      if(!window.__RV3T) return;
+      var el = e.target && e.target.closest ? e.target.closest('#ggGoBlog, #ggGoWewiu, #ggGoKgwed') : null;
+      if(!el) return;
+      if(el.id === 'ggGoBlog') window.__RV3T.track('click_channel', 'naver_blog', {});
+      else if(el.id === 'ggGoWewiu') window.__RV3T.track('click_channel', 'wiwiyu', {});
+      else if(el.id === 'ggGoKgwed') window.__RV3T.track('click_channel', 'kgwed', {});
+    } catch(e){}
+  }, true);
 
   $('#complexName').addEventListener('input', function(){ state.complex = this.value; });
 
@@ -4497,6 +4645,34 @@
       autoGrow(this, REGRET_MIN_H);
     });
   }
+
+  /* v3.37 — 익명 입력 지표: 원문·PIN 없이 '직접 입력 여부 + 글자 수 구간'만 (itemStory · whyMemo · benefitMemo · regretMemo) */
+  (function(){
+    var FIELDS = ['itemStory', 'whyMemo', 'benefitMemo', 'regretMemo'];
+    var lastBucket = {};
+    function bucketOf(len){ return len === 0 ? '0' : (len <= 19 ? '1-19' : (len <= 49 ? '20-49' : '50+')); }
+    function send(field, ta){
+      try {
+        if(!ta || !window.__RV3T) return;
+        var len = String(ta.value || '').trim().length;
+        var b = bucketOf(len);
+        if(lastBucket[field] === b) return;
+        lastBucket[field] = b;
+        window.__RV3T.track('input_interaction', field, { kind: 'text', typed: len > 0, bucket: b });
+      } catch(e){}
+    }
+    FIELDS.forEach(function(field){
+      var ta = document.getElementById(field);
+      if(!ta) return;
+      var tmr = null;
+      ta.addEventListener('input', function(){
+        if(tmr) clearTimeout(tmr);
+        var self = this;
+        tmr = setTimeout(function(){ tmr = null; send(field, self); }, 1200);
+      });
+      ta.addEventListener('blur', function(){ if(tmr){ clearTimeout(tmr); tmr = null; } send(field, this); });
+    });
+  })();
 
   /* v3.12 — 자유 입력칸 「다른 예시 보기 ↻」: placeholder만 다음 예시로 바꾼다 */
   $$('[data-example]').forEach(function(btn){
@@ -4668,6 +4844,7 @@
     lastResult = r;
     lastResultSource = source || null;
     generating = false;
+    try{ if(r && r.persona && window.__RV3T) window.__RV3T.tone(r.persona); }catch(e){}
     /* v3.27 Step 68 — 구 초안 종이(#resPaper)는 STEP 6 대기실로 교체돼 없을 수 있다.
        STEP 5 1버튼 통합은 결과 객체만 캐시·접수에 쓰므로 DOM이 없으면 그리기만 건넌다. */
     const paper = $('#resPaper');
@@ -4869,7 +5046,7 @@
     if(!retry && aiCache.has(key)){
       const hit = aiCache.get(key);
       setAiStatus(null);
-      paintResult({title:title, blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, shape:hit.shape}, 'ai');
+      paintResult({title:title, blocks:hit.blocks, flow:fl, model:hit.model, personaLabel:hit.personaLabel, persona:hit.persona || '', shape:hit.shape}, 'ai');
       return;
     }
 
@@ -4910,15 +5087,17 @@
       if(!blocks.length) throw new Error('empty');
       const model = d.model || '';
       const personaLabel = d.personaLabel || '';
+      const persona = d.persona || '';
       const shape = d.shape || null;
-      if(!retry) aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, shape:shape});
+      if(!retry) aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, persona:persona, shape:shape});
       settle();
       setAiStatus(null);
-      paintResult({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, shape:shape}, 'ai');
+      paintResult({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, persona:persona, shape:shape}, 'ai');
     }).catch(function(err){
       if(seq !== aiSeq) return;
       /* 새 요청 때문에 끊긴 경우(AbortError·타임아웃 아님)는 그대로 둔다 */
       if(err && err.name === 'AbortError' && !timedOut) return;
+      try{ if(window.__RV3T) window.__RV3T.track('api_error','generate',{ where:'generate', kind: timedOut ? 'timeout' : 'network' }); }catch(e){}
       fallback();
     });
   }
@@ -4991,6 +5170,7 @@
         resetTapN = 0;
         admAuthed = true;
         try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
+        try{ if(window.__RV3T) window.__RV3T.disable(); }catch(e){}
         admBarOpen(true);
         toast('관리자 모드 켜짐 · 1~6으로 바로 이동하세요');
         return;
@@ -5044,6 +5224,7 @@
     if(new URLSearchParams(location.search).get('admin') === '1'){
       admAuthed = true;
       try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
+      try{ if(window.__RV3T) window.__RV3T.disable(); }catch(e){}
     }
   }catch(e){}
 
@@ -5107,6 +5288,7 @@
     if(v === ADM_PW){
       admAuthed = true;
       try{ sessionStorage.setItem(ADM_KEY, '1'); }catch(e){}
+      try{ if(window.__RV3T) window.__RV3T.disable(); }catch(e){}
       admModalClose();
       admBarOpen(true);
       toast('관리자 모드 켜짐 · 1~6으로 바로 이동하세요');
@@ -5327,6 +5509,7 @@
         view: state.view || 'calm',
         model: r.model || '',
         personaLabel: r.personaLabel || '',
+        persona: r.persona || '',
         shape: r.shape || null,
         source: source || null,
         sig: JSON.stringify(apiPayload(false))
@@ -5630,6 +5813,7 @@
   function lkShowDone(d){
     const r = $('#lkResult');
     if(!r) return;
+    try{ if(window.__RV3T) window.__RV3T.onStep(7); }catch(e){}
     const title = d.finalTitle || '내 완성본 후기';
     /* v3.31 Step 72 — 서버 완성본에 '## ' 소제목 기호가 남아 있어도 화면 표시·복사에 '#'이 노출되지 않게 제거 */
     /* v3.33 Step 74 — 표시·복사 모두 같은 text를 쓰므로 맨 아래 사은품 안내 문구가 함께 포함된다 */
@@ -5651,7 +5835,7 @@
     const cb = $('#lkCopyBtn');
     if(cb) cb.addEventListener('click', function(){
       const copyText = (title ? title + '\n\n' : '') + text;
-      const done = function(){ toast('완성본을 복사했어요. 네이버에 붙여넣으세요'); };
+      const done = function(){ toast('완성본을 복사했어요. 네이버에 붙여넣으세요'); try{ if(window.__RV3T){ window.__RV3T.track('copy_title','lk_copy',{}); window.__RV3T.track('copy_body','lk_copy',{}); } }catch(e){} };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(copyText).then(done).catch(function(){ fallbackCopy(copyText); done(); });
       } else { fallbackCopy(copyText); done(); }
@@ -5728,7 +5912,7 @@
       saveAll.disabled = loading > 0 || !links.length;
       saveAll.textContent = loading > 0 ? '사진을 불러오는 중…' : '전체 저장';
     }
-    saveAll.onclick = function(){ links.forEach(function(link){ link.click(); }); };
+    saveAll.onclick = function(){ try{ if(window.__RV3T) window.__RV3T.track('download_photo','all',{mode:'all'}); }catch(e){} links.forEach(function(link){ link.click(); }); };
     photos.forEach(function(photo){
       photo = photo || {};
       const card = pwEl('figure', 'pw-card');
@@ -5737,6 +5921,7 @@
       image.alt = photo.name || photo.category || '후기 사진';
       image.hidden = true;
       const save = pwEl('a', 'pw-save', '저장');
+      save.addEventListener('click', function(){ try{ if(window.__RV3T) window.__RV3T.track('download_photo','single',{mode:'single'}); }catch(e){} });
       save.hidden = true;
       const status = pwEl('p', 'pw-photo-status');
       status.setAttribute('role', 'status');
@@ -5862,6 +6047,7 @@
         }
       }catch(err){
         if(gen !== pwGen) return;
+        try{ if(window.__RV3T) window.__RV3T.track('api_error','photos',{ where:'photos', kind:'network' }); }catch(e){}
         parts.msg.textContent = (err && err.message) || '사진 요청에 실패했어요. 잠시 후 다시 시도해 주세요.';
       }finally{
         if(gen === pwGen){
@@ -5891,6 +6077,7 @@
       pwChoose(data, gen);
     }catch(err){
       if(gen !== pwGen) return;
+      try{ if(window.__RV3T) window.__RV3T.track('api_error','photos',{ where:'photos', kind:'network' }); }catch(e){}
       parts.msg.textContent = (err && err.message) || '사진 창고에 연결하지 못했어요. 네트워크 연결 후 다시 시도해 주세요.';
     }finally{
       if(gen === pwGen){ pwBusy = false; parts.btn.disabled = false; }
@@ -5899,6 +6086,7 @@
   function lkSubmit(){
     const p = $('#lkPin'), go = $('#lkGo');
     const pin = String((p && p.value) || '').trim();
+    const via = (lkModal && lkModal.classList.contains('lock-mode')) ? 'lock' : ((state.step === 6) ? 'wait' : 'lookup');
     /* v3.28 Step 69 — 관리자 모드 프리패스: 비번이 비어 있거나 아무 숫자여도 검증·서버 호출 없이 샘플 완성본을 즉시 표시.
        일반 고객 모드는 기존과 동일하게 4자리 숫자 검증 후 /upgrade/lookup 호출. */
     if(isAdmin()){
@@ -5922,9 +6110,11 @@
         return;
       }
       if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
+      try{ if(window.__RV3T) window.__RV3T.track('upgrade_checked', (d.status === 'done' ? 'done' : 'pending'), { status: (d.status === 'done' ? 'done' : 'pending'), via: via }); }catch(e){}
       if(d.status === 'done') lkShowDone(d);
       else lkShowPending(d);
     }).catch(function(err){
+      try{ if(window.__RV3T) window.__RV3T.track('api_error','lookup',{ where:'lookup', kind:'network' }); }catch(e){}
       lkShowErr('잠시 연결이 원활하지 않아요. 잠깐 뒤 다시 확인해 주세요.');
     }).then(function(){
       if(go){ go.disabled = false; go.textContent = '확인하기'; }
@@ -5982,6 +6172,7 @@
       flow: Number.isFinite(Number(d.flow)) ? Number(d.flow) : 0,
       model: d.model || '',
       personaLabel: d.personaLabel || '',
+      persona: d.persona || '',
       shape: d.shape || null,
       source: d.source || 'ai'
     };
@@ -5995,7 +6186,7 @@
       const key = JSON.stringify(payload);
       const hit = aiCache.get(key);
       if(hit && hit.blocks && hit.blocks.length){
-        resolve({title:title, blocks:hit.blocks, flow:fl, model:hit.model || '', personaLabel:hit.personaLabel || '', shape:hit.shape || null, source:'ai'});
+        resolve({title:title, blocks:hit.blocks, flow:fl, model:hit.model || '', personaLabel:hit.personaLabel || '', persona: hit.persona || '', shape:hit.shape || null, source:'ai'});
         return;
       }
       const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -6003,7 +6194,7 @@
       function finish(r){ if(done) return; done = true; if(timer){ clearTimeout(timer); timer = null; } resolve(r); }
       function localFallback(){
         const g = gen(state.view || state.persona || 'calm', state.flow);
-        finish({title:g.title || title, blocks:g.blocks, flow:fl, model:'', personaLabel:'', shape:null, source:'local'});
+        finish({title:g.title || title, blocks:g.blocks, flow:fl, model:'', personaLabel:'', persona: state.view || state.persona || 'calm', shape:null, source:'local'});
       }
       if(ctl){
         timer = setTimeout(function(){ timedOut = true; try{ ctl.abort(); }catch(e){} }, AI_TIMEOUT_MS);
@@ -6014,18 +6205,19 @@
         body: JSON.stringify(payload),
         signal: ctl ? ctl.signal : undefined
       }).then(function(res){
-        if(!res.ok) throw new Error('http ' + res.status);
+        if(!res.ok){ var _ge = new Error('http ' + res.status); _ge.httpStatus = res.status; throw _ge; }
         return res.json();
       }).then(function(d){
         if(!d || !d.ok || !d.text) throw new Error('bad response');
         const blocks = parseAiText(d.text);
         if(!blocks.length) throw new Error('empty');
-        const model = d.model || '', personaLabel = d.personaLabel || '', shape = d.shape || null;
-        aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, shape:shape});
-        finish({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, shape:shape, source:'ai'});
+        const model = d.model || '', personaLabel = d.personaLabel || '', shape = d.shape || null, persona = d.persona || '';
+        aiCache.set(key, {blocks:blocks, model:model, personaLabel:personaLabel, persona:persona, shape:shape});
+        finish({title:title, blocks:blocks, flow:fl, model:model, personaLabel:personaLabel, persona:persona, shape:shape, source:'ai'});
       }).catch(function(err){
         if(done) return;
         if(err && err.name === 'AbortError' && !timedOut) return;
+        try{ if(window.__RV3T) window.__RV3T.track('api_error','generate',{ where:'generate', kind: timedOut ? 'timeout' : ((err && err.httpStatus) ? 'http' : 'network'), code: (err && err.httpStatus) || 0 }); }catch(e){}
         localFallback();
       });
     });
@@ -6054,16 +6246,18 @@
         try{ if(p) p.focus({preventScroll:true}); }catch(e){ try{ if(p) p.focus(); }catch(e2){} }
         return;
       }
-      if(!d || !d.ok) throw new Error((d && d.error) || ('http ' + out.status));
+      if(!d || !d.ok){ var _re = new Error((d && d.error) || ('http ' + out.status)); _re.httpStatus = out.status || 0; throw _re; }
       const etaAt = Number(d.etaAt) || (Date.now() + 10 * 60 * 1000);
       saveUpgradeTicket({ pin: pin, etaAt: etaAt });   /* pin·etaAt을 review_lock_v1에 저장 */
       syncLookupBadge();
+      try{ if(window.__RV3T) window.__RV3T.track('upgrade_requested','step5',{}); }catch(e){}
       s5FinishBusy();
       s5PinClearErr();
       toast('다듬기 신청 완료! 약 10분 뒤 완성본을 확인하세요');
       /* v3.27 Step 68 — 접수 성공 시 곧바로 STEP 6 10분 대기실로 이동(하단 .nav·#btnReset 숨김은 syncLockUi) — 관리자 모드는 예외 */
       if(!admAuthed) openWaitRoom({ pin: pin, etaAt: etaAt });
-    }).catch(function(){
+    }).catch(function(err){
+      try{ if(window.__RV3T) window.__RV3T.track('api_error','request',{ where:'request', kind: (err && err.httpStatus) ? 'http' : 'network', code: (err && err.httpStatus) || 0 }); }catch(e){}
       s5FinishBusy();
       s5PinShowErr('신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     });
@@ -6129,7 +6323,9 @@
       openWaitRoom({ pin: bootLock.pin, etaAt: bootEta });
     } else {
       /* 10분 경과 후 재접속: 기존처럼 완성본 확인 전용 전체 화면(lock-mode) */
+      lockOnlyBoot = true;
       paint();
+      lockOnlyBoot = false;
       lkOpenLocked();
     }
   } else if(bootLock && !admAuthed){
@@ -6139,6 +6335,7 @@
   }
   syncLookupBadge();
   if(admAuthed) admBarOpen(true);
+  try{ if(window.__RV3T) window.__RV3T.pageView(); }catch(e){}
 
   /* 테스트용 훅 */
   window.__reviewV3 = {
