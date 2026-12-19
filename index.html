@@ -1182,22 +1182,19 @@
   #pStats .st-pill{font-size:11.8px;padding:3px 9px;border-radius:999px;background:var(--btn-bg);border:1px solid var(--btn-line);color:var(--pill-ink);line-height:1.45;white-space:nowrap}
   #pStats .endnav a{text-decoration:none}
 
-/* ── Guide 07 후기 이벤트 사은품 아코디언 (차분·직관 톤) ── */
+/* ── Guide 07 후기 이벤트 사은품 (1클릭 전체 펼침 · 테두리 구분 · 번호 시인성) ── */
 .g7-pill{display:inline-flex;align-items:center;margin-left:auto;padding:3px 8px;border-radius:6px;background:rgba(138,109,59,0.10);color:#6e5529;font-size:11.5px;font-weight:700;}
-.gift-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
-.gift-acc{border:1px solid #e2e8f0;border-radius:12px;background:#fff;overflow:hidden;}
-.gift-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;background:#faf9f6;}
-.gift-sum::-webkit-details-marker{display:none;}
-.gift-sum-l{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.gift-list{display:flex;flex-direction:column;gap:14px;margin-top:10px;}
+.gift-card{border:1.5px solid rgba(138,109,59,0.35);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}
+.gift-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:11px 13px;background:#f8f6f1;border-bottom:1px solid rgba(138,109,59,0.20);}
 .gift-title{font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-0.01em;}
-.gift-price{font-size:12px;font-weight:600;color:#64748b;}
-.gift-ar{flex:0 0 auto;font-size:13px;color:#8a6d3b;transition:transform .2s ease;}
-.gift-acc[open] .gift-ar{transform:rotate(180deg);}
-.gift-body{padding:10px 12px 13px;border-top:1px solid #e2e8f0;background:#fff;}
-.gift-wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid #ece8df;background:#fff;}
-.gift-num{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:999px;background:rgba(15,23,42,0.82);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;z-index:2;}
+.gift-price{font-size:12px;font-weight:700;color:#8a6d3b;white-space:nowrap;}
+.gift-body{padding:11px 12px 13px;background:#fff;}
+.gift-wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;background:#fff;}
+.gift-num{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:999px;background:#1e293b;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,0.35);}
+.gift-hero-wrap .gift-num{width:28px;height:28px;font-size:13.5px;top:8px;left:8px;}
 .gift-hero{width:100%;height:auto;max-height:240px;object-fit:contain;display:block;background:#fff;}
-.gift-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;}
+.gift-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px;}
 .gift-thumb{display:flex;flex-direction:column;gap:3px;text-align:center;}
 .gift-thumb .gift-wrap img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;display:block;}
 .gift-thumb span{font-size:10.5px;color:#475569;line-height:1.25;letter-spacing:-0.02em;}
@@ -1205,8 +1202,7 @@
 .gift-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .gift-grid2 .gift-thumb .gift-wrap img{aspect-ratio:4/3;object-fit:contain;background:#fff;padding:4px;}
 .gift-items{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#faf9f6;font-size:12px;color:#475569;line-height:1.55;}
-.gift-bridge{margin:10px 2px 8px;font-size:12.5px;font-weight:600;color:#475569;text-align:center;line-height:1.45;}
-.gift-note{margin:6px 2px 0;font-size:11.5px;color:#94a3b8;line-height:1.45;}
+.gift-note{margin:4px 2px 0;font-size:11.5px;color:#94a3b8;line-height:1.45;}
 </style>
 </head>
 <body>
@@ -1974,16 +1970,13 @@
           <span class="ll"><span class="ln">후기 사은품 보기 <small style="display:block;font-size:12px;font-weight:500;color:#64748b;">A·B·C형 중 1가지 선택</small></span></span><span class="ar" aria-hidden="true">▾</span>
         </summary>
         <div class="gift-list">
-          <details class="gift-acc">
-            <summary class="gift-sum">
-              <div class="gift-sum-l">
-                <span class="gift-title">A형 · 신혼 주방 5종 풀세트</span>
-                <span class="gift-price">소비자가 1,028,300원 상당</span>
-              </div>
-              <span class="gift-ar" aria-hidden="true">▾</span>
-            </summary>
+          <div class="gift-card">
+            <div class="gift-head">
+              <span class="gift-title">A형 · 신혼 주방 5종 풀세트</span>
+              <span class="gift-price">1,028,300원 상당</span>
+            </div>
             <div class="gift-body">
-              <div class="gift-wrap">
+              <div class="gift-wrap gift-hero-wrap">
                 <span class="gift-num">1</span>
                 <img class="gift-hero" src="./assets/gifts/a1-royalpod-28p.jpg" alt="로얄포드 코타컬러 디너세트 28p" loading="lazy">
               </div>
@@ -1995,33 +1988,27 @@
               </div>
               <div class="gift-items">1. 로얄포드 디너 28p · 2. 요트클럽 IH 후라이팬 · 3. 기펠 스텐냄비 3종 · 4. 이노쿡 연꽃 그릴팬 · 5. 기펠 실리콘 조리도구 6p</div>
             </div>
-          </details>
+          </div>
 
-          <details class="gift-acc">
-            <summary class="gift-sum">
-              <div class="gift-sum-l">
-                <span class="gift-title">B형 · 슈틸루스터 멀티 헤어스타일러</span>
-                <span class="gift-price">소비자가 299,000원 상당 · 단품</span>
-              </div>
-              <span class="gift-ar" aria-hidden="true">▾</span>
-            </summary>
+          <div class="gift-card">
+            <div class="gift-head">
+              <span class="gift-title">B형 · 슈틸루스터 멀티 헤어스타일러</span>
+              <span class="gift-price">299,000원 상당 · 단품</span>
+            </div>
             <div class="gift-body">
-              <div class="gift-wrap">
+              <div class="gift-wrap gift-hero-wrap">
                 <span class="gift-num">1</span>
                 <img class="gift-solo" src="./assets/gifts/b1-stilluster.jpg" alt="슈틸루스터 멀티 헤어스타일러" loading="lazy">
               </div>
               <div class="gift-items">1. 슈틸루스터 멀티 헤어스타일러 (드라이 · 롱컬러 세트)</div>
             </div>
-          </details>
+          </div>
 
-          <details class="gift-acc">
-            <summary class="gift-sum">
-              <div class="gift-sum-l">
-                <span class="gift-title">C형 · WMF 냄비&amp;팬 + 코렐 10p</span>
-                <span class="gift-price">소비자가 382,040원 상당 · 2종</span>
-              </div>
-              <span class="gift-ar" aria-hidden="true">▾</span>
-            </summary>
+          <div class="gift-card">
+            <div class="gift-head">
+              <span class="gift-title">C형 · WMF 냄비&amp;팬 + 코렐 10p</span>
+              <span class="gift-price">382,040원 상당 · 2종</span>
+            </div>
             <div class="gift-body">
               <div class="gift-grid2">
                 <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">1</span><img src="./assets/gifts/c1-wmf-saphir.jpg" alt="WMF 뉴사피르 냄비&후라이팬" loading="lazy"></div><span>WMF 뉴사피르<br>인덕션 냄비&amp;팬</span></div>
@@ -2029,7 +2016,7 @@
               </div>
               <div class="gift-items">1. [WMF] 뉴사피르 인덕션 냄비&amp;후라이팬 · 2. [코렐] 코디네이츠 브리즈스톤 10p</div>
             </div>
-          </details>
+          </div>
 
           <p class="gift-note">※ 설치 완료 및 후기 확인 후 발송되며, 재고 상황에 따라 동급 모델로 변경될 수 있습니다.</p>
         </div>
