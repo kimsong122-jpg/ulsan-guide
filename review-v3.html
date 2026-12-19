@@ -196,13 +196,13 @@
   /* STEP 2 리액션 — 각 소제목 바로 아래에 미리 비워 둔 인라인 슬롯(42px) 안에서만 톡 튀어나온다.
      슬롯 높이가 이미 잡혀 있어 칩이 덜컥 밀리지 않고, 소제목·칩을 하나도 가리지 않는다 */
   .rtslot{
-    min-height:28px;margin:-4px 0 7px;
+    min-height:32px;margin:-4px 0 8px;
     display:flex;align-items:center;
   }
   .rtbar{
-    display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;min-height:24px;
-    padding:2px 2px;border-radius:0;
-    background:transparent;
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:28px;
+    padding:6px 12px;border-radius:8px;
+    background:rgba(138,109,59,0.065);
     border:none;
     box-shadow:none;
     color:var(--brass-t,#6e5630);
@@ -220,7 +220,7 @@
   .rt-body{flex:0 1 auto;min-width:0}
   .rt-text{
     margin:0;font-size:12.5px;line-height:1.35;font-weight:600;
-    letter-spacing:-.01em;color:var(--brass-t,#6e5630);text-align:left;
+    letter-spacing:-.01em;color:var(--brass-t,#6e5630);text-align:center;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
   @media (prefers-reduced-motion:reduce){
