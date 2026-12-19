@@ -1190,9 +1190,16 @@
 .gift-title{font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-0.01em;}
 .gift-price{font-size:12px;font-weight:700;color:#8a6d3b;white-space:nowrap;}
 .gift-body{padding:11px 12px 13px;background:#fff;}
-.gift-wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;background:#fff;}
-.gift-num{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:999px;background:#ffffff !important;color:#0f172a !important;-webkit-text-fill-color:#0f172a !important;border:2px solid #1e293b;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,0.22);}
-.gift-hero-wrap .gift-num{width:28px;height:28px;font-size:13.5px;top:8px;left:8px;}
+.gift-wrap{position:relative;border-radius:10px;overflow:hidden;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;}
+.gift-wrap.is-active{border-color:#8a6d3b;box-shadow:0 0 0 2px rgba(138,109,59,0.22);}
+.gift-tap-hint{margin:2px 0 8px;font-size:11.8px;font-weight:600;color:#8a6d3b;text-align:center;}
+.gift-bubble{margin:9px 0 0;padding:11px 12px;border-radius:12px;background:#fdfaf3;border:1.5px solid rgba(138,109,59,0.45);box-shadow:0 4px 12px rgba(66,52,26,0.08);animation:gbPop .16s ease;}
+@keyframes gbPop{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+.gift-bubble-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.gift-bubble-title{font-size:13px;font-weight:800;color:#0f172a;letter-spacing:-0.015em;}
+.gift-bubble-close{flex:0 0 auto;border:0;background:rgba(138,109,59,0.12);color:#6e5529;width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.gift-bubble-desc{margin:0;font-size:12.6px;line-height:1.58;color:#334155;word-break:keep-all;}
+.gift-bubble-price{margin:7px 0 0;font-size:12.4px;font-weight:800;color:#8a6d3b;}
 .gift-hero{width:100%;height:auto;max-height:240px;object-fit:contain;display:block;background:#fff;}
 .gift-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px;}
 .gift-thumb{display:flex;flex-direction:column;gap:3px;text-align:center;}
@@ -1970,23 +1977,39 @@
           <span class="ll"><span class="ln">후기 사은품 보기 <small style="display:block;font-size:12px;font-weight:500;color:#64748b;">A·B·C·D형 중 1가지 선택</small></span></span><span class="ar" aria-hidden="true">▾</span>
         </summary>
         <div class="gift-list">
+          <p class="gift-tap-hint">💬 사진을 누르면 상품 소개와 소비자가를 볼 수 있어요 (다시 누르면 닫힘)</p>
           <div class="gift-card">
             <div class="gift-head">
               <span class="gift-title">A형 · 신혼 주방 5종 풀세트</span>
               <span class="gift-price">1,028,300원 상당</span>
             </div>
             <div class="gift-body">
-              <div class="gift-wrap gift-hero-wrap">
-                <span class="gift-num">1</span>
+              <div class="gift-wrap gift-hero-wrap" role="button" tabindex="0"
+                data-gtitle="[로얄포드] 코타컬러 디너세트 28p"
+                data-gdesc="따뜻한 코랄과 산뜻한 민트 투톤 조합이 예쁜 도자기 4인 풀세트예요. 공기·대접·찬기부터 수저받침, 나무젓가락까지 한 번에 갖춰져 있어서 신혼집 상차림이나 손님 초대할 때 꺼내기 좋아요."
+                data-gprice="소비자가 420,000원">
                 <img class="gift-hero" src="./assets/gifts/a1-royalpod-clean-28p.jpg" alt="로얄포드 코타컬러 디너세트 28p" loading="lazy">
               </div>
               <div class="gift-grid4">
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">2</span><img src="./assets/gifts/a2-yachtclub-pan.jpg" alt="요트클럽 후라이팬" loading="lazy"></div><span>요트클럽<br>IH 후라이팬</span></div>
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">3</span><img src="./assets/gifts/a3-gipfel-pot3.jpg" alt="기펠 스텐냄비 3종" loading="lazy"></div><span>기펠<br>스텐냄비 3종</span></div>
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">4</span><img src="./assets/gifts/a4-innocook-grill.jpg" alt="이노쿡 연꽃 그릴팬" loading="lazy"></div><span>이노쿡<br>연꽃 그릴팬</span></div>
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">5</span><img src="./assets/gifts/a5-gipfel-tools6.jpg" alt="기펠 실리콘 조리도구 6p" loading="lazy"></div><span>기펠<br>조리도구 6p</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[요트클럽] 파스텔로 IH 후라이팬 세트 2종"
+                  data-gdesc="화사한 파스텔 민트 컬러라 주방에 두기만 해도 분위기가 살아나는 후라이팬 세트예요. 인덕션 겸용 제품이라 신혼집 주방 환경에 맞춰 매일 가볍게 요리하기 좋아요."
+                  data-gprice="소비자가 271,000원"><img src="./assets/gifts/a2-yachtclub-pan.jpg" alt="요트클럽 후라이팬" loading="lazy"></div><span>요트클럽<br>IH 후라이팬</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[기펠] 슈타인 인덕션 스텐냄비 3종"
+                  data-gdesc="신혼 살림에 꼭 필요한 냄비들을 실속 있게 모아 둔 스텐 냄비 3종이에요. 인덕션 겸용에 위생적이고 튼튼한 스테인리스 소재라 국이나 찌개 요리까지 오래 쓰기 좋아요."
+                  data-gprice="소비자가 150,000원"><img src="./assets/gifts/a3-gipfel-pot3.jpg" alt="기펠 스텐냄비 3종" loading="lazy"></div><span>기펠<br>스텐냄비 3종</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[이노쿡] 연꽃 그릴팬&플레이트 32cm"
+                  data-gdesc="가스불과 인덕션 모두 쓸 수 있는 32cm 넉넉한 크기의 그릴팬이에요. 삼겹살이나 전골 요리해서 식탁에 바로 올리면 홈파티 느낌도 나고, 주말 캠핑 갈 때 챙겨가기도 좋아요."
+                  data-gprice="소비자가 117,300원"><img src="./assets/gifts/a4-innocook-grill.jpg" alt="이노쿡 연꽃 그릴팬" loading="lazy"></div><span>이노쿡<br>연꽃 그릴팬</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[기펠] 벨리타 실리콘 조리도구 6p"
+                  data-gdesc="새로 들인 코팅 팬이 긁힐까 봐 걱정될 때 딱 좋은 실리콘 조리도구 6종 세트예요. 소재가 부드러워 팬 손상을 줄여주고, 기본 조리에 필요한 도구들이 한 번에 모여 있어 실용적이에요."
+                  data-gprice="소비자가 70,000원"><img src="./assets/gifts/a5-gipfel-tools6.jpg" alt="기펠 실리콘 조리도구 6p" loading="lazy"></div><span>기펠<br>조리도구 6p</span></div>
               </div>
-              <div class="gift-items">1. 로얄포드 디너 28p · 2. 요트클럽 IH 후라이팬 · 3. 기펠 스텐냄비 3종 · 4. 이노쿡 연꽃 그릴팬 · 5. 기펠 실리콘 조리도구 6p</div>
+              <div class="gift-bubble" hidden></div>
+              <div class="gift-items">로얄포드 디너 28p · 요트클럽 IH 후라이팬 · 기펠 스텐냄비 3종 · 이노쿡 연꽃 그릴팬 · 기펠 실리콘 조리도구 6p</div>
             </div>
           </div>
 
@@ -1996,11 +2019,14 @@
               <span class="gift-price">299,000원 상당 · 단품</span>
             </div>
             <div class="gift-body">
-              <div class="gift-wrap gift-hero-wrap">
-                <span class="gift-num">1</span>
+              <div class="gift-wrap gift-hero-wrap" role="button" tabindex="0"
+                data-gtitle="[슈틸루스터] 멀티 헤어스타일러"
+                data-gdesc="드라이와 롱컬러 등 다양한 툴이 함께 들어 있는 멀티 스타일러예요. 바쁜 출근길에 빠르게 머리를 말릴 때는 물론, 데이트나 외출 전 웨이브 스타일링까지 한 번에 해결할 수 있어요."
+                data-gprice="소비자가 299,000원">
                 <img class="gift-solo" src="./assets/gifts/b1-stilluster.jpg" alt="슈틸루스터 멀티 헤어스타일러" loading="lazy">
               </div>
-              <div class="gift-items">1. 슈틸루스터 멀티 헤어스타일러 (드라이 · 롱컬러 세트)</div>
+              <div class="gift-bubble" hidden></div>
+              <div class="gift-items">슈틸루스터 멀티 헤어스타일러 (드라이 · 롱컬러 세트)</div>
             </div>
           </div>
 
@@ -2011,24 +2037,38 @@
             </div>
             <div class="gift-body">
               <div class="gift-grid2">
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">1</span><img src="./assets/gifts/c1-vakuen-6pc.jpg" alt="바퀜 마하 허니문 세트 6종" loading="lazy"></div><span>바퀜 마하<br>허니문 세트 6종</span></div>
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">2</span><img src="./assets/gifts/c2-corelle-breeze10p.jpg" alt="코렐 브리즈스톤 10p" loading="lazy"></div><span>코렐 코디네이츠<br>브리즈스톤 10p</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[VAKUEN] 마하 허니문 세트 6종"
+                  data-gdesc="2026년 12월 삼성스토어 로맨틱 웨딩 위크 공식 사은품 브랜드의 전동 진공 밀폐용기 세트예요. 전동 펌프로 공기를 빼서 식재료를 오래 신선하게 보관할 수 있어 신혼 냉장고 정리에 든든해요."
+                  data-gprice="소비자가 217,000원"><img src="./assets/gifts/c1-vakuen-6pc.jpg" alt="바퀜 마하 허니문 세트 6종" loading="lazy"></div><span>바퀜 마하<br>허니문 세트 6종</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[코렐] 코디네이츠 브리즈스톤 10p"
+                  data-gdesc="요즘 신혼부부들이 좋아하는 '브런치·홈카페 감성' 식기예요! 흔히 아시는 꽃무늬 하얀 코렐이 아니라 도자기 스톤웨어 라인이라 파스텔 블루 색감도 예쁘고, 머그컵 2개랑 브런치 접시까지 있어서 신혼집 식탁에 딱 맞아요."
+                  data-gprice="소비자가 208,040원"><img src="./assets/gifts/c2-corelle-breeze10p.jpg" alt="코렐 브리즈스톤 10p" loading="lazy"></div><span>코렐 코디네이츠<br>브리즈스톤 10p</span></div>
               </div>
-              <div class="gift-items">1. [VAKUEN] 바퀜 마하 허니문 세트 6종 · 2. [코렐] 코디네이츠 브리즈스톤 10p</div>
+              <div class="gift-bubble" hidden></div>
+              <div class="gift-items">[VAKUEN] 바퀜 마하 허니문 세트 6종 · [코렐] 코디네이츠 브리즈스톤 10p</div>
             </div>
           </div>
 
           <div class="gift-card">
             <div class="gift-head">
               <span class="gift-title">D형 · 독일 실리트 냄비 + 코렐 프라이팬</span>
-              <span class="gift-price">528,000원 상당 · 2종</span>
+              <span class="gift-price">544,000원 상당 · 2종</span>
             </div>
             <div class="gift-body">
               <div class="gift-grid2">
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">1</span><img src="./assets/gifts/c1-silit-pot3.jpg" alt="실리트 실리썸 롬바르디아 냄비 3종" loading="lazy"></div><span>실리트 롬바르디아<br>스텐 냄비 3종</span></div>
-                <div class="gift-thumb"><div class="gift-wrap"><span class="gift-num">2</span><img src="./assets/gifts/c2-corelle-pan2.jpg" alt="코렐 코디네이츠 뉴욕 IH 프라이팬 2종" loading="lazy"></div><span>코렐 코디네이츠<br>뉴욕 IH 프라이팬 2종</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[실리트] 실리썸 롬바르디아 냄비 3종"
+                  data-gdesc="12월 로맨틱 웨딩 위크 공식 채택 품목으로 꼽힌 독일 브랜드 스텐 냄비 3종이에요. 탄탄한 만듦새에 깔끔한 디자인까지 갖춰서, 첫 신혼 살림을 오래 쓸 좋은 냄비로 채우고 싶은 분들께 잘 어울려요."
+                  data-gprice="소비자가 384,000원"><img src="./assets/gifts/c1-silit-pot3.jpg" alt="실리트 실리썸 롬바르디아 냄비 3종" loading="lazy"></div><span>실리트 롬바르디아<br>스텐 냄비 3종</span></div>
+                <div class="gift-thumb"><div class="gift-wrap" role="button" tabindex="0"
+                  data-gtitle="[코렐] 코디네이츠 뉴욕 IH 프라이팬 2종"
+                  data-gdesc="가장 손이 자주 가는 24cm와 28cm 두 가지 사이즈로 구성된 인덕션 겸용 코팅 프라이팬이에요. 간단한 계란 프라이부터 넉넉한 볶음 요리까지 상황에 맞춰 골라 쓰기 좋아 신혼 주방 필수템이에요."
+                  data-gprice="소비자가 160,000원"><img src="./assets/gifts/c2-corelle-pan2.jpg" alt="코렐 코디네이츠 뉴욕 IH 프라이팬 2종" loading="lazy"></div><span>코렐 코디네이츠<br>뉴욕 IH 프라이팬 2종</span></div>
               </div>
-              <div class="gift-items">1. [실리트] 실리썸 롬바르디아 냄비 3종 세트 · 2. [코렐] 코디네이츠 뉴욕 IH 프라이팬 (24+28cm)</div>
+              <div class="gift-bubble" hidden></div>
+              <div class="gift-items">[실리트] 실리썸 롬바르디아 냄비 3종 세트 · [코렐] 코디네이츠 뉴욕 IH 프라이팬 (24+28cm)</div>
             </div>
           </div>
 
@@ -3358,5 +3398,56 @@
 })();
 </script>
 
+<script>
+(function(){
+  var wraps = document.querySelectorAll("#p7 .gift-wrap[data-gtitle]");
+  function closeCard(card){
+    if (!card) return;
+    card.querySelectorAll(".gift-wrap.is-active").forEach(function(w){ w.classList.remove("is-active"); });
+    var b = card.querySelector(".gift-bubble");
+    if (b) { b.hidden = true; b.innerHTML = ""; }
+  }
+  function toggleWrap(wrap){
+    var card = wrap.closest(".gift-card");
+    if (!card) return;
+    var wasActive = wrap.classList.contains("is-active");
+    closeCard(card);
+    if (wasActive) return;
+    wrap.classList.add("is-active");
+    var b = card.querySelector(".gift-bubble");
+    if (!b) return;
+    b.innerHTML = "";
+    var top = document.createElement("div");
+    top.className = "gift-bubble-top";
+    var title = document.createElement("span");
+    title.className = "gift-bubble-title";
+    title.textContent = wrap.getAttribute("data-gtitle") || "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gift-bubble-close";
+    btn.setAttribute("aria-label", "닫기");
+    btn.textContent = "✕";
+    btn.addEventListener("click", function(e){ e.stopPropagation(); closeCard(card); });
+    top.appendChild(title);
+    top.appendChild(btn);
+    var desc = document.createElement("p");
+    desc.className = "gift-bubble-desc";
+    desc.textContent = wrap.getAttribute("data-gdesc") || "";
+    var price = document.createElement("p");
+    price.className = "gift-bubble-price";
+    price.textContent = wrap.getAttribute("data-gprice") || "";
+    b.appendChild(top);
+    b.appendChild(desc);
+    b.appendChild(price);
+    b.hidden = false;
+  }
+  wraps.forEach(function(w){
+    w.addEventListener("click", function(){ toggleWrap(w); });
+    w.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleWrap(w); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
