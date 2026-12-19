@@ -4568,15 +4568,15 @@
     if(st) addStarter(st.dataset.starter);
   });
 
-  /* v3.37 — 게시 채널 버튼 클릭(네이버 블로그 · 위위유 · 결직웨딩 · 다이렉트) */
+  /* v3.37 — 게시 채널 버튼 클릭(네이버 블로그 · 위위유 · 메이크마이웨딩 · 다이렉트) */
   document.addEventListener('click', function(e){
     try {
       if(!window.__RV3T) return;
-      var el = e.target && e.target.closest ? e.target.closest('#ggGoBlog, #ggGoWewiu, #ggGoKgwed, #ggGoDirect') : null;
+      var el = e.target && e.target.closest ? e.target.closest('#ggGoBlog, #ggGoWewiu, #ggGoMmw, #ggGoDirect') : null;
       if(!el) return;
       if(el.id === 'ggGoBlog') window.__RV3T.track('click_channel', 'naver_blog', {});
       else if(el.id === 'ggGoWewiu') window.__RV3T.track('click_channel', 'wiwiyu', {});
-      else if(el.id === 'ggGoKgwed') window.__RV3T.track('click_channel', 'kgwed', {});
+      else if(el.id === 'ggGoMmw') window.__RV3T.track('click_channel', 'makemywedding', {});
       else if(el.id === 'ggGoDirect') window.__RV3T.track('click_channel', 'directwedding', {});
     } catch(e){}
   }, true);
@@ -5785,8 +5785,8 @@
           '<div class="gg-places">' +
             '<div class="gg-place">' +
               '<p class="gg-place-name">☕ 네이버 카페 <span class="gg-small">(이미 가입된 분)</span></p>' +
-              /* v3.35 Step 76 + 다이렉트 추가 — 카페 3곳 지정(위위유 · 결직웨딩 · 다이렉트) · 위치 추가 없이 글·사진만 안내 */
-              '<p class="gg-place-rule"><b>위위유 · 결직웨딩 · 다이렉트</b> 카페에 작성<br><b>(위치 추가 없이 글·사진만 자연스럽게 올려 주세요)</b></p>' +
+              /* 카페 3곳 지정(위위유 · 메이크마이웨딩 · 다이렉트) · 위치 추가 없이 글·사진만 안내 */
+              '<p class="gg-place-rule"><b>위위유 · 메이크마이웨딩 · 다이렉트</b> 카페에 작성<br><b>(위치 추가 없이 글·사진만 자연스럽게 올려 주세요)</b></p>' +
             '</div>' +
             '<div class="gg-place">' +
               '<p class="gg-place-name">📗 네이버 블로그 <span class="gg-small">(카페 미가입자)</span></p>' +
@@ -5805,11 +5805,11 @@
       '</ol>' +
       /* v3.33 Step 74 — 주의 문구에 '마지막 사은품 안내 문구 유지' 조건 추가 */
       '<p class="gg-warn" role="note">⚠️ 블로그 전체공개 + 위치 추가 + 마지막 사은품 안내 문구 유지가 꼭 있어야 사은품을 드릴 수 있어요!</p>' +
-      /* v3.36 Step 77 + 다이렉트 추가 — 가이드 맨 아래 바로가기 버튼: 1행 블로그 글쓰기(풀폭) + 2행 위위유·결직웨딩·다이렉트(3열) */
+      /* 가이드 맨 아래 바로가기 버튼: 1행 블로그 글쓰기(풀폭) + 2행 위위유·멕마웨·다이렉트(3열) */
       '<div class="gg-actions" role="group" aria-label="블로그·카페 바로가기">' +
         '<a class="gg-act gg-act--blog" id="ggGoBlog" href="https://m.blog.naver.com/PostWriteForm.naver" target="_blank" rel="noopener noreferrer">📗 네이버 블로그 글쓰기</a>' +
         '<a class="gg-act gg-act--cafe" id="ggGoWewiu" href="https://cafe.naver.com/wewiu" target="_blank" rel="noopener noreferrer">☕ 위위유</a>' +
-        '<a class="gg-act gg-act--wed" id="ggGoKgwed" href="https://kgwed.com/" target="_blank" rel="noopener noreferrer">💍 결직웨딩</a>' +
+        '<a class="gg-act gg-act--wed" id="ggGoMmw" href="https://cafe.naver.com/makemywedding" target="_blank" rel="noopener noreferrer">💍 멕마웨</a>' +
         '<a class="gg-act gg-act--dir" id="ggGoDirect" href="https://cafe.naver.com/directwedding" target="_blank" rel="noopener noreferrer">💐 다이렉트</a>' +
       '</div>' +
     '</section>';
